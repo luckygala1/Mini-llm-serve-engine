@@ -1,0 +1,10 @@
+target_length,trial,prompt_tokens_b,shared_prefix_tokens,theoretical_max_cached,cache_off_ttft_ms,cache_on_ttft_ms,cache_on_hit_tokens,cache_off_scheduled_prefill_tokens,cache_on_scheduled_prefill_tokens,output_token_match
+512,1,691,673,672,34.735,33.327,672,691,19,True
+512,2,691,673,672,34.504,32.718,672,691,19,True
+512,3,692,674,672,34.127,33.114,672,692,20,True
+1024,1,1322,1304,1296,51.637,38.879,1296,1322,26,True
+1024,2,1322,1304,1296,47.092,39.022,1296,1322,26,True
+1024,3,1322,1304,1296,47.095,38.875,1296,1322,26,True
+2048,1,2580,2562,2560,148.421,51.062,2560,2580,20,True
+2048,2,2580,2562,2560,148.479,50.836,2560,2580,20,True
+2048,3,2580,2562,2560,152.779,50.969,2560,2580,20,True
