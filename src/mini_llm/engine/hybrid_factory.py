@@ -1,0 +1,74 @@
+"""Separate opt-in factory: no behavior change to the existing build_engine()."""
+from __future__ import annotations
+import torch
+from mini_llm.attention.naive import NaivePagedAttentionBackend
+from mini_llm.sampler import Sampler
+from mini_llm.models.qwen3_5.config import Qwen35Config
+from mini_llm.models.qwen3_5.model import Qwen35ForCausalLM
+from mini_llm.models.qwen3_5.loader import load_int4_weights
+from mini_llm.models.qwen3_5.ops import hf_gdn_ops
+from mini_llm.ops.int4_linear import extension
+from .block_manager import BlockManager
+from .kv_cache_manager import KVCacheConfig, KVCacheManager
+from .gdn_state_manager import GDNStateManager
+from .hybrid_model_runner import HybridModelRunner
+from .scheduler import Scheduler
+from .llm_engine import LLMEngine
+
+
+class HybridEngine(LLMEngine):
+    def add_request(self, seq):
+        if seq.num_computed_tokens or seq.num_cached_tokens or seq.block_table or seq.output_token_ids:
+            raise ValueError("Hybrid admission requires a fresh request")
+        if seq.max_new_tokens <= 0:
+            raise ValueError("max_new_tokens must be positive")
+        # No eviction/preemption in v1; reject impossible single-request reservations.
+        manager = self.model_runner.kv_cache.block_manager
+        max_processed = len(seq.prompt_token_ids) + seq.max_new_tokens - 1
+        if max_processed > manager.num_blocks * manager.block_size:
+            raise ValueError("Request exceeds total KV capacity; increase num_blocks")
+        if max_processed > self.model_runner.model.config.max_position_embeddings:
+            raise ValueError("Request exceeds model context capacity")
+        active = list(self.scheduler.waiting) + [s for s in self.scheduler.running if not s.is_finished]
+        if any(s.seq_id == seq.seq_id for s in active):
+            raise ValueError("Duplicate active request ID")
+        return super().add_request(seq)
+
+
+def assemble_hybrid_engine(model, config, *, device="cuda", dtype=torch.bfloat16,
+                           block_size=16, num_blocks=64, max_num_seqs=1,
+                           max_num_batched_tokens=16):
+    if min(block_size, num_blocks, max_num_seqs, max_num_batched_tokens) <= 0:
+        raise ValueError("Engine capacities must be positive")
+    blocks = BlockManager(num_blocks, block_size, enable_prefix_cache=False)
+    kv = KVCacheManager(KVCacheConfig(
+        num_layers=len(config.attention_layers), num_blocks=num_blocks, block_size=block_size,
+        num_kv_heads=config.num_key_value_heads, head_dim=config.head_dim, dtype=dtype, device=device), blocks)
+    states = GDNStateManager(config, max_num_seqs, device=device, dtype=dtype)
+    runner = HybridModelRunner(model, kv, states, device=device)
+    scheduler = Scheduler(max_num_seqs, max_num_batched_tokens, blocks)
+    return HybridEngine(scheduler, runner, Sampler())
+
+
+def build_hybrid_engine(model_path, checkpoint_path, *, device="cuda", block_size=16,
+                        num_blocks=64, max_num_seqs=1, max_num_batched_tokens=16,
+                        gemm_backend="bn32"):
+    if not str(device).startswith("cuda") or not torch.cuda.is_available():
+        raise RuntimeError("Real INT4 checkpoint path requires CUDA; use tiny CPU tests for offline validation")
+    # Fail before allocating large weights if dependencies/builds are unavailable.
+    extension("gemv")
+    extension(gemm_backend)
+    hf_gdn_ops()
+    config = Qwen35Config.from_path(model_path)
+    with torch.device("meta"):
+        model = Qwen35ForCausalLM(config, NaivePagedAttentionBackend(), gdn_backend="transformers")
+    load_report = load_int4_weights(model, model_path, checkpoint_path, device=device,
+                                    gemm_backend=gemm_backend, expected_quantized_modules=401)
+    engine = assemble_hybrid_engine(model, config, device=device, block_size=block_size,
+                                    num_blocks=num_blocks, max_num_seqs=max_num_seqs,
+                                    max_num_batched_tokens=max_num_batched_tokens)
+    engine.load_report = load_report
+    engine.capabilities = {"execution": "eager", "attention": "naive_paged_reference",
+                           "paged_kv": True, "prefix_cache": False, "cuda_graph": False,
+                           "request_execution": "serial_within_batch", "gdn_backend": "transformers_5.22.2"}
+    return engine, config

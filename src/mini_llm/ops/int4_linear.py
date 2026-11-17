@@ -1,0 +1,115 @@
+"""AdaSprint UINT4 g128 Linear adapter. No implicit reference or import fallback."""
+from __future__ import annotations
+
+from functools import lru_cache
+import importlib
+
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+
+@lru_cache(maxsize=3)
+def extension(kind: str):
+    names = {
+        "gemv": ("mini_llm.ops._int4_gemv", "int4_gemv"),
+        "baseline": ("mini_llm.ops._int4_gemm", "int4_gemm"),
+        "bn32": ("mini_llm.ops._int4_bn_tile", "int4_gemm_bn32"),
+    }
+    if kind not in names:
+        raise ValueError(f"Unknown CUDA implementation: {kind}")
+    module, symbol = names[kind]
+    try:
+        result = getattr(importlib.import_module(module), symbol)
+    except (ImportError, AttributeError) as exc:
+        raise RuntimeError(
+            f"Missing {module}.{symbol}; run tools/import_adasprint_kernels.py, then "
+            "python setup_int4.py build_ext --inplace in this repository. "
+            "No dequantization fallback was used."
+        ) from exc
+    return result
+
+
+class Int4Linear(nn.Module):
+    """Asymmetric UINT4, low nibble = even K, BF16 scales/minima.
+
+    CUDA mode dispatches by flattened row count, not by a 'prefill' flag.
+    Reference mode exists for explicit CPU tests only; it is not a fast backend.
+    Source CUDA kernels are imported unchanged from pinned AdaSprint blobs.
+    """
+    def __init__(self, qweight: torch.Tensor, scale: torch.Tensor,
+                 minimum: torch.Tensor, shape: tuple[int, int], group_size: int = 128,
+                 bias: torch.Tensor | None = None, *, backend: str = "cuda",
+                 gemm_backend: str = "bn32"):
+        super().__init__()
+        self.out_features, self.in_features = map(int, shape)
+        self.group_size = int(group_size)
+        if backend not in {"cuda", "reference"} or gemm_backend not in {"baseline", "bn32"}:
+            raise ValueError("Unsupported INT4 backend")
+        n, k, g = self.out_features, self.in_features, self.group_size
+        if min(n, k, g) <= 0 or k % 2 or k % g:
+            raise ValueError("Model adapter requires positive dimensions, even K and complete groups")
+        if tuple(qweight.shape) != (n, k // 2) or qweight.dtype != torch.uint8:
+            raise ValueError("Expected packed UINT8 [N,K/2]")
+        for name, value in (("scale", scale), ("minimum", minimum)):
+            if value.shape != (n, k // g) or value.dtype != torch.bfloat16:
+                raise ValueError(f"{name} must be BF16 [N,K/group_size]")
+            if value.device != qweight.device:
+                raise ValueError("Packed weights and group parameters must share device")
+        if bias is not None and (bias.shape != (n,) or bias.device != qweight.device):
+            raise ValueError("Bias shape/device mismatch")
+        self.backend, self.gemm_backend = backend, gemm_backend
+        self.register_buffer("qweight", qweight.detach().contiguous())
+        self.register_buffer("scale", scale.detach().contiguous())
+        self.register_buffer("minimum", minimum.detach().contiguous())
+        self.register_buffer("bias", None if bias is None else bias.detach().contiguous())
+        # Python diagnostics: not valid as replay kernel counters.
+        self.gemv_calls = self.gemm_calls = self.reference_calls = 0
+
+    def dequantize(self) -> torch.Tensor:
+        q = torch.empty((self.out_features, self.in_features),
+                        dtype=torch.uint8, device=self.qweight.device)
+        q[:, 0::2] = self.qweight & 15
+        q[:, 1::2] = self.qweight >> 4
+        q = q.reshape(self.out_features, -1, self.group_size).float()
+        return (q * self.scale.float().unsqueeze(-1)
+                + self.minimum.float().unsqueeze(-1)).reshape(self.out_features, self.in_features)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        if x.ndim < 1 or x.shape[-1] != self.in_features or x.numel() == 0:
+            raise ValueError("Linear expects a nonempty input with last dimension K")
+        if x.device != self.qweight.device:
+            raise ValueError("Input/weight devices differ")
+        if x.dtype != torch.bfloat16:
+            raise ValueError("This adapter preserves the AdaSprint BF16 activation contract")
+        if self.scale.dtype != torch.bfloat16 or self.minimum.dtype != torch.bfloat16:
+            raise ValueError("Do not cast INT4 group parameters away from BF16")
+        flat = x.reshape(-1, self.in_features).contiguous()
+        single = flat.shape[0] == 1
+        if self.backend == "reference":
+            self.reference_calls += 1
+            weight = self.dequantize()
+            # GEMV does not round dequantized W to BF16; GEMM does.
+            if not single:
+                weight = weight.bfloat16().float()
+            y = F.linear(flat.float(), weight)
+            if not single:
+                y = y.bfloat16()
+        else:
+            if not x.is_cuda:
+                raise ValueError("CUDA backend requires CUDA tensors; use reference explicitly for CPU tests")
+            fn = extension("gemv" if single else self.gemm_backend)
+            y = fn(self.qweight, self.scale, self.minimum,
+                   flat.reshape(-1) if single else flat, self.group_size)
+            if single:
+                self.gemv_calls += 1
+            else:
+                self.gemm_calls += 1
+        if single:
+            y = y.reshape(1, self.out_features)
+            if self.bias is not None:
+                y = y + self.bias.float()
+            y = y.to(x.dtype)
+        elif self.bias is not None:
+            y = y + self.bias.to(y.dtype)
+        return y.reshape(*x.shape[:-1], self.out_features)

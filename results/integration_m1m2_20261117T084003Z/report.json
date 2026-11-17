@@ -1,0 +1,65 @@
+{
+  "repository": "https://github.com/luckygala1/Mini-llm-serve-engine.git",
+  "workspace": "/Users/super-cjh/Mini-llm-serve-engine",
+  "head": "cba9774a80e9f7e3477c1bd78f646725176f27fb",
+  "branch": "codex/adasprint-integration-m1m2",
+  "applied_files": [
+    "THIRD_PARTY_NOTICES.integration.md",
+    "docs/integration/BASELINE_BLOBS.json",
+    "docs/integration/M1_M2.md",
+    "licenses/Apache-2.0.integration.txt",
+    "run_hybrid.py",
+    "setup_int4.py",
+    "src/mini_llm/engine/gdn_state_manager.py",
+    "src/mini_llm/engine/hybrid_factory.py",
+    "src/mini_llm/engine/hybrid_model_runner.py",
+    "src/mini_llm/models/qwen3_5/__init__.py",
+    "src/mini_llm/models/qwen3_5/config.py",
+    "src/mini_llm/models/qwen3_5/loader.py",
+    "src/mini_llm/models/qwen3_5/model.py",
+    "src/mini_llm/models/qwen3_5/ops.py",
+    "src/mini_llm/ops/__init__.py",
+    "src/mini_llm/ops/int4_linear.py",
+    "tests/integration_m1m2/conftest.py",
+    "tests/integration_m1m2/test_config_ops.py",
+    "tests/integration_m1m2/test_cuda_int4.py",
+    "tests/integration_m1m2/test_engine.py",
+    "tests/integration_m1m2/test_int4.py",
+    "tests/integration_m1m2/test_loader.py",
+    "tests/integration_m1m2/test_migration.py",
+    "tests/integration_m1m2/test_state.py",
+    "tools/import_adasprint_kernels.py"
+  ],
+  "baseline_hashes_verified": 12,
+  "syntax_files": 21,
+  "test_python": "/opt/homebrew/Caskroom/miniconda/base/bin/python",
+  "cpu_tests": {
+    "passed": 28,
+    "cuda_skipped": 3
+  },
+  "cuda_build": "pending remote CUDA environment",
+  "model_run": "pending remote CUDA environment",
+  "model_load_count": 0,
+  "source_migration": {
+    "source": "/Users/super-cjh/ada-sprint",
+    "source_remote": "https://github.com/luckygala1/ada-sprint.git",
+    "files": {
+      "int4_gemv.cu": {
+        "source": "experiments/kernel/qwen-38-int4-gemv.cu",
+        "git_blob_sha": "86187c977551913519fcea469f50075f1df52114",
+        "sha256": "6c56871330a01405fcf3ac8f8cb305511581a0dee9a3009fbefe2b8669d8cb3f"
+      },
+      "int4_gemm.cu": {
+        "source": "experiments/kernel/qwen-38-int4-gemm.cu",
+        "git_blob_sha": "af1d3fef8c2feadb35fc35dd9556af3a6527cabf",
+        "sha256": "d86e113672a1d9504c76cb9665fc20ececc545c507fd2b13007e95f792a1eab0"
+      },
+      "int4_bn_tile.cu": {
+        "source": "experiments/v2e_bn_tile_test/v2e_bn_tile_test/qwen-38-int4-gemm-bn-tile.cu",
+        "git_blob_sha": "293828d3a33ac0dc330086a17c56e0d10ff628fc",
+        "sha256": "7c8e4e80502da541868241635daba4f76884039f2ed7742b82ab8aeb1577b30a"
+      }
+    },
+    "fixed_hashes_verified": 3
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "repository": "luckygala1/ada-sprint",
+  "commit": "e791c610cdc0fabde85b6f29abd0613c468dfc95",
+  "files": {
+    "int4_gemv.cu": {
+      "source": "experiments/kernel/qwen-38-int4-gemv.cu",
+      "git_blob_sha": "86187c977551913519fcea469f50075f1df52114",
+      "sha256": "6c56871330a01405fcf3ac8f8cb305511581a0dee9a3009fbefe2b8669d8cb3f"
+    },
+    "int4_gemm.cu": {
+      "source": "experiments/kernel/qwen-38-int4-gemm.cu",
+      "git_blob_sha": "af1d3fef8c2feadb35fc35dd9556af3a6527cabf",
+      "sha256": "d86e113672a1d9504c76cb9665fc20ececc545c507fd2b13007e95f792a1eab0"
+    },
+    "int4_bn_tile.cu": {
+      "source": "experiments/v2e_bn_tile_test/v2e_bn_tile_test/qwen-38-int4-gemm-bn-tile.cu",
+      "git_blob_sha": "293828d3a33ac0dc330086a17c56e0d10ff628fc",
+      "sha256": "7c8e4e80502da541868241635daba4f76884039f2ed7742b82ab8aeb1577b30a"
+    }
+  }
+}

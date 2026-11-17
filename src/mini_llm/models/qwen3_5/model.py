@@ -1,0 +1,161 @@
+"""Explicit Qwen hybrid text execution over Mini Engine paged KV and GDN slots.
+
+M2 is an Eager integration baseline. Requests execute serially inside a flat
+batch; no CUDA Graph, fused paged Attention, or prefix-state reuse is claimed.
+"""
+from __future__ import annotations
+from dataclasses import replace
+
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+from .ops import RMSNorm, TextRotary, apply_rotary, conv_forward, delta_forward
+
+
+class PagedAttention(nn.Module):
+    def __init__(self, cfg, backend, kv_layer_slot):
+        super().__init__()
+        self.cfg, self.backend, self.kv_layer_slot = cfg, backend, kv_layer_slot
+        h, d, qh, kh = cfg.hidden_size, cfg.head_dim, cfg.num_attention_heads, cfg.num_key_value_heads
+        self.q_proj = nn.Linear(h, qh * d * 2, bias=cfg.attention_bias)
+        self.k_proj = nn.Linear(h, kh * d, bias=cfg.attention_bias)
+        self.v_proj = nn.Linear(h, kh * d, bias=cfg.attention_bias)
+        self.o_proj = nn.Linear(qh * d, h, bias=cfg.attention_bias)
+        self.q_norm = RMSNorm(d, cfg.rms_norm_eps)
+        self.k_norm = RMSNorm(d, cfg.rms_norm_eps)
+
+    def forward(self, x, cos, sin, metadata, kv_cache):
+        t, d = x.shape[0], self.cfg.head_dim
+        # q_proj interleaves query and sigmoid-gate within each head.
+        q, gate = self.q_proj(x).view(t, self.cfg.num_attention_heads, 2 * d).chunk(2, -1)
+        q = apply_rotary(self.q_norm(q), cos, sin)
+        k = apply_rotary(self.k_norm(self.k_proj(x).view(t, self.cfg.num_key_value_heads, d)), cos, sin)
+        v = self.v_proj(x).view(t, self.cfg.num_key_value_heads, d)
+        y = self.backend.forward(q, k, v, self.kv_layer_slot, metadata, kv_cache)
+        y = y.reshape(t, -1) * torch.sigmoid(gate.reshape(t, -1))
+        return self.o_proj(y)
+
+
+class GatedDeltaNet(nn.Module):
+    def __init__(self, cfg, layer_idx, backend):
+        super().__init__()
+        self.cfg, self.layer_idx, self.backend = cfg, layer_idx, backend
+        h, hv, dk, dv = cfg.hidden_size, cfg.linear_num_value_heads, cfg.linear_key_head_dim, cfg.linear_value_head_dim
+        vd = hv * dv
+        self.in_proj_qkv = nn.Linear(h, cfg.conv_dim, bias=False)
+        self.in_proj_z = nn.Linear(h, vd, bias=False)
+        self.in_proj_b = nn.Linear(h, hv, bias=False)
+        self.in_proj_a = nn.Linear(h, hv, bias=False)
+        self.conv1d = nn.Conv1d(cfg.conv_dim, cfg.conv_dim, cfg.linear_conv_kernel_dim,
+                                groups=cfg.conv_dim, bias=False)
+        self.A_log = nn.Parameter(torch.zeros(hv))
+        self.dt_bias = nn.Parameter(torch.ones(hv))
+        self.norm = RMSNorm(dv, cfg.rms_norm_eps, gated=True)
+        self.out_proj = nn.Linear(vd, h, bias=False)
+
+    def forward(self, x, state):
+        c, t = self.cfg, x.shape[0]
+        qkv = self.in_proj_qkv(x).T.unsqueeze(0)
+        qkv = conv_forward(qkv, state, self.conv1d.weight, self.backend).transpose(1, 2)
+        kd = c.linear_num_key_heads * c.linear_key_head_dim
+        vd = c.linear_num_value_heads * c.linear_value_head_dim
+        q, k, v = qkv.split((kd, kd, vd), dim=-1)
+        q = q.reshape(1, t, c.linear_num_key_heads, c.linear_key_head_dim)
+        k = k.reshape_as(q)
+        v = v.reshape(1, t, c.linear_num_value_heads, c.linear_value_head_dim)
+        ratio = c.linear_num_value_heads // c.linear_num_key_heads
+        if ratio > 1:
+            q, k = q.repeat_interleave(ratio, 2), k.repeat_interleave(ratio, 2)
+        z = self.in_proj_z(x).reshape(t * c.linear_num_value_heads, c.linear_value_head_dim)
+        beta = self.in_proj_b(x).sigmoid().unsqueeze(0)
+        decay = (-self.A_log.float().exp() *
+                 F.softplus(self.in_proj_a(x).float() + self.dt_bias)).unsqueeze(0)
+        output, last_state = delta_forward(q, k, v, decay, beta, state, self.backend)
+        if last_state is None or last_state.shape != state.recurrent.shape:
+            raise RuntimeError("GDN primitive returned an invalid final state")
+        state.recurrent.copy_(last_state)
+        state.initialized = True
+        output = self.norm(output.reshape_as(z), z).reshape(t, vd)
+        return self.out_proj(output)
+
+
+class MLP(nn.Module):
+    def __init__(self, cfg):
+        super().__init__()
+        self.gate_proj = nn.Linear(cfg.hidden_size, cfg.intermediate_size, bias=False)
+        self.up_proj = nn.Linear(cfg.hidden_size, cfg.intermediate_size, bias=False)
+        self.down_proj = nn.Linear(cfg.intermediate_size, cfg.hidden_size, bias=False)
+
+    def forward(self, x):
+        return self.down_proj(F.silu(self.gate_proj(x)) * self.up_proj(x))
+
+
+class DecoderLayer(nn.Module):
+    def __init__(self, cfg, index, attention_backend, attention_slots, gdn_backend):
+        super().__init__()
+        self.index, self.kind = index, cfg.layer_types[index]
+        self.input_layernorm = RMSNorm(cfg.hidden_size, cfg.rms_norm_eps)
+        self.post_attention_layernorm = RMSNorm(cfg.hidden_size, cfg.rms_norm_eps)
+        self.mlp = MLP(cfg)
+        if self.kind == "full_attention":
+            self.self_attn = PagedAttention(cfg, attention_backend, attention_slots[index])
+        else:
+            self.linear_attn = GatedDeltaNet(cfg, index, gdn_backend)
+
+    def forward(self, x, cos, sin, metadata, kv_cache, request_id, gdn_states):
+        h = self.input_layernorm(x)
+        if self.kind == "full_attention":
+            h = self.self_attn(h, cos, sin, metadata, kv_cache)
+        else:
+            h = self.linear_attn(h, gdn_states.get(request_id, self.index))
+        x = x + h
+        return x + self.mlp(self.post_attention_layernorm(x))
+
+
+class Qwen35ForCausalLM(nn.Module):
+    supports_prefix_cache = False
+    supports_cuda_graph = False  # The reference attention and per-request loop are Eager-only.
+
+    def __init__(self, config, attention_backend, *, gdn_backend="transformers"):
+        super().__init__()
+        if gdn_backend not in {"transformers", "reference"}:
+            raise ValueError("Unknown GDN backend")
+        self.config, self.gdn_backend = config, gdn_backend
+        self.attention_slots = {layer: i for i, layer in enumerate(config.attention_layers)}
+        self.embed_tokens = nn.Embedding(config.vocab_size, config.hidden_size)
+        self.layers = nn.ModuleList(DecoderLayer(config, i, attention_backend, self.attention_slots, gdn_backend)
+                                    for i in range(config.num_hidden_layers))
+        self.norm = RMSNorm(config.hidden_size, config.rms_norm_eps)
+        self.rotary_emb = TextRotary(config)
+        self.lm_head = nn.Linear(config.hidden_size, config.vocab_size, bias=False)
+
+    def forward(self, input_ids, positions, attention_metadata, kv_cache, gdn_states):
+        if input_ids.ndim != 1 or positions.shape != input_ids.shape or input_ids.numel() == 0:
+            raise ValueError("Expected nonempty flattened input_ids/positions")
+        if kv_cache.block_manager.enable_prefix_cache:
+            raise RuntimeError("GDN prefix-state restoration is not implemented; disable prefix cache")
+        metadata = attention_metadata
+        # Host orchestration is explicit in v1; later Graph work replaces this boundary.
+        offsets = metadata.query_start_loc.tolist()
+        if (len(offsets) != len(metadata.seq_ids) + 1 or offsets[0] != 0
+                or offsets[-1] != input_ids.numel() or any(a >= b for a, b in zip(offsets, offsets[1:]))):
+            raise ValueError("Malformed query_start_loc")
+        if len(set(metadata.seq_ids)) != len(metadata.seq_ids):
+            raise ValueError("Duplicate request in one batch")
+        results = []
+        for i, request_id in enumerate(metadata.seq_ids):
+            start, end = offsets[i], offsets[i + 1]
+            submeta = replace(metadata, seq_ids=[request_id],
+                              query_start_loc=metadata.query_start_loc.new_tensor([0, end - start]),
+                              seq_lens=metadata.seq_lens[i:i+1],
+                              context_lens=metadata.context_lens[i:i+1],
+                              block_table=metadata.block_table[i:i+1],
+                              slot_mapping=metadata.slot_mapping[start:end],
+                              positions=positions[start:end], is_prefill=[metadata.is_prefill[i]])
+            x = self.embed_tokens(input_ids[start:end])
+            cos, sin = self.rotary_emb(positions[start:end], x.dtype)
+            for layer in self.layers:
+                x = layer(x, cos, sin, submeta, kv_cache, request_id, gdn_states)
+            results.append(self.lm_head(self.norm(x)))
+        return torch.cat(results, dim=0)
