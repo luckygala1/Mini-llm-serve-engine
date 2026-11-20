@@ -130,6 +130,23 @@ class Qwen35ForCausalLM(nn.Module):
         self.rotary_emb = TextRotary(config)
         self.lm_head = nn.Linear(config.hidden_size, config.vocab_size, bias=False)
 
+    def forward_decode_one(self, input_ids, positions, metadata, kv_cache, gdn_states, request_id):
+        """Static single-request decode entry: no GPU->CPU length conversion.
+
+        Does not independently advance Scheduler/GDN progress. For CUDA Graph
+        capture the caller must provide fixed-address buffers and initialize
+        recurrent state before capture. Prefill still uses regular forward().
+        """
+        if input_ids.shape != (1,) or positions.shape != (1,):
+            raise ValueError("forward_decode_one expects one input token")
+        if metadata.seq_ids != [request_id] or metadata.is_prefill != [False]:
+            raise ValueError("forward_decode_one metadata does not match request")
+        x = self.embed_tokens(input_ids)
+        cos, sin = self.rotary_emb(positions, x.dtype)
+        for layer in self.layers:
+            x = layer(x, cos, sin, metadata, kv_cache, request_id, gdn_states)
+        return self.lm_head(self.norm(x))
+
     def forward(self, input_ids, positions, attention_metadata, kv_cache, gdn_states):
         if input_ids.ndim != 1 or positions.shape != input_ids.shape or input_ids.numel() == 0:
             raise ValueError("Expected nonempty flattened input_ids/positions")

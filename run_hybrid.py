@@ -26,6 +26,7 @@ def main():
     p.add_argument("--block-size", type=int, default=16)
     p.add_argument("--num-blocks", type=int, default=64)
     p.add_argument("--prefill-chunk", type=int, default=16)
+    p.add_argument("--attention-backend", choices=["naive", "graph_paged"], default="naive")
     p.add_argument("--output-dir", type=Path)
     args = p.parse_args()
     if min(args.max_new_tokens, args.block_size, args.num_blocks, args.prefill_chunk) <= 0:
@@ -61,7 +62,8 @@ def main():
                       prompt_ids=prompt.tolist(), env_cuda_arch=os.environ.get("TORCH_CUDA_ARCH_LIST"))
         report["stage"] = "model_load"
         engine, config = build_hybrid_engine(args.model, args.checkpoint, num_blocks=args.num_blocks,
-                                             block_size=args.block_size, max_num_batched_tokens=args.prefill_chunk)
+                                             block_size=args.block_size, max_num_batched_tokens=args.prefill_chunk,
+                                             attention_backend=args.attention_backend)
         report.update(model_load_count=1, load=engine.load_report,
                       config=asdict(config), capabilities=engine.capabilities)
         engine.model_runner.check_finite = True

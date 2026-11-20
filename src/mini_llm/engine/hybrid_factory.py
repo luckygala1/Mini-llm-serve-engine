@@ -2,6 +2,7 @@
 from __future__ import annotations
 import torch
 from mini_llm.attention.naive import NaivePagedAttentionBackend
+from mini_llm.attention.graph_paged import GraphPagedAttentionBackend
 from mini_llm.sampler import Sampler
 from mini_llm.models.qwen3_5.config import Qwen35Config
 from mini_llm.models.qwen3_5.model import Qwen35ForCausalLM
@@ -52,23 +53,29 @@ def assemble_hybrid_engine(model, config, *, device="cuda", dtype=torch.bfloat16
 
 def build_hybrid_engine(model_path, checkpoint_path, *, device="cuda", block_size=16,
                         num_blocks=64, max_num_seqs=1, max_num_batched_tokens=16,
-                        gemm_backend="bn32"):
+                        gemm_backend="bn32", attention_backend="naive"):
     if not str(device).startswith("cuda") or not torch.cuda.is_available():
         raise RuntimeError("Real INT4 checkpoint path requires CUDA; use tiny CPU tests for offline validation")
     # Fail before allocating large weights if dependencies/builds are unavailable.
     extension("gemv")
     extension(gemm_backend)
     hf_gdn_ops()
+    if attention_backend not in {"naive", "graph_paged"}:
+        raise ValueError("Unknown attention backend")
+    attention = (NaivePagedAttentionBackend() if attention_backend == "naive"
+                 else GraphPagedAttentionBackend())
     config = Qwen35Config.from_path(model_path)
     with torch.device("meta"):
-        model = Qwen35ForCausalLM(config, NaivePagedAttentionBackend(), gdn_backend="transformers")
+        model = Qwen35ForCausalLM(config, attention, gdn_backend="transformers")
     load_report = load_int4_weights(model, model_path, checkpoint_path, device=device,
                                     gemm_backend=gemm_backend, expected_quantized_modules=401)
     engine = assemble_hybrid_engine(model, config, device=device, block_size=block_size,
                                     num_blocks=num_blocks, max_num_seqs=max_num_seqs,
                                     max_num_batched_tokens=max_num_batched_tokens)
     engine.load_report = load_report
-    engine.capabilities = {"execution": "eager", "attention": "naive_paged_reference",
+    engine.capabilities = {"execution": "eager",
+                           "attention": ("naive_paged_reference" if attention_backend == "naive"
+                                         else "graph_paged_decode_reference"),
                            "paged_kv": True, "prefix_cache": False, "cuda_graph": False,
                            "request_execution": "serial_within_batch", "gdn_backend": "transformers_5.22.2"}
     return engine, config
