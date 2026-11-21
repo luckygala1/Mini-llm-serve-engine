@@ -7,6 +7,8 @@ NaivePagedAttentionBackend. The existing model/weight math is unchanged.
 For a replayable decode step, the caller must keep q/k/v and all relevant
 metadata storages fixed, then update their contents in place between replays.
 The path does not read CUDA scalars back to Python or branch on sequence length.
+This backend computes one layer's Attention. DecodeGraphSession owns capture
+and replay of the full model; no CUDA Graph is created in this file.
 """
 from __future__ import annotations
 
@@ -20,16 +22,18 @@ class GraphPagedAttentionBackend(NaivePagedAttentionBackend):
     """Opt-in Eager-compatible backend with a capture-safe decode subpath."""
 
     def forward(self, q, k, v, layer_idx, metadata, kv_cache):
+        """Dispatch one layer's Q/K/V to decode Attention or the eager fallback."""
         # These are host-side *static* metadata/shape predicates. A captured
         # graph only replays the single-token path, not this Python branch.
         if (q.shape[0] != 1 or len(metadata.seq_ids) != 1
                 or metadata.is_prefill != [False]):
             return super().forward(q, k, v, layer_idx, metadata, kv_cache)
-        return self.forward_decode_one(q, k, v, layer_idx, metadata, kv_cache)
+        return self._decode_attention(q, k, v, layer_idx, metadata, kv_cache)
 
-    def forward_decode_one(self, q, k, v, layer_idx, metadata, kv_cache):
-        """q: [1,Hq,D], k/v: [1,Hkv,D] -> [1,Hq,D].
+    def _decode_attention(self, q, k, v, layer_idx, metadata, kv_cache):
+        """One layer's Attention: q [1,Hq,D], k/v [1,Hkv,D] -> [1,Hq,D].
 
+        Q/K/V projections and output projection live in PagedAttention.forward.
         The fixed width of metadata.block_table is the Graph context bucket.
         Only contents of seq_lens, slot_mapping and block_table vary per step.
         """

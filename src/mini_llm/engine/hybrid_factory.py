@@ -64,7 +64,7 @@ def build_hybrid_engine(model_path, checkpoint_path, *, device="cuda", block_siz
     if attention_backend not in {"naive", "graph_paged"}:
         raise ValueError("Unknown attention backend")
     if decode_graph and attention_backend != "graph_paged":
-        raise ValueError("Whole decode Graph requires attention_backend='graph_paged'")
+        raise ValueError("Model-forward Decode Graph requires attention_backend='graph_paged'")
     attention = (NaivePagedAttentionBackend() if attention_backend == "naive"
                  else GraphPagedAttentionBackend())
     config = Qwen35Config.from_path(model_path)

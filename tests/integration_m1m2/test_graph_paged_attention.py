@@ -144,13 +144,13 @@ def test_isolated_decode_attention_capture_replays_with_new_blocks_and_length():
     side.wait_stream(torch.cuda.current_stream())
     with torch.cuda.stream(side):
         for _ in range(3):
-            backend.forward_decode_one(q, k, v, 0, static.metadata, cache)
+            backend.forward(q, k, v, 0, static.metadata, cache)
     torch.cuda.current_stream().wait_stream(side)
     torch.cuda.synchronize()
     cache.k_cache.zero_(); cache.v_cache.zero_()
     graph = torch.cuda.CUDAGraph()
     with torch.cuda.graph(graph):
-        output = backend.forward_decode_one(q, k, v, 0, static.metadata, cache)
+        output = backend.forward(q, k, v, 0, static.metadata, cache)
     output_address = output.data_ptr()
 
     for seq_len in (1, 5):

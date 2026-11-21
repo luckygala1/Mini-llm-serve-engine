@@ -1,7 +1,8 @@
 """Explicit Qwen hybrid text execution over Mini Engine paged KV and GDN slots.
 
-M2 is an Eager integration baseline. Requests execute serially inside a flat
-batch; no CUDA Graph, fused paged Attention, or prefix-state reuse is claimed.
+forward() splits a flat batch into requests using host-side metadata.
+forward_decode_token() runs the complete model for one token of one request;
+DecodeGraphSession captures that entry with fixed inputs and compatible backends.
 """
 from __future__ import annotations
 from dataclasses import replace
@@ -115,7 +116,6 @@ class DecoderLayer(nn.Module):
 
 class Qwen35ForCausalLM(nn.Module):
     supports_prefix_cache = False
-    supports_cuda_graph = False  # The reference attention and per-request loop are Eager-only.
 
     def __init__(self, config, attention_backend, *, gdn_backend="transformers"):
         super().__init__()
@@ -130,17 +130,19 @@ class Qwen35ForCausalLM(nn.Module):
         self.rotary_emb = TextRotary(config)
         self.lm_head = nn.Linear(config.hidden_size, config.vocab_size, bias=False)
 
-    def forward_decode_one(self, input_ids, positions, metadata, kv_cache, gdn_states, request_id):
-        """Static single-request decode entry: no GPU->CPU length conversion.
+    def forward_decode_token(self, input_ids, positions, metadata, kv_cache,
+                             gdn_states, request_id) -> torch.Tensor:
+        """Run the whole model: input_ids [1] -> logits [1, vocab_size].
 
-        Does not independently advance Scheduler/GDN progress. For CUDA Graph
-        capture the caller must provide fixed-address buffers and initialize
-        recurrent state before capture. Prefill still uses regular forward().
+        Includes every Attention/GDN layer, MLP, and in-place KV/GDN tensor update.
+        Scheduling, sampling, and Python progress commits belong to the engine.
+        DecodeGraphSession supplies fixed-address inputs and initialized GDN
+        state for capture. Prefill and general batches use regular forward().
         """
         if input_ids.shape != (1,) or positions.shape != (1,):
-            raise ValueError("forward_decode_one expects one input token")
+            raise ValueError("forward_decode_token expects one input token")
         if metadata.seq_ids != [request_id] or metadata.is_prefill != [False]:
-            raise ValueError("forward_decode_one metadata does not match request")
+            raise ValueError("forward_decode_token metadata does not match request")
         x = self.embed_tokens(input_ids)
         cos, sin = self.rotary_emb(positions, x.dtype)
         for layer in self.layers:
@@ -148,12 +150,13 @@ class Qwen35ForCausalLM(nn.Module):
         return self.lm_head(self.norm(x))
 
     def forward(self, input_ids, positions, attention_metadata, kv_cache, gdn_states):
+        """Eager entry for prefill and general batches; returns flattened logits."""
         if input_ids.ndim != 1 or positions.shape != input_ids.shape or input_ids.numel() == 0:
             raise ValueError("Expected nonempty flattened input_ids/positions")
         if kv_cache.block_manager.enable_prefix_cache:
             raise RuntimeError("GDN prefix-state restoration is not implemented; disable prefix cache")
         metadata = attention_metadata
-        # Host orchestration is explicit in v1; later Graph work replaces this boundary.
+        # This host-side split stays outside Graph; forward_decode_token bypasses it.
         offsets = metadata.query_start_loc.tolist()
         if (len(offsets) != len(metadata.seq_ids) + 1 or offsets[0] != 0
                 or offsets[-1] != input_ids.numel() or any(a >= b for a, b in zip(offsets, offsets[1:]))):

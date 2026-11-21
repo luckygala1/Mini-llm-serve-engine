@@ -27,7 +27,8 @@ def main():
     p.add_argument("--num-blocks", type=int, default=64)
     p.add_argument("--prefill-chunk", type=int, default=16)
     p.add_argument("--attention-backend", choices=["naive", "graph_paged"], default="naive")
-    p.add_argument("--decode-graph", action="store_true")
+    p.add_argument("--decode-graph", action="store_true",
+                   help="Capture the full model forward for one decode token; sampling stays outside")
     p.add_argument("--graph-max-blocks", type=int, default=4)
     p.add_argument("--graph-warmup-steps", type=int, default=3)
     p.add_argument("--output-dir", type=Path)

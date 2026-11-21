@@ -1,4 +1,4 @@
-"""Single-request, single-token full-model CUDA Graph decode.
+"""CUDA Graph capture/replay for one token's complete model forward.
 
 This is an opt-in execution adapter. Scheduling, sampling and progress commits
 stay outside the captured graph. A session is tied to one GDN request slot and
@@ -6,9 +6,14 @@ one owner CUDA stream; it is not transferable to another request or stream.
 """
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 import torch
 
 from .cuda_graph_inputs import StaticDecodeInputs
+
+if TYPE_CHECKING:
+    from mini_llm.models.qwen3_5.model import Qwen35ForCausalLM
 
 
 class DecodeStateSnapshot:
@@ -66,9 +71,9 @@ class DecodeStateSnapshot:
 
 
 class DecodeGraphSession:
-    """One captured decode step whose inputs/states persist across replay()."""
+    """Capture one model forward; replay returns logits in a reused GPU buffer."""
 
-    def __init__(self, model, kv_cache, gdn_states, request_id: int, *,
+    def __init__(self, model: Qwen35ForCausalLM, kv_cache, gdn_states, request_id: int, *,
                  max_blocks: int, device="cuda", warmup_steps: int = 3):
         self.device = torch.device(device)
         if self.device.type != "cuda" or not torch.cuda.is_available():
@@ -97,8 +102,9 @@ class DecodeGraphSession:
             if current.cuda_stream != self.owner_stream_id:
                 raise RuntimeError("Graph Replay must run on the captured owner stream")
 
-    def _forward_static(self) -> torch.Tensor:
-        return self.model.forward_decode_one(
+    def _run_model_with_static_inputs(self) -> torch.Tensor:
+        """Call Qwen35ForCausalLM's whole-model entry, from token IDs to logits."""
+        return self.model.forward_decode_token(
             input_ids=self.static_inputs.input_ids,
             positions=self.static_inputs.positions,
             metadata=self.static_inputs.metadata,
@@ -127,7 +133,7 @@ class DecodeGraphSession:
             side.wait_stream(owner)
             with torch.cuda.stream(side):
                 for _ in range(self.warmup_steps):
-                    warm_output = self._forward_static()
+                    warm_output = self._run_model_with_static_inputs()
                     del warm_output
             owner.wait_stream(side)
             saved.restore()
@@ -136,8 +142,10 @@ class DecodeGraphSession:
             # Ensure capture sees restored input/state, not warmup mutations.
             side.wait_stream(owner)
             graph = torch.cuda.CUDAGraph()
+            # Capture Embedding, every Decoder layer, final Norm, and LM Head.
+            # Scheduling and sampling remain with the caller outside this region.
             with torch.cuda.graph(graph, stream=side):
-                output = self._forward_static()
+                output = self._run_model_with_static_inputs()
             owner.wait_stream(side)
             owner.synchronize()
             # Defensive restore (GPU kernels captured rather than replayed).

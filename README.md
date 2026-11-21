@@ -15,6 +15,17 @@
 | Attention | 从分页物理 KV Block 读取历史 K/V，执行因果注意力（基础参考实现，性能未优化） | [`naive.py`](src/mini_llm/attention/naive.py) |
 | Engine & Sampler | 调度、执行、采样、状态回写与结束后资源释放 | [`llm_engine.py`](src/mini_llm/engine/llm_engine.py) |
 
+### Hybrid INT4 与 Decode Graph
+
+`run_hybrid.py` 接入 Qwen 混合 Attention/GDN 模型及自研 INT4 算子。
+可选的 `--decode-graph` 捕获**单 token 的完整模型前向**，输出 logits；
+调度、采样和请求进度提交仍由 Engine 执行。Hybrid 路径暂不支持 Prefix Cache。
+
+阅读 Graph 代码时，从 [调用链与捕获范围](docs/integration/DECODE_GRAPH_V1.md) 开始：
+`DecodeGraphSession` 管捕获与重放，`Qwen35ForCausalLM.forward_decode_token()` 跑整模型，
+`GraphPagedAttentionBackend._decode_attention()` 只计算一个 Attention 层的核心。
+下方原有运行示例与 Prefix Cache 实验使用 Qwen2.5 路径。
+
 ### 单轮数据流
 
 ```text

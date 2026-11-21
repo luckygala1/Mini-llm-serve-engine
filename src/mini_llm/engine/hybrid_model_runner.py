@@ -20,20 +20,22 @@ class HybridModelRunner(ModelRunner):
         self.decode_graph_stats = {"captures": 0, "replays": 0, "eager_fallbacks": 0}
 
     def enable_decode_graph(self, *, max_blocks=4, warmup_steps=3):
+        """Enable Graph for eligible single-token model forwards; other work stays eager."""
         from mini_llm.attention.graph_paged import GraphPagedAttentionBackend
         if not str(self.device).startswith("cuda") or not torch.cuda.is_available():
-            raise RuntimeError("Whole decode Graph requires CUDA")
+            raise RuntimeError("Model-forward Decode Graph requires CUDA")
         if max_blocks <= 0 or warmup_steps <= 0:
             raise ValueError("Graph bucket width and warmup count must be positive")
         for layer in self.model.layers:
             if (layer.kind == "full_attention" and
                     not isinstance(layer.self_attn.backend, GraphPagedAttentionBackend)):
-                raise ValueError("Whole decode Graph requires graph_paged Attention")
+                raise ValueError("Model-forward Decode Graph requires graph_paged Attention")
         self.decode_graph_enabled = True
         self.decode_graph_max_blocks = max_blocks
         self.decode_graph_warmup_steps = warmup_steps
 
     def _execute_model(self, batch):
+        """Choose eager model execution or Graph replay, returning logits in both cases."""
         if not self.decode_graph_enabled:
             return self.model(input_ids=batch.input_ids, positions=batch.positions,
                               attention_metadata=batch.attention_metadata, kv_cache=self.kv_cache,
