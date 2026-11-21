@@ -12,6 +12,57 @@ class HybridModelRunner(ModelRunner):
         self._pending = None
         self._poisoned = False
         self.check_finite = False
+        # Graph is opt-in and never changes the Qwen2.5 runner.
+        self.decode_graph_enabled = False
+        self.decode_graph_max_blocks = 0
+        self.decode_graph_warmup_steps = 3
+        self._graph_sessions = {}
+        self.decode_graph_stats = {"captures": 0, "replays": 0, "eager_fallbacks": 0}
+
+    def enable_decode_graph(self, *, max_blocks=4, warmup_steps=3):
+        from mini_llm.attention.graph_paged import GraphPagedAttentionBackend
+        if not str(self.device).startswith("cuda") or not torch.cuda.is_available():
+            raise RuntimeError("Whole decode Graph requires CUDA")
+        if max_blocks <= 0 or warmup_steps <= 0:
+            raise ValueError("Graph bucket width and warmup count must be positive")
+        for layer in self.model.layers:
+            if (layer.kind == "full_attention" and
+                    not isinstance(layer.self_attn.backend, GraphPagedAttentionBackend)):
+                raise ValueError("Whole decode Graph requires graph_paged Attention")
+        self.decode_graph_enabled = True
+        self.decode_graph_max_blocks = max_blocks
+        self.decode_graph_warmup_steps = warmup_steps
+
+    def _execute_model(self, batch):
+        if not self.decode_graph_enabled:
+            return self.model(input_ids=batch.input_ids, positions=batch.positions,
+                              attention_metadata=batch.attention_metadata, kv_cache=self.kv_cache,
+                              gdn_states=self.gdn_states)
+        plan = self._pending[1]
+        # Only one request, one already-prefilled decode token can be captured.
+        if (len(plan) != 1 or next(iter(plan.values()))[1] != 1 or
+                batch.attention_metadata.is_prefill != [False] or
+                batch.attention_metadata.block_table.shape[1] > self.decode_graph_max_blocks):
+            self.decode_graph_stats["eager_fallbacks"] += 1
+            return self.model(input_ids=batch.input_ids, positions=batch.positions,
+                              attention_metadata=batch.attention_metadata, kv_cache=self.kv_cache,
+                              gdn_states=self.gdn_states)
+        request_id = next(iter(plan))
+        session = self._graph_sessions.get(request_id)
+        if session is None:
+            from .cuda_graph_runner import DecodeGraphSession
+            session = DecodeGraphSession(
+                self.model, self.kv_cache, self.gdn_states, request_id,
+                max_blocks=self.decode_graph_max_blocks, device=self.device,
+                warmup_steps=self.decode_graph_warmup_steps,
+            )
+            result = session.capture_and_replay(batch)
+            self._graph_sessions[request_id] = session
+            self.decode_graph_stats["captures"] += 1
+        else:
+            result = session.replay(batch)
+        self.decode_graph_stats["replays"] += 1
+        return result
 
     def prepare_inputs(self, scheduler_output, seq_map):
         if self._poisoned or self._pending is not None:
@@ -51,9 +102,7 @@ class HybridModelRunner(ModelRunner):
         if self._poisoned or self._pending is None or self._pending[0] is not batch:
             raise RuntimeError("execute must consume this Runner's prepared batch exactly once")
         try:
-            logits = self.model(input_ids=batch.input_ids, positions=batch.positions,
-                                attention_metadata=batch.attention_metadata, kv_cache=self.kv_cache,
-                                gdn_states=self.gdn_states)
+            logits = self._execute_model(batch)
             if self.check_finite and not bool(torch.isfinite(logits).all()):
                 raise RuntimeError("Nonfinite model logits")
             for seq_id, (start, count) in self._pending[1].items():
@@ -68,5 +117,8 @@ class HybridModelRunner(ModelRunner):
     def free_sequence(self, seq):
         if seq.seq_id not in self.gdn_states.seq_to_slot:
             raise RuntimeError("Missing GDN request during resource release")
+        session = self._graph_sessions.pop(seq.seq_id, None)
+        if session is not None:
+            session.close()  # Replay cannot race with a recycled GDN/KV slot.
         self.kv_cache.free_sequence(seq)
         self.gdn_states.release(seq.seq_id)

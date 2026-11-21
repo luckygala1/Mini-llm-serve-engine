@@ -27,9 +27,13 @@ def main():
     p.add_argument("--num-blocks", type=int, default=64)
     p.add_argument("--prefill-chunk", type=int, default=16)
     p.add_argument("--attention-backend", choices=["naive", "graph_paged"], default="naive")
+    p.add_argument("--decode-graph", action="store_true")
+    p.add_argument("--graph-max-blocks", type=int, default=4)
+    p.add_argument("--graph-warmup-steps", type=int, default=3)
     p.add_argument("--output-dir", type=Path)
     args = p.parse_args()
-    if min(args.max_new_tokens, args.block_size, args.num_blocks, args.prefill_chunk) <= 0:
+    if min(args.max_new_tokens, args.block_size, args.num_blocks,
+           args.prefill_chunk, args.graph_max_blocks, args.graph_warmup_steps) <= 0:
         p.error("Token counts and capacities must be positive")
     result_dir = args.output_dir or ROOT / "results" / (
         "integration_m2_" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ_") + uuid4().hex[:6])
@@ -63,7 +67,10 @@ def main():
         report["stage"] = "model_load"
         engine, config = build_hybrid_engine(args.model, args.checkpoint, num_blocks=args.num_blocks,
                                              block_size=args.block_size, max_num_batched_tokens=args.prefill_chunk,
-                                             attention_backend=args.attention_backend)
+                                             attention_backend=args.attention_backend,
+                                             decode_graph=args.decode_graph,
+                                             graph_max_blocks=args.graph_max_blocks,
+                                             graph_warmup_steps=args.graph_warmup_steps)
         report.update(model_load_count=1, load=engine.load_report,
                       config=asdict(config), capabilities=engine.capabilities)
         engine.model_runner.check_finite = True
@@ -90,6 +97,9 @@ def main():
         gdn_released = not engine.model_runner.gdn_states.seq_to_slot
         if len(linears) != 401 or counts["reference_calls"] or not kv_released or not gdn_released:
             raise RuntimeError("INT4 dispatch or request resource release check failed")
+        report.update(decode_graph=dict(engine.model_runner.decode_graph_stats))
+        if args.decode_graph and len(seq.output_token_ids) > 1 and report["decode_graph"]["replays"] == 0:
+            raise RuntimeError("Decode Graph was enabled but no Replay executed")
         report.update(passed=True, stage="complete", steps=steps, generated_ids=seq.output_token_ids,
                       int4_modules=len(linears), calls=counts, logits_finite_checked=True, kv_released=kv_released,
                       gdn_released=gdn_released,

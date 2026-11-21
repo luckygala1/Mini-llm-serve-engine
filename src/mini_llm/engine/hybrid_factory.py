@@ -53,7 +53,8 @@ def assemble_hybrid_engine(model, config, *, device="cuda", dtype=torch.bfloat16
 
 def build_hybrid_engine(model_path, checkpoint_path, *, device="cuda", block_size=16,
                         num_blocks=64, max_num_seqs=1, max_num_batched_tokens=16,
-                        gemm_backend="bn32", attention_backend="naive"):
+                        gemm_backend="bn32", attention_backend="naive",
+                        decode_graph=False, graph_max_blocks=4, graph_warmup_steps=3):
     if not str(device).startswith("cuda") or not torch.cuda.is_available():
         raise RuntimeError("Real INT4 checkpoint path requires CUDA; use tiny CPU tests for offline validation")
     # Fail before allocating large weights if dependencies/builds are unavailable.
@@ -62,6 +63,8 @@ def build_hybrid_engine(model_path, checkpoint_path, *, device="cuda", block_siz
     hf_gdn_ops()
     if attention_backend not in {"naive", "graph_paged"}:
         raise ValueError("Unknown attention backend")
+    if decode_graph and attention_backend != "graph_paged":
+        raise ValueError("Whole decode Graph requires attention_backend='graph_paged'")
     attention = (NaivePagedAttentionBackend() if attention_backend == "naive"
                  else GraphPagedAttentionBackend())
     config = Qwen35Config.from_path(model_path)
@@ -72,10 +75,13 @@ def build_hybrid_engine(model_path, checkpoint_path, *, device="cuda", block_siz
     engine = assemble_hybrid_engine(model, config, device=device, block_size=block_size,
                                     num_blocks=num_blocks, max_num_seqs=max_num_seqs,
                                     max_num_batched_tokens=max_num_batched_tokens)
+    if decode_graph:
+        engine.model_runner.enable_decode_graph(
+            max_blocks=graph_max_blocks, warmup_steps=graph_warmup_steps)
     engine.load_report = load_report
-    engine.capabilities = {"execution": "eager",
+    engine.capabilities = {"execution": ("eager_prefill_graph_decode" if decode_graph else "eager"),
                            "attention": ("naive_paged_reference" if attention_backend == "naive"
                                          else "graph_paged_decode_reference"),
-                           "paged_kv": True, "prefix_cache": False, "cuda_graph": False,
+                           "paged_kv": True, "prefix_cache": False, "cuda_graph": bool(decode_graph),
                            "request_execution": "serial_within_batch", "gdn_backend": "transformers_5.22.2"}
     return engine, config
