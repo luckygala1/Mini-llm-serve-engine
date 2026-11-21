@@ -31,7 +31,9 @@ Attention 后端只接收已经投影好的 Q/K/V，不负责完整模型，也�
 
 固定输入的分配与原地复制位于
 [`src/mini_llm/engine/cuda_graph_inputs.py`](../../src/mini_llm/engine/cuda_graph_inputs.py)。
-理解 `static_inputs.load(batch)` 时再查看该文件即可。
+该对象只持有静态 Tensor 和 metadata；`load(batch)` 原地复制数据，返回 `None`。
+首次 Decode 在 Runner 中显式调用 `session.capture(batch)`、`session.replay(batch)`，
+后续只调用 `session.replay(batch)`。理解输入更新时再查看该文件即可。
 
 ### 捕获时进入的模型链路
 

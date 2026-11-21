@@ -28,14 +28,8 @@ class StaticDecodeInputs:
             block_table=self.block_table, slot_mapping=self.slot_mapping,
             positions=self.positions, is_prefill=[False],
         )
-        self.batch = PreparedBatch(
-            input_ids=self.input_ids, positions=self.positions,
-            attention_metadata=self.metadata,
-            logits_indices=torch.tensor([0], dtype=torch.long, device=device),
-            sample_seq_ids=[seq_id],
-        )
 
-    def load(self, batch: PreparedBatch) -> PreparedBatch:
+    def load(self, batch: PreparedBatch) -> None:
         src = batch.attention_metadata
         if (batch.input_ids.shape != (1,) or batch.positions.shape != (1,) or
                 src.slot_mapping.shape != (1,) or src.seq_lens.shape != (1,) or
@@ -53,4 +47,3 @@ class StaticDecodeInputs:
         self.context_lens.copy_(src.context_lens)
         self.block_table.fill_(-1)
         self.block_table[:, :n].copy_(src.block_table)
-        return self.batch

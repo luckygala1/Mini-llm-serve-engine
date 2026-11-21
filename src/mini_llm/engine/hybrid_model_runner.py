@@ -36,16 +36,18 @@ class HybridModelRunner(ModelRunner):
 
     def _execute_model(self, batch):
         """Choose eager model execution or Graph replay, returning logits in both cases."""
-        if not self.decode_graph_enabled:
-            return self.model(input_ids=batch.input_ids, positions=batch.positions,
-                              attention_metadata=batch.attention_metadata, kv_cache=self.kv_cache,
-                              gdn_states=self.gdn_states)
         plan = self._pending[1]
         # Only one request, one already-prefilled decode token can be captured.
-        if (len(plan) != 1 or next(iter(plan.values()))[1] != 1 or
-                batch.attention_metadata.is_prefill != [False] or
-                batch.attention_metadata.block_table.shape[1] > self.decode_graph_max_blocks):
-            self.decode_graph_stats["eager_fallbacks"] += 1
+        use_graph = (
+            self.decode_graph_enabled
+            and len(plan) == 1
+            and next(iter(plan.values()))[1] == 1
+            and batch.attention_metadata.is_prefill == [False]
+            and batch.attention_metadata.block_table.shape[1] <= self.decode_graph_max_blocks
+        )
+        if not use_graph:
+            if self.decode_graph_enabled:
+                self.decode_graph_stats["eager_fallbacks"] += 1
             return self.model(input_ids=batch.input_ids, positions=batch.positions,
                               attention_metadata=batch.attention_metadata, kv_cache=self.kv_cache,
                               gdn_states=self.gdn_states)
@@ -58,7 +60,8 @@ class HybridModelRunner(ModelRunner):
                 max_blocks=self.decode_graph_max_blocks, device=self.device,
                 warmup_steps=self.decode_graph_warmup_steps,
             )
-            result = session.capture_and_replay(batch)
+            session.capture(batch)
+            result = session.replay(batch)
             self._graph_sessions[request_id] = session
             self.decode_graph_stats["captures"] += 1
         else:

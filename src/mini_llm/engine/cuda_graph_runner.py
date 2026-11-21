@@ -37,8 +37,8 @@ class DecodeStateSnapshot:
         self.kv_slot = slot_mapping.detach().clone()
         self.flat_k = kv_cache.k_cache.flatten(1, 2)
         self.flat_v = kv_cache.v_cache.flatten(1, 2)
-        self.saved_k = self.flat_k.index_select(1, self.kv_slot).clone()
-        self.saved_v = self.flat_v.index_select(1, self.kv_slot).clone()
+        self.saved_k = self.flat_k.index_select(1, self.kv_slot)
+        self.saved_v = self.flat_v.index_select(1, self.kv_slot)
         self.conv = gdn_states.conv[self.gdn_slot]
         self.recurrent = gdn_states.recurrent[self.gdn_slot]
         self.saved_conv = self.conv.clone()
@@ -91,7 +91,6 @@ class DecodeGraphSession:
         self.static_logits: torch.Tensor | None = None
         self.owner_stream_id: int | None = None
         self.capture_stream = None
-        self.replays = 0
         self.closed = False
 
     def _check_live(self) -> None:
@@ -133,8 +132,7 @@ class DecodeGraphSession:
             side.wait_stream(owner)
             with torch.cuda.stream(side):
                 for _ in range(self.warmup_steps):
-                    warm_output = self._run_model_with_static_inputs()
-                    del warm_output
+                    self._run_model_with_static_inputs()
             owner.wait_stream(side)
             saved.restore()
             owner.synchronize()
@@ -175,12 +173,7 @@ class DecodeGraphSession:
             raise RuntimeError("Graph capture must succeed before replay")
         self.static_inputs.load(batch)
         self.graph.replay()
-        self.replays += 1
         return self.static_logits
-
-    def capture_and_replay(self, batch) -> torch.Tensor:
-        self.capture(batch)
-        return self.replay(batch)
 
     def close(self) -> None:
         if not self.closed:

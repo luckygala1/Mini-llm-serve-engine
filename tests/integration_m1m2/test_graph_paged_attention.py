@@ -111,10 +111,9 @@ def test_static_input_load_keeps_metadata_addresses_and_rejects_overflow():
     for seq_len in (1, 5):
         batch = make_batch('cpu', token=12 + seq_len, position=seq_len - 1,
                            seq_len=seq_len, pad=False)
-        result = s.load(batch)
-        assert result is s.batch
-        assert s.batch.attention_metadata.block_table is s.block_table
-        assert s.batch.attention_metadata.positions is s.positions
+        s.load(batch)
+        assert s.metadata.block_table is s.block_table
+        assert s.metadata.positions is s.positions
         assert s.block_table.tolist() == [[3, 6 if seq_len > 4 else -1, -1, -1]]
     assert [t.data_ptr() for t in (
         s.input_ids, s.positions, s.slot_mapping, s.seq_lens,
