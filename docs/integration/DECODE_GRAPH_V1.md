@@ -137,3 +137,15 @@ the sampled token with .tolist() before the next step, which synchronizes the
 prior replay and its asynchronous host-to-device table copy before staging
 memory is overwritten. If token readback is later made asynchronous, staging
 buffer lifetime must be redesigned (for example with per-step events or a ring).
+
+
+## Explicit asynchronous token readback
+
+Graph Decode copies the CUDA token into a reusable pinned CPU buffer with
+non_blocking=True and records a CUDA Event. LLMEngine performs CPU scheduler
+bookkeeping before waiting on that Event, then reads the CPU buffer and updates
+the Python Sequence. This makes D2H explicit and permits overlap with CPU-only
+bookkeeping, but the synchronous step API still waits once per token before
+returning sampled IDs and handling EOS. Eliminating that wait requires a pipelined
+Engine API, pre-reserved KV pages, and deferred EOS/Sequence processing; this
+commit does not claim multi-step asynchronous generation.

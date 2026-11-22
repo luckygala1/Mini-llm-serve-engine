@@ -126,3 +126,20 @@ def test_static_graph_inputs_update_block_table_without_resetting_gpu_state():
         static.input_ids, static.positions, static.seq_lens,
         static.context_lens, static.slot_mapping, static.block_table,
     ))
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="Async D2H readback requires CUDA")
+def test_pinned_async_token_readback_roundtrip(tiny_config):
+    from mini_llm.models.qwen3_5.model import Qwen35ForCausalLM
+    from mini_llm.attention.naive import NaivePagedAttentionBackend
+    from mini_llm.engine.hybrid_factory import assemble_hybrid_engine
+    model = Qwen35ForCausalLM(tiny_config, NaivePagedAttentionBackend(), gdn_backend="reference")
+    engine = assemble_hybrid_engine(model, tiny_config, device="cuda", dtype=torch.float32,
+                                    block_size=4, num_blocks=16, max_num_seqs=1,
+                                    max_num_batched_tokens=16)
+    runner = engine.model_runner
+    source = torch.tensor([12345], device="cuda", dtype=torch.long)
+    runner.enqueue_graph_token_readback(source)
+    assert runner._token_readback_host.is_pinned()
+    assert runner.wait_graph_token_readback() == [12345]
+    assert not runner._token_readback_pending

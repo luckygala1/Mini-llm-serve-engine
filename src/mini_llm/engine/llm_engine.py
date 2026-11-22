@@ -24,21 +24,31 @@ class LLMEngine:
         )
         logits = self.model_runner.execute(batch, sampling_params=sampling_params)
         next_tokens = None
+        graph_readback_pending = False
         take_graph_tokens = getattr(self.model_runner, "take_graph_sampled_tokens", None)
         graph_tokens = take_graph_tokens() if callable(take_graph_tokens) else None
         if graph_tokens is not None:
             if graph_tokens.shape != (len(batch.sample_seq_ids),):
                 raise RuntimeError("Graph sampled-token count does not match batch requests")
-            next_tokens = graph_tokens
+            enqueue_readback = getattr(self.model_runner, "enqueue_graph_token_readback", None)
+            if not callable(enqueue_readback):
+                raise RuntimeError("Graph runner must provide asynchronous token readback")
+            enqueue_readback(graph_tokens)
+            graph_readback_pending = True
         elif hasattr(batch, "logits_indices") and batch.logits_indices.numel():
             sample_logits = logits.index_select(0, batch.logits_indices)
             next_tokens = self.sampler.sample(sample_logits, sampling_params)
         elif batch.sample_seq_ids:
             raise RuntimeError("Graph batch did not return its sampled token")
+        # CPU-only scheduler bookkeeping can overlap the in-flight D2H copy.
         self.scheduler.mark_computed(scheduled)
+        if graph_readback_pending:
+            token_ids = self.model_runner.wait_graph_token_readback()
+        else:
+            token_ids = next_tokens.tolist() if next_tokens is not None else []
         sampled_tokens = {}
-        if next_tokens is not None:
-            for seq_id, token_id in zip(batch.sample_seq_ids, next_tokens.tolist()):
+        if token_ids:
+            for seq_id, token_id in zip(batch.sample_seq_ids, token_ids):
                 seq = seq_map[seq_id]
                 seq.append_token(int(token_id))
                 sampled_tokens[seq_id] = int(token_id)

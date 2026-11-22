@@ -19,6 +19,9 @@ class HybridModelRunner(ModelRunner):
         self._graph_sessions = {}
         self.decode_graph_stats = {"captures": 0, "replays": 0, "eager_fallbacks": 0}
         self._graph_sampled_tokens = None
+        self._token_readback_host = torch.empty((1,), dtype=torch.long, device="cpu", pin_memory=True)
+        self._token_readback_event = torch.cuda.Event()
+        self._token_readback_pending = False
 
     def enable_decode_graph(self, *, max_blocks=4, warmup_steps=3):
         from mini_llm.attention.graph_paged import GraphPagedAttentionBackend
@@ -136,6 +139,25 @@ class HybridModelRunner(ModelRunner):
         tokens = self._graph_sampled_tokens
         self._graph_sampled_tokens = None
         return tokens
+
+    def enqueue_graph_token_readback(self, tokens):
+        """Enqueue D2H into reusable pinned memory; do not wait here."""
+        if self._token_readback_pending:
+            raise RuntimeError("Previous Graph token readback has not been consumed")
+        if tokens.shape != (1,) or tokens.dtype != torch.long or tokens.device.type != "cuda":
+            raise ValueError("Expected one CUDA int64 token")
+        self._token_readback_host.copy_(tokens, non_blocking=True)
+        self._token_readback_event.record(torch.cuda.current_stream(self.device))
+        self._token_readback_pending = True
+
+    def wait_graph_token_readback(self):
+        """Wait only when Python needs the token, then read pinned CPU memory."""
+        if not self._token_readback_pending:
+            raise RuntimeError("No pending Graph token readback")
+        self._token_readback_event.synchronize()
+        token_id = int(self._token_readback_host[0])
+        self._token_readback_pending = False
+        return [token_id]
 
     @torch.inference_mode()
     def execute(self, batch, sampling_params=None):
