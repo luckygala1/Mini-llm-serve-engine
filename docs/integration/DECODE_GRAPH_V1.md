@@ -1,8 +1,7 @@
 # 单 token 完整模型前向的 CUDA Graph
 
-Graph 的输入是一个请求的一个 token，输出是该 token 的 logits。
-捕获范围包含 Embedding、全部 Decoder 层、最终 Norm 和 LM Head，以及其中的 KV 写入和 GDN Tensor 状态更新。
-**调度、输入准备、采样、Python 进度提交与请求释放由图外代码负责。**
+Graph 的输入是一个请求的一个 token，GPU 执行单步 Decode：根据 GPU Position/Block Table 计算 KV Slot，执行 Embedding、全部 Decoder 层、最终 Norm 和 LM Head，再做 Greedy Argmax、Token Feedback 与 Position/Seq Length/Context Length 更新。
+**CPU 调度、物理 KV Block 分配、Block Table staging/传输、Python 进度提交、Token readback 和请求释放仍在图外。**
 
 ## 1. 三个入口，各自只表示一件事
 

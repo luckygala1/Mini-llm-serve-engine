@@ -113,14 +113,14 @@ def test_static_graph_inputs_update_block_table_without_resetting_gpu_state():
     static.positions.fill_(4)
     static.seq_lens.fill_(5)
     static.context_lens.fill_(4)
-    static.slot_mapping.fill_(16)
-    following = GraphDecodeBatch(101, 29, 4, 5, 4, 16, (3, 6), (101,))
+    static.slot_mapping.fill_(24)
+    following = GraphDecodeBatch(101, 29, 4, 5, 4, 24, (3, 6), (101,))
     static.load_graph_batch(following, initialize_state=False, block_size=4)
     assert static.input_ids.item() == 29
     assert static.positions.item() == 4
     assert static.seq_lens.item() == 5
     assert static.context_lens.item() == 4
-    assert static.slot_mapping.item() == 16
+    assert static.slot_mapping.item() == 24
     assert static.block_table.tolist() == [[3, 6, -1, -1]]
     assert pointers == tuple(t.data_ptr() for t in (
         static.input_ids, static.positions, static.seq_lens,
