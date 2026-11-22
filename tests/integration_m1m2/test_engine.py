@@ -126,6 +126,8 @@ def test_prepare_graph_inputs_returns_python_only_batch(tiny_config):
     seq = Sequence(77, "graph", [2, 5, 7], max_new_tokens=2)
     seq.num_computed_tokens = 3
     seq.output_token_ids.append(19)
+    runner.gdn_states.acquire(77, 0)
+    runner.gdn_states.commit(77, 0, 3)
     batch = runner.prepare_inputs(
         SchedulerOutput({77: 1}), {77: seq}, sampling_params=SamplingParams(temperature=0)
     )
@@ -148,6 +150,8 @@ def test_non_greedy_graph_enabled_keeps_eager_prepared_batch(tiny_config):
     seq = Sequence(78, "eager", [2, 5, 7], max_new_tokens=2)
     seq.num_computed_tokens = 3
     seq.output_token_ids.append(19)
+    runner.gdn_states.acquire(78, 0)
+    runner.gdn_states.commit(78, 0, 3)
     batch = runner.prepare_inputs(
         SchedulerOutput({78: 1}), {78: seq}, sampling_params=SamplingParams(temperature=0.8)
     )
