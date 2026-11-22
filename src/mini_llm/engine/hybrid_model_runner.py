@@ -19,8 +19,8 @@ class HybridModelRunner(ModelRunner):
         self._graph_sessions = {}
         self.decode_graph_stats = {"captures": 0, "replays": 0, "eager_fallbacks": 0}
         self._graph_sampled_tokens = None
-        self._token_readback_host = torch.empty((1,), dtype=torch.long, device="cpu", pin_memory=True)
-        self._token_readback_event = torch.cuda.Event()
+        self._token_readback_host = None
+        self._token_readback_event = None
         self._token_readback_pending = False
 
     def enable_decode_graph(self, *, max_blocks=4, warmup_steps=3):
@@ -142,6 +142,11 @@ class HybridModelRunner(ModelRunner):
 
     def enqueue_graph_token_readback(self, tokens):
         """Enqueue D2H into reusable pinned memory; do not wait here."""
+        if self._token_readback_host is None:
+            if not torch.cuda.is_available() or not str(self.device).startswith("cuda"):
+                raise RuntimeError("Pinned CUDA token readback requires a CUDA runner")
+            self._token_readback_host = torch.empty((1,), dtype=torch.long, device="cpu", pin_memory=True)
+            self._token_readback_event = torch.cuda.Event()
         if self._token_readback_pending:
             raise RuntimeError("Previous Graph token readback has not been consumed")
         if tokens.shape != (1,) or tokens.dtype != torch.long or tokens.device.type != "cuda":
