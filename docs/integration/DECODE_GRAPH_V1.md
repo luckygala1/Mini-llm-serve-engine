@@ -114,3 +114,27 @@ ModelRunner.prepare_inputs() still creates the batch input_ids tensor from the
 Python Sequence. Graph replay no longer copies that tensor into the static model
 input when feedback is valid, but eliminating the unused per-step batch token
 allocation/transfer is a separate follow-up optimization.
+
+
+## Step 14C: CPU-only Graph batch and GPU metadata progression
+
+Graph-eligible Decode steps use GraphDecodeBatch, a frozen Python-only record.
+HybridModelRunner.prepare_graph_inputs() asks the CPU BlockManager to allocate
+physical blocks, then returns scalar token/position/length values and a tuple of
+physical block IDs. It does not construct per-step GPU input, position, length,
+or slot-mapping tensors. Eager and Prefill continue using PreparedBatch.
+
+StaticDecodeInputs owns fixed GPU buffers and a fixed pinned CPU Block Table
+staging buffer. Each Graph step updates the staging table and copies it into the
+fixed GPU Block Table. The captured step computes the current physical KV slot
+from GPU Position and Block Table, runs the full model, performs Greedy Argmax,
+feeds the next token into the fixed input buffer, and increments Position,
+Sequence Length, and Context Length. CPU BlockManager still allocates physical
+pages before the next replay. CPU .tolist() still synchronizes to update the
+Python Sequence, so this is not a CPU-free generation loop.
+
+The pinned host Block Table staging buffer is reused. The current Engine reads
+the sampled token with .tolist() before the next step, which synchronizes the
+prior replay and its asynchronous host-to-device table copy before staging
+memory is overwritten. If token readback is later made asynchronous, staging
+buffer lifetime must be redesigned (for example with per-step events or a ring).

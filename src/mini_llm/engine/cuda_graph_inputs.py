@@ -1,13 +1,9 @@
-"""Stable single-request decode metadata buffers (not a Graph capture runner).
-
-Copied from the hands-on static-input design: the tensor storages are allocated
-once. load() only updates contents and checks the fixed context bucket.
-"""
+"""Fixed-address GPU inputs for one-request Decode Graph execution."""
 from __future__ import annotations
 
 import torch
 from mini_llm.attention.metadata import AttentionMetadata
-from .prepared_batch import PreparedBatch
+from .prepared_batch import PreparedBatch, GraphDecodeBatch
 
 
 class StaticDecodeInputs:
@@ -15,13 +11,18 @@ class StaticDecodeInputs:
         if max_blocks <= 0:
             raise ValueError("max_blocks must be positive")
         self.seq_id = seq_id
-        self.input_ids = torch.empty(1, dtype=torch.long, device=device)
-        self.positions = torch.empty(1, dtype=torch.long, device=device)
-        self.slot_mapping = torch.empty(1, dtype=torch.long, device=device)
-        self.seq_lens = torch.empty(1, dtype=torch.int32, device=device)
-        self.context_lens = torch.empty(1, dtype=torch.int32, device=device)
-        self.block_table = torch.full((1, max_blocks), -1, dtype=torch.int32, device=device)
-        self.query_start_loc = torch.tensor([0, 1], dtype=torch.int32, device=device)
+        self.device = torch.device(device)
+        self.input_ids = torch.empty(1, dtype=torch.long, device=self.device)
+        self.positions = torch.empty(1, dtype=torch.long, device=self.device)
+        self.slot_mapping = torch.empty(1, dtype=torch.long, device=self.device)
+        self.seq_lens = torch.empty(1, dtype=torch.int32, device=self.device)
+        self.context_lens = torch.empty(1, dtype=torch.int32, device=self.device)
+        self.block_table = torch.full((1, max_blocks), -1, dtype=torch.int32, device=self.device)
+        self.host_block_table = torch.full(
+            (1, max_blocks), -1, dtype=torch.int32, device="cpu",
+            pin_memory=self.device.type == "cuda",
+        )
+        self.query_start_loc = torch.tensor([0, 1], dtype=torch.int32, device=self.device)
         self.metadata = AttentionMetadata(
             seq_ids=[seq_id], query_start_loc=self.query_start_loc,
             seq_lens=self.seq_lens, context_lens=self.context_lens,
@@ -29,6 +30,41 @@ class StaticDecodeInputs:
             positions=self.positions, is_prefill=[False],
         )
 
+    def _copy_block_table(self, block_ids: tuple[int, ...]) -> None:
+        if not block_ids or len(block_ids) > self.block_table.shape[1]:
+            raise RuntimeError("Graph Block Table is empty or exceeds the captured bucket")
+        if any(block_id < 0 for block_id in block_ids):
+            raise ValueError("Physical Block IDs must be non-negative")
+        self.host_block_table.fill_(-1)
+        for index, block_id in enumerate(block_ids):
+            self.host_block_table[0, index] = block_id
+        self.block_table.copy_(self.host_block_table, non_blocking=self.device.type == "cuda")
+
+    @torch.inference_mode()
+    def load_graph_batch(
+        self, batch: GraphDecodeBatch, *, initialize_state: bool, block_size: int
+    ) -> None:
+        if batch.seq_id != self.seq_id or batch.sample_seq_ids != (self.seq_id,):
+            raise ValueError("Graph batch belongs to a different request")
+        if block_size <= 0 or batch.position < 0:
+            raise ValueError("Invalid Graph position or Block Size")
+        if batch.seq_len != batch.position + 1 or batch.context_len != batch.position:
+            raise ValueError("Graph Decode lengths do not match the current token position")
+        logical_block = batch.position // block_size
+        if logical_block >= len(batch.block_table):
+            raise RuntimeError("CPU BlockManager did not allocate the current logical KV block")
+        expected_slot = batch.block_table[logical_block] * block_size + batch.position % block_size
+        if batch.initial_slot != expected_slot:
+            raise ValueError("Graph batch initial_slot does not match its Block Table")
+        if initialize_state:
+            self.input_ids.fill_(batch.input_token_id)
+            self.positions.fill_(batch.position)
+            self.seq_lens.fill_(batch.seq_len)
+            self.context_lens.fill_(batch.context_len)
+            self.slot_mapping.fill_(batch.initial_slot)
+        self._copy_block_table(batch.block_table)
+
+    @torch.inference_mode()
     def load(self, batch: PreparedBatch, *, copy_input_ids: bool = True) -> None:
         src = batch.attention_metadata
         if (batch.input_ids.shape != (1,) or batch.positions.shape != (1,) or

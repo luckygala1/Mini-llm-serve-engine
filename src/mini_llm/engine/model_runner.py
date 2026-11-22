@@ -10,7 +10,7 @@ class ModelRunner:
         self.device = device
         self.kv_cache = kv_cache_manager
 
-    def prepare_inputs(self, scheduler_output, seq_map) -> PreparedBatch:
+    def prepare_inputs(self, scheduler_output, seq_map, sampling_params=None) -> PreparedBatch:
         input_ids, positions, query_start_loc = [], [], [0]
         seq_ids, seq_lens, context_lens, is_prefill = [], [], [], []
         slot_mapping, logits_indices, sample_seq_ids, seqs = [], [], [], []

@@ -4,6 +4,7 @@ import pytest
 from mini_llm.attention.naive import NaivePagedAttentionBackend
 from mini_llm.models.qwen3_5.model import Qwen35ForCausalLM
 from mini_llm.engine.hybrid_factory import assemble_hybrid_engine
+from mini_llm.engine.prepared_batch import GraphDecodeBatch, PreparedBatch
 from mini_llm.engine.scheduler import SchedulerOutput
 from mini_llm.engine.sequence import Sequence
 from mini_llm.sampling_params import SamplingParams
@@ -114,3 +115,43 @@ def test_failure_poisoning_prevents_reusing_partial_state(tiny_config, monkeypat
     assert runner.gdn_states.processed_tokens[1] == 0
     with pytest.raises(RuntimeError, match="failed"):
         runner.prepare_inputs(SchedulerOutput({1: 2}), {1: seq})
+
+
+
+def test_prepare_graph_inputs_returns_python_only_batch(tiny_config):
+    engine = make_engine(tiny_config, chunk=1, slots=1)
+    runner = engine.model_runner
+    runner.decode_graph_enabled = True
+    runner.decode_graph_max_blocks = 4
+    seq = Sequence(77, "graph", [2, 5, 7], max_new_tokens=2)
+    seq.num_computed_tokens = 3
+    seq.output_token_ids.append(19)
+    batch = runner.prepare_inputs(
+        SchedulerOutput({77: 1}), {77: seq}, sampling_params=SamplingParams(temperature=0)
+    )
+    assert isinstance(batch, GraphDecodeBatch)
+    assert batch.seq_id == 77 and batch.input_token_id == 19
+    assert batch.position == 3 and batch.seq_len == 4 and batch.context_len == 3
+    assert batch.block_table == tuple(seq.block_table)
+    assert batch.initial_slot == seq.block_table[1] * 2 + 1
+    assert not any(torch.is_tensor(value) for value in batch.__dict__.values())
+    runner._pending = None
+    runner.kv_cache.free_sequence(seq)
+    runner.gdn_states.release(seq.seq_id)
+
+
+def test_non_greedy_graph_enabled_keeps_eager_prepared_batch(tiny_config):
+    engine = make_engine(tiny_config, chunk=1, slots=1)
+    runner = engine.model_runner
+    runner.decode_graph_enabled = True
+    runner.decode_graph_max_blocks = 4
+    seq = Sequence(78, "eager", [2, 5, 7], max_new_tokens=2)
+    seq.num_computed_tokens = 3
+    seq.output_token_ids.append(19)
+    batch = runner.prepare_inputs(
+        SchedulerOutput({78: 1}), {78: seq}, sampling_params=SamplingParams(temperature=0.8)
+    )
+    assert isinstance(batch, PreparedBatch)
+    runner._pending = None
+    runner.kv_cache.free_sequence(seq)
+    runner.gdn_states.release(seq.seq_id)

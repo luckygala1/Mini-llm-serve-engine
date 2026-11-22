@@ -82,7 +82,8 @@ def test_tiny_full_model_graph_matches_eager(tiny_config):
         return original_graph_sampler(logits, params)
     graphed.sampler.sample = count_graph_sampler
     for engine in (eager, graphed):
-        req = Sequence(101, "test", [2, 5, 7, 3, 11], max_new_tokens=4)
+        # Prompt length 3 makes Decode position 3; the next step crosses a KV block boundary.
+        req = Sequence(101, "test", [2, 5, 7], max_new_tokens=4)
         engine.add_request(req)
         while not req.is_finished:
             engine.step(SamplingParams(temperature=0))
@@ -94,3 +95,34 @@ def test_tiny_full_model_graph_matches_eager(tiny_config):
     assert graphed.model_runner.decode_graph_stats["replays"] == 3
     assert graph_sampler_calls["count"] == 1  # Prefill only; Decode sampling is captured.
     assert not graphed.model_runner._graph_sessions
+
+
+
+def test_static_graph_inputs_update_block_table_without_resetting_gpu_state():
+    from mini_llm.engine.cuda_graph_inputs import StaticDecodeInputs
+    from mini_llm.engine.prepared_batch import GraphDecodeBatch
+
+    static = StaticDecodeInputs(101, 4, device="cpu")
+    first = GraphDecodeBatch(101, 17, 3, 4, 3, 15, (3,), (101,))
+    static.load_graph_batch(first, initialize_state=True, block_size=4)
+    pointers = tuple(t.data_ptr() for t in (
+        static.input_ids, static.positions, static.seq_lens,
+        static.context_lens, static.slot_mapping, static.block_table,
+    ))
+    static.input_ids.fill_(29)
+    static.positions.fill_(4)
+    static.seq_lens.fill_(5)
+    static.context_lens.fill_(4)
+    static.slot_mapping.fill_(16)
+    following = GraphDecodeBatch(101, 29, 4, 5, 4, 16, (3, 6), (101,))
+    static.load_graph_batch(following, initialize_state=False, block_size=4)
+    assert static.input_ids.item() == 29
+    assert static.positions.item() == 4
+    assert static.seq_lens.item() == 5
+    assert static.context_lens.item() == 4
+    assert static.slot_mapping.item() == 16
+    assert static.block_table.tolist() == [[3, 6, -1, -1]]
+    assert pointers == tuple(t.data_ptr() for t in (
+        static.input_ids, static.positions, static.seq_lens,
+        static.context_lens, static.slot_mapping, static.block_table,
+    ))
