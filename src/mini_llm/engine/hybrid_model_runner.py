@@ -18,6 +18,7 @@ class HybridModelRunner(ModelRunner):
         self.decode_graph_warmup_steps = 3
         self._graph_sessions = {}
         self.decode_graph_stats = {"captures": 0, "replays": 0, "eager_fallbacks": 0}
+        self._graph_sampled_tokens = None
 
     def enable_decode_graph(self, *, max_blocks=4, warmup_steps=3):
         """Enable Graph for eligible single-token model forwards; other work stays eager."""
@@ -34,7 +35,7 @@ class HybridModelRunner(ModelRunner):
         self.decode_graph_max_blocks = max_blocks
         self.decode_graph_warmup_steps = warmup_steps
 
-    def _execute_model(self, batch):
+    def _execute_model(self, batch, sampling_params=None):
         """Choose eager model execution or Graph replay, returning logits in both cases."""
         plan = self._pending[1]
         # Only one request, one already-prefilled decode token can be captured.
@@ -44,10 +45,16 @@ class HybridModelRunner(ModelRunner):
             and next(iter(plan.values()))[1] == 1
             and batch.attention_metadata.is_prefill == [False]
             and batch.attention_metadata.block_table.shape[1] <= self.decode_graph_max_blocks
+            and sampling_params is not None
+            and sampling_params.temperature == 0
         )
         if not use_graph:
             if self.decode_graph_enabled:
                 self.decode_graph_stats["eager_fallbacks"] += 1
+                for seq_id in plan:
+                    session = self._graph_sessions.get(seq_id)
+                    if session is not None:
+                        session.invalidate_feedback()
             return self.model(input_ids=batch.input_ids, positions=batch.positions,
                               attention_metadata=batch.attention_metadata, kv_cache=self.kv_cache,
                               gdn_states=self.gdn_states)
@@ -61,13 +68,14 @@ class HybridModelRunner(ModelRunner):
                 warmup_steps=self.decode_graph_warmup_steps,
             )
             session.capture(batch)
-            result = session.replay(batch)
+            logits, next_tokens = session.replay(batch)
             self._graph_sessions[request_id] = session
             self.decode_graph_stats["captures"] += 1
         else:
-            result = session.replay(batch)
+            logits, next_tokens = session.replay(batch)
+        self._graph_sampled_tokens = next_tokens
         self.decode_graph_stats["replays"] += 1
-        return result
+        return logits
 
     def prepare_inputs(self, scheduler_output, seq_map):
         if self._poisoned or self._pending is not None:
@@ -102,12 +110,19 @@ class HybridModelRunner(ModelRunner):
         self._pending = (batch, plan)
         return batch
 
+    def take_graph_sampled_tokens(self):
+        """Consume the GPU token produced by the most recent Graph execution."""
+        tokens = self._graph_sampled_tokens
+        self._graph_sampled_tokens = None
+        return tokens
+
     @torch.inference_mode()
-    def execute(self, batch):
+    def execute(self, batch, sampling_params=None):
         if self._poisoned or self._pending is None or self._pending[0] is not batch:
             raise RuntimeError("execute must consume this Runner's prepared batch exactly once")
+        self._graph_sampled_tokens = None
         try:
-            logits = self._execute_model(batch)
+            logits = self._execute_model(batch, sampling_params)
             if self.check_finite and not bool(torch.isfinite(logits).all()):
                 raise RuntimeError("Nonfinite model logits")
             for seq_id, (start, count) in self._pending[1].items():

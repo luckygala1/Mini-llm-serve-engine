@@ -20,11 +20,18 @@ class LLMEngine:
             return {"sampled_tokens": {}}
         seq_map = {seq.seq_id: seq for seq in self.scheduler.running}
         batch = self.model_runner.prepare_inputs(scheduled, seq_map)
-        logits = self.model_runner.execute(batch)
+        logits = self.model_runner.execute(batch, sampling_params=sampling_params)
         next_tokens = None
         if batch.logits_indices.numel():
-            sample_logits = logits.index_select(0, batch.logits_indices)
-            next_tokens = self.sampler.sample(sample_logits, sampling_params)
+            take_graph_tokens = getattr(self.model_runner, "take_graph_sampled_tokens", None)
+            graph_tokens = take_graph_tokens() if callable(take_graph_tokens) else None
+            if graph_tokens is not None:
+                if graph_tokens.shape != (len(batch.sample_seq_ids),):
+                    raise RuntimeError("Graph sampled-token count does not match batch requests")
+                next_tokens = graph_tokens
+            else:
+                sample_logits = logits.index_select(0, batch.logits_indices)
+                next_tokens = self.sampler.sample(sample_logits, sampling_params)
         self.scheduler.mark_computed(scheduled)
         sampled_tokens = {}
         if next_tokens is not None:

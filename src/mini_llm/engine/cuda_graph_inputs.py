@@ -29,7 +29,7 @@ class StaticDecodeInputs:
             positions=self.positions, is_prefill=[False],
         )
 
-    def load(self, batch: PreparedBatch) -> None:
+    def load(self, batch: PreparedBatch, *, copy_input_ids: bool = True) -> None:
         src = batch.attention_metadata
         if (batch.input_ids.shape != (1,) or batch.positions.shape != (1,) or
                 src.slot_mapping.shape != (1,) or src.seq_lens.shape != (1,) or
@@ -40,7 +40,8 @@ class StaticDecodeInputs:
         n = src.block_table.shape[1]
         if n > self.block_table.shape[1]:
             raise RuntimeError("Requested KV table exceeds the captured context bucket")
-        self.input_ids.copy_(batch.input_ids)
+        if copy_input_ids:
+            self.input_ids.copy_(batch.input_ids)
         self.positions.copy_(batch.positions)
         self.slot_mapping.copy_(src.slot_mapping)
         self.seq_lens.copy_(src.seq_lens)

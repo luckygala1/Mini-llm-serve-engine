@@ -75,6 +75,12 @@ def test_tiny_full_model_graph_matches_eager(tiny_config):
     eager, graphed = make_engine(), make_engine()
     graphed.model_runner.enable_decode_graph(max_blocks=4, warmup_steps=2)
     generated = []
+    graph_sampler_calls = {"count": 0}
+    original_graph_sampler = graphed.sampler.sample
+    def count_graph_sampler(logits, params):
+        graph_sampler_calls["count"] += 1
+        return original_graph_sampler(logits, params)
+    graphed.sampler.sample = count_graph_sampler
     for engine in (eager, graphed):
         req = Sequence(101, "test", [2, 5, 7, 3, 11], max_new_tokens=4)
         engine.add_request(req)
@@ -86,4 +92,5 @@ def test_tiny_full_model_graph_matches_eager(tiny_config):
     assert generated[0] == generated[1]
     assert graphed.model_runner.decode_graph_stats["captures"] == 1
     assert graphed.model_runner.decode_graph_stats["replays"] == 3
+    assert graph_sampler_calls["count"] == 1  # Prefill only; Decode sampling is captured.
     assert not graphed.model_runner._graph_sessions

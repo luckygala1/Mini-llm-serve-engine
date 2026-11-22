@@ -89,6 +89,8 @@ class DecodeGraphSession:
         self.warmup_steps = warmup_steps
         self.graph: torch.cuda.CUDAGraph | None = None
         self.static_logits: torch.Tensor | None = None
+        self.static_next_tokens: torch.Tensor | None = None
+        self.feedback_ready = False
         self.owner_stream_id: int | None = None
         self.capture_stream = None
         self.closed = False
@@ -144,6 +146,8 @@ class DecodeGraphSession:
             # Scheduling and sampling remain with the caller outside this region.
             with torch.cuda.graph(graph, stream=side):
                 output = self._run_model_with_static_inputs()
+                next_tokens = output.argmax(dim=-1)
+                self.static_inputs.input_ids.copy_(next_tokens)
             owner.wait_stream(side)
             owner.synchronize()
             # Defensive restore (GPU kernels captured rather than replayed).
@@ -152,6 +156,8 @@ class DecodeGraphSession:
 
             self.graph = graph
             self.static_logits = output
+            self.static_next_tokens = next_tokens
+            self.feedback_ready = False
             self.capture_stream = side
             self.owner_stream_id = owner.cuda_stream
         except BaseException:
@@ -166,14 +172,19 @@ class DecodeGraphSession:
                 pass
             raise
 
+    def invalidate_feedback(self) -> None:
+        """Force the next replay to reload the CPU-authoritative token."""
+        self.feedback_ready = False
+
     @torch.inference_mode()
-    def replay(self, batch) -> torch.Tensor:
+    def replay(self, batch) -> tuple[torch.Tensor, torch.Tensor]:
         self._check_live()
-        if self.graph is None or self.static_logits is None:
+        if self.graph is None or self.static_logits is None or self.static_next_tokens is None:
             raise RuntimeError("Graph capture must succeed before replay")
-        self.static_inputs.load(batch)
+        self.static_inputs.load(batch, copy_input_ids=not self.feedback_ready)
         self.graph.replay()
-        return self.static_logits
+        self.feedback_ready = True
+        return self.static_logits, self.static_next_tokens
 
     def close(self) -> None:
         if not self.closed:
@@ -182,4 +193,6 @@ class DecodeGraphSession:
             self.closed = True
             self.graph = None
             self.static_logits = None
+            self.static_next_tokens = None
+            self.feedback_ready = False
             self.capture_stream = None

@@ -95,3 +95,22 @@ GPU 上继续使用同样的测试，然后才运行 `run_hybrid.py` 的真实�
 `graph_paged` 目前是 gather、KV heads 重复和 SDPA 组成的可捕获参考实现。
 首次 Decode 包含预热与捕获成本，应与稳定 Replay 延迟分开记录；
 `run_hybrid.py` 的诊断耗时也不能作为正式性能结果。
+
+
+## Greedy sampling and GPU token feedback (Step 14A/14B)
+
+For single-request Decode with temperature=0, the captured graph now performs
+argmax after the whole-model forward and copies that token into the fixed
+StaticDecodeInputs.input_ids buffer. The next replay reads this GPU-resident
+token directly. HybridModelRunner exposes the captured token once to
+LLMEngine; the Engine still calls .tolist() to update the Python Sequence,
+but it does not call the Python Sampler again for Graph Decode.
+
+Prefill and non-greedy sampling remain Eager. If an Eager fallback occurs after
+a Graph session exists, the session invalidates its feedback flag so the next
+Graph replay reloads the CPU-authoritative token rather than reusing a stale one.
+
+ModelRunner.prepare_inputs() still creates the batch input_ids tensor from the
+Python Sequence. Graph replay no longer copies that tensor into the static model
+input when feedback is valid, but eliminating the unused per-step batch token
+allocation/transfer is a separate follow-up optimization.

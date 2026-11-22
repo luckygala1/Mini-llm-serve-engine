@@ -174,3 +174,20 @@ def test_isolated_decode_attention_capture_replays_with_new_blocks_and_length():
         assert output.data_ptr() == output_address
         assert torch.isfinite(recorded).all()
         torch.testing.assert_close(recorded, expected, rtol=0.04, atol=0.04)
+
+
+def test_static_input_load_can_preserve_graph_feedback_token():
+    static = StaticDecodeInputs(101, 4, device="cpu")
+    first = make_batch("cpu", token=17, position=0, seq_len=1)
+    static.load(first)
+    input_ptr = static.input_ids.data_ptr()
+    static.input_ids.fill_(29)  # Simulate a token written by the captured Graph.
+
+    following = make_batch("cpu", token=31, position=1, seq_len=2)
+    static.load(following, copy_input_ids=False)
+
+    assert static.input_ids.item() == 29
+    assert static.input_ids.data_ptr() == input_ptr
+    assert static.positions.item() == 1
+    assert static.seq_lens.item() == 2
+    assert static.slot_mapping.item() == following.attention_metadata.slot_mapping.item()

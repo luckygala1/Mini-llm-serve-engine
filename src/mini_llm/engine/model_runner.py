@@ -47,7 +47,7 @@ class ModelRunner:
                              t(logits_indices, torch.long), sample_seq_ids)
 
     @torch.inference_mode()
-    def execute(self, batch: PreparedBatch) -> torch.Tensor:
+    def execute(self, batch: PreparedBatch, sampling_params=None) -> torch.Tensor:
         return self.model(input_ids=batch.input_ids, positions=batch.positions,
                           attention_metadata=batch.attention_metadata, kv_cache=self.kv_cache)
 
