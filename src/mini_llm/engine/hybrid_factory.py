@@ -13,11 +13,64 @@ from .block_manager import BlockManager
 from .kv_cache_manager import KVCacheConfig, KVCacheManager
 from .gdn_state_manager import GDNStateManager
 from .hybrid_model_runner import HybridModelRunner
-from .scheduler import Scheduler
+from .scheduler import Scheduler, SchedulerOutput
 from .llm_engine import LLMEngine
 
 
 class HybridEngine(LLMEngine):
+    def step_decode_window(self, sampling_params, *, max_steps=4):
+        """Return token lists, collecting once after a finite Greedy Decode window.
+
+        Prefill and ineligible schedules use the existing explicit single-step
+        path. This opt-in API does not change LLMEngine.step()'s scalar outputs.
+        """
+        if type(max_steps) is not int or max_steps <= 0:
+            raise ValueError("max_steps must be a positive integer")
+        runner = self.model_runner
+        # A pending window owns its KV/GDN state until collection and commit.
+        if runner._poisoned or runner._pending is not None or runner._token_readback_pending:
+            raise RuntimeError("Complete or abort the pending Runner operation before scheduling")
+        scheduled = self.scheduler.schedule()
+        seq_map = {seq.seq_id: seq for seq in self.scheduler.running}
+        if (len(seq_map) != 1 or self.scheduler.waiting
+                or not runner.can_use_decode_graph(scheduled, seq_map, sampling_params)):
+            decode_steps = sum(count for seq_id, count in scheduled.num_scheduled_tokens.items()
+                               if seq_map[seq_id].num_computed_tokens >= seq_map[seq_id].num_prompt_tokens)
+            output = self._execute_scheduled_step(scheduled, sampling_params)
+            return {"sampled_token_lists": {sid: [token] for sid, token in output["sampled_tokens"].items()},
+                    "executed_decode_steps": decode_steps, "discarded_decode_tokens": 0,
+                    "execution": "single_step"}
+
+        try:
+            window = runner.prepare_graph_window(scheduled, seq_map, sampling_params, max_steps=max_steps)
+            _, tokens = runner.execute_graph_window(window, sampling_params)
+            runner.enqueue_graph_token_readback(tokens)
+            token_ids = runner.wait_graph_token_readback()
+            if len(token_ids) != window.num_steps:
+                raise RuntimeError("Graph window readback lost generated tokens")
+            # Device state now describes ALL submitted steps, even after an EOS.
+            runner.complete_graph_window(window)
+            seq = seq_map[window.first_batch.seq_id]
+            emitted = []
+            for token_id in token_ids:
+                seq.append_token(int(token_id))
+                emitted.append(int(token_id))
+                if seq.is_finished:
+                    break
+            # CPU Sequence describes the accepted prefix. A post-EOS GPU state is
+            # retired below, never rewound and resumed as though it were that prefix.
+            self.scheduler.mark_computed(SchedulerOutput({seq.seq_id: len(emitted)}))
+            discarded = window.num_steps - len(emitted)
+            runner.decode_graph_stats["discarded_tokens"] += discarded
+            if seq.is_finished:
+                runner.free_sequence(seq)
+        except Exception:
+            runner._poisoned = True
+            raise
+        return {"sampled_token_lists": {seq.seq_id: emitted},
+                "executed_decode_steps": window.num_steps,
+                "discarded_decode_tokens": discarded, "execution": "graph_window"}
+
     def add_request(self, seq):
         if seq.num_computed_tokens or seq.num_cached_tokens or seq.block_table or seq.output_token_ids:
             raise ValueError("Hybrid admission requires a fresh request")
@@ -54,7 +107,8 @@ def assemble_hybrid_engine(model, config, *, device="cuda", dtype=torch.bfloat16
 def build_hybrid_engine(model_path, checkpoint_path, *, device="cuda", block_size=16,
                         num_blocks=64, max_num_seqs=1, max_num_batched_tokens=16,
                         gemm_backend="bn32", attention_backend="naive",
-                        decode_graph=False, graph_max_blocks=4, graph_warmup_steps=3):
+                        decode_graph=False, graph_max_blocks=4, graph_warmup_steps=3,
+                        graph_max_window_steps=1):
     if not str(device).startswith("cuda") or not torch.cuda.is_available():
         raise RuntimeError("Real INT4 checkpoint path requires CUDA; use tiny CPU tests for offline validation")
     # Fail before allocating large weights if dependencies/builds are unavailable.
@@ -77,11 +131,13 @@ def build_hybrid_engine(model_path, checkpoint_path, *, device="cuda", block_siz
                                     max_num_batched_tokens=max_num_batched_tokens)
     if decode_graph:
         engine.model_runner.enable_decode_graph(
-            max_blocks=graph_max_blocks, warmup_steps=graph_warmup_steps)
+            max_blocks=graph_max_blocks, warmup_steps=graph_warmup_steps,
+            max_window_steps=graph_max_window_steps)
     engine.load_report = load_report
     engine.capabilities = {"execution": ("eager_prefill_graph_decode" if decode_graph else "eager"),
                            "attention": ("naive_paged_reference" if attention_backend == "naive"
                                          else "graph_paged_decode_reference"),
                            "paged_kv": True, "prefix_cache": False, "cuda_graph": bool(decode_graph),
+                           "decode_window_capacity": graph_max_window_steps if decode_graph else 0,
                            "request_execution": "serial_within_batch", "gdn_backend": "transformers_5.22.2"}
     return engine, config

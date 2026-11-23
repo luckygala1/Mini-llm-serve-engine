@@ -26,3 +26,14 @@ class GraphDecodeBatch:
     initial_slot: int
     block_table: tuple[int, ...]
     sample_seq_ids: tuple[int, ...]
+
+
+@dataclass(frozen=True)
+class GraphDecodeWindow:
+    """One CPU reservation for consecutive autoregressive Graph replays.
+
+    Only first_batch.input_token_id is known to Python at submission time.
+    Later inputs come from device-side token feedback, not a prefetched batch.
+    """
+    first_batch: GraphDecodeBatch
+    num_steps: int

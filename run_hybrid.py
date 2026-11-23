@@ -31,11 +31,18 @@ def main():
                    help="Capture one single-request GPU decode step: model, greedy argmax, token feedback and metadata updates; CPU scheduling/block allocation remain outside")
     p.add_argument("--graph-max-blocks", type=int, default=4)
     p.add_argument("--graph-warmup-steps", type=int, default=3)
+    p.add_argument("--decode-window-size", type=int, default=1,
+                   help="Opt in to bounded Graph windows; >1 returns token lists once per window")
+    p.add_argument("--stop-token-id", type=int, action="append", default=[],
+                   help="Optional EOS/stop token ID; may be specified more than once")
     p.add_argument("--output-dir", type=Path)
     args = p.parse_args()
     if min(args.max_new_tokens, args.block_size, args.num_blocks,
-           args.prefill_chunk, args.graph_max_blocks, args.graph_warmup_steps) <= 0:
+           args.prefill_chunk, args.graph_max_blocks, args.graph_warmup_steps,
+           args.decode_window_size) <= 0:
         p.error("Token counts and capacities must be positive")
+    if args.decode_window_size > 1 and not args.decode_graph:
+        p.error("--decode-window-size > 1 requires --decode-graph")
     result_dir = args.output_dir or ROOT / "results" / (
         "integration_m2_" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ_") + uuid4().hex[:6])
     result_dir.mkdir(parents=True, exist_ok=False)
@@ -71,11 +78,13 @@ def main():
                                              attention_backend=args.attention_backend,
                                              decode_graph=args.decode_graph,
                                              graph_max_blocks=args.graph_max_blocks,
-                                             graph_warmup_steps=args.graph_warmup_steps)
+                                             graph_warmup_steps=args.graph_warmup_steps,
+                                             graph_max_window_steps=args.decode_window_size)
         report.update(model_load_count=1, load=engine.load_report,
                       config=asdict(config), capabilities=engine.capabilities)
         engine.model_runner.check_finite = True
-        seq = Sequence(1, "fixed integration prompt", prompt[0].tolist(), max_new_tokens=args.max_new_tokens)
+        seq = Sequence(1, "fixed integration prompt", prompt[0].tolist(), max_new_tokens=args.max_new_tokens,
+                       stop_token_ids=tuple(args.stop_token_id))
         engine.add_request(seq)
         sampling = SamplingParams(temperature=0)
         report["stage"] = "engine_generation"
@@ -85,10 +94,13 @@ def main():
                 raise RuntimeError("Engine did not finish within the bounded smoke limit")
             torch.cuda.synchronize()
             start = time.perf_counter()
-            output = engine.step(sampling)
+            if args.decode_window_size > 1:
+                output = engine.step_decode_window(sampling, max_steps=args.decode_window_size)
+            else:
+                output = engine.step(sampling)
             torch.cuda.synchronize()
             row = {"engine_step": len(steps), "diagnostic_wall_ms": (time.perf_counter() - start) * 1000,
-                   "computed_tokens": seq.num_computed_tokens, "sampled_tokens": output["sampled_tokens"]}
+                   "computed_tokens": seq.num_computed_tokens, **output}
             steps.append(row)
             print(json.dumps(row), flush=True)
         linears = [m for m in engine.model_runner.model.modules() if isinstance(m, Int4Linear)]
@@ -104,6 +116,7 @@ def main():
         report.update(passed=True, stage="complete", steps=steps, generated_ids=seq.output_token_ids,
                       int4_modules=len(linears), calls=counts, logits_finite_checked=True, kv_released=kv_released,
                       gdn_released=gdn_released,
+                      decode_window_size=args.decode_window_size, finish_reason=seq.finish_reason,
                       peak_allocated_gib=torch.cuda.max_memory_allocated() / 1024**3,
                       peak_reserved_gib=torch.cuda.max_memory_reserved() / 1024**3,
                       limitation="Smoke execution is not HF numerical equivalence or a performance result")

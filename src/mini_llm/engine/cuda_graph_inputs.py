@@ -22,6 +22,9 @@ class StaticDecodeInputs:
             (1, max_blocks), -1, dtype=torch.int32, device="cpu",
             pin_memory=self.device.type == "cuda",
         )
+        self._uploaded_block_ids: tuple[int, ...] | None = None
+        self._block_table_copy_done = (torch.cuda.Event() if self.device.type == "cuda" else None)
+        self._block_table_copy_started = False
         self.query_start_loc = torch.tensor([0, 1], dtype=torch.int32, device=self.device)
         self.metadata = AttentionMetadata(
             seq_ids=[seq_id], query_start_loc=self.query_start_loc,
@@ -35,10 +38,22 @@ class StaticDecodeInputs:
             raise RuntimeError("Graph Block Table is empty or exceeds the captured bucket")
         if any(block_id < 0 for block_id in block_ids):
             raise ValueError("Physical Block IDs must be non-negative")
+        if block_ids == self._uploaded_block_ids:
+            return
+        # A CUDA copy may still be reading this pinned CPU allocation even when
+        # copy_ has returned. Window collection normally makes this query ready.
+        # Reject premature reuse instead of hiding a new blocking wait here.
+        if (self._block_table_copy_started and self._block_table_copy_done is not None
+                and not self._block_table_copy_done.query()):
+            raise RuntimeError("Previous Block Table H2D is pending; collect the preceding window first")
         self.host_block_table.fill_(-1)
         for index, block_id in enumerate(block_ids):
             self.host_block_table[0, index] = block_id
         self.block_table.copy_(self.host_block_table, non_blocking=self.device.type == "cuda")
+        if self._block_table_copy_done is not None:
+            self._block_table_copy_done.record(torch.cuda.current_stream(self.device))
+            self._block_table_copy_started = True
+        self._uploaded_block_ids = tuple(block_ids)
 
     @torch.inference_mode()
     def load_graph_batch(
@@ -84,3 +99,5 @@ class StaticDecodeInputs:
         self.context_lens.copy_(src.context_lens)
         self.block_table.fill_(-1)
         self.block_table[:, :n].copy_(src.block_table)
+        # This path can change the GPU table independently of pinned staging.
+        self._uploaded_block_ids = None

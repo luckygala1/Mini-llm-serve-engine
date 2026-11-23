@@ -16,6 +16,10 @@ class LLMEngine:
 
     def step(self, sampling_params):
         scheduled = self.scheduler.schedule()
+        return self._execute_scheduled_step(scheduled, sampling_params)
+
+    def _execute_scheduled_step(self, scheduled, sampling_params):
+        """Execute an existing schedule once; used by the window fallback too."""
         if scheduled.total_num_scheduled_tokens == 0:
             return {"sampled_tokens": {}}
         seq_map = {seq.seq_id: seq for seq in self.scheduler.running}

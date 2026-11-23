@@ -13,6 +13,7 @@
 | KVCacheManager | 预分配 K/V Tensor，构造 `slot_mapping` 和 Batch Block Table | [`kv_cache_manager.py`](src/mini_llm/engine/kv_cache_manager.py) |
 | ModelRunner | 基础 Eager 路径：`prepare_eager()` 构造变长 Batch，`execute_eager()` 执行模型 | [`model_runner.py`](src/mini_llm/engine/model_runner.py) |
 | HybridModelRunner | 为混合 Attention/GDN 模型提供显式的 Eager 与 Graph Decode 入口，共用资源校验和进度提交 | [`hybrid_model_runner.py`](src/mini_llm/engine/hybrid_model_runner.py) |
+| Decode Window | 预留窗口所需 KV，连续重放完整 Decode Graph，统一回读 GPU token 历史 | [`hybrid_factory.py`](src/mini_llm/engine/hybrid_factory.py) / [`cuda_graph_runner.py`](src/mini_llm/engine/cuda_graph_runner.py) |
 | Attention | 从分页物理 KV Block 读取历史 K/V，执行因果注意力（基础参考实现，性能未优化） | [`naive.py`](src/mini_llm/attention/naive.py) |
 | Engine & Sampler | 调度、执行、采样、状态回写与结束后资源释放 | [`llm_engine.py`](src/mini_llm/engine/llm_engine.py) |
 
@@ -23,11 +24,21 @@
 下一 token 回填和 GPU 位置更新。CPU 仍负责调度、物理 KV Block 分配、Block Table 上传、
 token 回读、进度提交和结束处理。Hybrid 路径暂不支持 Prefix Cache。
 
+新增可选的 `--decode-window-size 4`：一次提前预留最多 4 步所需 KV Block，连续提交
+4 次自回归 Replay，再统一回读 token 列表。每步的输入、位置和 KV/GDN 状态在 GPU 上推进，
+每个生成 token 都保存到固定地址的历史缓冲区。窗口内遇到 EOS 时只返回到首个 EOS 为止，
+等待已提交工作完成后释放该请求的全部状态。默认单步接口保持不变。
+
 阅读时先看 [`LLMEngine.step()`](src/mini_llm/engine/llm_engine.py) 中的
 `can_use_decode_graph()` 分支，再看 [调用链与捕获范围](docs/integration/DECODE_GRAPH_V1.md)。
 `DecodeGraphSession` 管捕获与重放，`Qwen35ForCausalLM.forward_decode_token()` 跑整模型，
 `GraphPagedAttentionBackend._decode_attention()` 只计算一个 Attention 层的核心。
 下方原有运行示例与 Prefix Cache 实验使用 Qwen2.5 路径。
+
+窗口路径从 [`HybridEngine.step_decode_window()`](src/mini_llm/engine/hybrid_factory.py) 开始阅读，
+完整接口、停止语义和上机命令见 [Decode Window v1](docs/integration/DECODE_WINDOW_V1.md)。
+窗口减少回读和主机介入次数；实际 TPOT 收益需要
+[`run_decode_window_benchmark.py`](run_decode_window_benchmark.py) 的配对测量，不能从窗口大小推导加速比。
 
 ### 单轮数据流
 
@@ -37,10 +48,14 @@ token 回读、进度提交和结束处理。Hybrid 路径暂不支持 Prefix Ca
 | --- | --- | --- | --- |
 | Eager：基础引擎、Hybrid Prefill 或不符合 Graph 条件的批次 | `prepare_eager()` → `PreparedBatch` | `execute_eager()` → `model(...)` | 图外 Sampler，然后 `.tolist()` |
 | Graph：已启用、单请求、单 token、Greedy、上下文在捕获档位内 | `prepare_graph_decode()` → `GraphDecodeBatch` | `execute_graph_decode()` → `session.replay()` → `graph.replay()` | 图内 Argmax；返回 GPU token，提交 pinned D2H 并等待 Event |
+| Graph Window：显式调用 `step_decode_window()`、仅一个活跃请求、Greedy | `prepare_graph_window()` → `GraphDecodeWindow`，预留全部窗口页 | `execute_graph_window()` → `session.replay_window()` → 多次 `graph.replay()` | 图内保存每步 token；一次 D2H / Event 等待后提交状态并处理停止条件 |
 
-两条路径共用 Scheduler 进度记账、Sequence 输出更新、EOS 判断和资源释放。
-Graph 回读的顺序为 **提交 D2H → CPU 记账 → 等待 Event → 追加输出**，仍然每 token 等待一次。
-本轮入口整理保持该执行时序，不代表窗口生成或新的性能提升。
+原有 `step()` 返回 `{seq_id: token_id}`，其中单步 Graph 仍然每 token 等待一次。
+新增 `step_decode_window()` 返回 `sampled_token_lists`，并报告实际执行步数和 EOS 后丢弃的输出数。
+它在 Prefill 或不满足窗口条件时执行一次原有单步路径，不重复调度。
+窗口回读顺序为 **连续提交 Replay → 提交 D2H → 等待 Event → 提交 GDN 进度 →
+追加有效输出并记账 → 结束时释放状态**。这会增加输出交付的批量和等待间隔，适用于当前单请求实验；
+尚未实现跨请求的异步调度或即时取消已排队的 EOS 后计算。
 
 ### Prefix Cache 机制
 
@@ -121,6 +136,7 @@ python benchmark/benchmark_prefix_ttft_ab.py \
 .
 ├── run.py                         # 运行 Qwen2.5 单请求示例
 ├── run_hybrid.py                  # Hybrid INT4 / Decode Graph 集成验证
+├── run_decode_window_benchmark.py # 一次加载模型，配对测量 W=1 / W=4
 ├── src/mini_llm/
 │   ├── engine/                    # Scheduler / Sequence / KV Cache / ModelRunner
 │   ├── attention/                 # Naive paged causal attention 与实验性适配器

@@ -1,12 +1,17 @@
-# CUDA Graph：显式执行入口与捕获范围
+# 单步 CUDA Graph：显式执行入口与捕获范围
+
+本文说明原有 `engine.step()` 的单步路径。新增的有限窗口入口、统一回读和 EOS 处理见
+[Decode Window v1](DECODE_WINDOW_V1.md)；两者复用同一套完整模型 Graph Session。
 
 Graph 的输入是一个请求的一个 token，GPU 执行单步 Decode：根据 GPU Position/Block Table 计算 KV Slot，执行 Embedding、全部 Decoder 层、最终 Norm 和 LM Head，再做 Greedy Argmax、Token Feedback 与 Position/Seq Length/Context Length 更新。
 **CPU 调度、物理 KV Block 分配、Block Table staging/传输、Python 进度提交、Token readback 和请求释放仍在图外。**
 
 ## 1. 从 Engine 的两条执行路径开始
 
-[`LLMEngine.step()`](../../src/mini_llm/engine/llm_engine.py) 是唯一选择 Eager 或 Graph 的地方。
+[`LLMEngine.step()`](../../src/mini_llm/engine/llm_engine.py) 先调度一次，再由
+`_execute_scheduled_step()` 显式选择单步 Eager 或 Graph。
 它先调用 `runner.can_use_decode_graph(scheduled, seq_map, sampling_params)`，然后进入明确的准备和执行方法。
+窗口入口在不满足窗口条件时也复用这个单步执行函数，不再次调用 Scheduler。
 
 | 路径 | 准备入口 | 执行入口 | 模型执行与返回值 |
 | --- | --- | --- | --- |
@@ -30,8 +35,8 @@ flowchart TD
 
 Graph 分支直接取得 GPU token，按 **enqueue readback → Scheduler 记账 → wait readback**
 的顺序交给 CPU。Eager 分支在图外调用 Sampler，记账后通过 `.tolist()` 读取结果。
-两者最后共用 Sequence 追加、EOS 判断和资源释放。当前仍然每 token 等待一次；
-这次整理只让执行路径可见，没有实现窗口生成，也不声称性能提升。
+两者最后共用 Sequence 追加、EOS 判断和资源释放。单步接口仍然每 token 等待一次；
+需要窗口生成时显式调用 `HybridEngine.step_decode_window()`。
 
 ## 2. 模型内部的三个入口
 
@@ -51,13 +56,13 @@ Attention 后端只接收已经投影好的 Q/K/V，不负责完整模型，也�
 下列路径均相对于仓库根目录。
 
 1. [`src/mini_llm/engine/llm_engine.py`](../../src/mini_llm/engine/llm_engine.py)：
-   在 `step()` 中看明确的 Graph / Eager 分支，以及各自的采样、回读顺序。
+   从 `step()` 进入 `_execute_scheduled_step()`，看明确的 Graph / Eager 分支及采样、回读顺序。
 2. [`src/mini_llm/engine/hybrid_model_runner.py`](../../src/mini_llm/engine/hybrid_model_runner.py)：
    看 `prepare_graph_decode()` 如何建立 CPU 执行计划，再看 `execute_graph_decode()` 如何捕获和重放。
    对照 `prepare_eager()` / `execute_eager()`，后者才直接调用普通模型前向。
 3. [`src/mini_llm/engine/cuda_graph_runner.py`](../../src/mini_llm/engine/cuda_graph_runner.py)：
    `capture()` 捕获 `_run_decode_step_static()`，其中包含模型、采样和 GPU 状态推进；
-   `replay()` 更新静态输入后调用 `graph.replay()`。
+   `replay()` 复用 `replay_window(..., num_steps=1)`，更新静态输入后调用一次 `graph.replay()`。
 4. [`src/mini_llm/models/qwen3_5/model.py`](../../src/mini_llm/models/qwen3_5/model.py)：
    `forward_decode_token()` 遍历全部 `self.layers`；每层由 `DecoderLayer.forward()` 分派给 Attention 或 GDN，再执行 MLP。
 5. [`src/mini_llm/attention/graph_paged.py`](../../src/mini_llm/attention/graph_paged.py)：
@@ -66,8 +71,8 @@ Attention 后端只接收已经投影好的 Q/K/V，不负责完整模型，也�
 固定输入的分配与原地复制位于
 [`src/mini_llm/engine/cuda_graph_inputs.py`](../../src/mini_llm/engine/cuda_graph_inputs.py)。
 当前 Graph 路径使用 `load_graph_batch()`：首次或反馈失效时初始化 token、position 和长度，
-后续沿用 GPU 回填状态；每步仍上传 Block Table。
-首次 Decode 在 `execute_graph_decode()` 中显式调用 `session.capture(batch)`、`session.replay(batch)`，
+后续沿用 GPU 回填状态；只在 Block Table 内容变化时上传，并检查 pinned staging 的前次传输已完成。
+首次 Decode 在 `execute_graph_decode()` 的 Session 初始化中调用 `session.capture(batch)`，再调用 `session.replay(batch)`，
 后续只调用 `session.replay(batch)`。理解输入更新时再查看该文件即可。
 
 ### 捕获时进入的模型链路
@@ -98,7 +103,7 @@ Replay 提交已捕获的 GPU 工作，不重新执行这条 Python 调用链。
 普通 `Qwen35ForCausalLM.forward()` 仍用于 Prefill 和一般 Batch，内部有
 `query_start_loc.tolist()` 的 CPU 请求拆分。Graph 通过 `forward_decode_token()`
 直接进入固定请求的计算路径。`enable_decode_graph()` 检查设备和 Attention 后端；
-每轮是否走 Graph 由 `can_use_decode_graph()` 判断，并在 `LLMEngine.step()` 中分流。
+每轮是否走单步 Graph 由 `can_use_decode_graph()` 判断，并在 `LLMEngine` 的显式执行分支中分流。
 
 ## 4. Graph Session 的生命周期
 
@@ -109,7 +114,8 @@ Replay 提交已捕获的 GPU 工作，不重新执行这条 Python 调用链。
 - 请求结束：先关闭 Session，再释放 KV/GDN 资源。Session 绑定请求、GDN 槽位和 owner CUDA stream。
 
 `static_logits` 和 `static_next_tokens` 是重复使用的 GPU 输出缓冲区。
-下一次 Replay 会更新其内容；需要保留历史输出时由调用者复制。
+下一次 Replay 会更新其内容。窗口路径另有固定 `output_tokens` 和 GPU cursor，保存该窗口每一步的输出；
+单步入口使用同一实现但仍返回原来的 `(logits, next_tokens)`。
 GPU KV/GDN Tensor 更新在图内执行，`gdn_states.commit()` 这样的 Python 进度记录在图外执行。
 
 Prefill、非 Greedy、非单请求单 token 的 Batch，以及超过 `graph_max_blocks` 宽度的 Batch 走 Eager。

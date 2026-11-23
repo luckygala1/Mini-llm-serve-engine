@@ -1,4 +1,4 @@
-"""CUDA Graph execution for a single-request, single-token Decode step."""
+"""One captured Decode step, replayed in bounded single-request windows."""
 from __future__ import annotations
 from typing import TYPE_CHECKING
 import torch
@@ -53,12 +53,15 @@ class DecodeStateSnapshot:
 class DecodeGraphSession:
     """One request-bound Graph; all model inputs and outputs reuse fixed storage."""
     def __init__(self, model: Qwen35ForCausalLM, kv_cache, gdn_states, request_id: int, *,
-                 max_blocks: int, device="cuda", warmup_steps: int = 3):
+                 max_blocks: int, device="cuda", warmup_steps: int = 3,
+                 max_window_steps: int = 1, check_finite: bool = False):
         self.device = torch.device(device)
         if self.device.type != "cuda" or not torch.cuda.is_available():
             raise RuntimeError("DecodeGraphSession requires CUDA")
         if warmup_steps < 1:
             raise ValueError("warmup_steps must be positive")
+        if isinstance(max_window_steps, bool) or not isinstance(max_window_steps, int) or max_window_steps < 1:
+            raise ValueError("max_window_steps must be a positive integer")
         self.request_id = request_id
         self.model = model
         self.kv_cache = kv_cache
@@ -67,10 +70,19 @@ class DecodeGraphSession:
         self.block_size = kv_cache.config.block_size
         self.static_inputs = StaticDecodeInputs(request_id, max_blocks, device=device)
         self.warmup_steps = warmup_steps
+        self.max_window_steps = max_window_steps
+        self.check_finite = check_finite
+        # Every replay writes a different element. Keeping several references to
+        # static_next_tokens would instead keep aliases of the final token.
+        self.output_tokens = torch.empty(max_window_steps, dtype=torch.long, device=self.device)
+        self.output_cursor = torch.zeros(1, dtype=torch.long, device=self.device)
+        self.window_finite = (torch.ones((), dtype=torch.bool, device=self.device)
+                              if check_finite else None)
         self.graph: torch.cuda.CUDAGraph | None = None
         self.static_logits: torch.Tensor | None = None
         self.static_next_tokens: torch.Tensor | None = None
         self.feedback_ready = False
+        self.expected_next_position: int | None = None
         self.owner_stream_id: int | None = None
         self.capture_stream = None
         self.closed = False
@@ -105,17 +117,29 @@ class DecodeGraphSession:
         self._update_slot_mapping()
         logits = self._run_model_with_static_inputs()
         next_tokens = logits.argmax(dim=-1)
+        self.output_tokens.index_copy_(0, self.output_cursor, next_tokens)
+        self.output_cursor.add_(1)
+        if self.window_finite is not None:
+            self.window_finite.logical_and_(torch.isfinite(logits).all())
         self.static_inputs.input_ids.copy_(next_tokens)
         self.static_inputs.positions.add_(1)
         self.static_inputs.seq_lens.add_(1)
         self.static_inputs.context_lens.add_(1)
         return logits, next_tokens
 
+    def _reset_window_outputs(self):
+        self.output_cursor.zero_()
+        if self.window_finite is not None:
+            self.window_finite.fill_(True)
+
     def _warmup_static(self):
         # Warm up kernels without advancing the logical Decode position/token.
         self._update_slot_mapping()
         logits = self._run_model_with_static_inputs()
-        logits.argmax(dim=-1)
+        next_tokens = logits.argmax(dim=-1)
+        self.output_tokens.index_copy_(0, self.output_cursor, next_tokens)
+        if self.window_finite is not None:
+            self.window_finite.logical_and_(torch.isfinite(logits).all())
 
     @torch.inference_mode()
     def capture(self, first_decode_batch: GraphDecodeBatch):
@@ -126,6 +150,7 @@ class DecodeGraphSession:
             raise RuntimeError("Prefill must initialize every GDN layer before Graph capture")
         self.static_inputs.load_graph_batch(first_decode_batch, initialize_state=True,
                                             block_size=self.block_size)
+        self._reset_window_outputs()
         owner = torch.cuda.current_stream(self.device)
         snapshot = DecodeStateSnapshot(self.kv_cache, self.gdn_states, self.request_id,
                                        self.static_inputs.slot_mapping)
@@ -140,6 +165,7 @@ class DecodeGraphSession:
             snapshot.restore()
             self.static_inputs.load_graph_batch(first_decode_batch, initialize_state=True,
                                                 block_size=self.block_size)
+            self._reset_window_outputs()
             owner.synchronize()
 
             side.wait_stream(owner)
@@ -151,12 +177,14 @@ class DecodeGraphSession:
             snapshot.restore()
             self.static_inputs.load_graph_batch(first_decode_batch, initialize_state=True,
                                                 block_size=self.block_size)
+            self._reset_window_outputs()
             owner.synchronize()
 
             self.graph = graph
             self.static_logits = logits
             self.static_next_tokens = next_tokens
             self.feedback_ready = False
+            self.expected_next_position = None
             self.capture_stream = side
             self.owner_stream_id = owner.cuda_stream
         except BaseException:
@@ -166,6 +194,7 @@ class DecodeGraphSession:
                 snapshot.restore()
                 self.static_inputs.load_graph_batch(first_decode_batch, initialize_state=True,
                                                     block_size=self.block_size)
+                self._reset_window_outputs()
                 owner.synchronize()
             except Exception:
                 pass
@@ -173,17 +202,60 @@ class DecodeGraphSession:
 
     def invalidate_feedback(self):
         self.feedback_ready = False
+        self.expected_next_position = None
 
     @torch.inference_mode()
     def replay(self, batch: GraphDecodeBatch):
+        """Compatibility entry for one token; the window entry owns preparation."""
+        self.replay_window(batch, num_steps=1)
+        return self.static_logits, self.static_next_tokens
+
+    @torch.inference_mode()
+    def replay_window(self, batch: GraphDecodeBatch, num_steps: int):
+        """Queue consecutive autoregressive steps with one input-table upload.
+
+        Returned outputs borrow Session storage until its next replay. The caller
+        must copy/consume them and finish the readback before reusing that storage.
+        There is no token read, CPU sampling or synchronization inside the loop.
+        """
         self._check_live()
         if self.graph is None or self.static_logits is None or self.static_next_tokens is None:
             raise RuntimeError("Graph capture must succeed before replay")
+        if (isinstance(num_steps, bool) or not isinstance(num_steps, int)
+                or not 1 <= num_steps <= self.max_window_steps):
+            raise ValueError("Window length exceeds the Session's output capacity")
+        end = batch.position + num_steps
+        if batch.position < 0 or end > self.static_inputs.block_table.shape[1] * self.block_size:
+            raise ValueError("Decode window exceeds the captured context bucket")
+        if end > self.model.config.max_position_embeddings:
+            raise ValueError("Decode window exceeds model position capacity")
+        needed_blocks = (end + self.block_size - 1) // self.block_size
+        if needed_blocks > len(batch.block_table):
+            raise ValueError("All Decode window KV blocks must be reserved before replay")
+        if any(block < 0 or block >= self.kv_cache.config.num_blocks for block in batch.block_table):
+            raise ValueError("Decode window contains an invalid physical KV block")
+        if self.feedback_ready and batch.position != self.expected_next_position:
+            raise RuntimeError("Graph feedback position is discontinuous; invalidate it before resuming")
         self.static_inputs.load_graph_batch(batch, initialize_state=not self.feedback_ready,
                                             block_size=self.block_size)
-        self.graph.replay()
+        self._reset_window_outputs()
+        for _ in range(num_steps):
+            self.graph.replay()
         self.feedback_ready = True
-        return self.static_logits, self.static_next_tokens
+        self.expected_next_position = end
+        return self.static_logits, self.output_tokens[:num_steps]
+
+    def check_window_finite(self):
+        """Diagnostic-only host check, called after the window completion event.
+
+        The flag accumulates all steps, rather than checking only final logits.
+        Disable the captured reductions and this host read for timing runs.
+        """
+        self._check_live()
+        if self.window_finite is None:
+            raise RuntimeError("Window finite checking must be enabled before Graph capture")
+        if not bool(self.window_finite):
+            raise RuntimeError("Nonfinite model logits in Decode window")
 
     def close(self):
         if not self.closed:
@@ -194,4 +266,5 @@ class DecodeGraphSession:
             self.static_logits = None
             self.static_next_tokens = None
             self.feedback_ready = False
+            self.expected_next_position = None
             self.capture_stream = None

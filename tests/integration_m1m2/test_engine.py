@@ -186,6 +186,8 @@ def test_engine_graph_token_readback_precedes_eos_release(tiny_config, monkeypat
     events = []
 
     class FakeGraphSession:
+        check_finite = False
+
         def replay(self, batch):
             assert isinstance(batch, GraphDecodeBatch)
             assert batch.position == start
@@ -257,6 +259,7 @@ def test_eager_fallback_invalidates_feedback_before_graph_resume(tiny_config, mo
     resumed = []
 
     class ExistingGraphSession:
+        check_finite = False
         feedback_ready = True
 
         def invalidate_feedback(self):
