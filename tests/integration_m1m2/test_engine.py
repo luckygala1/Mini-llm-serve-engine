@@ -24,8 +24,8 @@ def direct_prompt(engine, prompt, pieces):
     seq = Sequence(1, "test", prompt, max_new_tokens=4)
     outputs = []
     for n in pieces:
-        batch = runner.prepare_inputs(SchedulerOutput({1: n}), {1: seq})
-        outputs.append(runner.execute(batch).clone())
+        batch = runner.prepare_eager(SchedulerOutput({1: n}), {1: seq})
+        outputs.append(runner.execute_eager(batch).clone())
         seq.num_computed_tokens += n
     assert seq.num_computed_tokens == len(prompt)
     return torch.cat(outputs), seq
@@ -95,30 +95,30 @@ def test_same_prepared_batch_cannot_execute_twice(tiny_config):
     engine = make_engine(tiny_config)
     seq = Sequence(1, "", [3, 4], max_new_tokens=1)
     runner = engine.model_runner
-    batch = runner.prepare_inputs(SchedulerOutput({1: 2}), {1: seq})
+    batch = runner.prepare_eager(SchedulerOutput({1: 2}), {1: seq})
     with torch.inference_mode():
-        runner.execute(batch)
+        runner.execute_eager(batch)
     with pytest.raises(RuntimeError, match="exactly once"):
-        runner.execute(batch)
+        runner.execute_eager(batch)
 
 
 def test_failure_poisoning_prevents_reusing_partial_state(tiny_config, monkeypatch):
     engine = make_engine(tiny_config)
     runner = engine.model_runner
     seq = Sequence(1, "", [3, 4], max_new_tokens=1)
-    batch = runner.prepare_inputs(SchedulerOutput({1: 2}), {1: seq})
+    batch = runner.prepare_eager(SchedulerOutput({1: 2}), {1: seq})
     def fail(**kwargs):
         raise RuntimeError("injected forward failure")
     monkeypatch.setattr(runner.model, "forward", fail)
     with pytest.raises(RuntimeError, match="injected"):
-        runner.execute(batch)
+        runner.execute_eager(batch)
     assert runner.gdn_states.processed_tokens[1] == 0
     with pytest.raises(RuntimeError, match="failed"):
-        runner.prepare_inputs(SchedulerOutput({1: 2}), {1: seq})
+        runner.prepare_eager(SchedulerOutput({1: 2}), {1: seq})
 
 
 
-def test_prepare_graph_inputs_returns_python_only_batch(tiny_config):
+def test_prepare_graph_decode_returns_python_only_batch(tiny_config):
     engine = make_engine(tiny_config, chunk=1, slots=1)
     runner = engine.model_runner
     runner.decode_graph_enabled = True
@@ -128,9 +128,10 @@ def test_prepare_graph_inputs_returns_python_only_batch(tiny_config):
     seq.output_token_ids.append(19)
     runner.gdn_states.acquire(77, 0)
     runner.gdn_states.commit(77, 0, 3)
-    batch = runner.prepare_inputs(
-        SchedulerOutput({77: 1}), {77: seq}, sampling_params=SamplingParams(temperature=0)
-    )
+    scheduled = SchedulerOutput({77: 1})
+    sampling = SamplingParams(temperature=0)
+    assert runner.can_use_decode_graph(scheduled, {77: seq}, sampling)
+    batch = runner.prepare_graph_decode(scheduled, {77: seq}, sampling)
     assert isinstance(batch, GraphDecodeBatch)
     assert batch.seq_id == 77 and batch.input_token_id == 19
     assert batch.position == 3 and batch.seq_len == 4 and batch.context_len == 3
@@ -152,10 +153,140 @@ def test_non_greedy_graph_enabled_keeps_eager_prepared_batch(tiny_config):
     seq.output_token_ids.append(19)
     runner.gdn_states.acquire(78, 0)
     runner.gdn_states.commit(78, 0, 3)
-    batch = runner.prepare_inputs(
-        SchedulerOutput({78: 1}), {78: seq}, sampling_params=SamplingParams(temperature=0.8)
-    )
+    scheduled = SchedulerOutput({78: 1})
+    sampling = SamplingParams(temperature=0.8)
+    assert not runner.can_use_decode_graph(scheduled, {78: seq}, sampling)
+    with pytest.raises(ValueError):
+        runner.prepare_graph_decode(scheduled, {78: seq}, sampling)
+    assert runner._pending is None
+    batch = runner.prepare_eager(scheduled, {78: seq}, sampling)
     assert isinstance(batch, PreparedBatch)
     runner._pending = None
     runner.kv_cache.free_sequence(seq)
     runner.gdn_states.release(seq.seq_id)
+
+
+def test_engine_graph_token_readback_precedes_eos_release(tiny_config, monkeypatch):
+    """CPU control-flow test: the Session and asynchronous readback are simulated."""
+    engine = make_engine(tiny_config, slots=1)
+    runner = engine.model_runner
+    seq = Sequence(90, "graph routing", [2, 5, 7], max_new_tokens=4)
+    engine.add_request(seq)
+    greedy = SamplingParams(temperature=0)
+    engine.step(greedy)
+    prompt_output = list(seq.output_token_ids)
+    start = seq.num_computed_tokens
+
+    runner.decode_graph_enabled = True
+    runner.decode_graph_max_blocks = 4
+    seq.stop_token_ids = (23,)
+    # A different argmax makes accidental resampling observable.
+    graph_logits = torch.zeros(1, tiny_config.vocab_size)
+    graph_token = torch.tensor([23], dtype=torch.long)
+    events = []
+
+    class FakeGraphSession:
+        def replay(self, batch):
+            assert isinstance(batch, GraphDecodeBatch)
+            assert batch.position == start
+            events.append("replay")
+            return graph_logits, graph_token
+
+        def close(self):
+            events.append("close")
+
+    runner._graph_sessions[seq.seq_id] = FakeGraphSession()
+
+    def reject_python_sampling(*args, **kwargs):
+        raise AssertionError("Graph Decode must return its own sampled token")
+
+    def enqueue(tokens):
+        assert tokens is graph_token
+        assert seq.num_computed_tokens == start
+        assert runner.gdn_states.processed_tokens[seq.seq_id] == start + 1
+        events.append("enqueue")
+
+    def wait():
+        assert seq.num_computed_tokens == start + 1
+        assert seq.output_token_ids == prompt_output
+        assert not seq.is_finished
+        events.append("wait")
+        return [23]
+
+    original_append = seq.append_token
+    original_free = runner.free_sequence
+
+    def append(token_id):
+        assert events[-1] == "wait"
+        events.append("append")
+        original_append(token_id)
+
+    def free(request):
+        assert request is seq and seq.is_finished
+        assert events[-1] == "append"
+        events.append("free")
+        original_free(request)
+
+    monkeypatch.setattr(engine.sampler, "sample", reject_python_sampling)
+    monkeypatch.setattr(runner, "enqueue_graph_token_readback", enqueue)
+    monkeypatch.setattr(runner, "wait_graph_token_readback", wait)
+    monkeypatch.setattr(seq, "append_token", append)
+    monkeypatch.setattr(runner, "free_sequence", free)
+
+    result = engine.step(greedy)
+
+    assert result == {"sampled_tokens": {90: 23}}
+    assert events == ["replay", "enqueue", "wait", "append", "free", "close"]
+    assert seq.finish_reason == "stop"
+    assert not runner._graph_sessions
+    assert not runner.gdn_states.seq_to_slot
+    assert not runner.kv_cache.block_manager.used_block_ids
+
+
+def test_eager_fallback_invalidates_feedback_before_graph_resume(tiny_config, monkeypatch):
+    """Resuming Graph after Eager must use the new CPU token and position."""
+    engine = make_engine(tiny_config, slots=1)
+    runner = engine.model_runner
+    seq = Sequence(91, "fallback", [2, 5, 7], max_new_tokens=5)
+    engine.add_request(seq)
+    greedy = SamplingParams(temperature=0)
+    engine.step(greedy)
+    start = seq.num_computed_tokens
+    runner.decode_graph_enabled = True
+    runner.decode_graph_max_blocks = 4
+    resumed = []
+
+    class ExistingGraphSession:
+        feedback_ready = True
+
+        def invalidate_feedback(self):
+            self.feedback_ready = False
+
+        def replay(self, batch):
+            assert not self.feedback_ready
+            resumed.append((batch.input_token_id, batch.position))
+            self.feedback_ready = True
+            return torch.zeros(1, tiny_config.vocab_size), torch.tensor([11])
+
+        def close(self):
+            pass
+
+    session = ExistingGraphSession()
+    runner._graph_sessions[seq.seq_id] = session
+    engine.step(SamplingParams(temperature=0.8))
+    assert not session.feedback_ready
+    assert seq.num_computed_tokens == start + 1
+    assert runner.gdn_states.processed_tokens[seq.seq_id] == start + 1
+    expected_input = (seq.output_token_ids[-1], seq.num_computed_tokens)
+
+    received = []
+    monkeypatch.setattr(runner, "enqueue_graph_token_readback", received.append)
+    monkeypatch.setattr(runner, "wait_graph_token_readback", lambda: received.pop().tolist())
+    result = engine.step(greedy)
+
+    assert resumed == [expected_input]
+    assert result == {"sampled_tokens": {91: 11}}
+    assert runner.gdn_states.processed_tokens[seq.seq_id] == start + 2
+    assert runner.decode_graph_stats["eager_fallbacks"] == 1
+    assert runner.decode_graph_stats["replays"] == 1
+    runner.free_sequence(seq)

@@ -1,4 +1,4 @@
-"""Orchestration: schedule -> prepare -> forward -> sample -> commit."""
+"""Explicit Graph/Eager execution, followed by CPU output and stop handling."""
 from .scheduler import Scheduler
 from .model_runner import ModelRunner
 
@@ -19,33 +19,31 @@ class LLMEngine:
         if scheduled.total_num_scheduled_tokens == 0:
             return {"sampled_tokens": {}}
         seq_map = {seq.seq_id: seq for seq in self.scheduler.running}
-        batch = self.model_runner.prepare_inputs(
-            scheduled, seq_map, sampling_params=sampling_params
-        )
-        logits = self.model_runner.execute(batch, sampling_params=sampling_params)
-        next_tokens = None
-        graph_readback_pending = False
-        take_graph_tokens = getattr(self.model_runner, "take_graph_sampled_tokens", None)
-        graph_tokens = take_graph_tokens() if callable(take_graph_tokens) else None
-        if graph_tokens is not None:
-            if graph_tokens.shape != (len(batch.sample_seq_ids),):
+        runner = self.model_runner
+
+        if runner.can_use_decode_graph(scheduled, seq_map, sampling_params):
+            # Graph includes the full model and greedy sampling.
+            batch = runner.prepare_graph_decode(scheduled, seq_map, sampling_params)
+            logits, next_tokens = runner.execute_graph_decode(batch, sampling_params)
+            if next_tokens.shape != (len(batch.sample_seq_ids),):
                 raise RuntimeError("Graph sampled-token count does not match batch requests")
-            enqueue_readback = getattr(self.model_runner, "enqueue_graph_token_readback", None)
-            if not callable(enqueue_readback):
-                raise RuntimeError("Graph runner must provide asynchronous token readback")
-            enqueue_readback(graph_tokens)
-            graph_readback_pending = True
-        elif hasattr(batch, "logits_indices") and batch.logits_indices.numel():
-            sample_logits = logits.index_select(0, batch.logits_indices)
-            next_tokens = self.sampler.sample(sample_logits, sampling_params)
-        elif batch.sample_seq_ids:
-            raise RuntimeError("Graph batch did not return its sampled token")
-        # CPU-only scheduler bookkeeping can overlap the in-flight D2H copy.
-        self.scheduler.mark_computed(scheduled)
-        if graph_readback_pending:
-            token_ids = self.model_runner.wait_graph_token_readback()
+            runner.enqueue_graph_token_readback(next_tokens)
+            # CPU bookkeeping can overlap queued GPU work; collection waits below.
+            self.scheduler.mark_computed(scheduled)
+            token_ids = runner.wait_graph_token_readback()
         else:
+            # Eager returns logits; the engine samples only completed query tails.
+            batch = runner.prepare_eager(scheduled, seq_map, sampling_params)
+            logits = runner.execute_eager(batch, sampling_params)
+            next_tokens = None
+            if batch.logits_indices.numel():
+                sample_logits = logits.index_select(0, batch.logits_indices)
+                next_tokens = self.sampler.sample(sample_logits, sampling_params)
+            elif batch.sample_seq_ids:
+                raise RuntimeError("Eager sampling requires logits indices")
+            self.scheduler.mark_computed(scheduled)
             token_ids = next_tokens.tolist() if next_tokens is not None else []
+
         sampled_tokens = {}
         if token_ids:
             for seq_id, token_id in zip(batch.sample_seq_ids, token_ids):
@@ -53,7 +51,7 @@ class LLMEngine:
                 seq.append_token(int(token_id))
                 sampled_tokens[seq_id] = int(token_id)
                 if seq.is_finished:
-                    self.model_runner.free_sequence(seq)
+                    runner.free_sequence(seq)
         return {"sampled_tokens": sampled_tokens}
 
 

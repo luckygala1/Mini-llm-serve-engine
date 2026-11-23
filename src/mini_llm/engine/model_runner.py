@@ -1,4 +1,4 @@
-"""Builds flattened GPU query batches and executes a decoder-only model."""
+"""Builds Eager query batches and executes a decoder-only model."""
 import torch
 from .prepared_batch import PreparedBatch
 from mini_llm.attention.metadata import AttentionMetadata
@@ -10,7 +10,11 @@ class ModelRunner:
         self.device = device
         self.kv_cache = kv_cache_manager
 
-    def prepare_inputs(self, scheduler_output, seq_map, sampling_params=None) -> PreparedBatch:
+    def can_use_decode_graph(self, scheduler_output, seq_map, sampling_params=None) -> bool:
+        """The base runner only supports Eager execution."""
+        return False
+
+    def prepare_eager(self, scheduler_output, seq_map, sampling_params=None) -> PreparedBatch:
         input_ids, positions, query_start_loc = [], [], [0]
         seq_ids, seq_lens, context_lens, is_prefill = [], [], [], []
         slot_mapping, logits_indices, sample_seq_ids, seqs = [], [], [], []
@@ -47,7 +51,7 @@ class ModelRunner:
                              t(logits_indices, torch.long), sample_seq_ids)
 
     @torch.inference_mode()
-    def execute(self, batch: PreparedBatch, sampling_params=None) -> torch.Tensor:
+    def execute_eager(self, batch: PreparedBatch, sampling_params=None) -> torch.Tensor:
         return self.model(input_ids=batch.input_ids, positions=batch.positions,
                           attention_metadata=batch.attention_metadata, kv_cache=self.kv_cache)
 

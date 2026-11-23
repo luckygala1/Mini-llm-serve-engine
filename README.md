@@ -11,39 +11,36 @@
 | Sequence | 维护 Prompt、已生成 Token、已计算 Token 和结束状态 | [`sequence.py`](src/mini_llm/engine/sequence.py) |
 | BlockManager | 物理 KV Block 分配/回收、Block Table、整块链式 Hash Prefix Cache、引用计数 | [`block_manager.py`](src/mini_llm/engine/block_manager.py) |
 | KVCacheManager | 预分配 K/V Tensor，构造 `slot_mapping` 和 Batch Block Table | [`kv_cache_manager.py`](src/mini_llm/engine/kv_cache_manager.py) |
-| ModelRunner | 将多个请求展开为变长 Token Batch，构造 `query_start_loc` 等元数据并执行模型 | [`model_runner.py`](src/mini_llm/engine/model_runner.py) |
+| ModelRunner | 基础 Eager 路径：`prepare_eager()` 构造变长 Batch，`execute_eager()` 执行模型 | [`model_runner.py`](src/mini_llm/engine/model_runner.py) |
+| HybridModelRunner | 为混合 Attention/GDN 模型提供显式的 Eager 与 Graph Decode 入口，共用资源校验和进度提交 | [`hybrid_model_runner.py`](src/mini_llm/engine/hybrid_model_runner.py) |
 | Attention | 从分页物理 KV Block 读取历史 K/V，执行因果注意力（基础参考实现，性能未优化） | [`naive.py`](src/mini_llm/attention/naive.py) |
 | Engine & Sampler | 调度、执行、采样、状态回写与结束后资源释放 | [`llm_engine.py`](src/mini_llm/engine/llm_engine.py) |
 
 ### Hybrid INT4 与 Decode Graph
 
 `run_hybrid.py` 接入 Qwen 混合 Attention/GDN 模型及自研 INT4 算子。
-可选的 `--decode-graph` 捕获**单 token 的完整模型前向**，输出 logits；
-调度、采样和请求进度提交仍由 Engine 执行。Hybrid 路径暂不支持 Prefix Cache。
+可选的 `--decode-graph` 捕获**单 token 的完整 Decode 步骤**：模型前向、Greedy Argmax、
+下一 token 回填和 GPU 位置更新。CPU 仍负责调度、物理 KV Block 分配、Block Table 上传、
+token 回读、进度提交和结束处理。Hybrid 路径暂不支持 Prefix Cache。
 
-阅读 Graph 代码时，从 [调用链与捕获范围](docs/integration/DECODE_GRAPH_V1.md) 开始：
+阅读时先看 [`LLMEngine.step()`](src/mini_llm/engine/llm_engine.py) 中的
+`can_use_decode_graph()` 分支，再看 [调用链与捕获范围](docs/integration/DECODE_GRAPH_V1.md)。
 `DecodeGraphSession` 管捕获与重放，`Qwen35ForCausalLM.forward_decode_token()` 跑整模型，
 `GraphPagedAttentionBackend._decode_attention()` 只计算一个 Attention 层的核心。
 下方原有运行示例与 Prefix Cache 实验使用 Qwen2.5 路径。
 
 ### 单轮数据流
 
-```text
-Sequence / Request
-       │
-       ▼
-Scheduler (admission, cache lookup, token budget)
-       │  num_scheduled_tokens
-       ▼
-ModelRunner.prepare_inputs()
-       │  input_ids, positions, query_start_loc,
-       │  slot_mapping, block_table
-       ▼
-Qwen2ForCausalLM + NaivePagedAttentionBackend
-       │  写入新 K/V，读取已有分页 KV Cache
-       ▼
-Sampler → Sequence 更新 → 释放请求的 Block 引用
-```
+`Scheduler.schedule()` 产生本轮计划后，`LLMEngine.step()` 显式选择执行路径：
+
+| 路径 | 准备 | 执行 | 采样与回读 |
+| --- | --- | --- | --- |
+| Eager：基础引擎、Hybrid Prefill 或不符合 Graph 条件的批次 | `prepare_eager()` → `PreparedBatch` | `execute_eager()` → `model(...)` | 图外 Sampler，然后 `.tolist()` |
+| Graph：已启用、单请求、单 token、Greedy、上下文在捕获档位内 | `prepare_graph_decode()` → `GraphDecodeBatch` | `execute_graph_decode()` → `session.replay()` → `graph.replay()` | 图内 Argmax；返回 GPU token，提交 pinned D2H 并等待 Event |
+
+两条路径共用 Scheduler 进度记账、Sequence 输出更新、EOS 判断和资源释放。
+Graph 回读的顺序为 **提交 D2H → CPU 记账 → 等待 Event → 追加输出**，仍然每 token 等待一次。
+本轮入口整理保持该执行时序，不代表窗口生成或新的性能提升。
 
 ### Prefix Cache 机制
 
@@ -123,10 +120,13 @@ python benchmark/benchmark_prefix_ttft_ab.py \
 ```text
 .
 ├── run.py                         # 运行 Qwen2.5 单请求示例
+├── run_hybrid.py                  # Hybrid INT4 / Decode Graph 集成验证
 ├── src/mini_llm/
 │   ├── engine/                    # Scheduler / Sequence / KV Cache / ModelRunner
 │   ├── attention/                 # Naive paged causal attention 与实验性适配器
-│   ├── models/qwen2_5/           # Qwen2 模型与权重加载
+│   ├── models/qwen2_5/             # Qwen2 模型与权重加载
+│   ├── models/qwen3_5/             # Hybrid 模型与 INT4 权重加载
+│   ├── ops/                       # 自研 INT4 算子适配
 │   ├── sampler.py
 │   └── sampling_params.py
 ├── benchmark/

@@ -52,7 +52,7 @@ def test_two_requests_flattened_logits_indices():
     engine.add_request(b)
     scheduled = engine.scheduler.schedule()
     assert scheduled.num_scheduled_tokens == {0: 2, 1: 3}
-    batch = engine.model_runner.prepare_inputs(scheduled, {0: a, 1: b})
+    batch = engine.model_runner.prepare_eager(scheduled, {0: a, 1: b})
     assert batch.attention_metadata.query_start_loc.tolist() == [0, 2, 5]
     assert batch.logits_indices.tolist() == [1]
     # The rest of the run uses the already allocated blocks from this dry preparation.
@@ -78,8 +78,8 @@ def test_prefill_chunking_matches_uncut_forward():
         logits_final = None
         while seq.num_computed_tokens < len(prompt):
             scheduled = eng.scheduler.schedule()
-            batch = eng.model_runner.prepare_inputs(scheduled, {0: seq})
-            logits = eng.model_runner.execute(batch)
+            batch = eng.model_runner.prepare_eager(scheduled, {0: seq})
+            logits = eng.model_runner.execute_eager(batch)
             eng.scheduler.mark_computed(scheduled)
             if batch.logits_indices.numel():
                 logits_final = logits.index_select(0, batch.logits_indices)
