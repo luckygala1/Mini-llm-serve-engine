@@ -1,8 +1,12 @@
-"""Bounded GEMV A/B with synthetic inputs at the model's two MLP shapes.
+"""Bounded GEMV comparisons with synthetic inputs at the two MLP shapes.
 
 CUDA Graph timing amortizes repeated GEMVs; it is not full-model TPOT or an
 Nsight kernel-duration measurement. Rotating independent copies increases the
 weight working set, but does not reproduce the model's complete memory traffic.
+
+The historical CUDA A/B keeps its native FP32 output. Reference comparisons
+include CUDA's FP32 -> BF16 cast inside the timed operation, matching the
+pinned Token Rush Triton GEMV's BF16 output. No model backend is changed.
 """
 from __future__ import annotations
 
@@ -19,11 +23,22 @@ import traceback
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from reference_backends.tokenrush import DEFAULT_REFERENCE_SOURCE, TokenRushReference
+
 CASES = {"gate_up": (17408, 5120), "down": (5120, 17408)}
 EXTENSIONS = {"baseline": "gemv", "warp_reduce": "gemv_warp_reduce"}
+REFERENCES = {"tokenrush_triton": 1, "tokenrush_splitk4": 4}
+BACKEND_GROUPS = {
+    "both": ("baseline", "warp_reduce"),
+    "reference": ("warp_reduce", "tokenrush_triton"),
+    "reference_splitk": ("warp_reduce", "tokenrush_splitk4"),
+    "all": ("baseline", "warp_reduce", "tokenrush_triton"),
+}
 SOURCES = ("csrc/adasprint/int4_gemv.cu", "csrc/optimized/int4_gemv_warp_reduce.cu",
            "setup_int4.py", "src/mini_llm/ops/int4_linear.py",
-           "benchmark/benchmark_int4_gemv.py")
+           "benchmark/benchmark_int4_gemv.py",
+           "benchmark/reference_backends/tokenrush.py",
+           "tools/prepare_tokenrush_reference.py")
 
 
 def provenance():
@@ -61,7 +76,7 @@ def error_metrics(torch, actual, expected):
             "relative_l2_error": (delta.norm() / expected.norm().clamp_min(1e-30)).item()}
 
 
-def check_outputs(torch, functions, inputs):
+def check_outputs(torch, functions, inputs, output_contract="fp32"):
     q, scale, minimum, x, group = inputs
     n, k = q.shape[0], x.numel()
     # Only eight rows are unpacked on the CPU, never the entire matrix/model.
@@ -74,21 +89,34 @@ def check_outputs(torch, functions, inputs):
     s = scale.index_select(0, gpu_rows).cpu().double().repeat_interleave(group, dim=1)
     m = minimum.index_select(0, gpu_rows).cpu().double().repeat_interleave(group, dim=1)
     reference = ((codes.double() * s + m) * x.cpu().double()).sum(dim=1)
-    outputs, checks = {}, {"reference_rows": rows.tolist(), "rtol": 2e-4, "atol": 2e-4}
+    dtype = torch.float32 if output_contract == "fp32" else torch.bfloat16
+    # One BF16 spacing (relative) plus the existing small absolute allowance
+    # covers different FP32 reduction orders near BF16 rounding boundaries.
+    # Record error against the unrounded FP64 result as well as this gate.
+    rtol = 2e-4 if output_contract == "fp32" else 1 / 128
+    target = reference if output_contract == "fp32" else reference.bfloat16().double()
+    outputs, checks = {}, {"reference_rows": rows.tolist(), "rtol": rtol, "atol": 2e-4,
+                          "output_contract": output_contract,
+                          "reference": "eight CPU FP64 dot products; BF16-rounded for BF16 acceptance"}
     for name, fn in functions.items():
         value = fn(*inputs)
-        if value.dtype != torch.float32 or value.shape != (n,):
+        if value.dtype != dtype or value.shape != (n,):
             raise RuntimeError(f"{name}: wrong GEMV output contract")
         if not torch.isfinite(value).all().item():
             raise RuntimeError(f"{name}: nonfinite output")
         selected = value.index_select(0, gpu_rows).cpu().double()
-        torch.testing.assert_close(selected, reference, rtol=checks["rtol"], atol=checks["atol"])
+        torch.testing.assert_close(selected, target, rtol=checks["rtol"], atol=checks["atol"])
         checks[name] = error_metrics(torch, selected, reference)
         outputs[name] = value
-    if len(outputs) == 2:
-        a, b = outputs["baseline"], outputs["warp_reduce"]
-        torch.testing.assert_close(b, a, rtol=checks["rtol"], atol=checks["atol"])
-        checks["candidate_vs_baseline_all_rows"] = error_metrics(torch, b, a)
+    anchor = next(iter(outputs))
+    checks["all_row_comparisons"] = {}
+    for name, value in outputs.items():
+        if name == anchor:
+            continue
+        torch.testing.assert_close(value, outputs[anchor], rtol=checks["rtol"], atol=checks["atol"])
+        checks["all_row_comparisons"][f"{name}_vs_{anchor}"] = error_metrics(torch, value, outputs[anchor])
+    if set(outputs) == set(EXTENSIONS):
+        checks["candidate_vs_baseline_all_rows"] = checks["all_row_comparisons"]["warp_reduce_vs_baseline"]
     checks["passed"] = True
     return checks
 
@@ -125,13 +153,22 @@ def measure(torch, graph, args):
     return start.elapsed_time(end) * 1000 / (args.replays * args.graph_calls)
 
 
-def run_case(torch, case, functions, args):
+def run_case(torch, case, functions, args, references=None):
     copies = make_inputs(torch, case, args.seed, args.weight_copies)
     bytes_per_copy = sum(t.numel() * t.element_size() for t in copies[0][:3])
     result = {"case": case, "N": CASES[case][0], "K": CASES[case][1], "group_size": 128,
               "input_kind": "synthetic_shape_matched", "seed": args.seed + list(CASES).index(case),
               "weight_copies": args.weight_copies, "logical_weight_bytes_per_copy": bytes_per_copy,
-              "logical_weight_working_set_bytes": bytes_per_copy * args.weight_copies}
+              "logical_weight_working_set_bytes": bytes_per_copy * args.weight_copies,
+              "output_contract": args.output_contract}
+    # Compile and autotune each upstream shape eagerly, before any capture or
+    # timed interval. The original upstream autotuner uses its own timing;
+    # formal comparisons below always use the common rotating-weight harness.
+    references = references or {}
+    for reference in references.values():
+        reference.prepare(copies[0])
+    if references:
+        result["reference_backends"] = {name: ref.metadata() for name, ref in references.items()}
     if args.mode == "profile":
         name, fn = next(iter(functions.items()))
         for i in range(args.warmup):
@@ -145,10 +182,11 @@ def run_case(torch, case, functions, args):
             raise RuntimeError("Nonfinite profile output")
         return result
 
-    result["correctness"] = check_outputs(torch, functions, copies[0])
+    result["correctness"] = check_outputs(torch, functions, copies[0], args.output_contract)
     graphs = {name: capture(torch, fn, copies, args) for name, fn in functions.items()}
-    trials, ratios = [], []
+    trials = []
     names = list(functions)
+    ratios = {name: [] for name in names[1:]}
     for pair in range(args.pairs):
         order = names if pair % 2 == 0 else names[::-1]
         values = {}
@@ -156,50 +194,100 @@ def run_case(torch, case, functions, args):
             values[name] = measure(torch, graphs[name][0], args)
             trials.append({"pair": pair, "order_index": order_index, "backend": name,
                            "us_per_gemv": values[name]})
-        if len(values) == 2:
-            ratios.append(values["baseline"] / values["warp_reduce"])
+        for name in names[1:]:
+            ratios[name].append(values[names[0]] / values[name])
     result.update(graph_calls=args.graph_calls, replays_per_trial=args.replays, trials=trials,
                   summary={name: {"median_us": statistics.median(
                       row["us_per_gemv"] for row in trials if row["backend"] == name)} for name in names})
-    if ratios:
-        result.update(paired_baseline_over_candidate_ratios=ratios,
-                      median_paired_ratio=statistics.median(ratios))
+    for summary in result["summary"].values():
+        summary["logical_weight_GB_per_s"] = bytes_per_copy / (summary["median_us"] * 1000)
+    result["paired_comparisons"] = {
+        f"{names[0]}_over_{name}": {
+            "numerator_backend": names[0], "denominator_backend": name,
+            "ratios": values, "median_ratio": statistics.median(values),
+            "median_denominator_latency_reduction_pct": statistics.median(
+                (1 - 1 / value) * 100 for value in values),
+        } for name, values in ratios.items()
+    }
+    # Preserve old consumers for the original baseline/warp_reduce comparison.
+    if names == list(EXTENSIONS):
+        result.update(paired_baseline_over_candidate_ratios=ratios["warp_reduce"],
+                      median_paired_ratio=statistics.median(ratios["warp_reduce"]))
     return result
 
 
-def main():
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=[*CASES, "all"], default="all")
-    parser.add_argument("--backend", choices=[*EXTENSIONS, "both"], default="both")
+    parser.add_argument("--backend", choices=[*EXTENSIONS, *REFERENCES, *BACKEND_GROUPS], default="both")
+    parser.add_argument("--output-contract", choices=["auto", "fp32", "bf16"], default="auto",
+                        help="auto keeps CUDA-only FP32 and uses BF16 whenever a reference is selected")
+    parser.add_argument("--tokenrush-source", type=Path, default=DEFAULT_REFERENCE_SOURCE,
+                        help="Verified pinned quant.py, prepared explicitly before benchmarking")
     parser.add_argument("--mode", choices=["benchmark", "profile"], default="benchmark")
     parser.add_argument("--output", type=Path, required=True, help="New JSON report path")
     parser.add_argument("--seed", type=int, default=20261124)
     parser.add_argument("--warmup", type=int, default=10)
-    parser.add_argument("--graph-calls", type=int, default=32)
-    parser.add_argument("--weight-copies", type=int, default=4)
+    parser.add_argument("--graph-calls", type=int, default=None,
+                        help="Default 32 for CUDA-only; 4 times weight-copies for reference comparisons")
+    parser.add_argument("--weight-copies", type=int, default=None,
+                        help="Default 4 for CUDA-only; 9 for reference comparisons (about 406 MiB)")
     parser.add_argument("--replays", type=int, default=8)
     parser.add_argument("--pairs", type=int, default=5)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    args.backend_names = list(BACKEND_GROUPS.get(args.backend, (args.backend,)))
+    has_reference = any(name in REFERENCES for name in args.backend_names)
+    if args.output_contract == "auto":
+        args.output_contract = "bf16" if has_reference else "fp32"
+    if has_reference and args.output_contract != "bf16":
+        parser.error("Token Rush returns BF16; reference comparisons require --output-contract bf16")
+    if args.weight_copies is None:
+        args.weight_copies = 9 if has_reference else 4
+    if args.graph_calls is None:
+        args.graph_calls = 4 * args.weight_copies if has_reference else 32
     if min(args.graph_calls, args.weight_copies, args.replays, args.pairs) <= 0 or args.warmup < 0:
         parser.error("Counts must be positive; warmup may be zero for a profiler-only launch")
     if args.graph_calls % args.weight_copies:
         parser.error("graph-calls must be an integer multiple of weight-copies")
-    if args.mode == "profile" and (args.case == "all" or args.backend == "both"):
+    if args.mode == "profile" and (args.case == "all" or len(args.backend_names) != 1):
         parser.error("profile mode requires exactly one --case and one --backend")
+    if args.mode == "profile" and has_reference:
+        parser.error("Token Rush references support benchmark mode only; CUDA-only profile commands are unchanged")
     if args.output.exists():
         parser.error("Output exists; choose a new report path to preserve previous results")
+    return args
+
+
+def cuda_callable(torch, function, output_contract):
+    """Include the required cast in the captured/timed callable, not after it."""
+    if output_contract == "fp32":
+        return function
+
+    def run(*inputs):
+        return function(*inputs).to(torch.bfloat16)
+
+    return run
+
+
+def main():
+    args = parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    report = {"passed": False, "mode": args.mode, "created_utc": datetime.now(timezone.utc).isoformat(),
+    report = {"schema_version": 2, "passed": False, "mode": args.mode,
+              "created_utc": datetime.now(timezone.utc).isoformat(),
               "arguments": {key: str(value) if isinstance(value, Path) else value
                             for key, value in vars(args).items()}, "cases": [],
               "timing_scope": ("not measured; profile-only eager launch" if args.mode == "profile" else
-                               "CUDA-event device span per Graph replay / GEMV calls; includes node/launch gaps"),
+                               "CUDA-event device span / GEMV calls; includes required output cast/reduction and node/launch gaps"),
               "validation_scope": ("finite profile output only" if args.mode == "profile" else
                                    "all-row A/B comparison and eight CPU FP64 reference rows outside timing"),
-              "excluded": ["input allocation", "correctness checks", "capture", "warmup", "D2H results"],
+              "output_contract": args.output_contract,
+              "excluded": ["input allocation", "correctness checks", "Triton JIT/autotune",
+                           "capture", "warmup", "D2H results"],
               "limitations": ["synthetic inputs, not checkpoint tensors",
                               "weight copies rotate by address; no explicit cache flush",
                               "one weight copy is a hot-reuse control; multiple copies are not full-model traffic",
+                              "upstream autotune uses its original hot-input selection; no new full config sweep",
+                              "standalone split-K includes its reduction, without Token Rush's fused Add+RMSNorm",
                               "no measured DRAM bandwidth, TPOT, or end-to-end speedup claim",
                               "profile-mode timings must not be used as formal benchmark results"]}
     try:
@@ -216,21 +304,27 @@ def main():
             raise RuntimeError("CUDA runtime unavailable; no GPU result was produced")
         report.update(torch=str(torch.__version__), cuda=torch.version.cuda,
                       gpu=torch.cuda.get_device_name(), compute_capability=list(torch.cuda.get_device_capability()))
-        names = list(EXTENSIONS) if args.backend == "both" else [args.backend]
-        functions = {name: extension(EXTENSIONS[name]) for name in names}
+        functions, references = {}, {}
         # Record the artifact actually imported, not just the source intended
         # for this run. Build logs/source hashes must still accompany results.
         report["extension_artifacts"] = {}
-        for name, fn in functions.items():
-            path = Path(importlib.import_module(fn.__module__).__file__).resolve()
-            report["extension_artifacts"][name] = {
-                "module": fn.__module__, "path": str(path),
-                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-            }
+        for name in args.backend_names:
+            if name in REFERENCES:
+                reference = TokenRushReference(args.tokenrush_source, split_k=REFERENCES[name])
+                references[name] = reference
+                functions[name] = reference
+            else:
+                fn = extension(EXTENSIONS[name])
+                path = Path(importlib.import_module(fn.__module__).__file__).resolve()
+                report["extension_artifacts"][name] = {
+                    "module": fn.__module__, "path": str(path),
+                    "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                }
+                functions[name] = cuda_callable(torch, fn, args.output_contract)
         for case in CASES if args.case == "all" else [args.case]:
-            result = run_case(torch, case, functions, args)
+            result = run_case(torch, case, functions, args, references)
             report["cases"].append(result)
-            print(json.dumps({key: result[key] for key in ("case", "summary", "median_paired_ratio")
+            print(json.dumps({key: result[key] for key in ("case", "summary", "paired_comparisons", "median_paired_ratio")
                               if key in result}), flush=True)
         report["passed"] = True
     except Exception as exc:

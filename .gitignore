@@ -12,3 +12,6 @@ build/
 *.nsys-rep
 *.sqlite
 
+# Pinned external benchmark reference sources; prepare explicitly, never vendor.
+.references/
+

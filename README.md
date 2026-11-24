@@ -43,10 +43,20 @@ token 回读、进度提交和结束处理。Hybrid 路径暂不支持 Prefix Ca
 ### INT4 GEMV 归约候选
 
 新增独立的 `--gemv-backend warp_reduce`：8 个 warp 分别先求和，再通过 8 个 shared float
-和一次 block barrier 完成跨 warp 归约。默认仍是 `baseline`；候选的数值与性能需上机验证。
+和一次 block barrier 完成跨 warp 归约。默认仍是 `baseline`；完整模型收益需单独验证。
 原始 AdaSprint CUDA 文件和来源哈希保持不变，权重布局、反量化循环及 Prefill GEMM 保持一致。
 单算子 A/B、3 项定向 CUDA 检查和 NCU 命令见
 [INT4 GEMV 归约实验](docs/experiments/INT4_GEMV_WARP_REDUCE.md)。后端须在 Graph capture 前选定。
+
+### INT4 GEMV 参考对比
+
+单算子脚本新增 `--backend reference`，对比自研 `warp_reduce` 与固定版本 Token Rush 的
+Triton GEMV。两边消费相同的 UINT4 权重、BF16 Scale/Min 和输入，并统一返回 BF16；
+CUDA 侧的 FP32→BF16 转换计入 Graph 计时。参考源码单独下载并校验 SHA256，
+JIT/Autotune 在捕获前完成；不加载完整模型，也不改变生产后端。
+原 `--backend both` 保留两个 CUDA 实现的 FP32 对比语义。
+准备参考源码、定向检查、两形状 A/B 和结果口径见
+[INT4 GEMV 参考实验](docs/experiments/INT4_GEMV_REFERENCE.md)。
 
 ### 单轮数据流
 
