@@ -31,15 +31,17 @@ def make_checkpoint(tmp_path, tiny_config):
     return target, model_dir, quant_dir, weights
 
 
-def test_meta_streaming_load_without_full_bf16_allocation(tmp_path, tiny_config):
+@pytest.mark.parametrize("gemv_backend", ["baseline", "warp_reduce"])
+def test_meta_streaming_load_without_full_bf16_allocation(tmp_path, tiny_config, gemv_backend):
     model, original, quant, weights = make_checkpoint(tmp_path, tiny_config)
     assert all(p.is_meta for p in model.parameters())
     report = load_int4_weights(model, original, quant, device="cpu", linear_backend="reference",
-                               expected_quantized_modules=None)
+                               expected_quantized_modules=None, gemv_backend=gemv_backend)
     assert report["quantized_modules"] == 1
     assert not any(t.is_meta for t in list(model.parameters()) + list(model.buffers()))
     op = model.layers[3].self_attn.q_proj
     assert isinstance(op, Int4Linear)
+    assert op.gemv_backend == report["gemv_backend"] == gemv_backend
     assert op(torch.ones(1, 128, dtype=torch.bfloat16)).count_nonzero() == 0
     torch.testing.assert_close(model.embed_tokens.weight, weights["model.language_model.embed_tokens.weight"])
     assert model.rotary_emb.inv_freq.dtype == torch.float32

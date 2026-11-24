@@ -9,10 +9,14 @@ from torch import nn
 from torch.nn import functional as F
 
 
-@lru_cache(maxsize=3)
+GEMV_BACKENDS = {"baseline": "gemv", "warp_reduce": "gemv_warp_reduce"}
+
+
+@lru_cache(maxsize=4)
 def extension(kind: str):
     names = {
         "gemv": ("mini_llm.ops._int4_gemv", "int4_gemv"),
+        "gemv_warp_reduce": ("mini_llm.ops._int4_gemv_warp_reduce", "int4_gemv_warp_reduce"),
         "baseline": ("mini_llm.ops._int4_gemm", "int4_gemm"),
         "bn32": ("mini_llm.ops._int4_bn_tile", "int4_gemm_bn32"),
     }
@@ -35,17 +39,21 @@ class Int4Linear(nn.Module):
 
     CUDA mode dispatches by flattened row count, not by a 'prefill' flag.
     Reference mode exists for explicit CPU tests only; it is not a fast backend.
-    Source CUDA kernels are imported unchanged from pinned AdaSprint blobs.
+    Baseline kernels remain pinned AdaSprint imports. The warp_reduce GEMV is
+    an explicit candidate with a different FP32 reduction order. Choose it
+    before Graph capture; changing a Python backend cannot change a live graph.
     """
     def __init__(self, qweight: torch.Tensor, scale: torch.Tensor,
                  minimum: torch.Tensor, shape: tuple[int, int], group_size: int = 128,
                  bias: torch.Tensor | None = None, *, backend: str = "cuda",
-                 gemm_backend: str = "bn32"):
+                 gemm_backend: str = "bn32", gemv_backend: str = "baseline"):
         super().__init__()
         self.out_features, self.in_features = map(int, shape)
         self.group_size = int(group_size)
         if backend not in {"cuda", "reference"} or gemm_backend not in {"baseline", "bn32"}:
             raise ValueError("Unsupported INT4 backend")
+        if gemv_backend not in GEMV_BACKENDS:
+            raise ValueError(f"Unsupported INT4 GEMV backend: {gemv_backend}")
         n, k, g = self.out_features, self.in_features, self.group_size
         if min(n, k, g) <= 0 or k % 2 or k % g:
             raise ValueError("Model adapter requires positive dimensions, even K and complete groups")
@@ -59,6 +67,7 @@ class Int4Linear(nn.Module):
         if bias is not None and (bias.shape != (n,) or bias.device != qweight.device):
             raise ValueError("Bias shape/device mismatch")
         self.backend, self.gemm_backend = backend, gemm_backend
+        self.gemv_backend = gemv_backend
         self.register_buffer("qweight", qweight.detach().contiguous())
         self.register_buffer("scale", scale.detach().contiguous())
         self.register_buffer("minimum", minimum.detach().contiguous())
@@ -98,7 +107,8 @@ class Int4Linear(nn.Module):
         else:
             if not x.is_cuda:
                 raise ValueError("CUDA backend requires CUDA tensors; use reference explicitly for CPU tests")
-            fn = extension("gemv" if single else self.gemm_backend)
+            kind = GEMV_BACKENDS[self.gemv_backend] if single else self.gemm_backend
+            fn = extension(kind)
             y = fn(self.qweight, self.scale, self.minimum,
                    flat.reshape(-1) if single else flat, self.group_size)
             if single:

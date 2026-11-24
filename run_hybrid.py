@@ -27,6 +27,8 @@ def main():
     p.add_argument("--num-blocks", type=int, default=64)
     p.add_argument("--prefill-chunk", type=int, default=16)
     p.add_argument("--attention-backend", choices=["naive", "graph_paged"], default="naive")
+    p.add_argument("--gemv-backend", choices=["baseline", "warp_reduce"], default="baseline",
+                   help="Choose the single-token INT4 kernel before Graph capture")
     p.add_argument("--decode-graph", action="store_true",
                    help="Capture one single-request GPU decode step: model, greedy argmax, token feedback and metadata updates; CPU scheduling/block allocation remain outside")
     p.add_argument("--graph-max-blocks", type=int, default=4)
@@ -76,6 +78,7 @@ def main():
         engine, config = build_hybrid_engine(args.model, args.checkpoint, num_blocks=args.num_blocks,
                                              block_size=args.block_size, max_num_batched_tokens=args.prefill_chunk,
                                              attention_backend=args.attention_backend,
+                                             gemv_backend=args.gemv_backend,
                                              decode_graph=args.decode_graph,
                                              graph_max_blocks=args.graph_max_blocks,
                                              graph_warmup_steps=args.graph_warmup_steps,

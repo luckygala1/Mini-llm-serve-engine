@@ -8,7 +8,7 @@ import torch
 from torch import nn
 from safetensors import safe_open
 
-from mini_llm.ops.int4_linear import Int4Linear
+from mini_llm.ops.int4_linear import GEMV_BACKENDS, Int4Linear
 from .ops import TextRotary
 
 PREFIX = "model.language_model."
@@ -49,7 +49,10 @@ def replace_module(model, name, value):
 
 def load_int4_weights(model, model_dir: str | Path, checkpoint_dir: str | Path, *,
                       device="cuda", linear_backend="cuda", gemm_backend="bn32",
-                      expected_quantized_modules: int | None = 401):
+                      expected_quantized_modules: int | None = 401,
+                      gemv_backend="baseline"):
+    if gemv_backend not in GEMV_BACKENDS:
+        raise ValueError(f"Unsupported INT4 GEMV backend: {gemv_backend}")
     model_dir, checkpoint_dir = Path(model_dir), Path(checkpoint_dir)
     index_path = checkpoint_dir / "quantized_index.json"
     index = json.loads(index_path.read_text())
@@ -87,7 +90,8 @@ def load_int4_weights(model, model_dir: str | Path, checkpoint_dir: str | Path, 
             key = source_name[:-len("weight")] + "bias"
             bias = read_tensor(local_file(model_dir, weight_map[key]), key, device, torch.bfloat16)
         layer = Int4Linear(q, scale, minimum, tuple(meta["shape"]), meta["group_size"], bias,
-                          backend=linear_backend, gemm_backend=gemm_backend)
+                          backend=linear_backend, gemm_backend=gemm_backend,
+                          gemv_backend=gemv_backend)
         replace_module(model, target, layer)
         loaded.append(target)
     # Remaining params: embedding, norms, conv, A_log/dt_bias, small a/b projections.
@@ -113,4 +117,5 @@ def load_int4_weights(model, model_dir: str | Path, checkpoint_dir: str | Path, 
     return {"quantized_modules": len(loaded), "unquantized_parameters_loaded": len(parameter_names),
             "checkpoint_index_sha256": hashlib.sha256(index_path.read_bytes()).hexdigest(),
             "linear_backend": linear_backend, "gemm_backend": gemm_backend,
+            "gemv_backend": gemv_backend,
             "model_construction": "meta; tensor-by-tensor assignment, no full BF16 model copy"}

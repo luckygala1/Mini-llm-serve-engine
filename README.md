@@ -40,6 +40,14 @@ token 回读、进度提交和结束处理。Hybrid 路径暂不支持 Prefix Ca
 窗口减少回读和主机介入次数；实际 TPOT 收益需要
 [`run_decode_window_benchmark.py`](run_decode_window_benchmark.py) 的配对测量，不能从窗口大小推导加速比。
 
+### INT4 GEMV 归约候选
+
+新增独立的 `--gemv-backend warp_reduce`：8 个 warp 分别先求和，再通过 8 个 shared float
+和一次 block barrier 完成跨 warp 归约。默认仍是 `baseline`；候选的数值与性能需上机验证。
+原始 AdaSprint CUDA 文件和来源哈希保持不变，权重布局、反量化循环及 Prefill GEMM 保持一致。
+单算子 A/B、3 项定向 CUDA 检查和 NCU 命令见
+[INT4 GEMV 归约实验](docs/experiments/INT4_GEMV_WARP_REDUCE.md)。后端须在 Graph capture 前选定。
+
 ### 单轮数据流
 
 `Scheduler.schedule()` 产生本轮计划后，`LLMEngine.step()` 显式选择执行路径：

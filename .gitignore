@@ -4,3 +4,11 @@ __pycache__/
 *.egg-info/
 .venv/
 
+# CUDA extension build products and local profiler captures.
+build/
+*.so
+*.o
+*.ncu-rep
+*.nsys-rep
+*.sqlite
+

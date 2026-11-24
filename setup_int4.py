@@ -1,6 +1,10 @@
-"""Build the unchanged AdaSprint kernels as namespaced, opt-in extensions."""
+"""Build pinned AdaSprint kernels and the separate warp-reduction candidate.
+
+Use --gemv-only to build just the two GEMV extensions for an operator A/B run.
+"""
 import json
 import hashlib
+import sys
 from pathlib import Path
 from setuptools import setup, find_packages
 from torch.utils.cpp_extension import BuildExtension, CUDAExtension
@@ -12,16 +16,25 @@ if not manifest_path.is_file():
 manifest = json.loads(manifest_path.read_text())
 modules = {"_int4_gemv": "int4_gemv.cu", "_int4_gemm": "int4_gemm.cu",
            "_int4_bn_tile": "int4_bn_tile.cu"}
+# Always check every pinned import, including when building only GEMV.
 for filename in modules.values():
     data = (manifest_path.parent / filename).read_bytes()
     if hashlib.sha256(data).hexdigest() != manifest["files"][filename]["sha256"]:
         raise RuntimeError(f"Kernel source changed: {filename}")
+
+sources = {name: manifest_path.parent / filename for name, filename in modules.items()}
+sources["_int4_gemv_warp_reduce"] = ROOT / "csrc/optimized/int4_gemv_warp_reduce.cu"
+if "--gemv-only" in sys.argv:
+    sys.argv.remove("--gemv-only")
+    sources = {name: path for name, path in sources.items()
+               if name in {"_int4_gemv", "_int4_gemv_warp_reduce"}}
+
 setup(
     name="mini-llm-int4-kernels", version="0.1.0",
     package_dir={"": "src"}, packages=find_packages("src"),
     ext_modules=[CUDAExtension(
-        name=f"mini_llm.ops.{name}", sources=[str(manifest_path.parent / filename)],
+        name=f"mini_llm.ops.{name}", sources=[str(source)],
         extra_compile_args={"cxx": ["-O3"], "nvcc": ["-O3", "-lineinfo"]},
-    ) for name, filename in modules.items()],
+    ) for name, source in sources.items()],
     cmdclass={"build_ext": BuildExtension},
 )

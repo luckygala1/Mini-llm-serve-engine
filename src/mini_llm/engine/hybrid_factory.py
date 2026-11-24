@@ -8,7 +8,7 @@ from mini_llm.models.qwen3_5.config import Qwen35Config
 from mini_llm.models.qwen3_5.model import Qwen35ForCausalLM
 from mini_llm.models.qwen3_5.loader import load_int4_weights
 from mini_llm.models.qwen3_5.ops import hf_gdn_ops
-from mini_llm.ops.int4_linear import extension
+from mini_llm.ops.int4_linear import GEMV_BACKENDS, extension
 from .block_manager import BlockManager
 from .kv_cache_manager import KVCacheConfig, KVCacheManager
 from .gdn_state_manager import GDNStateManager
@@ -108,11 +108,13 @@ def build_hybrid_engine(model_path, checkpoint_path, *, device="cuda", block_siz
                         num_blocks=64, max_num_seqs=1, max_num_batched_tokens=16,
                         gemm_backend="bn32", attention_backend="naive",
                         decode_graph=False, graph_max_blocks=4, graph_warmup_steps=3,
-                        graph_max_window_steps=1):
+                        graph_max_window_steps=1, gemv_backend="baseline"):
+    if gemv_backend not in GEMV_BACKENDS:
+        raise ValueError(f"Unsupported INT4 GEMV backend: {gemv_backend}")
     if not str(device).startswith("cuda") or not torch.cuda.is_available():
         raise RuntimeError("Real INT4 checkpoint path requires CUDA; use tiny CPU tests for offline validation")
     # Fail before allocating large weights if dependencies/builds are unavailable.
-    extension("gemv")
+    extension(GEMV_BACKENDS[gemv_backend])
     extension(gemm_backend)
     hf_gdn_ops()
     if attention_backend not in {"naive", "graph_paged"}:
@@ -125,7 +127,8 @@ def build_hybrid_engine(model_path, checkpoint_path, *, device="cuda", block_siz
     with torch.device("meta"):
         model = Qwen35ForCausalLM(config, attention, gdn_backend="transformers")
     load_report = load_int4_weights(model, model_path, checkpoint_path, device=device,
-                                    gemm_backend=gemm_backend, expected_quantized_modules=401)
+                                    gemm_backend=gemm_backend, gemv_backend=gemv_backend,
+                                    expected_quantized_modules=401)
     engine = assemble_hybrid_engine(model, config, device=device, block_size=block_size,
                                     num_blocks=num_blocks, max_num_seqs=max_num_seqs,
                                     max_num_batched_tokens=max_num_batched_tokens)
@@ -135,6 +138,7 @@ def build_hybrid_engine(model_path, checkpoint_path, *, device="cuda", block_siz
             max_window_steps=graph_max_window_steps)
     engine.load_report = load_report
     engine.capabilities = {"execution": ("eager_prefill_graph_decode" if decode_graph else "eager"),
+                           "int4_gemv": gemv_backend,
                            "attention": ("naive_paged_reference" if attention_backend == "naive"
                                          else "graph_paged_decode_reference"),
                            "paged_kv": True, "prefix_cache": False, "cuda_graph": bool(decode_graph),

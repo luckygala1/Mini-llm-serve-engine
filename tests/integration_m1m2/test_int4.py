@@ -56,6 +56,13 @@ def test_invalid_group_parameters():
         Int4Linear(op.qweight, op.scale.float(), op.minimum, (7, 16), 4)
 
 
+def test_unknown_gemv_backend_is_rejected():
+    op, _ = layer()
+    with pytest.raises(ValueError, match="GEMV backend"):
+        Int4Linear(op.qweight, op.scale, op.minimum, (7, 16), 4,
+                   backend="reference", gemv_backend="warp_reduc")
+
+
 def test_gemv_and_gemm_rounding_contract_differs():
     op, _ = layer(n=1, bias=False)
     op.scale.fill_(0.0037)

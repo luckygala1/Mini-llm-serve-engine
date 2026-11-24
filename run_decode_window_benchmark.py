@@ -150,6 +150,8 @@ def main():
     parser.add_argument("--block-size", type=int, default=16)
     parser.add_argument("--num-blocks", type=int, default=64)
     parser.add_argument("--prefill-chunk", type=int, default=16)
+    parser.add_argument("--gemv-backend", choices=["baseline", "warp_reduce"], default="baseline",
+                        help="Use this GEMV for both window sizes; this script compares windows, not kernels")
     parser.add_argument("--graph-max-blocks", type=int, default=0,
                         help="0 selects the smallest bucket covering this experiment")
     parser.add_argument("--graph-warmup-steps", type=int, default=3)
@@ -221,6 +223,7 @@ def main():
             args.model, args.checkpoint, block_size=args.block_size, num_blocks=args.num_blocks,
             max_num_seqs=1, max_num_batched_tokens=args.prefill_chunk,
             attention_backend="graph_paged", decode_graph=True,
+            gemv_backend=args.gemv_backend,
             graph_max_blocks=graph_max_blocks, graph_warmup_steps=args.graph_warmup_steps,
             graph_max_window_steps=args.window_size,
         )
