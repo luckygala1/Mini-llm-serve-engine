@@ -1,0 +1,21 @@
+From /tmp/mini-gdn-norm.bundle
+ * branch            HEAD       -> FETCH_HEAD
+Updating 4a88684..1f9d0d1
+Fast-forward
+ benchmark/benchmark_mlp_w4_engine.py               |   20 +-
+ results/decode_quality/20261125_4a88684/SUMMARY.md |   22 +
+ .../decode_quality/20261125_4a88684/report.json    | 1805 ++++++++++++++++++++
+ results/decode_quality/20261125_4a88684/run.log    |   16 +
+ run_hybrid.py                                      |    7 +-
+ src/mini_llm/models/qwen3_5/ops.py                 |    8 +
+ src/mini_llm/ops/decode_rmsnorm.py                 |   19 +
+ tests/integration_m1m2/test_decode_rmsnorm.py      |   23 +
+ 8 files changed, 1914 insertions(+), 6 deletions(-)
+ create mode 100644 results/decode_quality/20261125_4a88684/SUMMARY.md
+ create mode 100644 results/decode_quality/20261125_4a88684/report.json
+ create mode 100644 results/decode_quality/20261125_4a88684/run.log
+..                                                                       [100%]
+2 passed in 2.29s
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+COMPLETE
