@@ -1,6 +1,7 @@
-"""Build pinned AdaSprint kernels and the separate warp-reduction candidate.
+"""Build pinned AdaSprint kernels and the separate GEMV candidates.
 
-Use --gemv-only to build just the two GEMV extensions for an operator A/B run.
+Use --gemv-only to build all three GEMVs, or --group128-only for the new
+candidate when the baseline/warp_reduce extensions are already available.
 """
 import json
 import hashlib
@@ -24,10 +25,18 @@ for filename in modules.values():
 
 sources = {name: manifest_path.parent / filename for name, filename in modules.items()}
 sources["_int4_gemv_warp_reduce"] = ROOT / "csrc/optimized/int4_gemv_warp_reduce.cu"
-if "--gemv-only" in sys.argv:
+sources["_int4_gemv_group128"] = ROOT / "csrc/optimized/int4_gemv_group128.cu"
+gemv_only = "--gemv-only" in sys.argv
+group128_only = "--group128-only" in sys.argv
+if gemv_only and group128_only:
+    raise SystemExit("Choose only one of --gemv-only and --group128-only")
+if gemv_only:
     sys.argv.remove("--gemv-only")
     sources = {name: path for name, path in sources.items()
-               if name in {"_int4_gemv", "_int4_gemv_warp_reduce"}}
+               if name in {"_int4_gemv", "_int4_gemv_warp_reduce", "_int4_gemv_group128"}}
+elif group128_only:
+    sys.argv.remove("--group128-only")
+    sources = {"_int4_gemv_group128": sources["_int4_gemv_group128"]}
 
 setup(
     name="mini-llm-int4-kernels", version="0.1.0",

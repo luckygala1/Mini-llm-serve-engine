@@ -1,0 +1,161 @@
+// Group-wise UINT4 GEMV candidate, using the existing warp_reduce interface.
+// For each group: sum((q * scale + min) * x)
+//              = scale * sum(q * x) + min * sum(x).
+// This changes FP32 operation/reduction order; no bitwise or speedup claim.
+// One block computes one output row. Eight warps distribute complete g128
+// groups; one warp processes one group at a time, two packed bytes per lane.
+
+#include <torch/extension.h>
+#include <ATen/cuda/CUDAContext.h>
+#include <c10/cuda/CUDAException.h>
+#include <c10/cuda/CUDAGuard.h>
+#include <cuda_runtime.h>
+#include <cuda_bf16.h>
+#include <stdint.h>
+#include <limits>
+
+// Wq: UINT8 [M,K/2], low nibble = even input position.
+// scales/mins: BF16 [M,K/128]; x: BF16 [K]; y: FP32 [M].
+// Host wrapper enforces group_size=128 and K divisible by 128.
+__global__ void int4_gemv_group128_kernel(
+    const uint8_t* __restrict__ Wq,
+    const __nv_bfloat16* __restrict__ scales,
+    const __nv_bfloat16* __restrict__ mins,
+    const __nv_bfloat16* __restrict__ x,
+    float* __restrict__ y,
+    int M,
+    int K,
+    int group_size
+) {
+    const int row = blockIdx.x;
+    const int tid = threadIdx.x;
+    const int lane = tid % 32;
+    const int warp_id = tid / 32;
+    if (row >= M) return;
+
+    const int row_bytes = K / 2;
+    const int groups = K / group_size;
+    const int group_bytes = group_size / 2;
+
+    // Each lane has a private acc; only lane 0 accumulates and stores it.
+    float acc = 0.0f;
+    extern __shared__ float warp_sums[];
+
+    for (int group_idx = warp_id; group_idx < groups; group_idx += 8) {
+        // Reset for each group; scale/min differ between groups and rows.
+        float sum_qx = 0.0f;
+        float sum_x = 0.0f;
+
+        #pragma unroll
+        for (int part = 0; part < 2; ++part) {
+            const int byte_idx = group_idx * group_bytes + part * 32 + lane;
+            const int j = byte_idx * 2;
+            const uint8_t packed =
+                Wq[static_cast<int64_t>(row) * row_bytes + byte_idx];
+            const int q0 = packed & 0x0F;
+            const int q1 = (packed >> 4) & 0x0F;
+            const float x0 = __bfloat162float(x[j]);
+            const float x1 = __bfloat162float(x[j + 1]);
+
+            sum_qx += q0 * x0 + q1 * x1;
+            sum_x += x0 + x1;
+        }
+
+        // All 32 lanes enter both reductions. Only lane 0 consumes the sum.
+        for (int offset = 16; offset > 0; offset /= 2) {
+            sum_qx += __shfl_down_sync(0xffffffffu, sum_qx, offset);
+            sum_x += __shfl_down_sync(0xffffffffu, sum_x, offset);
+        }
+
+        if (lane == 0) {
+            const int64_t param_idx = static_cast<int64_t>(row) * groups + group_idx;
+            const float scale = __bfloat162float(scales[param_idx]);
+            const float min_val = __bfloat162float(mins[param_idx]);
+            acc += sum_qx * scale + min_val * sum_x;
+        }
+    }
+
+    // Warps with no assigned group also write zero. The block barrier is
+    // outside the group loop because different warps may execute fewer groups.
+    if (lane == 0) {
+        warp_sums[warp_id] = acc;
+    }
+    __syncthreads();
+
+    if (warp_id == 0) {
+        float block_sum = lane < 8 ? warp_sums[lane] : 0.0f;
+        for (int offset = 16; offset > 0; offset /= 2) {
+            block_sum += __shfl_down_sync(0xffffffffu, block_sum, offset);
+        }
+        if (lane == 0) {
+            y[row] = block_sum;
+        }
+    }
+}
+
+torch::Tensor int4_gemv_group128(
+    torch::Tensor Wq,
+    torch::Tensor scales,
+    torch::Tensor mins,
+    torch::Tensor x,
+    int64_t group_size
+) {
+    TORCH_CHECK(Wq.is_cuda(), "Wq must be on CUDA");
+    TORCH_CHECK(scales.is_cuda(), "scales must be on CUDA");
+    TORCH_CHECK(mins.is_cuda(), "mins must be on CUDA");
+    TORCH_CHECK(x.is_cuda(), "x must be on CUDA");
+    TORCH_CHECK(Wq.scalar_type() == at::kByte, "Wq must be uint8");
+    TORCH_CHECK(scales.scalar_type() == at::kBFloat16, "scales must be BF16");
+    TORCH_CHECK(mins.scalar_type() == at::kBFloat16, "mins must be BF16");
+    TORCH_CHECK(x.scalar_type() == at::kBFloat16, "x must be BF16");
+
+    TORCH_CHECK(Wq.dim() == 2, "Wq must be 2D");
+    TORCH_CHECK(scales.dim() == 2, "scales must be 2D");
+    TORCH_CHECK(mins.dim() == 2, "mins must be 2D");
+    TORCH_CHECK(x.dim() == 1, "x must be 1D");
+    TORCH_CHECK(group_size == 128, "group128 candidate requires group_size=128");
+
+    TORCH_CHECK(Wq.is_contiguous(), "Wq must be contiguous");
+    TORCH_CHECK(scales.is_contiguous(), "scales must be contiguous");
+    TORCH_CHECK(mins.is_contiguous(), "mins must be contiguous");
+    TORCH_CHECK(x.is_contiguous(), "x must be contiguous");
+    TORCH_CHECK(Wq.device() == scales.device() &&
+                Wq.device() == mins.device() && Wq.device() == x.device(),
+                "All tensors must be on the same device");
+
+    const int64_t rows = Wq.size(0);
+    const int64_t columns = x.numel();
+    TORCH_CHECK(rows > 0 && columns > 0, "M and K must be positive");
+    TORCH_CHECK(rows <= std::numeric_limits<int>::max() &&
+                columns <= std::numeric_limits<int>::max(),
+                "M and K exceed the kernel's supported integer range");
+    TORCH_CHECK(columns % 128 == 0, "group128 candidate requires K divisible by 128");
+    const int M = static_cast<int>(rows);
+    const int K = static_cast<int>(columns);
+    const int groups = K / 128;
+    TORCH_CHECK(Wq.size(1) == K / 2, "Unexpected packed-weight shape");
+    TORCH_CHECK(scales.size(0) == M && scales.size(1) == groups,
+                "Unexpected scales shape");
+    TORCH_CHECK(mins.size(0) == M && mins.size(1) == groups,
+                "Unexpected mins shape");
+
+    c10::cuda::CUDAGuard device_guard(Wq.device());
+    auto y = torch::empty({M}, x.options().dtype(torch::kFloat32));
+    const cudaStream_t stream = at::cuda::getCurrentCUDAStream();
+
+    // Eight full warps and one shared FP32 partial per warp.
+    int4_gemv_group128_kernel<<<M, 256, 8 * sizeof(float), stream>>>(
+        Wq.data_ptr<uint8_t>(),
+        reinterpret_cast<const __nv_bfloat16*>(scales.data_ptr<at::BFloat16>()),
+        reinterpret_cast<const __nv_bfloat16*>(mins.data_ptr<at::BFloat16>()),
+        reinterpret_cast<const __nv_bfloat16*>(x.data_ptr<at::BFloat16>()),
+        y.data_ptr<float>(), M, K, static_cast<int>(group_size)
+    );
+    C10_CUDA_KERNEL_LAUNCH_CHECK();
+    return y;
+}
+
+PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
+    m.def("int4_gemv_group128", &int4_gemv_group128,
+          "UINT4 g128 GEMV with group-wise FP32 accumulation");
+}

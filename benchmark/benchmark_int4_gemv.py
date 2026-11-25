@@ -4,7 +4,7 @@ CUDA Graph timing amortizes repeated GEMVs; it is not full-model TPOT or an
 Nsight kernel-duration measurement. Rotating independent copies increases the
 weight working set, but does not reproduce the model's complete memory traffic.
 
-The historical CUDA A/B keeps its native FP32 output. Reference comparisons
+The historical CUDA A/B and group128 A/B keep native FP32 output. Reference comparisons
 include CUDA's FP32 -> BF16 cast inside the timed operation, matching the
 pinned Token Rush Triton GEMV's BF16 output. No model backend is changed.
 """
@@ -26,15 +26,19 @@ sys.path.insert(0, str(ROOT / "src"))
 from reference_backends.tokenrush import DEFAULT_REFERENCE_SOURCE, TokenRushReference
 
 CASES = {"gate_up": (17408, 5120), "down": (5120, 17408)}
-EXTENSIONS = {"baseline": "gemv", "warp_reduce": "gemv_warp_reduce"}
+EXTENSIONS = {"baseline": "gemv", "warp_reduce": "gemv_warp_reduce",
+              "group128": "gemv_group128"}
 REFERENCES = {"tokenrush_triton": 1, "tokenrush_splitk4": 4}
 BACKEND_GROUPS = {
     "both": ("baseline", "warp_reduce"),
     "reference": ("warp_reduce", "tokenrush_triton"),
     "reference_splitk": ("warp_reduce", "tokenrush_splitk4"),
     "all": ("baseline", "warp_reduce", "tokenrush_triton"),
+    "group128_ab": ("warp_reduce", "group128"),
+    "group128_reference": ("warp_reduce", "group128", "tokenrush_triton"),
 }
 SOURCES = ("csrc/adasprint/int4_gemv.cu", "csrc/optimized/int4_gemv_warp_reduce.cu",
+           "csrc/optimized/int4_gemv_group128.cu",
            "setup_int4.py", "src/mini_llm/ops/int4_linear.py",
            "benchmark/benchmark_int4_gemv.py",
            "benchmark/reference_backends/tokenrush.py",
@@ -115,7 +119,7 @@ def check_outputs(torch, functions, inputs, output_contract="fp32"):
             continue
         torch.testing.assert_close(value, outputs[anchor], rtol=checks["rtol"], atol=checks["atol"])
         checks["all_row_comparisons"][f"{name}_vs_{anchor}"] = error_metrics(torch, value, outputs[anchor])
-    if set(outputs) == set(EXTENSIONS):
+    if tuple(outputs) == BACKEND_GROUPS["both"]:
         checks["candidate_vs_baseline_all_rows"] = checks["all_row_comparisons"]["warp_reduce_vs_baseline"]
     checks["passed"] = True
     return checks
@@ -210,7 +214,7 @@ def run_case(torch, case, functions, args, references=None):
         } for name, values in ratios.items()
     }
     # Preserve old consumers for the original baseline/warp_reduce comparison.
-    if names == list(EXTENSIONS):
+    if tuple(names) == BACKEND_GROUPS["both"]:
         result.update(paired_baseline_over_candidate_ratios=ratios["warp_reduce"],
                       median_paired_ratio=statistics.median(ratios["warp_reduce"]))
     return result
@@ -229,22 +233,25 @@ def parse_args(argv=None):
     parser.add_argument("--seed", type=int, default=20261124)
     parser.add_argument("--warmup", type=int, default=10)
     parser.add_argument("--graph-calls", type=int, default=None,
-                        help="Default 32 for CUDA-only; 4 times weight-copies for reference comparisons")
+                        help="Default 32 for historical CUDA-only; 4 times weight-copies for group128 or reference comparisons")
     parser.add_argument("--weight-copies", type=int, default=None,
-                        help="Default 4 for CUDA-only; 9 for reference comparisons (about 406 MiB)")
+                        help="Default 4 for historical CUDA-only; 9 for group128 or reference comparisons (about 406 MiB)")
     parser.add_argument("--replays", type=int, default=8)
     parser.add_argument("--pairs", type=int, default=5)
     args = parser.parse_args(argv)
     args.backend_names = list(BACKEND_GROUPS.get(args.backend, (args.backend,)))
     has_reference = any(name in REFERENCES for name in args.backend_names)
+    # New group128 experiments use the same rotation as the pinned reference,
+    # while old CUDA-only commands retain their historical measurement defaults.
+    large_rotation = has_reference or "group128" in args.backend_names
     if args.output_contract == "auto":
         args.output_contract = "bf16" if has_reference else "fp32"
     if has_reference and args.output_contract != "bf16":
         parser.error("Token Rush returns BF16; reference comparisons require --output-contract bf16")
     if args.weight_copies is None:
-        args.weight_copies = 9 if has_reference else 4
+        args.weight_copies = 9 if large_rotation else 4
     if args.graph_calls is None:
-        args.graph_calls = 4 * args.weight_copies if has_reference else 32
+        args.graph_calls = 4 * args.weight_copies if large_rotation else 32
     if min(args.graph_calls, args.weight_copies, args.replays, args.pairs) <= 0 or args.warmup < 0:
         parser.error("Counts must be positive; warmup may be zero for a profiler-only launch")
     if args.graph_calls % args.weight_copies:

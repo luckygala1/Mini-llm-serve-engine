@@ -12,11 +12,13 @@ from torch.nn import functional as F
 GEMV_BACKENDS = {"baseline": "gemv", "warp_reduce": "gemv_warp_reduce"}
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=5)
 def extension(kind: str):
     names = {
         "gemv": ("mini_llm.ops._int4_gemv", "int4_gemv"),
         "gemv_warp_reduce": ("mini_llm.ops._int4_gemv_warp_reduce", "int4_gemv_warp_reduce"),
+        # Operator experiment only; not exposed through GEMV_BACKENDS yet.
+        "gemv_group128": ("mini_llm.ops._int4_gemv_group128", "int4_gemv_group128"),
         "baseline": ("mini_llm.ops._int4_gemm", "int4_gemm"),
         "bn32": ("mini_llm.ops._int4_bn_tile", "int4_gemm_bn32"),
     }
