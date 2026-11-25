@@ -60,6 +60,7 @@ def main():
     p.add_argument("--lm-head-only", action="store_true")
     p.add_argument("--gdn-inputs-only", action="store_true")
     p.add_argument("--cumulative", action="store_true")
+    p.add_argument("--outputs-only", action="store_true")
     a=p.parse_args()
     with a.output.open("x") as out:
         report=dict(passed=False, cases=[])
@@ -74,9 +75,16 @@ def main():
                                          decode_graph=False,max_num_batched_tokens=64)
             with np.load(a.chunks,allow_pickle=False) as chunks:
                 for domain in ("wikitext2","code","math"):
-                    for index in range(len(chunks[domain]) if a.cumulative else 2):
-                        ids=chunks[domain][index,:97 if a.cumulative else 81].astype(int).tolist()
+                    for index in range(len(chunks[domain]) if a.cumulative or a.outputs_only else 2):
+                        ids=chunks[domain][index,:97 if a.cumulative or a.outputs_only else 81].astype(int).tolist()
                         seq=3*len(report["cases"])
+                        if a.outputs_only:
+                            ref = run(engine,seq,ids,"mlp_gdn_w4",True,True)
+                            cand = run(engine,seq+1,ids,"mlp_gdn_out_w4",True,True)
+                            targets = ids[65:]
+                            report["cases"].append(dict(domain=domain,row=index,prompt_length=64,
+                                decode_targets=targets, outputs=compare(ref[1:],cand[1:],targets)))
+                            continue
                         if a.cumulative:
                             ref = run(engine,seq,ids,"baseline",False,False)
                             cand = run(engine,seq+1,ids,"mlp_gdn_w4",True,True)
