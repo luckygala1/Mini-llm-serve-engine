@@ -62,6 +62,7 @@ def main():
     p.add_argument("--gdn-only", action="store_true", help="Compare decoder norm alone with decoder + gated GDN norm")
     p.add_argument("--lm-head-only", action="store_true")
     p.add_argument("--gdn-inputs-only", action="store_true")
+    p.add_argument("--cumulative-vec4", action="store_true", help="Compare original INT4 with the full MLP vector-read stack")
     p.add_argument("--cumulative", action="store_true")
     p.add_argument("--outputs-only", action="store_true")
     p.add_argument("--query-only", action="store_true")
@@ -83,8 +84,8 @@ def main():
                                          decode_graph=False,max_num_batched_tokens=64)
             with np.load(a.chunks,allow_pickle=False) as chunks:
                 for domain in ("wikitext2","code","math"):
-                    for index in range(len(chunks[domain]) if a.cumulative or a.outputs_only or a.query_only or a.kv_only or a.epilogue_only or a.down_vec4_only or a.mlp_vec4_only else 2):
-                        ids=chunks[domain][index,:97 if a.cumulative or a.outputs_only or a.query_only or a.kv_only or a.epilogue_only or a.down_vec4_only or a.mlp_vec4_only else 81].astype(int).tolist()
+                    for index in range(len(chunks[domain]) if a.cumulative_vec4 or a.cumulative or a.outputs_only or a.query_only or a.kv_only or a.epilogue_only or a.down_vec4_only or a.mlp_vec4_only else 2):
+                        ids=chunks[domain][index,:97 if a.cumulative_vec4 or a.cumulative or a.outputs_only or a.query_only or a.kv_only or a.epilogue_only or a.down_vec4_only or a.mlp_vec4_only else 81].astype(int).tolist()
                         seq=3*len(report["cases"])
                         if a.mlp_vec4_only:
                             ref = run(engine,seq,ids,"decoder_down_vec4",True,True)
@@ -123,9 +124,9 @@ def main():
                             report["cases"].append(dict(domain=domain,row=index,prompt_length=64,
                                 decode_targets=targets, outputs=compare(ref[1:],cand[1:],targets)))
                             continue
-                        if a.cumulative:
+                        if a.cumulative or a.cumulative_vec4:
                             ref = run(engine,seq,ids,"baseline",False,False)
-                            cand = run(engine,seq+1,ids,"mlp_gdn_w4",True,True)
+                            cand = run(engine,seq+1,ids,"decoder_mlp_vec4" if a.cumulative_vec4 else "mlp_gdn_w4",True,True)
                             targets = ids[65:]
                             report["cases"].append(dict(domain=domain,row=index,prompt_length=64,
                                 decode_targets=targets, cumulative=compare(ref[1:],cand[1:],targets)))

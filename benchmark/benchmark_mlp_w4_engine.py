@@ -118,6 +118,7 @@ def main():
     p.add_argument("--compare-gdn-norm", action="store_true")
     p.add_argument("--compare-lm-head", action="store_true")
     p.add_argument("--compare-gdn-inputs", action="store_true")
+    p.add_argument("--cumulative-vec4", action="store_true", help="Compare original INT4 with the full MLP vector-read stack")
     p.add_argument("--cumulative", action="store_true", help="Eight balanced pairs versus the default GEMV and eager norms")
     p.add_argument("--compare-outputs", action="store_true")
     p.add_argument("--compare-query", action="store_true")
@@ -180,8 +181,8 @@ def main():
                 assert sum(n.endswith(".self_attn.k_proj") for n in changed) == 16
                 assert sum(n.endswith(".self_attn.v_proj") for n in changed) == 16
                 data["changed_modules"] = changed
-            if a.cumulative:
-                modes = ("baseline", "mlp_w4_gdn_inputs")
+            if a.cumulative or a.cumulative_vec4:
+                modes = ("baseline", "decoder_mlp_vec4" if a.cumulative_vec4 else "mlp_w4_gdn_inputs")
                 data.pop("layer_dispatch")
             if a.compare_outputs:
                 modes = ("mlp_w4_gdn_inputs", "mlp_w4_outputs")
@@ -237,7 +238,7 @@ def main():
             expected = data["diagnostics"][0]["ids"]
             assert data["diagnostics"][1]["ids"] == expected and all(m["finite"] and m["argmax_equal"] for m in data["logits"])
             ratios = []
-            for pair in range(8 if a.cumulative or a.compare_outputs or a.compare_query or a.compare_kv or a.compare_epilogue or a.compare_down_vec4 or a.compare_mlp_vec4 else 5):
+            for pair in range(8 if a.cumulative_vec4 or a.cumulative or a.compare_outputs or a.compare_query or a.compare_kv or a.compare_epilogue or a.compare_down_vec4 or a.compare_mlp_vec4 else 5):
                 times = {}
                 for mode in (modes if pair%2==0 else modes[::-1]):
                     row, _ = request(engine, layers, prompt, 2+len(data["trials"]), mode, False)
