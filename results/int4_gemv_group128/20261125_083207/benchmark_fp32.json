@@ -1,0 +1,351 @@
+{
+  "schema_version": 2,
+  "passed": true,
+  "mode": "benchmark",
+  "created_utc": "2026-11-25T08:33:30.351657+00:00",
+  "arguments": {
+    "case": "all",
+    "backend": "group128_ab",
+    "output_contract": "fp32",
+    "tokenrush_source": "/workspace/Mini-llm-serve-engine/.references/tokenrush/b592bc6d91f0ea925b6a0179cbe65d1362b96381/quant.py",
+    "mode": "benchmark",
+    "output": "/workspace/Mini-llm-serve-engine/results/int4_gemv_group128/20261125_083207/benchmark_fp32.json",
+    "seed": 20261124,
+    "warmup": 10,
+    "graph_calls": 36,
+    "weight_copies": 9,
+    "replays": 8,
+    "pairs": 5,
+    "backend_names": [
+      "warp_reduce",
+      "group128"
+    ]
+  },
+  "cases": [
+    {
+      "case": "gate_up",
+      "N": 17408,
+      "K": 5120,
+      "group_size": 128,
+      "input_kind": "synthetic_shape_matched",
+      "seed": 20261124,
+      "weight_copies": 9,
+      "logical_weight_bytes_per_copy": 47349760,
+      "logical_weight_working_set_bytes": 426147840,
+      "output_contract": "fp32",
+      "correctness": {
+        "reference_rows": [
+          0,
+          2486,
+          4973,
+          7460,
+          9946,
+          12433,
+          14920,
+          17407
+        ],
+        "rtol": 0.0002,
+        "atol": 0.0002,
+        "output_contract": "fp32",
+        "reference": "eight CPU FP64 dot products; BF16-rounded for BF16 acceptance",
+        "warp_reduce": {
+          "max_abs_error": 1.0785006452351809e-06,
+          "relative_l2_error": 7.334276869819006e-08
+        },
+        "group128": {
+          "max_abs_error": 9.170398698188365e-07,
+          "relative_l2_error": 7.011290032726404e-08
+        },
+        "all_row_comparisons": {
+          "group128_vs_warp_reduce": {
+            "max_abs_error": 2.86102294921875e-06,
+            "relative_l2_error": 1.158526422999375e-07
+          }
+        },
+        "passed": true
+      },
+      "graph_calls": 36,
+      "replays_per_trial": 8,
+      "trials": [
+        {
+          "pair": 0,
+          "order_index": 0,
+          "backend": "warp_reduce",
+          "us_per_gemv": 69.7386662165324
+        },
+        {
+          "pair": 0,
+          "order_index": 1,
+          "backend": "group128",
+          "us_per_gemv": 68.0568880505032
+        },
+        {
+          "pair": 1,
+          "order_index": 0,
+          "backend": "group128",
+          "us_per_gemv": 68.03555621041193
+        },
+        {
+          "pair": 1,
+          "order_index": 1,
+          "backend": "warp_reduce",
+          "us_per_gemv": 69.7173343764411
+        },
+        {
+          "pair": 2,
+          "order_index": 0,
+          "backend": "warp_reduce",
+          "us_per_gemv": 69.73155339558919
+        },
+        {
+          "pair": 2,
+          "order_index": 1,
+          "backend": "group128",
+          "us_per_gemv": 68.0568880505032
+        },
+        {
+          "pair": 3,
+          "order_index": 0,
+          "backend": "group128",
+          "us_per_gemv": 68.0640008714464
+        },
+        {
+          "pair": 3,
+          "order_index": 1,
+          "backend": "warp_reduce",
+          "us_per_gemv": 69.74577903747559
+        },
+        {
+          "pair": 4,
+          "order_index": 0,
+          "backend": "warp_reduce",
+          "us_per_gemv": 69.75289185841878
+        },
+        {
+          "pair": 4,
+          "order_index": 1,
+          "backend": "group128",
+          "us_per_gemv": 68.07821989059448
+        }
+      ],
+      "summary": {
+        "warp_reduce": {
+          "median_us": 69.7386662165324,
+          "logical_weight_GB_per_s": 678.9599309654587
+        },
+        "group128": {
+          "median_us": 68.0568880505032,
+          "logical_weight_GB_per_s": 695.7379532967038
+        }
+      },
+      "paired_comparisons": {
+        "warp_reduce_over_group128": {
+          "numerator_backend": "warp_reduce",
+          "denominator_backend": "group128",
+          "ratios": [
+            1.024711358603132,
+            1.0247191065922645,
+            1.0246068457294617,
+            1.0247087762179246,
+            1.0245992326255826
+          ],
+          "median_ratio": 1.0247087762179246,
+          "median_denominator_latency_reduction_pct": 2.4112974136048293
+        }
+      }
+    },
+    {
+      "case": "down",
+      "N": 5120,
+      "K": 17408,
+      "group_size": 128,
+      "input_kind": "synthetic_shape_matched",
+      "seed": 20261125,
+      "weight_copies": 9,
+      "logical_weight_bytes_per_copy": 47349760,
+      "logical_weight_working_set_bytes": 426147840,
+      "output_contract": "fp32",
+      "correctness": {
+        "reference_rows": [
+          0,
+          731,
+          1462,
+          2193,
+          2925,
+          3656,
+          4387,
+          5119
+        ],
+        "rtol": 0.0002,
+        "atol": 0.0002,
+        "output_contract": "fp32",
+        "reference": "eight CPU FP64 dot products; BF16-rounded for BF16 acceptance",
+        "warp_reduce": {
+          "max_abs_error": 2.0032748579978943e-06,
+          "relative_l2_error": 1.0846903036750677e-07
+        },
+        "group128": {
+          "max_abs_error": 1.441221684217453e-06,
+          "relative_l2_error": 9.517498973107082e-08
+        },
+        "all_row_comparisons": {
+          "group128_vs_warp_reduce": {
+            "max_abs_error": 5.7220458984375e-06,
+            "relative_l2_error": 1.4113952865588955e-07
+          }
+        },
+        "passed": true
+      },
+      "graph_calls": 36,
+      "replays_per_trial": 8,
+      "trials": [
+        {
+          "pair": 0,
+          "order_index": 0,
+          "backend": "warp_reduce",
+          "us_per_gemv": 65.08444415198431
+        },
+        {
+          "pair": 0,
+          "order_index": 1,
+          "backend": "group128",
+          "us_per_gemv": 67.9360032081604
+        },
+        {
+          "pair": 1,
+          "order_index": 0,
+          "backend": "group128",
+          "us_per_gemv": 67.89333290523953
+        },
+        {
+          "pair": 1,
+          "order_index": 1,
+          "backend": "warp_reduce",
+          "us_per_gemv": 65.06311231189304
+        },
+        {
+          "pair": 2,
+          "order_index": 0,
+          "backend": "warp_reduce",
+          "us_per_gemv": 65.06311231189304
+        },
+        {
+          "pair": 2,
+          "order_index": 1,
+          "backend": "group128",
+          "us_per_gemv": 67.92900297376845
+        },
+        {
+          "pair": 3,
+          "order_index": 0,
+          "backend": "group128",
+          "us_per_gemv": 67.92877780066596
+        },
+        {
+          "pair": 3,
+          "order_index": 1,
+          "backend": "warp_reduce",
+          "us_per_gemv": 65.06311231189304
+        },
+        {
+          "pair": 4,
+          "order_index": 0,
+          "backend": "warp_reduce",
+          "us_per_gemv": 65.07022513283624
+        },
+        {
+          "pair": 4,
+          "order_index": 1,
+          "backend": "group128",
+          "us_per_gemv": 67.96444124645657
+        }
+      ],
+      "summary": {
+        "warp_reduce": {
+          "median_us": 65.06311231189304,
+          "logical_weight_GB_per_s": 727.7512298062144
+        },
+        "group128": {
+          "median_us": 67.92900297376845,
+          "logical_weight_GB_per_s": 697.0477693936513
+        }
+      },
+      "paired_comparisons": {
+        "warp_reduce_over_group128": {
+          "numerator_backend": "warp_reduce",
+          "denominator_backend": "group128",
+          "ratios": [
+            0.9580258048528595,
+            0.958313718413313,
+            0.9578105001337631,
+            0.9578136751233463,
+            0.9574157300414615
+          ],
+          "median_ratio": 0.9578136751233463,
+          "median_denominator_latency_reduction_pct": -4.404439607862254
+        }
+      }
+    }
+  ],
+  "timing_scope": "CUDA-event device span / GEMV calls; includes required output cast/reduction and node/launch gaps",
+  "validation_scope": "all-row A/B comparison and eight CPU FP64 reference rows outside timing",
+  "output_contract": "fp32",
+  "excluded": [
+    "input allocation",
+    "correctness checks",
+    "Triton JIT/autotune",
+    "capture",
+    "warmup",
+    "D2H results"
+  ],
+  "limitations": [
+    "synthetic inputs, not checkpoint tensors",
+    "weight copies rotate by address; no explicit cache flush",
+    "one weight copy is a hot-reuse control; multiple copies are not full-model traffic",
+    "upstream autotune uses its original hot-input selection; no new full config sweep",
+    "standalone split-K includes its reduction, without Token Rush's fused Add+RMSNorm",
+    "no measured DRAM bandwidth, TPOT, or end-to-end speedup claim",
+    "profile-mode timings must not be used as formal benchmark results"
+  ],
+  "source_sha256": {
+    "csrc/adasprint/int4_gemv.cu": "6c56871330a01405fcf3ac8f8cb305511581a0dee9a3009fbefe2b8669d8cb3f",
+    "csrc/optimized/int4_gemv_warp_reduce.cu": "21ee4d4240a534a60c235cc2e8f8d8c9b0a1af3c8d4f9da8ea0412963333baaf",
+    "csrc/optimized/int4_gemv_group128.cu": "a7fa9497614cebdf60c016e7eaf54c546d16aed77e5083d5f6f84dd3c26f4304",
+    "setup_int4.py": "7e1e96fa0f58e76b467d6ee4b168b71ca8e84b335fd0f0f4d0a0992840889b47",
+    "src/mini_llm/ops/int4_linear.py": "fcdcc38ea3f699b44fe79348ac0bec8a4a94967b0887f5efdd1f1d023821f376",
+    "benchmark/benchmark_int4_gemv.py": "ba0d7a8e40913a1f49be518e6e9fd724785f07f73af1e79993adccbe5c734ef5",
+    "benchmark/reference_backends/tokenrush.py": "152f612f273312f99ac25b0d40708d0ce636f6e4720a57476be27b3281439ee2",
+    "tools/prepare_tokenrush_reference.py": "f1b90628e6363a2ef41418074e3f287b326224017706798e6cb101c53f88aa26"
+  },
+  "git_commit": "b8b7b0d727343a257389bb352017f1fb2fbe17fe",
+  "git_status": [
+    "?? results/decode_graph_gpu_acceptance/",
+    "?? results/decode_graph_step14c_gpu_acceptance/",
+    "?? results/decode_graph_step15a/",
+    "?? results/decode_window_acceptance/",
+    "?? results/int4_gemv_group128/",
+    "?? results/int4_gemv_warp_reduce/",
+    "?? results/kernel_profile_step16/",
+    "?? results/requant_gpu_acceptance_20261121_c21/"
+  ],
+  "nvidia_smi": "Wed Nov 25 08:33:30 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 5090        On  |   00000001:40:00.0 Off |                  N/A |\n|  0%   33C    P0             59W /  575W |       2MiB /  32607MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n",
+  "torch": "2.13.0+cu132",
+  "cuda": "13.2",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "compute_capability": [
+    12,
+    0
+  ],
+  "extension_artifacts": {
+    "warp_reduce": {
+      "module": "mini_llm.ops._int4_gemv_warp_reduce",
+      "path": "/workspace/Mini-llm-serve-engine/src/mini_llm/ops/_int4_gemv_warp_reduce.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "643370df9d11b708cc3606e0fdc4ec6e216d8c4e80d09d6655d43ef254a243a0"
+    },
+    "group128": {
+      "module": "mini_llm.ops._int4_gemv_group128",
+      "path": "/workspace/Mini-llm-serve-engine/src/mini_llm/ops/_int4_gemv_group128.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "7263693fa1f6f46caf6ee578a97a9db8979a87bbaaf24ccb4bf3d876a92d2c85"
+    }
+  }
+}

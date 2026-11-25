@@ -1,0 +1,40 @@
+
+$ nvidia-smi --query-gpu=name,driver_version,memory.total,memory.used,memory.free,utilization.gpu --format=csv
+name, driver_version, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 5090, 610.57.04, 32607 MiB, 2 MiB, 32149 MiB, 0 %
+
+Exit code: 0
+
+$ nvidia-smi --query-compute-apps=pid,process_name,used_gpu_memory --format=csv,noheader
+
+Exit code: 0
+
+$ nvidia-smi --query-gpu=name,driver_version,memory.total,memory.used,memory.free,utilization.gpu --format=csv
+name, driver_version, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 5090, 610.57.04, 32607 MiB, 2 MiB, 32149 MiB, 0 %
+
+Exit code: 0
+
+$ nvidia-smi --query-compute-apps=pid,process_name,used_gpu_memory --format=csv,noheader
+
+Exit code: 0
+
+$ nvidia-smi --query-gpu=name,driver_version,memory.total,memory.used,memory.free,utilization.gpu --format=csv
+name, driver_version, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 5090, 610.57.04, 32607 MiB, 2 MiB, 32149 MiB, 0 %
+
+Exit code: 0
+
+$ nvidia-smi --query-compute-apps=pid,process_name,used_gpu_memory --format=csv,noheader
+
+Exit code: 0
+
+$ nvidia-smi --query-gpu=name,driver_version,memory.total,memory.used,memory.free,utilization.gpu --format=csv
+name, driver_version, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 5090, 610.57.04, 32607 MiB, 2 MiB, 32149 MiB, 0 %
+
+Exit code: 0
+
+$ nvidia-smi --query-compute-apps=pid,process_name,used_gpu_memory --format=csv,noheader
+
+Exit code: 0

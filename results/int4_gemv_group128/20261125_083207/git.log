@@ -1,0 +1,75 @@
+
+$ git status -sb
+## main...origin/main [ahead 1]
+?? results/decode_graph_gpu_acceptance/
+?? results/decode_graph_step14c_gpu_acceptance/
+?? results/decode_graph_step15a/
+?? results/decode_window_acceptance/
+?? results/int4_gemv_group128/
+?? results/int4_gemv_warp_reduce/
+?? results/kernel_profile_step16/
+?? results/requant_gpu_acceptance_20261121_c21/
+
+Exit code: 0
+
+$ git branch --show-current
+main
+
+Exit code: 0
+
+$ git log -3 --oneline --decorate
+cfd646a (HEAD -> main) feat: add opt-in INT4 GEMV warp reduction
+4960686 (origin/main, codex/step15a-async-readback-20261122, codex/decode-window-rtx5090-acceptance) feat: add bounded CUDA Graph decode windows
+ec71e97 refactor: make Graph and Eager execution explicit
+
+Exit code: 0
+
+$ git status --porcelain --untracked-files=no
+
+Exit code: 0
+
+$ git pull --ff-only origin main
+From https://github.com/luckygala1/Mini-llm-serve-engine
+ * branch            main       -> FETCH_HEAD
+   4960686..b8b7b0d  main       -> origin/main
+Updating cfd646a..b8b7b0d
+Fast-forward
+ .gitignore                                         |   3 +
+ README.md                                          |  23 +-
+ benchmark/benchmark_int4_gemv.py                   | 179 +++++++++++---
+ benchmark/reference_backends/__init__.py           |   1 +
+ benchmark/reference_backends/tokenrush.py          | 271 +++++++++++++++++++++
+ csrc/optimized/int4_gemv_group128.cu               | 161 ++++++++++++
+ docs/experiments/INT4_GEMV_GROUP128.md             | 179 ++++++++++++++
+ docs/experiments/INT4_GEMV_REFERENCE.md            | 228 +++++++++++++++++
+ setup_int4.py                                      |  17 +-
+ src/mini_llm/ops/int4_linear.py                    |   4 +-
+ .../test_cuda_int4_gemv_group128.py                |  91 +++++++
+ .../test_cuda_int4_gemv_reference.py               |  50 ++++
+ .../test_gemv_reference_harness.py                 | 136 +++++++++++
+ tools/prepare_tokenrush_reference.py               |  98 ++++++++
+ 14 files changed, 1396 insertions(+), 45 deletions(-)
+ create mode 100644 benchmark/reference_backends/__init__.py
+ create mode 100644 benchmark/reference_backends/tokenrush.py
+ create mode 100644 csrc/optimized/int4_gemv_group128.cu
+ create mode 100644 docs/experiments/INT4_GEMV_GROUP128.md
+ create mode 100644 docs/experiments/INT4_GEMV_REFERENCE.md
+ create mode 100644 tests/integration_m1m2/test_cuda_int4_gemv_group128.py
+ create mode 100644 tests/integration_m1m2/test_cuda_int4_gemv_reference.py
+ create mode 100644 tests/integration_m1m2/test_gemv_reference_harness.py
+ create mode 100644 tools/prepare_tokenrush_reference.py
+
+Exit code: 0
+
+$ git merge-base --is-ancestor b8b7b0d727343a257389bb352017f1fb2fbe17fe HEAD
+
+Exit code: 0
+
+$ git status --porcelain --untracked-files=no
+
+Exit code: 0
+
+$ git rev-parse HEAD
+b8b7b0d727343a257389bb352017f1fb2fbe17fe
+
+Exit code: 0

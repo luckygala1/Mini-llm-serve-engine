@@ -1,0 +1,52 @@
+{
+  "target_commit": "b8b7b0d727343a257389bb352017f1fb2fbe17fe",
+  "started_utc": "2026-11-25T08:32:07.952195+00:00",
+  "stages": {
+    "git": {
+      "at_utc": "2026-11-25T08:32:07.952479+00:00"
+    },
+    "environment": {
+      "at_utc": "2026-11-25T08:32:10.695013+00:00"
+    },
+    "build": {
+      "at_utc": "2026-11-25T08:32:21.010976+00:00"
+    },
+    "tests": {
+      "at_utc": "2026-11-25T08:33:26.014111+00:00"
+    },
+    "benchmark": {
+      "at_utc": "2026-11-25T08:33:30.281733+00:00"
+    },
+    "complete": {
+      "at_utc": "2026-11-25T08:33:35.556936+00:00"
+    }
+  },
+  "result_dir": "/workspace/Mini-llm-serve-engine/results/int4_gemv_group128/20261125_083207",
+  "stage": "complete",
+  "head": "b8b7b0d727343a257389bb352017f1fb2fbe17fe",
+  "sync_method": "git pull --ff-only origin main",
+  "environment": {
+    "python": "/workspace/venvs/qwen38-quant/bin/python",
+    "python_version": "3.12.11",
+    "pytorch": "2.13.0+cu132",
+    "torch_cuda": "13.2",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "CUDA_VISIBLE_DEVICES": null,
+    "initial_TORCH_CUDA_ARCH_LIST": null,
+    "build_arch": "12.0"
+  },
+  "build_scope": "--group128-only",
+  "build_passed": true,
+  "tests": {
+    "collected": 5,
+    "passed": 5,
+    "skipped": 0,
+    "failed": 0,
+    "errors": 0
+  },
+  "benchmark_passed": true
+}
