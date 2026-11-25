@@ -31,8 +31,8 @@ def request(engine, layers, prompt, seq_id, backend, collect):
             module.fuse_gate_up = backend == "decoder_w4_epilogue"
     norms = [m for m in runner.model.modules() if isinstance(m, RMSNorm)]
     for module in norms:
-        module.fuse_decode_norm = backend in {"mlp_w4_norm", "mlp_w4_gdn_norm", "mlp_w4_gdn_lm", "mlp_w4_gdn_inputs", "mlp_w4_outputs", "mlp_w4_query", "decoder_w4", "decoder_w4_epilogue", "decoder_down_vec4"}
-        module.fuse_gdn_norm = backend in {"mlp_w4_gdn_norm", "mlp_w4_gdn_lm", "mlp_w4_gdn_inputs", "mlp_w4_outputs", "mlp_w4_query", "decoder_w4", "decoder_w4_epilogue", "decoder_down_vec4"}
+        module.fuse_decode_norm = backend in {"mlp_w4_norm", "mlp_w4_gdn_norm", "mlp_w4_gdn_lm", "mlp_w4_gdn_inputs", "mlp_w4_outputs", "mlp_w4_query", "decoder_w4", "decoder_w4_epilogue", "decoder_down_vec4", "decoder_mlp_vec4"}
+        module.fuse_gdn_norm = backend in {"mlp_w4_gdn_norm", "mlp_w4_gdn_lm", "mlp_w4_gdn_inputs", "mlp_w4_outputs", "mlp_w4_query", "decoder_w4", "decoder_w4_epilogue", "decoder_down_vec4", "decoder_mlp_vec4"}
     route = {"decoder_w4_epilogue": "decoder_w4", "mlp_w4_gdn_lm": "mlp_lm_w4", "mlp_w4_gdn_inputs": "mlp_gdn_w4",
              "mlp_w4_outputs": "mlp_gdn_out_w4", "mlp_w4_query": "mlp_gdn_out_q_w4"}.get(
         backend, "mlp_w4" if backend.startswith("mlp_w4") else backend)
@@ -122,6 +122,7 @@ def main():
     p.add_argument("--compare-outputs", action="store_true")
     p.add_argument("--compare-query", action="store_true")
     p.add_argument("--compare-epilogue", action="store_true")
+    p.add_argument("--compare-mlp-vec4", action="store_true")
     p.add_argument("--compare-down-vec4", action="store_true")
     p.add_argument("--compare-kv", action="store_true")
     a = p.parse_args()
@@ -191,14 +192,21 @@ def main():
                 assert len(changed) == 64
                 assert sum(n.endswith(".linear_attn.out_proj") for n in changed) == 48
                 assert sum(n.endswith(".self_attn.o_proj") for n in changed) == 16
-            if a.compare_down_vec4:
+            if a.compare_down_vec4 or a.compare_mlp_vec4:
                 modes = ("decoder_w4", "decoder_down_vec4")
+                if a.compare_mlp_vec4:
+                    modes = ("decoder_down_vec4", "decoder_mlp_vec4")
                 from mini_llm.ops import _int4_gemv_group128
                 data["group128_sha256"] = hashlib.sha256(Path(_int4_gemv_group128.__file__).read_bytes()).hexdigest()
                 changed = [name for name, m in engine.model_runner.model.named_modules()
                            if isinstance(m, Int4Linear) and gemv_kind(modes[0], m.out_features, m.in_features, m.group_size)
                            != gemv_kind(modes[1], m.out_features, m.in_features, m.group_size)]
-                assert len(changed) == 64 and all(n.endswith(".mlp.down_proj") for n in changed)
+                if a.compare_mlp_vec4:
+                    assert len(changed) == 128
+                    for suffix in (".mlp.gate_proj", ".mlp.up_proj"):
+                        assert sum(n.endswith(suffix) for n in changed) == 64
+                else:
+                    assert len(changed) == 64 and all(n.endswith(".mlp.down_proj") for n in changed)
                 data["changed_modules"] = changed
             if a.compare_epilogue:
                 modes = ("decoder_w4", "decoder_w4_epilogue")
@@ -229,7 +237,7 @@ def main():
             expected = data["diagnostics"][0]["ids"]
             assert data["diagnostics"][1]["ids"] == expected and all(m["finite"] and m["argmax_equal"] for m in data["logits"])
             ratios = []
-            for pair in range(8 if a.cumulative or a.compare_outputs or a.compare_query or a.compare_kv or a.compare_epilogue or a.compare_down_vec4 else 5):
+            for pair in range(8 if a.cumulative or a.compare_outputs or a.compare_query or a.compare_kv or a.compare_epilogue or a.compare_down_vec4 or a.compare_mlp_vec4 else 5):
                 times = {}
                 for mode in (modes if pair%2==0 else modes[::-1]):
                     row, _ = request(engine, layers, prompt, 2+len(data["trials"]), mode, False)
