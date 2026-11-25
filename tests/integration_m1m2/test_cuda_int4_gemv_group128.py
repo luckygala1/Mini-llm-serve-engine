@@ -30,7 +30,8 @@ def inputs(n, k, group=128):
     return q, scale, minimum, x, weight
 
 
-@pytest.fixture(params=["gemv_group128", "gemv_group128_w4", "gemv_group128_w8", "gemv_group128_w16"])
+@pytest.fixture(params=["gemv_group128", "gemv_group128_w4", "gemv_group128_w8", "gemv_group128_w16",
+                        "gemv_group128_warp_row"])
 def fn(request):
     return extension(request.param)
 
