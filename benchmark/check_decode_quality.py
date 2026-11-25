@@ -26,7 +26,7 @@ def run(engine, seq_id, tokens, gemv, fused, gated=False):
             m.fuse_gdn_norm = gated
         if isinstance(m, Int4Linear):
             m.gemv_backend = gemv
-    prefix, targets = tokens[:64], tokens[64:81]
+    prefix, targets = tokens[:64], tokens[64:]
     seq = Sequence(seq_id, "teacher forcing", prefix, max_new_tokens=len(targets))
     logits = []
     def teacher(scores, params):
@@ -59,6 +59,7 @@ def main():
     p.add_argument("--gdn-only", action="store_true", help="Compare decoder norm alone with decoder + gated GDN norm")
     p.add_argument("--lm-head-only", action="store_true")
     p.add_argument("--gdn-inputs-only", action="store_true")
+    p.add_argument("--cumulative", action="store_true")
     a=p.parse_args()
     with a.output.open("x") as out:
         report=dict(passed=False, cases=[])
@@ -73,9 +74,16 @@ def main():
                                          decode_graph=False,max_num_batched_tokens=64)
             with np.load(a.chunks,allow_pickle=False) as chunks:
                 for domain in ("wikitext2","code","math"):
-                    for index in range(2):
-                        ids=chunks[domain][index,:81].astype(int).tolist()
+                    for index in range(len(chunks[domain]) if a.cumulative else 2):
+                        ids=chunks[domain][index,:97 if a.cumulative else 81].astype(int).tolist()
                         seq=3*len(report["cases"])
+                        if a.cumulative:
+                            ref = run(engine,seq,ids,"baseline",False,False)
+                            cand = run(engine,seq+1,ids,"mlp_gdn_w4",True,True)
+                            targets = ids[65:]
+                            report["cases"].append(dict(domain=domain,row=index,prompt_length=64,
+                                decode_targets=targets, cumulative=compare(ref[1:],cand[1:],targets)))
+                            continue
                         if a.lm_head_only or a.gdn_inputs_only:
                             ref = run(engine,seq,ids,"mlp_w4",True,True)
                             route = "mlp_gdn_w4" if a.gdn_inputs_only else "mlp_lm_w4"

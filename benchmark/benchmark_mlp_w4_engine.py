@@ -24,20 +24,16 @@ from mini_llm.sampling_params import SamplingParams
 def request(engine, layers, prompt, seq_id, backend, collect):
     runner = engine.model_runner
     assert not runner._graph_sessions
-    if backend.startswith("mlp_w4"):
-        from mini_llm.models.qwen3_5.ops import RMSNorm
-        for module in runner.model.modules():
-            if isinstance(module, RMSNorm):
-                module.fuse_decode_norm = backend in {"mlp_w4_norm", "mlp_w4_gdn_norm", "mlp_w4_gdn_lm", "mlp_w4_gdn_inputs"}
-                module.fuse_gdn_norm = backend in {"mlp_w4_gdn_norm", "mlp_w4_gdn_lm", "mlp_w4_gdn_inputs"}
+    from mini_llm.models.qwen3_5.ops import RMSNorm
+    norms = [m for m in runner.model.modules() if isinstance(m, RMSNorm)]
+    for module in norms:
+        module.fuse_decode_norm = backend in {"mlp_w4_norm", "mlp_w4_gdn_norm", "mlp_w4_gdn_lm", "mlp_w4_gdn_inputs"}
+        module.fuse_gdn_norm = backend in {"mlp_w4_gdn_norm", "mlp_w4_gdn_lm", "mlp_w4_gdn_inputs"}
+    route = {"mlp_w4_gdn_lm": "mlp_lm_w4", "mlp_w4_gdn_inputs": "mlp_gdn_w4"}.get(
+        backend, "mlp_w4" if backend.startswith("mlp_w4") else backend)
     for layer in layers:
-        layer.gemv_backend = "mlp_w4" if backend.startswith("mlp_w4") else backend
-    if backend == "mlp_w4_gdn_lm":
-        for layer in layers:
-            layer.gemv_backend = "mlp_lm_w4"
-    if backend == "mlp_w4_gdn_inputs":
-        for layer in layers:
-            layer.gemv_backend = "mlp_gdn_w4"
+        layer.gemv_backend = route
+    dispatch = Counter(gemv_kind(m.gemv_backend, m.out_features, m.in_features, m.group_size) for m in layers)
     runner.check_finite = collect
     sample = SamplingParams(temperature=0)
     seq = Sequence(seq_id, "fixed acceptance prompt", list(prompt), max_new_tokens=20)
@@ -69,7 +65,8 @@ def request(engine, layers, prompt, seq_id, backend, collect):
     assert released and seq.is_finished and len(seq.output_token_ids) == 20
     assert (counts["captures"], counts["replays"], counts["eager_fallbacks"]) == (1, 19, 1)
     assert all(layer.reference_calls == 0 for layer in layers)
-    return dict(backend=backend, ids=seq.output_token_ids, released=released, graph=counts,
+    return dict(backend=backend, dispatch=dict(dispatch), decode_norm=any(m.fuse_decode_norm for m in norms),
+                gated_norm=any(m.fuse_gdn_norm for m in norms), ids=seq.output_token_ids, released=released, graph=counts,
                 steady_tpot_ms=None if collect else span*1000/18), outputs
 
 
@@ -116,6 +113,7 @@ def main():
     p.add_argument("--compare-gdn-norm", action="store_true")
     p.add_argument("--compare-lm-head", action="store_true")
     p.add_argument("--compare-gdn-inputs", action="store_true")
+    p.add_argument("--cumulative", action="store_true", help="Eight balanced pairs versus the default GEMV and eager norms")
     a = p.parse_args()
     with a.output.open("x") as out:
         data = dict(passed=False, trials=[])
@@ -155,6 +153,9 @@ def main():
                 data["changed_modules"] = changed
                 assert len(changed) == 96 and all(name.endswith((".linear_attn.in_proj_qkv",
                                                                 ".linear_attn.in_proj_z")) for name in changed)
+            if a.cumulative:
+                modes = ("baseline", "mlp_w4_gdn_inputs")
+                data.pop("layer_dispatch")
             logits = []
             for i, mode in enumerate(modes):
                 with ExitStack() as probes:
@@ -175,7 +176,7 @@ def main():
             expected = data["diagnostics"][0]["ids"]
             assert data["diagnostics"][1]["ids"] == expected and all(m["finite"] and m["argmax_equal"] for m in data["logits"])
             ratios = []
-            for pair in range(5):
+            for pair in range(8 if a.cumulative else 5):
                 times = {}
                 for mode in (modes if pair%2==0 else modes[::-1]):
                     row, _ = request(engine, layers, prompt, 2+len(data["trials"]), mode, False)
