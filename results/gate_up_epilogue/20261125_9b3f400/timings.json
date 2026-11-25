@@ -1,0 +1,153 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.13.0+cu132",
+  "triton": "3.7.1",
+  "cuda": "13.2",
+  "commit": "9b3f40052ca8a13bd9800f1ddea88a93ecfdf5ac",
+  "width": 17408,
+  "layers": 64,
+  "replays": 32,
+  "quality": [
+    {
+      "scale": 0.01,
+      "elements": 1114112,
+      "differing_bits": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "scale": 1.0,
+      "elements": 1114112,
+      "differing_bits": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "scale": 10.0,
+      "elements": 1114112,
+      "differing_bits": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "scale": 32.0,
+      "elements": 1114112,
+      "differing_bits": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    }
+  ],
+  "trials": [
+    {
+      "order": [
+        "eager",
+        "fused"
+      ],
+      "us_per_64": {
+        "eager": 221.10100090503693,
+        "fused": 53.18399891257286
+      },
+      "ratio": 4.157284247626742
+    },
+    {
+      "order": [
+        "fused",
+        "eager"
+      ],
+      "us_per_64": {
+        "fused": 53.247999399900436,
+        "eager": 221.11999988555908
+      },
+      "ratio": 4.152644275419905
+    },
+    {
+      "order": [
+        "eager",
+        "fused"
+      ],
+      "us_per_64": {
+        "eager": 221.11999988555908,
+        "fused": 53.18399891257286
+      },
+      "ratio": 4.157641478766006
+    },
+    {
+      "order": [
+        "fused",
+        "eager"
+      ],
+      "us_per_64": {
+        "fused": 52.5440014898777,
+        "eager": 221.11999988555908
+      },
+      "ratio": 4.208282460713552
+    },
+    {
+      "order": [
+        "eager",
+        "fused"
+      ],
+      "us_per_64": {
+        "eager": 221.11999988555908,
+        "fused": 52.41600051522255
+      },
+      "ratio": 4.218559174909613
+    },
+    {
+      "order": [
+        "fused",
+        "eager"
+      ],
+      "us_per_64": {
+        "fused": 51.52000114321709,
+        "eager": 221.11999988555908
+      },
+      "ratio": 4.29192536838037
+    },
+    {
+      "order": [
+        "eager",
+        "fused"
+      ],
+      "us_per_64": {
+        "eager": 221.11999988555908,
+        "fused": 52.352000027894974
+      },
+      "ratio": 4.22371637698156
+    },
+    {
+      "order": [
+        "fused",
+        "eager"
+      ],
+      "us_per_64": {
+        "fused": 51.711998879909515,
+        "eager": 221.1190015077591
+      },
+      "ratio": 4.275970882913703
+    },
+    {
+      "order": [
+        "eager",
+        "fused"
+      ],
+      "us_per_64": {
+        "eager": 221.11999988555908,
+        "fused": 51.77599936723709
+      },
+      "ratio": 4.270704623530256
+    },
+    {
+      "order": [
+        "fused",
+        "eager"
+      ],
+      "us_per_64": {
+        "fused": 52.22399905323982,
+        "eager": 221.11999988555908
+      },
+      "ratio": 4.234068702018358
+    }
+  ],
+  "median_paired_ratio": 4.221137775945587
+}
