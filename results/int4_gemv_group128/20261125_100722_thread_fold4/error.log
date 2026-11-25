@@ -1,0 +1,35 @@
+Traceback (most recent call last):
+  File "/tmp/mini-group128-fold4-20261125/tests/driver.py", line 196, in <module>
+    sync_and_check()
+  File "/tmp/mini-group128-fold4-20261125/tests/driver.py", line 110, in sync_and_check
+    git("merge", "--ff-only", "FETCH_HEAD")
+  File "/tmp/mini-group128-fold4-20261125/tests/driver.py", line 72, in git
+    return run(["git", *args], "git.log", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/mini-group128-fold4-20261125/tests/driver.py", line 67, in run
+    proc.check_returncode()
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/subprocess.py", line 502, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+subprocess.CalledProcessError: Command '['git', 'merge', '--ff-only', 'FETCH_HEAD']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/mini-group128-fold4-20261125/fix/driver.py", line 66, in <module>
+    recover_main()
+  File "/tmp/mini-group128-fold4-20261125/fix/driver.py", line 25, in recover_main
+    m.git("fetch", "origin", "main", timeout=25)
+  File "/tmp/mini-group128-fold4-20261125/tests/driver.py", line 72, in git
+    return run(["git", *args], "git.log", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/mini-group128-fold4-20261125/tests/driver.py", line 51, in run
+    proc = subprocess.run(
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['git', 'fetch', 'origin', 'main']' timed out after 25 seconds

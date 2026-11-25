@@ -1,0 +1,6 @@
+
+$ /workspace/venvs/qwen38-quant/bin/python -m pytest -q -ra --junitxml=/tmp/mini-group128-fold4-20261125/targeted-tests.xml tests/integration_m1m2/test_cuda_int4_gemv_group128.py
+.....                                                                    [100%]
+5 passed in 1.57s
+
+Exit code: 0

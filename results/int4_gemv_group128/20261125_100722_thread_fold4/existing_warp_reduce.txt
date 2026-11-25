@@ -1,0 +1,11 @@
+
+$ /workspace/venvs/qwen38-quant/bin/python -c 'import hashlib,importlib
+from pathlib import Path
+from mini_llm.ops.int4_linear import extension
+fn = extension('"'"'gemv_warp_reduce'"'"')
+path = Path(importlib.import_module(fn.__module__).__file__).resolve()
+print(path, hashlib.sha256(path.read_bytes()).hexdigest())
+'
+/workspace/Mini-llm-serve-engine/src/mini_llm/ops/_int4_gemv_warp_reduce.cpython-312-x86_64-linux-gnu.so 643370df9d11b708cc3606e0fdc4ec6e216d8c4e80d09d6655d43ef254a243a0
+
+Exit code: 0

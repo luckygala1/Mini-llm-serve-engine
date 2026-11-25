@@ -1,0 +1,279 @@
+
+$ git status -sb
+## main...origin/main
+?? results/decode_graph_gpu_acceptance/
+?? results/decode_graph_step14c_gpu_acceptance/
+?? results/decode_graph_step15a/
+?? results/decode_window_acceptance/
+?? results/int4_gemv_group128/
+?? results/int4_gemv_warp_reduce/
+?? results/kernel_profile_step16/
+?? results/requant_gpu_acceptance_20261121_c21/
+
+Exit code: 0
+
+$ git branch --show-current
+main
+
+Exit code: 0
+
+$ git log -3 --oneline --decorate
+b8b7b0d (HEAD -> main, origin/main) feat: add group-wise g128 INT4 GEMV candidate
+7591af8 bench: add pinned Token Rush GEMV references
+cfd646a feat: add opt-in INT4 GEMV warp reduction
+
+Exit code: 0
+
+$ git status --porcelain --untracked-files=no
+
+Exit code: 0
+
+$ git pull --ff-only origin main
+From https://github.com/luckygala1/Mini-llm-serve-engine
+ * branch            main       -> FETCH_HEAD
+   b8b7b0d..8725d4b  main       -> origin/main
+error: The following untracked working tree files would be overwritten by merge:
+	results/int4_gemv_group128/20261125_083207/SUMMARY.md
+	results/int4_gemv_group128/20261125_083207/benchmark_fp32.json
+	results/int4_gemv_group128/20261125_083207/benchmark_fp32.log
+	results/int4_gemv_group128/20261125_083207/build.log
+	results/int4_gemv_group128/20261125_083207/commit.txt
+	results/int4_gemv_group128/20261125_083207/environment.txt
+	results/int4_gemv_group128/20261125_083207/existing_warp_reduce.txt
+	results/int4_gemv_group128/20261125_083207/git.log
+	results/int4_gemv_group128/20261125_083207/gpu.log
+	results/int4_gemv_group128/20261125_083207/nvcc.txt
+	results/int4_gemv_group128/20261125_083207/nvidia_smi.txt
+	results/int4_gemv_group128/20261125_083207/state.json
+	results/int4_gemv_group128/20261125_083207/tests.json
+	results/int4_gemv_group128/20261125_083207/tests.log
+Please move or remove them before you merge.
+Aborting
+Updating b8b7b0d..8725d4b
+
+Exit code: 1
+
+$ git bundle verify /tmp/mini-group128-fold4-20261125/bundle/main.bundle
+/tmp/mini-group128-fold4-20261125/bundle/main.bundle is okay
+The bundle contains this ref:
+8725d4b10842a879f3991de8d69ff29ad06d9773 refs/remotes/origin/main
+The bundle requires this ref:
+961259f52a4916d711b0cc06075f2128c81d96f6 
+
+Exit code: 0
+
+$ git fetch /tmp/mini-group128-fold4-20261125/bundle/main.bundle refs/remotes/origin/main
+From /tmp/mini-group128-fold4-20261125/bundle/main.bundle
+ * remote-tracking branch origin/main -> FETCH_HEAD
+
+Exit code: 0
+
+$ git merge --ff-only FETCH_HEAD
+error: The following untracked working tree files would be overwritten by merge:
+	results/int4_gemv_group128/20261125_083207/SUMMARY.md
+	results/int4_gemv_group128/20261125_083207/benchmark_fp32.json
+	results/int4_gemv_group128/20261125_083207/benchmark_fp32.log
+	results/int4_gemv_group128/20261125_083207/build.log
+	results/int4_gemv_group128/20261125_083207/commit.txt
+	results/int4_gemv_group128/20261125_083207/environment.txt
+	results/int4_gemv_group128/20261125_083207/existing_warp_reduce.txt
+	results/int4_gemv_group128/20261125_083207/git.log
+	results/int4_gemv_group128/20261125_083207/gpu.log
+	results/int4_gemv_group128/20261125_083207/nvcc.txt
+	results/int4_gemv_group128/20261125_083207/nvidia_smi.txt
+	results/int4_gemv_group128/20261125_083207/state.json
+	results/int4_gemv_group128/20261125_083207/tests.json
+	results/int4_gemv_group128/20261125_083207/tests.log
+Please move or remove them before you merge.
+Aborting
+Updating b8b7b0d..8725d4b
+
+Exit code: 1
+
+$ git status -sb
+## main...origin/main [behind 2]
+?? results/decode_graph_gpu_acceptance/
+?? results/decode_graph_step14c_gpu_acceptance/
+?? results/decode_graph_step15a/
+?? results/decode_window_acceptance/
+?? results/int4_gemv_group128/
+?? results/int4_gemv_warp_reduce/
+?? results/kernel_profile_step16/
+?? results/requant_gpu_acceptance_20261121_c21/
+
+Exit code: 0
+
+$ git branch --show-current
+main
+
+Exit code: 0
+
+$ git status --porcelain --untracked-files=no
+
+Exit code: 0
+
+$ git fetch origin main
+
+Timed out after 25s
+
+$ git status -sb
+## main...origin/main [behind 2]
+?? results/decode_graph_gpu_acceptance/
+?? results/decode_graph_step14c_gpu_acceptance/
+?? results/decode_graph_step15a/
+?? results/decode_window_acceptance/
+?? results/int4_gemv_group128/
+?? results/int4_gemv_warp_reduce/
+?? results/kernel_profile_step16/
+?? results/requant_gpu_acceptance_20261121_c21/
+
+Exit code: 0
+
+$ git branch --show-current
+main
+
+Exit code: 0
+
+$ git status --porcelain --untracked-files=no
+
+Exit code: 0
+
+$ git rev-parse refs/remotes/origin/main
+8725d4b10842a879f3991de8d69ff29ad06d9773
+
+Exit code: 0
+
+$ git merge-base --is-ancestor HEAD 8725d4b10842a879f3991de8d69ff29ad06d9773
+
+Exit code: 0
+
+$ git merge-base --is-ancestor b8b7b0d727343a257389bb352017f1fb2fbe17fe 8725d4b10842a879f3991de8d69ff29ad06d9773
+
+Exit code: 0
+
+$ git ls-tree -r --name-only 8725d4b10842a879f3991de8d69ff29ad06d9773 -- results/int4_gemv_group128/20261125_083207
+results/int4_gemv_group128/20261125_083207/SUMMARY.md
+results/int4_gemv_group128/20261125_083207/benchmark_fp32.json
+results/int4_gemv_group128/20261125_083207/benchmark_fp32.log
+results/int4_gemv_group128/20261125_083207/build.log
+results/int4_gemv_group128/20261125_083207/commit.txt
+results/int4_gemv_group128/20261125_083207/environment.txt
+results/int4_gemv_group128/20261125_083207/existing_warp_reduce.txt
+results/int4_gemv_group128/20261125_083207/git.log
+results/int4_gemv_group128/20261125_083207/gpu.log
+results/int4_gemv_group128/20261125_083207/nvcc.txt
+results/int4_gemv_group128/20261125_083207/nvidia_smi.txt
+results/int4_gemv_group128/20261125_083207/state.json
+results/int4_gemv_group128/20261125_083207/tests.json
+results/int4_gemv_group128/20261125_083207/tests.log
+
+Exit code: 0
+
+Verified byte equality of 14 files before preserving archive.
+Preserved original archive path: /workspace/Mini-llm-serve-engine/results/.preserved-group128-20261125_083207-20261125_101044
+
+$ git merge --ff-only 8725d4b10842a879f3991de8d69ff29ad06d9773
+Updating b8b7b0d..8725d4b
+Fast-forward
+ README.md                                          |   8 +-
+ benchmark/benchmark_int4_gemv.py                   |  11 +-
+ csrc/optimized/int4_gemv_group128.cu               |  32 +-
+ docs/experiments/INT4_GEMV_GROUP128.md             |  75 ++++-
+ .../int4_gemv_group128/20261125_083207/SUMMARY.md  |  47 +++
+ .../20261125_083207/benchmark_fp32.json            | 351 +++++++++++++++++++++
+ .../20261125_083207/benchmark_fp32.log             |   7 +
+ .../int4_gemv_group128/20261125_083207/build.log   |  10 +
+ .../int4_gemv_group128/20261125_083207/commit.txt  |   1 +
+ .../20261125_083207/environment.txt                |  18 ++
+ .../20261125_083207/existing_warp_reduce.txt       |  11 +
+ results/int4_gemv_group128/20261125_083207/git.log |  75 +++++
+ results/int4_gemv_group128/20261125_083207/gpu.log |  40 +++
+ .../int4_gemv_group128/20261125_083207/nvcc.txt    |   5 +
+ .../20261125_083207/nvidia_smi.txt                 |  24 ++
+ .../int4_gemv_group128/20261125_083207/state.json  |  52 +++
+ .../int4_gemv_group128/20261125_083207/tests.json  |   7 +
+ .../int4_gemv_group128/20261125_083207/tests.log   |   6 +
+ 18 files changed, 750 insertions(+), 30 deletions(-)
+ create mode 100644 results/int4_gemv_group128/20261125_083207/SUMMARY.md
+ create mode 100644 results/int4_gemv_group128/20261125_083207/benchmark_fp32.json
+ create mode 100644 results/int4_gemv_group128/20261125_083207/benchmark_fp32.log
+ create mode 100644 results/int4_gemv_group128/20261125_083207/build.log
+ create mode 100644 results/int4_gemv_group128/20261125_083207/commit.txt
+ create mode 100644 results/int4_gemv_group128/20261125_083207/environment.txt
+ create mode 100644 results/int4_gemv_group128/20261125_083207/existing_warp_reduce.txt
+ create mode 100644 results/int4_gemv_group128/20261125_083207/git.log
+ create mode 100644 results/int4_gemv_group128/20261125_083207/gpu.log
+ create mode 100644 results/int4_gemv_group128/20261125_083207/nvcc.txt
+ create mode 100644 results/int4_gemv_group128/20261125_083207/nvidia_smi.txt
+ create mode 100644 results/int4_gemv_group128/20261125_083207/state.json
+ create mode 100644 results/int4_gemv_group128/20261125_083207/tests.json
+ create mode 100644 results/int4_gemv_group128/20261125_083207/tests.log
+
+Exit code: 0
+
+$ git status -sb
+## main...origin/main
+?? results/.preserved-group128-20261125_083207-20261125_101044/
+?? results/decode_graph_gpu_acceptance/
+?? results/decode_graph_step14c_gpu_acceptance/
+?? results/decode_graph_step15a/
+?? results/decode_window_acceptance/
+?? results/int4_gemv_group128/20261125_100722_thread_fold4/
+?? results/int4_gemv_warp_reduce/
+?? results/kernel_profile_step16/
+?? results/requant_gpu_acceptance_20261121_c21/
+
+Exit code: 0
+
+$ git branch --show-current
+main
+
+Exit code: 0
+
+$ git log -3 --oneline --decorate
+8725d4b (HEAD -> main, origin/main) feat: defer g128 warp reduction until after local accumulation
+f3b6a7d Record RTX 5090 INT4 GEMV group128 validation
+b8b7b0d feat: add group-wise g128 INT4 GEMV candidate
+
+Exit code: 0
+
+$ git status --porcelain --untracked-files=no
+
+Exit code: 0
+
+$ git pull --ff-only origin main
+
+Timed out after 25s
+
+$ git bundle verify /tmp/mini-group128-fold4-20261125/bundle/main.bundle
+/tmp/mini-group128-fold4-20261125/bundle/main.bundle is okay
+The bundle contains this ref:
+8725d4b10842a879f3991de8d69ff29ad06d9773 refs/remotes/origin/main
+The bundle requires this ref:
+961259f52a4916d711b0cc06075f2128c81d96f6 
+
+Exit code: 0
+
+$ git fetch /tmp/mini-group128-fold4-20261125/bundle/main.bundle refs/remotes/origin/main
+From /tmp/mini-group128-fold4-20261125/bundle/main.bundle
+ * remote-tracking branch origin/main -> FETCH_HEAD
+
+Exit code: 0
+
+$ git merge --ff-only FETCH_HEAD
+Already up to date.
+
+Exit code: 0
+
+$ git merge-base --is-ancestor b8b7b0d727343a257389bb352017f1fb2fbe17fe HEAD
+
+Exit code: 0
+
+$ git status --porcelain --untracked-files=no
+
+Exit code: 0
+
+$ git rev-parse HEAD
+8725d4b10842a879f3991de8d69ff29ad06d9773
+
+Exit code: 0

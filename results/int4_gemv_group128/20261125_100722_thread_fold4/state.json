@@ -1,0 +1,68 @@
+{
+  "target_commit": "b8b7b0d727343a257389bb352017f1fb2fbe17fe",
+  "started_utc": "2026-11-25T10:07:22.059129+00:00",
+  "stages": {
+    "git": {
+      "at_utc": "2026-11-25T10:10:44.951549+00:00"
+    },
+    "failed": {
+      "at_utc": "2026-11-25T10:09:44.270824+00:00",
+      "failed_stage": "archive_conflict_check",
+      "error": "Command '['git', 'fetch', 'origin', 'main']' timed out after 25 seconds"
+    },
+    "archive_conflict_check": {
+      "at_utc": "2026-11-25T10:10:44.820818+00:00"
+    },
+    "archive_conflict_resolved": {
+      "at_utc": "2026-11-25T10:10:44.951013+00:00"
+    },
+    "environment": {
+      "at_utc": "2026-11-25T10:11:10.368615+00:00"
+    },
+    "build": {
+      "at_utc": "2026-11-25T10:11:17.455880+00:00"
+    },
+    "tests": {
+      "at_utc": "2026-11-25T10:12:23.926263+00:00"
+    },
+    "benchmark": {
+      "at_utc": "2026-11-25T10:12:28.223191+00:00"
+    },
+    "complete": {
+      "at_utc": "2026-11-25T10:12:33.045928+00:00"
+    }
+  },
+  "result_dir": "/workspace/Mini-llm-serve-engine/results/int4_gemv_group128/20261125_100722_thread_fold4",
+  "stage": "complete",
+  "sync_recovery": {
+    "reason": "Untracked previous archive blocked fast-forward",
+    "byte_identical_previous_archive_files": 14,
+    "preserved_backup": "/workspace/Mini-llm-serve-engine/results/.preserved-group128-20261125_083207-20261125_101044"
+  },
+  "head": "8725d4b10842a879f3991de8d69ff29ad06d9773",
+  "sync_method": "verified GitHub main bundle, fast-forward after remote pull failed",
+  "environment": {
+    "python": "/workspace/venvs/qwen38-quant/bin/python",
+    "python_version": "3.12.11",
+    "pytorch": "2.13.0+cu132",
+    "torch_cuda": "13.2",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "CUDA_VISIBLE_DEVICES": null,
+    "initial_TORCH_CUDA_ARCH_LIST": null,
+    "build_arch": "12.0"
+  },
+  "build_scope": "--group128-only",
+  "build_passed": true,
+  "tests": {
+    "collected": 5,
+    "passed": 5,
+    "skipped": 0,
+    "failed": 0,
+    "errors": 0
+  },
+  "benchmark_passed": true
+}

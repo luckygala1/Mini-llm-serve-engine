@@ -1,0 +1,7 @@
+
+$ /workspace/venvs/qwen38-quant/bin/python benchmark/benchmark_int4_gemv.py --mode benchmark --case all --backend group128_ab --output-contract fp32 --weight-copies 9 --graph-calls 36 --replays 8 --pairs 5 --output /workspace/Mini-llm-serve-engine/results/int4_gemv_group128/20261125_100722_thread_fold4/benchmark_fp32.json
+{"case": "gate_up", "summary": {"warp_reduce": {"median_us": 70.60622506671481, "logical_weight_GB_per_s": 670.6173564053295}, "group128": {"median_us": 44.871111710866295, "logical_weight_GB_per_s": 1055.239288589622}}, "paired_comparisons": {"warp_reduce_over_group128": {"numerator_backend": "warp_reduce", "denominator_backend": "group128", "ratios": [1.7183641085459347, 1.719688295966696, 1.573534115260539, 1.5762896216357403, 1.574355812344722], "median_ratio": 1.5762896216357403, "median_denominator_latency_reduction_pct": 36.55988174544444}}}
+{"case": "down", "summary": {"warp_reduce": {"median_us": 65.34755229949951, "logical_weight_GB_per_s": 724.5835281325853}, "group128": {"median_us": 39.537777503331505, "logical_weight_GB_per_s": 1197.5827421258125}}, "paired_comparisons": {"warp_reduce_over_group128": {"numerator_backend": "warp_reduce", "denominator_backend": "group128", "ratios": [1.782659526980682, 1.7897554518737324, 1.6461330975546162, 1.6414727111938148, 1.602947548148568], "median_ratio": 1.6461330975546162, "median_denominator_latency_reduction_pct": 39.251570757824375}}}
+Report: /workspace/Mini-llm-serve-engine/results/int4_gemv_group128/20261125_100722_thread_fold4/benchmark_fp32.json
+
+Exit code: 0
