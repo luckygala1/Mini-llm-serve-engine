@@ -1,0 +1,479 @@
+{
+  "schema_version": 2,
+  "passed": true,
+  "mode": "benchmark",
+  "created_utc": "2026-11-25T15:33:30.943252+00:00",
+  "arguments": {
+    "case": "gdn_inputs",
+    "backend": "vec4_ab",
+    "output_contract": "fp32",
+    "tokenrush_source": "/workspace/mini-gdnvec-5a83ea2/.references/tokenrush/b592bc6d91f0ea925b6a0179cbe65d1362b96381/quant.py",
+    "mode": "benchmark",
+    "output": "/workspace/mini-gdnvec-5a83ea2/results/gdn_vec4/20261125_5a83ea2/benchmark.json",
+    "seed": 20261124,
+    "warmup": 10,
+    "graph_calls": 36,
+    "weight_copies": 9,
+    "replays": 8,
+    "pairs": 10,
+    "backend_names": [
+      "group128_w4",
+      "group128_vec4"
+    ]
+  },
+  "cases": [
+    {
+      "case": "gdn_qkv",
+      "N": 10240,
+      "K": 5120,
+      "group_size": 128,
+      "input_kind": "synthetic_shape_matched",
+      "seed": 20261126,
+      "weight_copies": 9,
+      "logical_weight_bytes_per_copy": 27852800,
+      "logical_weight_working_set_bytes": 250675200,
+      "output_contract": "fp32",
+      "correctness": {
+        "reference_rows": [
+          0,
+          1462,
+          2925,
+          4388,
+          5850,
+          7313,
+          8776,
+          10239
+        ],
+        "rtol": 0.0002,
+        "atol": 0.0002,
+        "output_contract": "fp32",
+        "reference": "eight CPU FP64 dot products; BF16-rounded for BF16 acceptance",
+        "group128_w4": {
+          "max_abs_error": 4.6100467443466187e-07,
+          "relative_l2_error": 5.1276009169367065e-08
+        },
+        "group128_vec4": {
+          "max_abs_error": 1.5390105545520782e-06,
+          "relative_l2_error": 1.0247459344288283e-07
+        },
+        "all_row_comparisons": {
+          "group128_vec4_vs_group128_w4": {
+            "max_abs_error": 2.86102294921875e-06,
+            "relative_l2_error": 1.1030840253794205e-07
+          }
+        },
+        "passed": true
+      },
+      "graph_calls": 36,
+      "replays_per_trial": 8,
+      "trials": [
+        {
+          "pair": 0,
+          "order_index": 0,
+          "backend": "group128_w4",
+          "us_per_gemv": 21.272889441914028
+        },
+        {
+          "pair": 0,
+          "order_index": 1,
+          "backend": "group128_vec4",
+          "us_per_gemv": 22.16888964176178
+        },
+        {
+          "pair": 1,
+          "order_index": 0,
+          "backend": "group128_vec4",
+          "us_per_gemv": 22.2044438123703
+        },
+        {
+          "pair": 1,
+          "order_index": 1,
+          "backend": "group128_w4",
+          "us_per_gemv": 21.322665943039787
+        },
+        {
+          "pair": 2,
+          "order_index": 0,
+          "backend": "group128_w4",
+          "us_per_gemv": 21.31555477778117
+        },
+        {
+          "pair": 2,
+          "order_index": 1,
+          "backend": "group128_vec4",
+          "us_per_gemv": 22.21866614288754
+        },
+        {
+          "pair": 3,
+          "order_index": 0,
+          "backend": "group128_vec4",
+          "us_per_gemv": 22.21866614288754
+        },
+        {
+          "pair": 3,
+          "order_index": 1,
+          "backend": "group128_w4",
+          "us_per_gemv": 21.343999438815647
+        },
+        {
+          "pair": 4,
+          "order_index": 0,
+          "backend": "group128_w4",
+          "us_per_gemv": 21.343999438815647
+        },
+        {
+          "pair": 4,
+          "order_index": 1,
+          "backend": "group128_vec4",
+          "us_per_gemv": 22.531555758582222
+        },
+        {
+          "pair": 5,
+          "order_index": 0,
+          "backend": "group128_vec4",
+          "us_per_gemv": 22.552889254358078
+        },
+        {
+          "pair": 5,
+          "order_index": 1,
+          "backend": "group128_w4",
+          "us_per_gemv": 22.687999738587273
+        },
+        {
+          "pair": 6,
+          "order_index": 0,
+          "backend": "group128_w4",
+          "us_per_gemv": 23.000889354281956
+        },
+        {
+          "pair": 6,
+          "order_index": 1,
+          "backend": "group128_vec4",
+          "us_per_gemv": 22.32533362176683
+        },
+        {
+          "pair": 7,
+          "order_index": 0,
+          "backend": "group128_vec4",
+          "us_per_gemv": 22.517333428064983
+        },
+        {
+          "pair": 7,
+          "order_index": 1,
+          "backend": "group128_w4",
+          "us_per_gemv": 23.697778582572937
+        },
+        {
+          "pair": 8,
+          "order_index": 0,
+          "backend": "group128_w4",
+          "us_per_gemv": 23.854222562577988
+        },
+        {
+          "pair": 8,
+          "order_index": 1,
+          "backend": "group128_vec4",
+          "us_per_gemv": 22.431999444961548
+        },
+        {
+          "pair": 9,
+          "order_index": 0,
+          "backend": "group128_vec4",
+          "us_per_gemv": 22.623999251259697
+        },
+        {
+          "pair": 9,
+          "order_index": 1,
+          "backend": "group128_w4",
+          "us_per_gemv": 24.23822217517429
+        }
+      ],
+      "summary": {
+        "group128_w4": {
+          "median_us": 22.01599958870146,
+          "logical_weight_GB_per_s": 1265.1163027044188
+        },
+        "group128_vec4": {
+          "median_us": 22.37866653336419,
+          "logical_weight_GB_per_s": 1244.6139254309217
+        }
+      },
+      "paired_comparisons": {
+        "group128_w4_over_group128_vec4": {
+          "numerator_backend": "group128_w4",
+          "denominator_backend": "group128_vec4",
+          "ratios": [
+            0.9595829915558844,
+            0.9602882253308562,
+            0.9593534841696397,
+            0.9606336987807037,
+            0.9472936386421413,
+            1.0059908281686385,
+            1.0302596030124482,
+            1.0524238430931026,
+            1.0634015314197007,
+            1.0713500255187955
+          ],
+          "median_ratio": 0.9833122634746712,
+          "median_denominator_latency_reduction_pct": -1.7512180598897364
+        }
+      }
+    },
+    {
+      "case": "gdn_z",
+      "N": 6144,
+      "K": 5120,
+      "group_size": 128,
+      "input_kind": "synthetic_shape_matched",
+      "seed": 20261127,
+      "weight_copies": 9,
+      "logical_weight_bytes_per_copy": 16711680,
+      "logical_weight_working_set_bytes": 150405120,
+      "output_contract": "fp32",
+      "correctness": {
+        "reference_rows": [
+          0,
+          877,
+          1755,
+          2632,
+          3510,
+          4387,
+          5265,
+          6143
+        ],
+        "rtol": 0.0002,
+        "atol": 0.0002,
+        "output_contract": "fp32",
+        "reference": "eight CPU FP64 dot products; BF16-rounded for BF16 acceptance",
+        "group128_w4": {
+          "max_abs_error": 7.953785825520754e-07,
+          "relative_l2_error": 1.1432450691601169e-07
+        },
+        "group128_vec4": {
+          "max_abs_error": 1.1887750588357449e-06,
+          "relative_l2_error": 1.394458062665117e-07
+        },
+        "all_row_comparisons": {
+          "group128_vec4_vs_group128_w4": {
+            "max_abs_error": 2.86102294921875e-06,
+            "relative_l2_error": 1.1305644017888425e-07
+          }
+        },
+        "passed": true
+      },
+      "graph_calls": 36,
+      "replays_per_trial": 8,
+      "trials": [
+        {
+          "pair": 0,
+          "order_index": 0,
+          "backend": "group128_w4",
+          "us_per_gemv": 14.908444550302294
+        },
+        {
+          "pair": 0,
+          "order_index": 1,
+          "backend": "group128_vec4",
+          "us_per_gemv": 14.844444062974718
+        },
+        {
+          "pair": 1,
+          "order_index": 0,
+          "backend": "group128_vec4",
+          "us_per_gemv": 14.901333385043674
+        },
+        {
+          "pair": 1,
+          "order_index": 1,
+          "backend": "group128_w4",
+          "us_per_gemv": 14.460444450378418
+        },
+        {
+          "pair": 2,
+          "order_index": 0,
+          "backend": "group128_w4",
+          "us_per_gemv": 14.467555615637037
+        },
+        {
+          "pair": 2,
+          "order_index": 1,
+          "backend": "group128_vec4",
+          "us_per_gemv": 14.911999305089315
+        },
+        {
+          "pair": 3,
+          "order_index": 0,
+          "backend": "group128_vec4",
+          "us_per_gemv": 14.879999889267815
+        },
+        {
+          "pair": 3,
+          "order_index": 1,
+          "backend": "group128_w4",
+          "us_per_gemv": 14.353776971499125
+        },
+        {
+          "pair": 4,
+          "order_index": 0,
+          "backend": "group128_w4",
+          "us_per_gemv": 14.289778139856127
+        },
+        {
+          "pair": 4,
+          "order_index": 1,
+          "backend": "group128_vec4",
+          "us_per_gemv": 14.840889308187696
+        },
+        {
+          "pair": 5,
+          "order_index": 0,
+          "backend": "group128_vec4",
+          "us_per_gemv": 14.872888724009195
+        },
+        {
+          "pair": 5,
+          "order_index": 1,
+          "backend": "group128_w4",
+          "us_per_gemv": 14.261333478821648
+        },
+        {
+          "pair": 6,
+          "order_index": 0,
+          "backend": "group128_w4",
+          "us_per_gemv": 14.168888330459595
+        },
+        {
+          "pair": 6,
+          "order_index": 1,
+          "backend": "group128_vec4",
+          "us_per_gemv": 14.865777558750576
+        },
+        {
+          "pair": 7,
+          "order_index": 0,
+          "backend": "group128_vec4",
+          "us_per_gemv": 14.851555228233337
+        },
+        {
+          "pair": 7,
+          "order_index": 1,
+          "backend": "group128_w4",
+          "us_per_gemv": 14.176110426584879
+        },
+        {
+          "pair": 8,
+          "order_index": 0,
+          "backend": "group128_w4",
+          "us_per_gemv": 14.168888330459595
+        },
+        {
+          "pair": 8,
+          "order_index": 1,
+          "backend": "group128_vec4",
+          "us_per_gemv": 14.826666977670458
+        },
+        {
+          "pair": 9,
+          "order_index": 0,
+          "backend": "group128_vec4",
+          "us_per_gemv": 14.851555228233337
+        },
+        {
+          "pair": 9,
+          "order_index": 1,
+          "backend": "group128_w4",
+          "us_per_gemv": 14.702222413486904
+        }
+      ],
+      "summary": {
+        "group128_w4": {
+          "median_us": 14.321777555677626,
+          "logical_weight_GB_per_s": 1166.871914818628
+        },
+        "group128_vec4": {
+          "median_us": 14.858666393491957,
+          "logical_weight_GB_per_s": 1124.7092812662956
+        }
+      },
+      "paired_comparisons": {
+        "group128_w4_over_group128_vec4": {
+          "numerator_backend": "group128_w4",
+          "denominator_backend": "group128_vec4",
+          "ratios": [
+            1.0043114101852562,
+            0.9704127863411356,
+            0.9701955666467478,
+            0.9646355563383957,
+            0.9628653541652977,
+            0.9588812061640508,
+            0.9531212393339785,
+            0.954520264627612,
+            0.9556354338974833,
+            0.9899449712537481
+          ],
+          "median_ratio": 0.9637504552518468,
+          "median_denominator_latency_reduction_pct": -3.761387400224747
+        }
+      }
+    }
+  ],
+  "timing_scope": "CUDA-event device span / GEMV calls; includes required output cast/reduction and node/launch gaps",
+  "validation_scope": "all-row A/B comparison and eight CPU FP64 reference rows outside timing",
+  "output_contract": "fp32",
+  "excluded": [
+    "input allocation",
+    "correctness checks",
+    "Triton JIT/autotune",
+    "capture",
+    "warmup",
+    "D2H results"
+  ],
+  "limitations": [
+    "synthetic inputs, not checkpoint tensors",
+    "weight copies rotate by address; no explicit cache flush",
+    "one weight copy is a hot-reuse control; multiple copies are not full-model traffic",
+    "upstream autotune uses its original hot-input selection; no new full config sweep",
+    "standalone split-K includes its reduction, without Token Rush's fused Add+RMSNorm",
+    "no measured DRAM bandwidth, TPOT, or end-to-end speedup claim",
+    "profile-mode timings must not be used as formal benchmark results"
+  ],
+  "source_sha256": {
+    "csrc/adasprint/int4_gemv.cu": "6c56871330a01405fcf3ac8f8cb305511581a0dee9a3009fbefe2b8669d8cb3f",
+    "csrc/optimized/int4_gemv_warp_reduce.cu": "21ee4d4240a534a60c235cc2e8f8d8c9b0a1af3c8d4f9da8ea0412963333baaf",
+    "csrc/optimized/int4_gemv_group128.cu": "eb78d943951156860855b1e3d27430743545a5fad4802548f5d4303e3c6de632",
+    "setup_int4.py": "baaa67fac7fb353a09ebc68e0991a06c3762b22acd0d8abf9a560926045267d8",
+    "src/mini_llm/ops/int4_linear.py": "9235c5c847b4f697cc4c8a16a897eaa3885ec2ae35c8dcdad63ae9ab37685de2",
+    "benchmark/benchmark_int4_gemv.py": "d2737c2658ae473837be5333568ee08e0fc2076d55f003f4c2d71f0b5be9a938",
+    "benchmark/reference_backends/tokenrush.py": "152f612f273312f99ac25b0d40708d0ce636f6e4720a57476be27b3281439ee2",
+    "tools/prepare_tokenrush_reference.py": "f1b90628e6363a2ef41418074e3f287b326224017706798e6cb101c53f88aa26"
+  },
+  "git_commit": "5a83ea2256547a1821ed63ca2022e399c68b01d4",
+  "git_status": [
+    "?? results/gdn_vec4/"
+  ],
+  "nvidia_smi": "Wed Nov 25 15:33:31 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 5090        On  |   00000001:16:00.0 Off |                  N/A |\n|  0%   31C    P8             10W /  575W |       2MiB /  32607MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n",
+  "torch": "2.13.0+cu132",
+  "cuda": "13.2",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "compute_capability": [
+    12,
+    0
+  ],
+  "extension_artifacts": {
+    "group128_w4": {
+      "module": "mini_llm.ops._int4_gemv_group128",
+      "path": "/workspace/mini-vec4-c8e32f6/src/mini_llm/ops/_int4_gemv_group128.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "5d6115586f2f28abc5195cc913055452d1c9180b5ad466fd61dd7d26fc0c94cf",
+      "symbol": "int4_gemv_group128_w4",
+      "warps": 4,
+      "threads": 128,
+      "implementation": "thread_fold4_final_warp_reduce"
+    },
+    "group128_vec4": {
+      "module": "mini_llm.ops._int4_gemv_group128",
+      "path": "/workspace/mini-vec4-c8e32f6/src/mini_llm/ops/_int4_gemv_group128.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "5d6115586f2f28abc5195cc913055452d1c9180b5ad466fd61dd7d26fc0c94cf",
+      "implementation": "thread_fold4_final_warp_reduce"
+    }
+  }
+}
