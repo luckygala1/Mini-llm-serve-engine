@@ -28,12 +28,15 @@ from reference_backends.tokenrush import DEFAULT_REFERENCE_SOURCE, TokenRushRefe
 CASES = {"gate_up": (17408, 5120), "down": (5120, 17408)}
 EXTENSIONS = {"baseline": "gemv", "warp_reduce": "gemv_warp_reduce",
               "group128": "gemv_group128"}
+WARP_CONFIGS = {f"group128_w{w}": w for w in (4, 8, 16)}
+EXTENSIONS.update({name: f"gemv_{name}" for name in WARP_CONFIGS})
 REFERENCES = {"tokenrush_triton": 1, "tokenrush_splitk4": 4}
 BACKEND_GROUPS = {
     "both": ("baseline", "warp_reduce"),
     "reference": ("warp_reduce", "tokenrush_triton"),
     "reference_splitk": ("warp_reduce", "tokenrush_splitk4"),
     "all": ("baseline", "warp_reduce", "tokenrush_triton"),
+    "group128_sweep": ("warp_reduce", *WARP_CONFIGS),
     "group128_ab": ("warp_reduce", "group128"),
     "group128_reference": ("warp_reduce", "group128", "tokenrush_triton"),
 }
@@ -193,6 +196,9 @@ def run_case(torch, case, functions, args, references=None):
     ratios = {name: [] for name in names[1:]}
     for pair in range(args.pairs):
         order = names if pair % 2 == 0 else names[::-1]
+        if args.backend == "group128_sweep":
+            offset = pair % len(names)
+            order = names[offset:] + names[:offset]
         values = {}
         for order_index, name in enumerate(order):
             values[name] = measure(torch, graphs[name][0], args)
@@ -243,7 +249,7 @@ def parse_args(argv=None):
     has_reference = any(name in REFERENCES for name in args.backend_names)
     # New group128 experiments use the same rotation as the pinned reference,
     # while old CUDA-only commands retain their historical measurement defaults.
-    large_rotation = has_reference or "group128" in args.backend_names
+    large_rotation = has_reference or any(name.startswith("group128") for name in args.backend_names)
     if args.output_contract == "auto":
         args.output_contract = "bf16" if has_reference else "fp32"
     if has_reference and args.output_contract != "bf16":
@@ -324,7 +330,7 @@ def main():
                 fn = extension(EXTENSIONS[name])
                 module = importlib.import_module(fn.__module__)
                 implementation = getattr(module, "implementation", None)
-                if name == "group128" and implementation != "thread_fold4_final_warp_reduce":
+                if name.startswith("group128") and implementation != "thread_fold4_final_warp_reduce":
                     raise RuntimeError(
                         "Stale group128 extension: rebuild the thread-local candidate with "
                         "python setup_int4.py --group128-only build_ext --inplace"
@@ -334,6 +340,9 @@ def main():
                     "module": fn.__module__, "path": str(path),
                     "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                 }
+                if name in WARP_CONFIGS:
+                    report["extension_artifacts"][name].update(
+                        symbol=fn.__name__, warps=WARP_CONFIGS[name], threads=WARP_CONFIGS[name] * 32)
                 if implementation is not None:
                     report["extension_artifacts"][name]["implementation"] = implementation
                 functions[name] = cuda_callable(torch, fn, args.output_contract)

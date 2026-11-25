@@ -4,7 +4,7 @@
 // Each lane applies this identity to its own four values; scale/min are still
 // applied inside the group loop. Warp reduction runs after all assigned groups.
 // This changes FP32 operation/reduction order; no bitwise or speedup claim.
-// One block computes one output row. Eight warps distribute complete g128
+// One block computes one output row. A configurable number of warps distribute complete g128
 // groups; one warp processes one group at a time, two packed bytes per lane.
 
 #include <torch/extension.h>
@@ -19,6 +19,7 @@
 // Wq: UINT8 [M,K/2], low nibble = even input position.
 // scales/mins: BF16 [M,K/128]; x: BF16 [K]; y: FP32 [M].
 // Host wrapper enforces group_size=128 and K divisible by 128.
+template<int Warps>
 __global__ void int4_gemv_group128_kernel(
     const uint8_t* __restrict__ Wq,
     const __nv_bfloat16* __restrict__ scales,
@@ -43,7 +44,7 @@ __global__ void int4_gemv_group128_kernel(
     float acc = 0.0f;
     extern __shared__ float warp_sums[];
 
-    for (int group_idx = warp_id; group_idx < groups; group_idx += 8) {
+    for (int group_idx = warp_id; group_idx < groups; group_idx += Warps) {
         // Reset for each group; scale/min differ between groups and rows.
         float sum_qx = 0.0f;
         float sum_x = 0.0f;
@@ -85,7 +86,7 @@ __global__ void int4_gemv_group128_kernel(
     __syncthreads();
 
     if (warp_id == 0) {
-        float block_sum = lane < 8 ? warp_sums[lane] : 0.0f;
+        float block_sum = lane < Warps ? warp_sums[lane] : 0.0f;
         for (int offset = 16; offset > 0; offset /= 2) {
             block_sum += __shfl_down_sync(0xffffffffu, block_sum, offset);
         }
@@ -95,6 +96,7 @@ __global__ void int4_gemv_group128_kernel(
     }
 }
 
+template<int Warps>
 torch::Tensor int4_gemv_group128(
     torch::Tensor Wq,
     torch::Tensor scales,
@@ -145,8 +147,8 @@ torch::Tensor int4_gemv_group128(
     auto y = torch::empty({M}, x.options().dtype(torch::kFloat32));
     const cudaStream_t stream = at::cuda::getCurrentCUDAStream();
 
-    // Eight full warps and one shared FP32 partial per warp.
-    int4_gemv_group128_kernel<<<M, 256, 8 * sizeof(float), stream>>>(
+    static_assert(Warps == 4 || Warps == 8 || Warps == 16);
+    int4_gemv_group128_kernel<Warps><<<M, Warps * 32, Warps * sizeof(float), stream>>>(
         Wq.data_ptr<uint8_t>(),
         reinterpret_cast<const __nv_bfloat16*>(scales.data_ptr<at::BFloat16>()),
         reinterpret_cast<const __nv_bfloat16*>(mins.data_ptr<at::BFloat16>()),
@@ -158,8 +160,11 @@ torch::Tensor int4_gemv_group128(
 }
 
 PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
-    m.def("int4_gemv_group128", &int4_gemv_group128,
+    m.def("int4_gemv_group128", &int4_gemv_group128<8>,
           "UINT4 g128 GEMV with thread-local four-value FP32 accumulation");
+    m.def("int4_gemv_group128_w4", &int4_gemv_group128<4>);
+    m.def("int4_gemv_group128_w8", &int4_gemv_group128<8>);
+    m.def("int4_gemv_group128_w16", &int4_gemv_group128<16>);
     // Report the algorithm actually compiled into the imported extension.
     m.attr("implementation") = "thread_fold4_final_warp_reduce";
 }

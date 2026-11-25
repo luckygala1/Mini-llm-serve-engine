@@ -43,7 +43,7 @@ setup(
     package_dir={"": "src"}, packages=find_packages("src"),
     ext_modules=[CUDAExtension(
         name=f"mini_llm.ops.{name}", sources=[str(source)],
-        extra_compile_args={"cxx": ["-O3"], "nvcc": ["-O3", "-lineinfo"]},
+        extra_compile_args={"cxx": ["-O3"], "nvcc": ["-O3", "-lineinfo"] + (["--ptxas-options=-v"] if name == "_int4_gemv_group128" else [])},
     ) for name, source in sources.items()],
     cmdclass={"build_ext": BuildExtension},
 )

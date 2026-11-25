@@ -94,7 +94,7 @@ def test_group128_report_names_preserve_historical_aliases(tmp_path, monkeypatch
     monkeypatch.setattr(benchmark, "make_inputs", lambda *args: [inputs] * args[-1])
     monkeypatch.setattr(benchmark, "capture", lambda _torch, fn, _copies, _args: (fn, None))
 
-    for backend in ("both", "group128_ab", "group128_reference"):
+    for backend in ("both", "group128_ab", "group128_reference", "group128_sweep"):
         args = parse_args(["--backend", backend, "--output", str(tmp_path / f"{backend}.json")])
         functions = {
             name: cuda_callable(torch, lambda *unused: torch.full((n,), 32.0), args.output_contract)
@@ -103,6 +103,12 @@ def test_group128_report_names_preserve_historical_aliases(tmp_path, monkeypatch
         fake_times = {fn: float(12 - index * 2) for index, fn in enumerate(functions.values())}
         monkeypatch.setattr(benchmark, "measure", lambda _torch, fn, _args: fake_times[fn])
         result = benchmark.run_case(torch, "gate_up", functions, args)
+        if backend == "group128_sweep":
+            assert args.backend_names == ["warp_reduce", "group128_w4", "group128_w8", "group128_w16"]
+            assert (args.weight_copies, args.graph_calls, args.replays, args.pairs) == (9, 36, 8, 5)
+            assert [t["backend"] for t in result["trials"] if t["order_index"] == 0] == [
+                *args.backend_names, "warp_reduce"]
+            assert len(result["trials"]) == 20
         expected_pairs = {f"{args.backend_names[0]}_over_{name}" for name in args.backend_names[1:]}
         assert set(result["paired_comparisons"]) == expected_pairs
         for name in args.backend_names[1:]:

@@ -30,14 +30,19 @@ def inputs(n, k, group=128):
     return q, scale, minimum, x, weight
 
 
+@pytest.fixture(params=["gemv_group128", "gemv_group128_w4", "gemv_group128_w8", "gemv_group128_w16"])
+def fn(request):
+    return extension(request.param)
+
+
 @pytest.mark.parametrize("k", [128, 1152, 5120],
                          ids=["idle_warps", "nine_groups_uneven_warps", "real_k_multiple_rounds"])
 @torch.inference_mode()
-def test_group128_matches_cpu_dot_product(k):
+def test_group128_matches_cpu_dot_product(k, fn):
     n = 17
     q, scale, minimum, x, weight = inputs(n, k)
     expected = (weight @ x.double()).float()
-    result = extension("gemv_group128")(
+    result = fn(
         q.cuda(), scale.cuda(), minimum.cuda(), x.cuda(), 128,
     )
     assert result.shape == (n,) and result.dtype == torch.float32
@@ -45,7 +50,7 @@ def test_group128_matches_cpu_dot_product(k):
 
 
 @torch.inference_mode()
-def test_group128_nondefault_stream_and_two_graph_inputs():
+def test_group128_nondefault_stream_and_two_graph_inputs(fn):
     n, k = 17, 5120
     q, scale, minimum, x, weight = inputs(n, k)
     q, scale, minimum = q.cuda(), scale.cuda(), minimum.cuda()
@@ -54,7 +59,6 @@ def test_group128_nondefault_stream_and_two_graph_inputs():
     assert not torch.equal(expected[0], expected[1])
     device_inputs = [value.cuda() for value in host_inputs]
     static_x = device_inputs[0].clone()
-    fn = extension("gemv_group128")
 
     stream = torch.cuda.Stream()
     stream.wait_stream(torch.cuda.current_stream())
@@ -81,8 +85,7 @@ def test_group128_nondefault_stream_and_two_graph_inputs():
 
 
 @torch.inference_mode()
-def test_group128_rejects_other_groups_and_partial_group():
-    fn = extension("gemv_group128")
+def test_group128_rejects_other_groups_and_partial_group(fn):
     # Otherwise-valid tensors ensure the specialized contract, rather than a
     # dtype/shape mismatch, rejects these unsupported inputs before any launch.
     for k, group in [(128, 64), (130, 128)]:

@@ -228,3 +228,33 @@ GDN 的 gated Norm 使用不同的权重和中间 BF16 舍入规则，不能直�
 当前 MLP 仍是两次独立投影、SiLU、乘法、Down 投影。加载时沿输出行拼接 Gate/Up 可减少
 调用，但不会减少两套量化权重的总读取字节；现有一 Block 一输出行的 Kernel 也不会自动
 在同一 Block 复用两路输入。因此，不能把 Gate/Up 改为一次调用就等同于明显模型加速。
+
+## Offline candidate for the RTX 5090 warp sweep
+
+The previous fold4 run used eight warps per output row. This experiment
+compiles four, eight and sixteen warps (128/256/512 threads) against the
+same input packing, BF16 scale/min and FP32 output. Each warp traverses
+every fourth, eighth or sixteenth quantization group respectively. For
+gate_up (40 groups) and down (136 groups) the work per warp differs.
+More warps reduce serial work but consume more threads per row. Measure
+each shape before selecting a launch configuration. The engine default
+and the existing five-argument group128 entry point are preserved.
+
+Token Rush [uses shape-dependent GEMV launch configurations](https://github.com/zyhector/token-rush/blob/b592bc6d91f0ea925b6a0179cbe65d1362b96381/tokenrush/quant.py).
+Here all three candidates and warp_reduce use the same rotating buffers,
+separate captured graphs and five paired rounds. The starting backend
+rotates between rounds. The report includes every launch configuration,
+binary digest, trial, full-row comparison and eight CPU FP64 spot checks.
+
+On the idle development GPU, run from the repository root:
+
+```bash
+bash tools/run_group128_sweep.sh
+```
+
+The script records the build, requires all 20 CUDA tests (the original
+entry point and each explicit configuration), validates the four-way
+report and writes the paired medians under results/int4_gemv_group128_sweep.
+Use the 8-warp trial from this same run for comparisons to the old
+geometry. Kernel latency and end-to-end engine TPOT require separate
+measurements. No GPU timing is available from the offline implementation.
