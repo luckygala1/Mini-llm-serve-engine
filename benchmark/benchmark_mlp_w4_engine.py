@@ -24,13 +24,14 @@ from mini_llm.sampling_params import SamplingParams
 def request(engine, layers, prompt, seq_id, backend, collect):
     runner = engine.model_runner
     assert not runner._graph_sessions
-    if backend in ("mlp_w4_norm", "mlp_w4"):
+    if backend.startswith("mlp_w4"):
         from mini_llm.models.qwen3_5.ops import RMSNorm
         for module in runner.model.modules():
             if isinstance(module, RMSNorm):
-                module.fuse_decode_norm = backend == "mlp_w4_norm"
+                module.fuse_decode_norm = backend in {"mlp_w4_norm", "mlp_w4_gdn_norm"}
+                module.fuse_gdn_norm = backend == "mlp_w4_gdn_norm"
     for layer in layers:
-        layer.gemv_backend = "mlp_w4" if backend == "mlp_w4_norm" else backend
+        layer.gemv_backend = "mlp_w4" if backend.startswith("mlp_w4") else backend
     runner.check_finite = collect
     sample = SamplingParams(temperature=0)
     seq = Sequence(seq_id, "fixed acceptance prompt", list(prompt), max_new_tokens=20)
@@ -71,6 +72,7 @@ def main():
     for key in ("model", "checkpoint", "prompt", "output"):
         p.add_argument("--"+key, type=Path, required=True)
     p.add_argument("--compare-norm", action="store_true")
+    p.add_argument("--compare-gdn-norm", action="store_true")
     a = p.parse_args()
     with a.output.open("x") as out:
         data = dict(passed=False, trials=[])
@@ -93,9 +95,19 @@ def main():
             assert len(layers) == 401 and kinds["gemv_group128_w4"] == 192
             modes = ("mlp_w4", "mlp_w4_norm") if a.compare_norm else ("warp_reduce", "mlp_w4")
             data["diagnostics"] = []
+            if a.compare_gdn_norm:
+                modes = ("mlp_w4_norm", "mlp_w4_gdn_norm")
             logits = []
             for i, mode in enumerate(modes):
-                row, values = request(engine, layers, prompt, i, mode, True)
+                with ExitStack() as probes:
+                    if mode == "mlp_w4_gdn_norm":
+                        from mini_llm.ops import decode_rmsnorm
+                        counter = probes.enter_context(patch.object(decode_rmsnorm, "gated_decode_norm",
+                            wraps=decode_rmsnorm.gated_decode_norm))
+                    row, values = request(engine, layers, prompt, i, mode, True)
+                    if mode == "mlp_w4_gdn_norm":
+                        data["diagnostic_host_gated_kernel_calls"] = counter.call_count
+                        assert counter.call_count >= 48
                 data["diagnostics"].append(row)
                 logits.append(values)
             assert all(len(v) == 20 for v in logits)

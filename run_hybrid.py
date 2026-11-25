@@ -29,6 +29,7 @@ def main():
     p.add_argument("--attention-backend", choices=["naive", "graph_paged"], default="naive")
     p.add_argument("--gemv-backend", choices=["baseline", "warp_reduce", "mlp_w4"], default="baseline",
                    help="Choose the single-token INT4 kernel before Graph capture")
+    p.add_argument("--fused-gdn-norm", action="store_true")
     p.add_argument("--fused-decode-norm", action="store_true")
     p.add_argument("--decode-graph", action="store_true",
                    help="Capture one single-request GPU decode step: model, greedy argmax, token feedback and metadata updates; CPU scheduling/block allocation remain outside")
@@ -84,11 +85,13 @@ def main():
                                              graph_max_blocks=args.graph_max_blocks,
                                              graph_warmup_steps=args.graph_warmup_steps,
                                              graph_max_window_steps=args.decode_window_size)
-        if args.fused_decode_norm:
+        if args.fused_decode_norm or args.fused_gdn_norm:
             from mini_llm.models.qwen3_5.ops import RMSNorm
             for module in engine.model_runner.model.modules():
                 if isinstance(module, RMSNorm):
-                    module.fuse_decode_norm = True
+                    module.fuse_decode_norm = args.fused_decode_norm
+                    module.fuse_gdn_norm = args.fused_gdn_norm
+        report["fused_gdn_norm"] = args.fused_gdn_norm
         report["fused_decode_norm"] = args.fused_decode_norm
         report.update(model_load_count=1, load=engine.load_report,
                       config=asdict(config), capabilities=engine.capabilities)
