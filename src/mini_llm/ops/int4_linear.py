@@ -12,10 +12,14 @@ from torch.nn import functional as F
 GEMV_BACKENDS = {"baseline": "gemv", "warp_reduce": "gemv_warp_reduce",
                  "mlp_w4": "gemv_warp_reduce", "mlp_lm_w4": "gemv_warp_reduce",
                  "mlp_gdn_w4": "gemv_warp_reduce", "mlp_gdn_out_w4": "gemv_warp_reduce",
-                 "mlp_gdn_out_q_w4": "gemv_warp_reduce"}
+                 "mlp_gdn_out_q_w4": "gemv_warp_reduce", "decoder_w4": "gemv_warp_reduce"}
 
 
 def gemv_kind(backend, n, k, group_size):
+    if backend == "decoder_w4":
+        if group_size == 128 and (n, k) == (1024, 5120):
+            return "gemv_group128_w4"
+        backend = "mlp_gdn_out_q_w4"
     if backend == "mlp_gdn_out_q_w4":
         if group_size == 128 and (n, k) == (12288, 5120):
             return "gemv_group128_w4"

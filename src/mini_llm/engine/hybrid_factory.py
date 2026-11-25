@@ -115,7 +115,7 @@ def build_hybrid_engine(model_path, checkpoint_path, *, device="cuda", block_siz
         raise RuntimeError("Real INT4 checkpoint path requires CUDA; use tiny CPU tests for offline validation")
     # Fail before allocating large weights if dependencies/builds are unavailable.
     extension(GEMV_BACKENDS[gemv_backend])
-    if gemv_backend in {"mlp_w4", "mlp_lm_w4", "mlp_gdn_w4", "mlp_gdn_out_w4", "mlp_gdn_out_q_w4"}:
+    if gemv_backend in {"mlp_w4", "mlp_lm_w4", "mlp_gdn_w4", "mlp_gdn_out_w4", "mlp_gdn_out_q_w4", "decoder_w4"}:
         extension("gemv_group128_w4")
     extension(gemm_backend)
     hf_gdn_ops()
