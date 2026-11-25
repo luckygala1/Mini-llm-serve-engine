@@ -1,0 +1,118 @@
+"""Paired single-request engine comparison. Run from the checkout that built the extensions."""
+import argparse
+from collections import Counter
+from contextlib import ExitStack
+import hashlib
+import json
+from pathlib import Path
+import statistics
+import subprocess
+import sys
+import time
+from unittest.mock import patch
+
+import torch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from mini_llm.engine.hybrid_factory import build_hybrid_engine
+from mini_llm.engine.sequence import Sequence
+from mini_llm.ops.int4_linear import Int4Linear, gemv_kind
+from mini_llm.sampling_params import SamplingParams
+
+
+def request(engine, layers, prompt, seq_id, backend, collect):
+    runner = engine.model_runner
+    assert not runner._graph_sessions
+    for layer in layers:
+        layer.gemv_backend = backend
+    runner.check_finite = collect
+    sample = SamplingParams(temperature=0)
+    seq = Sequence(seq_id, "fixed acceptance prompt", list(prompt), max_new_tokens=20)
+    before = dict(runner.decode_graph_stats)
+    outputs = []
+    with ExitStack() as hooks:
+        if collect:
+            for name in ("execute_eager", "execute_graph_decode"):
+                original = getattr(runner, name)
+                def wrapped(*args, _fn=original, **kwargs):
+                    value = _fn(*args, **kwargs)
+                    logits = value[0] if isinstance(value, tuple) else value
+                    outputs.append(logits.reshape(-1, logits.shape[-1])[-1].float().cpu().clone())
+                    return value
+                hooks.enter_context(patch.object(runner, name, wrapped))
+        engine.add_request(seq)
+        # First token from prefill; first decode includes graph warmup and capture.
+        engine.step(sample)
+        engine.step(sample)
+        torch.cuda.synchronize()
+        start = time.perf_counter()
+        for _ in range(18):
+            engine.step(sample)
+        torch.cuda.synchronize()
+        span = time.perf_counter() - start
+    counts = {k: v-before[k] for k, v in runner.decode_graph_stats.items()}
+    released = not (seq.block_table or runner._graph_sessions or runner.gdn_states.seq_to_slot
+                    or engine.scheduler.block_manager.used_block_ids)
+    assert released and seq.is_finished and len(seq.output_token_ids) == 20
+    assert (counts["captures"], counts["replays"], counts["eager_fallbacks"]) == (1, 19, 1)
+    assert all(layer.reference_calls == 0 for layer in layers)
+    return dict(backend=backend, ids=seq.output_token_ids, released=released, graph=counts,
+                steady_tpot_ms=None if collect else span*1000/18), outputs
+
+
+def main():
+    p = argparse.ArgumentParser()
+    for key in ("model", "checkpoint", "prompt", "output"):
+        p.add_argument("--"+key, type=Path, required=True)
+    a = p.parse_args()
+    with a.output.open("x") as out:
+        data = dict(passed=False, trials=[])
+        try:
+            assert not subprocess.check_output(["nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader"]).strip()
+            assert torch.cuda.mem_get_info()[0] >= 24*1024**3
+            saved = torch.load(a.prompt, weights_only=True, map_location="cpu")
+            sha = hashlib.sha256((a.checkpoint/"quantized_index.json").read_bytes()).hexdigest()
+            assert saved["checkpoint_index_sha256"] == sha
+            assert saved["input_ids"].shape == (1,16)
+            prompt = saved["input_ids"][0].tolist()
+            data.update(checkpoint_index_sha256=sha, prompt=prompt, gpu=torch.cuda.get_device_name(),
+                        torch=str(torch.__version__), cuda=torch.version.cuda,
+                        commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip())
+            engine, _ = build_hybrid_engine(a.model, a.checkpoint, attention_backend="graph_paged",
+                                             decode_graph=True, gemv_backend="mlp_w4")
+            layers = [m for m in engine.model_runner.model.modules() if isinstance(m, Int4Linear)]
+            kinds = Counter(gemv_kind("mlp_w4", m.out_features, m.in_features, m.group_size) for m in layers)
+            data["layer_dispatch"] = dict(kinds)
+            assert len(layers) == 401 and kinds["gemv_group128_w4"] == 192
+            modes = ("warp_reduce", "mlp_w4")
+            data["diagnostics"] = []
+            logits = []
+            for i, mode in enumerate(modes):
+                row, values = request(engine, layers, prompt, i, mode, True)
+                data["diagnostics"].append(row)
+                logits.append(values)
+            assert all(len(v) == 20 for v in logits)
+            data["logits"] = [dict(finite=bool(torch.isfinite(x).all() and torch.isfinite(y).all()),
+                                   max_abs=float((x-y).abs().max()), rel_l2=float((x-y).norm()/x.norm()),
+                                   argmax_equal=bool(x.argmax()==y.argmax())) for x,y in zip(*logits)]
+            expected = data["diagnostics"][0]["ids"]
+            assert data["diagnostics"][1]["ids"] == expected and all(m["finite"] and m["argmax_equal"] for m in data["logits"])
+            ratios = []
+            for pair in range(5):
+                times = {}
+                for mode in (modes if pair%2==0 else modes[::-1]):
+                    row, _ = request(engine, layers, prompt, 2+len(data["trials"]), mode, False)
+                    row["pair"] = pair
+                    data["trials"].append(row)
+                    assert row["ids"] == expected
+                    times[mode] = row["steady_tpot_ms"]
+                ratios.append(times[modes[0]]/times[modes[1]])
+            data.update(passed=True, ratios=ratios, paired_median=statistics.median(ratios),
+                        peak_allocated_gib=torch.cuda.max_memory_allocated()/1024**3)
+        finally:
+            json.dump(data,out,indent=2)
+
+
+if __name__ == "__main__":
+    main()

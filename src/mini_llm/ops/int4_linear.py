@@ -9,7 +9,14 @@ from torch import nn
 from torch.nn import functional as F
 
 
-GEMV_BACKENDS = {"baseline": "gemv", "warp_reduce": "gemv_warp_reduce"}
+GEMV_BACKENDS = {"baseline": "gemv", "warp_reduce": "gemv_warp_reduce",
+                 "mlp_w4": "gemv_warp_reduce"}
+
+
+def gemv_kind(backend, n, k, group_size):
+    if backend == "mlp_w4" and group_size == 128 and (n, k) in {(17408, 5120), (5120, 17408)}:
+        return "gemv_group128_w4"
+    return GEMV_BACKENDS[backend]
 
 
 @lru_cache(maxsize=None)
@@ -111,7 +118,8 @@ class Int4Linear(nn.Module):
         else:
             if not x.is_cuda:
                 raise ValueError("CUDA backend requires CUDA tensors; use reference explicitly for CPU tests")
-            kind = GEMV_BACKENDS[self.gemv_backend] if single else self.gemm_backend
+            kind = (gemv_kind(self.gemv_backend, self.out_features, self.in_features, self.group_size)
+                    if single else self.gemm_backend)
             fn = extension(kind)
             y = fn(self.qweight, self.scale, self.minimum,
                    flat.reshape(-1) if single else flat, self.group_size)
