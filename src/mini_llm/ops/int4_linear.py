@@ -13,10 +13,15 @@ GEMV_BACKENDS = {"baseline": "gemv", "warp_reduce": "gemv_warp_reduce",
                  "mlp_w4": "gemv_warp_reduce", "mlp_lm_w4": "gemv_warp_reduce",
                  "mlp_gdn_w4": "gemv_warp_reduce", "mlp_gdn_out_w4": "gemv_warp_reduce",
                  "mlp_gdn_out_q_w4": "gemv_warp_reduce", "decoder_w4": "gemv_warp_reduce",
-                 "decoder_down_vec4": "gemv_warp_reduce", "decoder_mlp_vec4": "gemv_warp_reduce"}
+                 "decoder_down_vec4": "gemv_warp_reduce", "decoder_mlp_vec4": "gemv_warp_reduce",
+                 "decoder_mlp_head_vec4": "gemv_warp_reduce"}
 
 
 def gemv_kind(backend, n, k, group_size):
+    if backend == "decoder_mlp_head_vec4":
+        if group_size == 128 and (n, k) == (248320, 5120):
+            return "gemv_group128_vec4"
+        backend = "decoder_mlp_vec4"
     if backend == "decoder_mlp_vec4":
         if group_size == 128 and (n, k) == (17408, 5120):
             return "gemv_group128_vec4"
