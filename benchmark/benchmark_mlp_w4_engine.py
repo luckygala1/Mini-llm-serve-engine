@@ -25,11 +25,15 @@ def request(engine, layers, prompt, seq_id, backend, collect):
     runner = engine.model_runner
     assert not runner._graph_sessions
     from mini_llm.models.qwen3_5.ops import RMSNorm
+    from mini_llm.models.qwen3_5.model import MLP
+    for module in runner.model.modules():
+        if isinstance(module, MLP):
+            module.fuse_gate_up = backend == "decoder_w4_epilogue"
     norms = [m for m in runner.model.modules() if isinstance(m, RMSNorm)]
     for module in norms:
-        module.fuse_decode_norm = backend in {"mlp_w4_norm", "mlp_w4_gdn_norm", "mlp_w4_gdn_lm", "mlp_w4_gdn_inputs", "mlp_w4_outputs", "mlp_w4_query", "decoder_w4"}
-        module.fuse_gdn_norm = backend in {"mlp_w4_gdn_norm", "mlp_w4_gdn_lm", "mlp_w4_gdn_inputs", "mlp_w4_outputs", "mlp_w4_query", "decoder_w4"}
-    route = {"mlp_w4_gdn_lm": "mlp_lm_w4", "mlp_w4_gdn_inputs": "mlp_gdn_w4",
+        module.fuse_decode_norm = backend in {"mlp_w4_norm", "mlp_w4_gdn_norm", "mlp_w4_gdn_lm", "mlp_w4_gdn_inputs", "mlp_w4_outputs", "mlp_w4_query", "decoder_w4", "decoder_w4_epilogue"}
+        module.fuse_gdn_norm = backend in {"mlp_w4_gdn_norm", "mlp_w4_gdn_lm", "mlp_w4_gdn_inputs", "mlp_w4_outputs", "mlp_w4_query", "decoder_w4", "decoder_w4_epilogue"}
+    route = {"decoder_w4_epilogue": "decoder_w4", "mlp_w4_gdn_lm": "mlp_lm_w4", "mlp_w4_gdn_inputs": "mlp_gdn_w4",
              "mlp_w4_outputs": "mlp_gdn_out_w4", "mlp_w4_query": "mlp_gdn_out_q_w4"}.get(
         backend, "mlp_w4" if backend.startswith("mlp_w4") else backend)
     for layer in layers:
@@ -117,6 +121,7 @@ def main():
     p.add_argument("--cumulative", action="store_true", help="Eight balanced pairs versus the default GEMV and eager norms")
     p.add_argument("--compare-outputs", action="store_true")
     p.add_argument("--compare-query", action="store_true")
+    p.add_argument("--compare-epilogue", action="store_true")
     p.add_argument("--compare-kv", action="store_true")
     a = p.parse_args()
     with a.output.open("x") as out:
@@ -185,6 +190,8 @@ def main():
                 assert len(changed) == 64
                 assert sum(n.endswith(".linear_attn.out_proj") for n in changed) == 48
                 assert sum(n.endswith(".self_attn.o_proj") for n in changed) == 16
+            if a.compare_epilogue:
+                modes = ("decoder_w4", "decoder_w4_epilogue")
             logits = []
             for i, mode in enumerate(modes):
                 with ExitStack() as probes:
@@ -192,7 +199,14 @@ def main():
                         from mini_llm.ops import decode_rmsnorm
                         counter = probes.enter_context(patch.object(decode_rmsnorm, "gated_decode_norm",
                             wraps=decode_rmsnorm.gated_decode_norm))
+                    if mode == "decoder_w4_epilogue":
+                        from mini_llm.ops import gate_up_epilogue
+                        epilogue_probe = probes.enter_context(patch.object(gate_up_epilogue, "fused_gate_up",
+                            wraps=gate_up_epilogue.fused_gate_up))
                     row, values = request(engine, layers, prompt, i, mode, True)
+                    if mode == "decoder_w4_epilogue":
+                        data["diagnostic_host_epilogue_calls"] = epilogue_probe.call_count
+                        assert epilogue_probe.call_count >= 64
                     if mode == "mlp_w4_gdn_norm":
                         data["diagnostic_host_gated_kernel_calls"] = counter.call_count
                         assert counter.call_count >= 48
@@ -205,7 +219,7 @@ def main():
             expected = data["diagnostics"][0]["ids"]
             assert data["diagnostics"][1]["ids"] == expected and all(m["finite"] and m["argmax_equal"] for m in data["logits"])
             ratios = []
-            for pair in range(8 if a.cumulative or a.compare_outputs or a.compare_query or a.compare_kv else 5):
+            for pair in range(8 if a.cumulative or a.compare_outputs or a.compare_query or a.compare_kv or a.compare_epilogue else 5):
                 times = {}
                 for mode in (modes if pair%2==0 else modes[::-1]):
                     row, _ = request(engine, layers, prompt, 2+len(data["trials"]), mode, False)

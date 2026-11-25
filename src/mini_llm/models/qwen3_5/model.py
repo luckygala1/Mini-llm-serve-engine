@@ -84,11 +84,17 @@ class GatedDeltaNet(nn.Module):
 class MLP(nn.Module):
     def __init__(self, cfg):
         super().__init__()
+        self.fuse_gate_up = False
         self.gate_proj = nn.Linear(cfg.hidden_size, cfg.intermediate_size, bias=False)
         self.up_proj = nn.Linear(cfg.hidden_size, cfg.intermediate_size, bias=False)
         self.down_proj = nn.Linear(cfg.intermediate_size, cfg.hidden_size, bias=False)
 
     def forward(self, x):
+        if self.fuse_gate_up and x.numel() == x.shape[-1]:
+            from mini_llm.ops.gate_up_epilogue import fused_gate_up
+            gate = self.gate_proj(x, raw_gemv=True)
+            up = self.up_proj(x, raw_gemv=True)
+            return self.down_proj(fused_gate_up(gate, up))
         return self.down_proj(F.silu(self.gate_proj(x)) * self.up_proj(x))
 
 

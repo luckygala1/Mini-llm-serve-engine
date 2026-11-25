@@ -113,7 +113,7 @@ class Int4Linear(nn.Module):
         return (q * self.scale.float().unsqueeze(-1)
                 + self.minimum.float().unsqueeze(-1)).reshape(self.out_features, self.in_features)
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
+    def forward(self, x: torch.Tensor, *, raw_gemv: bool = False) -> torch.Tensor:
         if x.ndim < 1 or x.shape[-1] != self.in_features or x.numel() == 0:
             raise ValueError("Linear expects a nonempty input with last dimension K")
         if x.device != self.qweight.device:
@@ -124,6 +124,8 @@ class Int4Linear(nn.Module):
             raise ValueError("Do not cast INT4 group parameters away from BF16")
         flat = x.reshape(-1, self.in_features).contiguous()
         single = flat.shape[0] == 1
+        if raw_gemv and (not single or self.backend != "cuda"):
+            raise ValueError("FP32 GEMV output requires a single CUDA projection")
         if self.backend == "reference":
             self.reference_calls += 1
             weight = self.dequantize()
@@ -149,7 +151,8 @@ class Int4Linear(nn.Module):
             y = y.reshape(1, self.out_features)
             if self.bias is not None:
                 y = y + self.bias.float()
-            y = y.to(x.dtype)
+            if not raw_gemv:
+                y = y.to(x.dtype)
         elif self.bias is not None:
             y = y + self.bias.to(y.dtype)
         return y.reshape(*x.shape[:-1], self.out_features)
