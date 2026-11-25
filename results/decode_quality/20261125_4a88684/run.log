@@ -1,0 +1,16 @@
+From /tmp/mini-quality.bundle
+ * branch            HEAD       -> FETCH_HEAD
+Updating dfbd7a3..4a88684
+Fast-forward
+ benchmark/check_decode_quality.py                  |  90 ++++
+ results/decode_rmsnorm/20261125_dfbd7a3/SUMMARY.md |  17 +
+ .../decode_rmsnorm/20261125_dfbd7a3/report.json    | 595 +++++++++++++++++++++
+ results/decode_rmsnorm/20261125_dfbd7a3/run.log    |   9 +
+ 4 files changed, 711 insertions(+)
+ create mode 100644 benchmark/check_decode_quality.py
+ create mode 100644 results/decode_rmsnorm/20261125_dfbd7a3/SUMMARY.md
+ create mode 100644 results/decode_rmsnorm/20261125_dfbd7a3/report.json
+ create mode 100644 results/decode_rmsnorm/20261125_dfbd7a3/run.log
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+COMPLETE
