@@ -1,0 +1,11 @@
+From /tmp/mini-mlpw4-engine.bundle
+ * branch            HEAD       -> FETCH_HEAD
+Preparing worktree (detached HEAD ead41d0)
+HEAD is now at ead41d0 Route measured MLP shapes to an opt-in four-warp decode kernel
+b94a898f0538c45e8e8dd1f57c70ce71b539196531b10eab777cc300a1f8a184  /workspace/mini-sweep-22ef392/src/mini_llm/ops/_int4_gemv.cpython-312-x86_64-linux-gnu.so
+53746176f189d726e66891e49767f6ec36310c76342371ce30bb20ca92a0c895  /workspace/mini-sweep-22ef392/src/mini_llm/ops/_int4_gemv_group128.cpython-312-x86_64-linux-gnu.so
+1818f48236f0e2df4dfcb84782ec342c512083e033a0af944629079e2f918a26  /workspace/mini-sweep-22ef392/src/mini_llm/ops/_int4_gemv_warp_reduce.cpython-312-x86_64-linux-gnu.so
+660276f64330af33e2f70540b3e21d3ab2af3ef5c3f76c2dc0d3bdf3b17b29de  /workspace/Mini-llm-serve-engine/src/mini_llm/ops/_int4_bn_tile.cpython-312-x86_64-linux-gnu.so
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+ENGINE_COMPLETE
