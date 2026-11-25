@@ -57,6 +57,7 @@ def main():
     for name in ("model","checkpoint","chunks","output"):
         p.add_argument("--"+name, type=Path, required=True)
     p.add_argument("--gdn-only", action="store_true", help="Compare decoder norm alone with decoder + gated GDN norm")
+    p.add_argument("--lm-head-only", action="store_true")
     a=p.parse_args()
     with a.output.open("x") as out:
         report=dict(passed=False, cases=[])
@@ -74,6 +75,13 @@ def main():
                     for index in range(2):
                         ids=chunks[domain][index,:81].astype(int).tolist()
                         seq=3*len(report["cases"])
+                        if a.lm_head_only:
+                            ref = run(engine,seq,ids,"mlp_w4",True,True)
+                            cand = run(engine,seq+1,ids,"mlp_lm_w4",True,True)
+                            targets = ids[65:81]
+                            report["cases"].append(dict(domain=domain,row=index,prompt_length=64,
+                                decode_targets=targets, lm_vs_base=compare(ref[1:],cand[1:],targets)))
+                            continue
                         if a.gdn_only:
                             norm = run(engine,seq,ids,"mlp_w4",True)
                             gated = run(engine,seq+1,ids,"mlp_w4",True,True)

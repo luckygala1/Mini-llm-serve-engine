@@ -28,10 +28,13 @@ def request(engine, layers, prompt, seq_id, backend, collect):
         from mini_llm.models.qwen3_5.ops import RMSNorm
         for module in runner.model.modules():
             if isinstance(module, RMSNorm):
-                module.fuse_decode_norm = backend in {"mlp_w4_norm", "mlp_w4_gdn_norm"}
-                module.fuse_gdn_norm = backend == "mlp_w4_gdn_norm"
+                module.fuse_decode_norm = backend in {"mlp_w4_norm", "mlp_w4_gdn_norm", "mlp_w4_gdn_lm"}
+                module.fuse_gdn_norm = backend in {"mlp_w4_gdn_norm", "mlp_w4_gdn_lm"}
     for layer in layers:
         layer.gemv_backend = "mlp_w4" if backend.startswith("mlp_w4") else backend
+    if backend == "mlp_w4_gdn_lm":
+        for layer in layers:
+            layer.gemv_backend = "mlp_lm_w4"
     runner.check_finite = collect
     sample = SamplingParams(temperature=0)
     seq = Sequence(seq_id, "fixed acceptance prompt", list(prompt), max_new_tokens=20)
@@ -67,12 +70,48 @@ def request(engine, layers, prompt, seq_id, backend, collect):
                 steady_tpot_ms=None if collect else span*1000/18), outputs
 
 
+@torch.inference_mode()
+def time_head(head):
+    """Same loaded weight, synthetic hidden vector; time the BF16 adapter output."""
+    x = torch.randn((1, head.in_features), device=head.qweight.device, dtype=torch.bfloat16,
+                    generator=torch.Generator(device=head.qweight.device).manual_seed(311))
+    graphs, outputs = {}, {}
+    for backend in ("mlp_w4", "mlp_lm_w4"):
+        head.gemv_backend = backend
+        for _ in range(3):
+            head(x)
+        graph = torch.cuda.CUDAGraph()
+        with torch.cuda.graph(graph):
+            out = head(x)
+        graph.replay()
+        outputs[backend] = out
+        graphs[backend] = graph
+    ref, candidate = (out.float() for out in outputs.values())
+    assert torch.isfinite(ref).all() and torch.isfinite(candidate).all()
+    trials = []
+    for pair in range(5):
+        for backend in (list(graphs) if pair % 2 == 0 else list(graphs)[::-1]):
+            graph = graphs[backend]
+            for _ in range(3):
+                graph.replay()
+            start, end = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+            start.record()
+            for _ in range(32):
+                graph.replay()
+            end.record()
+            end.synchronize()
+            trials.append(dict(pair=pair, backend=backend, us=start.elapsed_time(end)*1000/32))
+    return dict(trials=trials, max_abs=float((candidate-ref).abs().max()),
+                rel_l2=float((candidate-ref).norm()/ref.norm()), argmax_equal=bool(candidate.argmax()==ref.argmax()))
+
+
 def main():
     p = argparse.ArgumentParser()
     for key in ("model", "checkpoint", "prompt", "output"):
         p.add_argument("--"+key, type=Path, required=True)
     p.add_argument("--compare-norm", action="store_true")
     p.add_argument("--compare-gdn-norm", action="store_true")
+    p.add_argument("--compare-lm-head", action="store_true")
     a = p.parse_args()
     with a.output.open("x") as out:
         data = dict(passed=False, trials=[])
@@ -97,6 +136,12 @@ def main():
             data["diagnostics"] = []
             if a.compare_gdn_norm:
                 modes = ("mlp_w4_norm", "mlp_w4_gdn_norm")
+            if a.compare_lm_head:
+                modes = ("mlp_w4_gdn_norm", "mlp_w4_gdn_lm")
+                changed = [m for m in layers if gemv_kind("mlp_lm_w4", m.out_features, m.in_features, m.group_size)
+                           != gemv_kind("mlp_w4", m.out_features, m.in_features, m.group_size)]
+                assert changed == [engine.model_runner.model.lm_head]
+                data["isolated_head"] = time_head(changed[0])
             logits = []
             for i, mode in enumerate(modes):
                 with ExitStack() as probes:
