@@ -27,10 +27,10 @@ def request(engine, layers, prompt, seq_id, backend, collect):
     from mini_llm.models.qwen3_5.ops import RMSNorm
     norms = [m for m in runner.model.modules() if isinstance(m, RMSNorm)]
     for module in norms:
-        module.fuse_decode_norm = backend in {"mlp_w4_norm", "mlp_w4_gdn_norm", "mlp_w4_gdn_lm", "mlp_w4_gdn_inputs", "mlp_w4_outputs"}
-        module.fuse_gdn_norm = backend in {"mlp_w4_gdn_norm", "mlp_w4_gdn_lm", "mlp_w4_gdn_inputs", "mlp_w4_outputs"}
+        module.fuse_decode_norm = backend in {"mlp_w4_norm", "mlp_w4_gdn_norm", "mlp_w4_gdn_lm", "mlp_w4_gdn_inputs", "mlp_w4_outputs", "mlp_w4_query"}
+        module.fuse_gdn_norm = backend in {"mlp_w4_gdn_norm", "mlp_w4_gdn_lm", "mlp_w4_gdn_inputs", "mlp_w4_outputs", "mlp_w4_query"}
     route = {"mlp_w4_gdn_lm": "mlp_lm_w4", "mlp_w4_gdn_inputs": "mlp_gdn_w4",
-             "mlp_w4_outputs": "mlp_gdn_out_w4"}.get(
+             "mlp_w4_outputs": "mlp_gdn_out_w4", "mlp_w4_query": "mlp_gdn_out_q_w4"}.get(
         backend, "mlp_w4" if backend.startswith("mlp_w4") else backend)
     for layer in layers:
         layer.gemv_backend = route
@@ -116,6 +116,7 @@ def main():
     p.add_argument("--compare-gdn-inputs", action="store_true")
     p.add_argument("--cumulative", action="store_true", help="Eight balanced pairs versus the default GEMV and eager norms")
     p.add_argument("--compare-outputs", action="store_true")
+    p.add_argument("--compare-query", action="store_true")
     a = p.parse_args()
     with a.output.open("x") as out:
         data = dict(passed=False, trials=[])
@@ -155,6 +156,13 @@ def main():
                 data["changed_modules"] = changed
                 assert len(changed) == 96 and all(name.endswith((".linear_attn.in_proj_qkv",
                                                                 ".linear_attn.in_proj_z")) for name in changed)
+            if a.compare_query:
+                modes = ("mlp_w4_outputs", "mlp_w4_query")
+                changed = [name for name, m in engine.model_runner.model.named_modules()
+                           if isinstance(m, Int4Linear) and gemv_kind("mlp_gdn_out_w4", m.out_features, m.in_features, m.group_size)
+                           != gemv_kind("mlp_gdn_out_q_w4", m.out_features, m.in_features, m.group_size)]
+                assert len(changed) == 16 and all(n.endswith(".self_attn.q_proj") for n in changed)
+                data["changed_modules"] = changed
             if a.cumulative:
                 modes = ("baseline", "mlp_w4_gdn_inputs")
                 data.pop("layer_dispatch")
@@ -187,7 +195,7 @@ def main():
             expected = data["diagnostics"][0]["ids"]
             assert data["diagnostics"][1]["ids"] == expected and all(m["finite"] and m["argmax_equal"] for m in data["logits"])
             ratios = []
-            for pair in range(8 if a.cumulative or a.compare_outputs else 5):
+            for pair in range(8 if a.cumulative or a.compare_outputs or a.compare_query else 5):
                 times = {}
                 for mode in (modes if pair%2==0 else modes[::-1]):
                     row, _ = request(engine, layers, prompt, 2+len(data["trials"]), mode, False)
