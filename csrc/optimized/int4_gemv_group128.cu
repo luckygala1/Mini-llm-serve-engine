@@ -1,6 +1,8 @@
-// Group-wise UINT4 GEMV candidate, using the existing warp_reduce interface.
+// UINT4 g128 candidate: fold four values within each thread, then reduce once.
 // For each group: sum((q * scale + min) * x)
 //              = scale * sum(q * x) + min * sum(x).
+// Each lane applies this identity to its own four values; scale/min are still
+// applied inside the group loop. Warp reduction runs after all assigned groups.
 // This changes FP32 operation/reduction order; no bitwise or speedup claim.
 // One block computes one output row. Eight warps distribute complete g128
 // groups; one warp processes one group at a time, two packed bytes per lane.
@@ -37,7 +39,7 @@ __global__ void int4_gemv_group128_kernel(
     const int groups = K / group_size;
     const int group_bytes = group_size / 2;
 
-    // Each lane has a private acc; only lane 0 accumulates and stores it.
+    // Each lane accumulates its own contributions across assigned groups.
     float acc = 0.0f;
     extern __shared__ float warp_sums[];
 
@@ -61,18 +63,18 @@ __global__ void int4_gemv_group128_kernel(
             sum_x += x0 + x1;
         }
 
-        // All 32 lanes enter both reductions. Only lane 0 consumes the sum.
-        for (int offset = 16; offset > 0; offset /= 2) {
-            sum_qx += __shfl_down_sync(0xffffffffu, sum_qx, offset);
-            sum_x += __shfl_down_sync(0xffffffffu, sum_x, offset);
-        }
+        // All lanes use this group's parameters on their own four-value sums.
+        // Do not delay scale/min until after the group loop: they vary by group.
+        const int64_t param_idx = static_cast<int64_t>(row) * groups + group_idx;
+        const float scale = __bfloat162float(scales[param_idx]);
+        const float min_val = __bfloat162float(mins[param_idx]);
+        acc += sum_qx * scale + min_val * sum_x;
+    }
 
-        if (lane == 0) {
-            const int64_t param_idx = static_cast<int64_t>(row) * groups + group_idx;
-            const float scale = __bfloat162float(scales[param_idx]);
-            const float min_val = __bfloat162float(mins[param_idx]);
-            acc += sum_qx * scale + min_val * sum_x;
-        }
+    // All 32 lanes participate, including warps with no assigned group.
+    // One warp reduction after the group loop replaces two per-group reductions.
+    for (int offset = 16; offset > 0; offset /= 2) {
+        acc += __shfl_down_sync(0xffffffffu, acc, offset);
     }
 
     // Warps with no assigned group also write zero. The block barrier is
@@ -157,5 +159,7 @@ torch::Tensor int4_gemv_group128(
 
 PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
     m.def("int4_gemv_group128", &int4_gemv_group128,
-          "UINT4 g128 GEMV with group-wise FP32 accumulation");
+          "UINT4 g128 GEMV with thread-local four-value FP32 accumulation");
+    // Report the algorithm actually compiled into the imported extension.
+    m.attr("implementation") = "thread_fold4_final_warp_reduce";
 }

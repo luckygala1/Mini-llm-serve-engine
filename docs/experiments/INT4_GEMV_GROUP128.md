@@ -1,21 +1,34 @@
 # INT4 GEMV：g128 组内计算候选
 
-状态：新增候选的源码、构建入口与单算子对比入口；CUDA 编译、GPU 正确性和性能结果待上机归档。
-开发环境没有 CUDA GPU / NVCC，CPU 检查或 skipped 不能作为 GPU 验收结果。
+状态：当前源码改为每线程合并四个元素、全部组结束后再做 Warp 归约；本次调整的
+CUDA 编译、GPU 正确性和性能结果待上机归档。开发环境没有 CUDA GPU / NVCC。
+首版已经完成 GPU 验收，但它的性能结果不能当作本次调整后的结果。
+
+| 版本 | 系数应用与归约位置 | 验证状态 |
+| --- | --- | --- |
+| 首版，源码提交 `b8b7b0d` | 每组先归约两个和，再由 lane 0 应用 Scale/Min | RTX 5090：5 项 CUDA 检查通过；Gate/Up 延迟降低 2.411%，Down 增加 4.404% |
+| 当前线程内四元素版本 | 每个 lane 先应用本组 Scale/Min，所有组结束后归约 `acc` | 待重新构建和 GPU 验收 |
+
+首版原始报告保留在
+[`results/int4_gemv_group128/20261125_083207`](../../results/int4_gemv_group128/20261125_083207/SUMMARY.md)。
+沿用 `group128` 入口，使用源码提交、二进制 SHA 和扩展导出的实现标记区分版本；不覆盖旧报告。
 
 ## 1. 本轮改变什么
 
 当前量化格式为 `w = q * scale + min`，每行每 128 个权重共享一对 BF16 Scale/Min。
-候选按组计算：
+当前候选在每个线程内，对它负责的同组四个元素计算：
 
 ```text
-group_result = scale * sum(q * x) + min * sum(x)
-y[row] = sum(group_result)
+lane_acc += scale_g * sum_lane4(q * x) + min_g * sum_lane4(x)
+# 所有组结束后：
+warp_result = sum_lanes(lane_acc)
+y[row] = sum_warps(warp_result)
 ```
 
-`x[j]` 仍然逐元素读取；Scale/Min 从逐元素反量化中提取出来，在当前组的归约完成后应用一次。
-与 `warp_reduce` 相比，本轮调整线程的工作分配并减少逐元素反量化乘加，同时增加每组两个
-Warp 归约。这个取舍能否降低延迟必须实测。
+`x[j]` 仍然逐元素读取；Scale/Min 在当前组内对每个 lane 的四元素局部和应用一次。
+相较首版，去掉了组循环内的两次 Warp 归约，并让所有 lane 累加自己的 `acc`。
+相较 `warp_reduce`，仍保留同组四个元素的局部代数合并和新的读取分工。
+Scale/Min 从只有 lane 0 使用变成所有 lane 使用，实际取舍需要测量，不能仅由 Shuffle 次数承诺加速。
 代数等价不保证 FP32 逐 bit 相同，已有 Benchmark 会记录误差并执行数值检查。
 
 | 层级 | 分工 |
@@ -24,8 +37,9 @@ Warp 归约。这个取舍能否降低延迟必须实测。
 | Warp | 处理 `warp_id, warp_id+8, ...` 这些量化组 |
 | Lane | 两轮各读取一个 Packed Byte，共四个权重 |
 | 组内读取 | `byte_idx = group_idx * 64 + part * 32 + lane`；`j = 2 * byte_idx` |
-| Warp 的 lane 0 | 对组内两项和应用 Scale/Min，并累加其负责的各组 |
-| Block 最终归约 | 8 个 Warp 各写一个 FP32 值，一次 Block 同步后由首 Warp 合并 |
+| 每个 Lane | 对自己的四元素局部和应用当前组的 Scale/Min，跨组累加 `acc` |
+| Warp 最终归约 | 全部组处理完后归约一次；lane 0 写入该 Warp 的部分和，闲置 Warp 写零 |
+| Block 最终归约 | 8 个部分和写入后执行一次 Block 同步，由首 Warp 合并 |
 
 输入沿用 `UINT8 Wq[M,K/2]`、`BF16 scales/mins[M,K/128]` 和 `BF16 x[K]`，返回 `FP32 y[M]`。
 这个候选只接受 `group_size=128`、正整数 `K` 且 `K % 128 == 0`；不支持的输入明确报错。
@@ -49,6 +63,10 @@ Host wrapper 检查 dtype、形状、连续布局与设备一致性，使用 CUD
 新 A/B 和三方比较默认使用 9 份权重、36 次图内调用。三方比较中的 CUDA FP32→BF16 转换
 包含在图内计时；FP32 A/B 与 BF16 三方比较分别保存结果。
 
+当前扩展导出 `implementation="thread_fold4_final_warp_reduce"`。Benchmark 从实际导入的
+`.so` 读取这个属性，并写入 `extension_artifacts.group128.implementation`；旧二进制缺少
+标记时明确报错并要求重新构建，不能只凭新版 Python 脚本就把旧 Kernel 标成新版。
+
 ## 3. 一次最小 GPU 会话
 
 以下命令使用既有云端路径，按顺序在同一个 Bash 会话执行。先确认在 `main` 且跟踪文件没有
@@ -69,7 +87,7 @@ if [ -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)" ]; then
     exit 1
 fi
 
-group128_run_dir="results/int4_gemv_group128/$(date -u +%Y%m%d_%H%M%S)"
+group128_run_dir="results/int4_gemv_group128/$(date -u +%Y%m%d_%H%M%S)_thread_fold4"
 mkdir -p "$group128_run_dir"
 git rev-parse HEAD | tee "$group128_run_dir/commit.txt"
 nvidia-smi | tee "$group128_run_dir/nvidia_smi.txt"
@@ -79,7 +97,7 @@ python -c "import torch; assert torch.cuda.is_available(); print('torch', torch.
 ```
 
 有可用的旧 `warp_reduce` 扩展就只编译新候选；旧扩展无法导入时使用 GEMV 专项构建。
-本轮不需要构建 GEMM 或加载模型。
+本次 `group128` 源码已变化，即使旧扩展能导入也必须重新构建。本轮不需要构建 GEMM 或加载模型。
 
 ```bash
 if PYTHONPATH=src python -c "from mini_llm.ops.int4_linear import extension; extension('gemv_warp_reduce')" \
@@ -151,6 +169,8 @@ python benchmark/benchmark_int4_gemv.py \
 - `cases[].paired_comparisons.warp_reduce_over_group128`：比值是旧候选时间除以新候选时间；
   大于 1 表示本轮新候选更快，延迟降低比例为 `1 - 1 / ratio`。
 - `summary`、GPU / CUDA / PyTorch、源码 SHA256、实际导入 `.so` 路径与哈希：用于复现。
+- `extension_artifacts.group128.implementation`：本次应为 `thread_fold4_final_warp_reduce`，
+  首版 `20261125_083207` 的报告没有这个标记；两轮不要混写成同一个算法版本。
 
 配对中位比值应由每轮比值求中位数，不能用两个独立中位时间相除来替代。
 三方结果同样以 `warp_reduce` 为比较基点；如需比较 group128 与 Token Rush，按同一轮的
@@ -177,3 +197,34 @@ test_cuda_int4_gemv_group128.py: 5 skipped（无 CUDA）
 
 CPU 检查覆盖比较入口、旧报告字段、BF16 输出约定和配对比值报告。
 这不验证 CUDA 编译或 GPU 结果；上机需要实际通过上述 5 项定向验收并生成两形状报告。
+
+## 7. 后续融合与瓶颈分析的选择
+
+先用相同的两形状 A/B 完成这次归约位置对照，保留真实结果，再决定是否继续投入同一 GEMV。
+如果需要继续评估 GEMV 差距，已有 `group128_reference` 可以在同一 GPU、相同 BF16 输出约定下
+对照 Token Rush；当前归档的首版 g128 报告未运行这个参考。不要仅凭源码操作数或逻辑字节数
+断言硬件瓶颈。编译产物的寄存器/局部内存、SASS 访存宽度及 Shuffle 可用 CUDA binary tools
+检查，它们是静态证据，不能代替运行时 stall 或 DRAM 计数器。
+
+下一项融合优先看 `src/mini_llm/models/qwen3_5/ops.py` 的普通 `RMSNorm.forward()`，
+再考虑 `DecoderLayer.forward()` 中相邻的 residual add。依据是此前
+[Step 16 Profile](https://github.com/luckygala1/Mini-llm-serve-engine/blob/ed5a1e34df856acaca7dd00dfdb8ecf2dbb908c2/results/kernel_profile_step16/SUMMARY.md)：
+
+| 历史区域 | GPU 活动时间 / Token | 说明 |
+| --- | ---: | --- |
+| INT4 GEMV，包含 LM Head | 21.331 ms | 主要热点；当前组内计算实验针对它，仍需同口径参考与受控改动 |
+| Decoder Norm / Residual | 1.4476 ms | 当前 1408 个 Kernel 节点，优先尝试融合普通 RMSNorm |
+| MLP SiLU 和乘法 | 0.1175 ms | 128 个节点；单独融合它的已测覆盖范围较小 |
+| GDN Gated RMSNorm | 约 0.660 ms | 576 个节点，普通 RMSNorm 之后可单独处理 |
+
+这是旧代码 `4960686` 的带分析工具数据，用于热点排序和收益预算，不是当前无干扰 TPOT。
+区域全部耗时只是可节省的上限，新的融合 Kernel 本身仍有成本。
+
+普通 RMSNorm 的真实契约为：FP32 中计算 `mean(x*x)` 与 `rsqrt(mean + eps)`，乘以
+`1 + weight.float()` 后转回输入 dtype。第一版可以先融合这个函数，保留原 residual 路径；
+后续合并 residual 时，需要保留当前 BF16 加法结果的舍入，并同时保留下一步要用的 residual。
+GDN 的 gated Norm 使用不同的权重和中间 BF16 舍入规则，不能直接套用普通版本。
+
+当前 MLP 仍是两次独立投影、SiLU、乘法、Down 投影。加载时沿输出行拼接 Gate/Up 可减少
+调用，但不会减少两套量化权重的总读取字节；现有一 Block 一输出行的 Kernel 也不会自动
+在同一 Block 复用两路输入。因此，不能把 Gate/Up 改为一次调用就等同于明显模型加速。

@@ -322,11 +322,20 @@ def main():
                 functions[name] = reference
             else:
                 fn = extension(EXTENSIONS[name])
-                path = Path(importlib.import_module(fn.__module__).__file__).resolve()
+                module = importlib.import_module(fn.__module__)
+                implementation = getattr(module, "implementation", None)
+                if name == "group128" and implementation != "thread_fold4_final_warp_reduce":
+                    raise RuntimeError(
+                        "Stale group128 extension: rebuild the thread-local candidate with "
+                        "python setup_int4.py --group128-only build_ext --inplace"
+                    )
+                path = Path(module.__file__).resolve()
                 report["extension_artifacts"][name] = {
                     "module": fn.__module__, "path": str(path),
                     "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                 }
+                if implementation is not None:
+                    report["extension_artifacts"][name]["implementation"] = implementation
                 functions[name] = cuda_callable(torch, fn, args.output_contract)
         for case in CASES if args.case == "all" else [args.case]:
             result = run_case(torch, case, functions, args, references)

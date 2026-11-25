@@ -60,13 +60,15 @@ JIT/Autotune 在捕获前完成；不加载完整模型，也不改变生产后�
 
 ### INT4 GEMV g128 组内计算候选
 
-新增独立的 `group128` 候选：一个 Warp 每轮处理一个量化组，先归约 `sum(q*x)` 和
-`sum(x)`，再应用该组的 Scale/Min。保留一 Block 一行、256 线程与 FP32 输出。
+当前 `group128` 候选让每个线程先合并同组四个元素的 `sum(q*x)` 和 `sum(x)`，
+应用当前组的 Scale/Min 并累加；全部组处理完后才做 Warp 归约。
+保留一 Block 一行、256 线程与 FP32 输出。首版“每组归约”的源码和 GPU 结果保留在历史提交中。
 `--backend group128_ab` 比较 `warp_reduce` / `group128`；
 `--backend group128_reference` 加入固定 Token Rush 参考，统一 BF16 输出。
 两种新比较默认轮换 9 份权重、图内调用 36 次，分别保存输出约定与逐轮结果。
 可用 `setup_int4.py --group128-only build_ext --inplace` 只构建新候选。
-该候选目前用于单算子实验，CUDA 编译、GPU 正确性及性能待上机确认；
+新 `.so` 导出实现标记，Benchmark 拒绝把首版二进制作为当前版本计时。
+当前调整后的候选仍需重新编译和上机确认；
 代码说明、定向验收与完整命令见 [g128 组内计算实验](docs/experiments/INT4_GEMV_GROUP128.md)。
 
 ### 单轮数据流
