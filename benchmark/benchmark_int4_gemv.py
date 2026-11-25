@@ -1,4 +1,4 @@
-"""Bounded GEMV comparisons with synthetic inputs at the two MLP shapes.
+"""Bounded GEMV comparisons with synthetic inputs at selected model projection shapes.
 
 CUDA Graph timing amortizes repeated GEMVs; it is not full-model TPOT or an
 Nsight kernel-duration measurement. Rotating independent copies increases the
@@ -25,7 +25,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from reference_backends.tokenrush import DEFAULT_REFERENCE_SOURCE, TokenRushReference
 
-CASES = {"gate_up": (17408, 5120), "down": (5120, 17408)}
+CASES = {"gate_up": (17408, 5120), "down": (5120, 17408),
+         "gdn_qkv": (10240, 5120), "gdn_z": (6144, 5120)}
+# Keep historical --case all reports limited to the original MLP workloads.
+CASE_GROUPS = {"all": ("gate_up", "down"), "gdn_inputs": ("gdn_qkv", "gdn_z")}
 EXTENSIONS = {"baseline": "gemv", "warp_reduce": "gemv_warp_reduce",
               "group128_vec4": "gemv_group128_vec4",
               "group128_warp_row": "gemv_group128_warp_row",
@@ -232,7 +235,7 @@ def run_case(torch, case, functions, args, references=None):
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", choices=[*CASES, "all"], default="all")
+    parser.add_argument("--case", choices=[*CASES, *CASE_GROUPS], default="all")
     parser.add_argument("--backend", choices=[*EXTENSIONS, *REFERENCES, *BACKEND_GROUPS], default="both")
     parser.add_argument("--output-contract", choices=["auto", "fp32", "bf16"], default="auto",
                         help="auto keeps CUDA-only FP32 and uses BF16 whenever a reference is selected")
@@ -266,7 +269,7 @@ def parse_args(argv=None):
         parser.error("Counts must be positive; warmup may be zero for a profiler-only launch")
     if args.graph_calls % args.weight_copies:
         parser.error("graph-calls must be an integer multiple of weight-copies")
-    if args.mode == "profile" and (args.case == "all" or len(args.backend_names) != 1):
+    if args.mode == "profile" and (args.case in CASE_GROUPS or len(args.backend_names) != 1):
         parser.error("profile mode requires exactly one --case and one --backend")
     if args.mode == "profile" and has_reference:
         parser.error("Token Rush references support benchmark mode only; CUDA-only profile commands are unchanged")
@@ -350,7 +353,7 @@ def main():
                 if implementation is not None:
                     report["extension_artifacts"][name]["implementation"] = implementation
                 functions[name] = cuda_callable(torch, fn, args.output_contract)
-        for case in CASES if args.case == "all" else [args.case]:
+        for case in CASE_GROUPS.get(args.case, (args.case,)):
             result = run_case(torch, case, functions, args, references)
             report["cases"].append(result)
             print(json.dumps({key: result[key] for key in ("case", "summary", "paired_comparisons", "median_paired_ratio")
