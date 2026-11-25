@@ -1,0 +1,9 @@
+From /tmp/mini-norm.bundle
+ * branch            HEAD       -> FETCH_HEAD
+Preparing worktree (detached HEAD dfbd7a3)
+HEAD is now at dfbd7a3 Fuse single-row 5120-wide decode RMSNorm behind an explicit switch
+.                                                                        [100%]
+1 passed in 2.43s
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+COMPLETE
