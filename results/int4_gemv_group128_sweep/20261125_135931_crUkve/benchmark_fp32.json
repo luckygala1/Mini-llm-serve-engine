@@ -1,0 +1,588 @@
+{
+  "schema_version": 2,
+  "passed": true,
+  "mode": "benchmark",
+  "created_utc": "2026-11-25T14:02:33.478375+00:00",
+  "arguments": {
+    "case": "all",
+    "backend": "group128_sweep",
+    "output_contract": "fp32",
+    "tokenrush_source": "/workspace/mini-sweep-22ef392/.references/tokenrush/b592bc6d91f0ea925b6a0179cbe65d1362b96381/quant.py",
+    "mode": "benchmark",
+    "output": "results/int4_gemv_group128_sweep/20261125_135931_crUkve/benchmark_fp32.json",
+    "seed": 20261124,
+    "warmup": 10,
+    "graph_calls": 36,
+    "weight_copies": 9,
+    "replays": 8,
+    "pairs": 5,
+    "backend_names": [
+      "warp_reduce",
+      "group128_w4",
+      "group128_w8",
+      "group128_w16"
+    ]
+  },
+  "cases": [
+    {
+      "case": "gate_up",
+      "N": 17408,
+      "K": 5120,
+      "group_size": 128,
+      "input_kind": "synthetic_shape_matched",
+      "seed": 20261124,
+      "weight_copies": 9,
+      "logical_weight_bytes_per_copy": 47349760,
+      "logical_weight_working_set_bytes": 426147840,
+      "output_contract": "fp32",
+      "correctness": {
+        "reference_rows": [
+          0,
+          2486,
+          4973,
+          7460,
+          9946,
+          12433,
+          14920,
+          17407
+        ],
+        "rtol": 0.0002,
+        "atol": 0.0002,
+        "output_contract": "fp32",
+        "reference": "eight CPU FP64 dot products; BF16-rounded for BF16 acceptance",
+        "warp_reduce": {
+          "max_abs_error": 1.0785006452351809e-06,
+          "relative_l2_error": 7.334276869819006e-08
+        },
+        "group128_w4": {
+          "max_abs_error": 3.2715615816414356e-07,
+          "relative_l2_error": 2.98891540614363e-08
+        },
+        "group128_w8": {
+          "max_abs_error": 1.2062810128554702e-06,
+          "relative_l2_error": 6.888195256975124e-08
+        },
+        "group128_w16": {
+          "max_abs_error": 3.758796083275229e-07,
+          "relative_l2_error": 3.4812139353297445e-08
+        },
+        "all_row_comparisons": {
+          "group128_w4_vs_warp_reduce": {
+            "max_abs_error": 2.86102294921875e-06,
+            "relative_l2_error": 1.1268899608821592e-07
+          },
+          "group128_w8_vs_warp_reduce": {
+            "max_abs_error": 3.814697265625e-06,
+            "relative_l2_error": 1.1064799091154891e-07
+          },
+          "group128_w16_vs_warp_reduce": {
+            "max_abs_error": 3.814697265625e-06,
+            "relative_l2_error": 1.101408328396325e-07
+          }
+        },
+        "passed": true
+      },
+      "graph_calls": 36,
+      "replays_per_trial": 8,
+      "trials": [
+        {
+          "pair": 0,
+          "order_index": 0,
+          "backend": "warp_reduce",
+          "us_per_gemv": 69.65333223342896
+        },
+        {
+          "pair": 0,
+          "order_index": 1,
+          "backend": "group128_w4",
+          "us_per_gemv": 35.35288903448317
+        },
+        {
+          "pair": 0,
+          "order_index": 2,
+          "backend": "group128_w8",
+          "us_per_gemv": 40.04622168011136
+        },
+        {
+          "pair": 0,
+          "order_index": 3,
+          "backend": "group128_w16",
+          "us_per_gemv": 53.47555544641283
+        },
+        {
+          "pair": 1,
+          "order_index": 0,
+          "backend": "group128_w4",
+          "us_per_gemv": 37.073777781592476
+        },
+        {
+          "pair": 1,
+          "order_index": 1,
+          "backend": "group128_w8",
+          "us_per_gemv": 42.86588893996345
+        },
+        {
+          "pair": 1,
+          "order_index": 2,
+          "backend": "group128_w16",
+          "us_per_gemv": 54.17955583996243
+        },
+        {
+          "pair": 1,
+          "order_index": 3,
+          "backend": "warp_reduce",
+          "us_per_gemv": 71.09689050250583
+        },
+        {
+          "pair": 2,
+          "order_index": 0,
+          "backend": "group128_w8",
+          "us_per_gemv": 45.262220833036636
+        },
+        {
+          "pair": 2,
+          "order_index": 1,
+          "backend": "group128_w16",
+          "us_per_gemv": 55.1822218630049
+        },
+        {
+          "pair": 2,
+          "order_index": 2,
+          "backend": "warp_reduce",
+          "us_per_gemv": 71.23200098673503
+        },
+        {
+          "pair": 2,
+          "order_index": 3,
+          "backend": "group128_w4",
+          "us_per_gemv": 41.06311003367106
+        },
+        {
+          "pair": 3,
+          "order_index": 0,
+          "backend": "group128_w16",
+          "us_per_gemv": 55.45244283146329
+        },
+        {
+          "pair": 3,
+          "order_index": 1,
+          "backend": "warp_reduce",
+          "us_per_gemv": 71.96444272994995
+        },
+        {
+          "pair": 3,
+          "order_index": 2,
+          "backend": "group128_w4",
+          "us_per_gemv": 41.62489043341743
+        },
+        {
+          "pair": 3,
+          "order_index": 3,
+          "backend": "group128_w8",
+          "us_per_gemv": 46.22222317589654
+        },
+        {
+          "pair": 4,
+          "order_index": 0,
+          "backend": "warp_reduce",
+          "us_per_gemv": 72.44088914659288
+        },
+        {
+          "pair": 4,
+          "order_index": 1,
+          "backend": "group128_w4",
+          "us_per_gemv": 41.84533490075005
+        },
+        {
+          "pair": 4,
+          "order_index": 2,
+          "backend": "group128_w8",
+          "us_per_gemv": 46.30044433805678
+        },
+        {
+          "pair": 4,
+          "order_index": 3,
+          "backend": "group128_w16",
+          "us_per_gemv": 56.30577935112847
+        }
+      ],
+      "summary": {
+        "warp_reduce": {
+          "median_us": 71.23200098673503,
+          "logical_weight_GB_per_s": 664.7259566499833
+        },
+        "group128_w4": {
+          "median_us": 41.06311003367106,
+          "logical_weight_GB_per_s": 1153.0972681117917
+        },
+        "group128_w8": {
+          "median_us": 45.262220833036636,
+          "logical_weight_GB_per_s": 1046.1210061844708
+        },
+        "group128_w16": {
+          "median_us": 55.1822218630049,
+          "logical_weight_GB_per_s": 858.0618612557913
+        }
+      },
+      "paired_comparisons": {
+        "warp_reduce_over_group128_w4": {
+          "numerator_backend": "warp_reduce",
+          "denominator_backend": "group128_w4",
+          "ratios": [
+            1.9702302735566863,
+            1.917713671408102,
+            1.7346957141903276,
+            1.728880051830124,
+            1.731158068597377
+          ],
+          "median_ratio": 1.7346957141903276,
+          "median_denominator_latency_reduction_pct": 42.353002211298374
+        },
+        "warp_reduce_over_group128_w8": {
+          "numerator_backend": "warp_reduce",
+          "denominator_backend": "group128_w8",
+          "ratios": [
+            1.7393234445391321,
+            1.6585889680739339,
+            1.573762835224011,
+            1.5569230077076255,
+            1.5645830225229587
+          ],
+          "median_ratio": 1.573762835224011,
+          "median_denominator_latency_reduction_pct": 36.45802419411823
+        },
+        "warp_reduce_over_group128_w16": {
+          "numerator_backend": "warp_reduce",
+          "denominator_backend": "group128_w16",
+          "ratios": [
+            1.3025265778347581,
+            1.312245724429976,
+            1.290850541748305,
+            1.2977686654611704,
+            1.2865622318242724
+          ],
+          "median_ratio": 1.2977686654611704,
+          "median_denominator_latency_reduction_pct": 22.94466443719817
+        }
+      }
+    },
+    {
+      "case": "down",
+      "N": 5120,
+      "K": 17408,
+      "group_size": 128,
+      "input_kind": "synthetic_shape_matched",
+      "seed": 20261125,
+      "weight_copies": 9,
+      "logical_weight_bytes_per_copy": 47349760,
+      "logical_weight_working_set_bytes": 426147840,
+      "output_contract": "fp32",
+      "correctness": {
+        "reference_rows": [
+          0,
+          731,
+          1462,
+          2193,
+          2925,
+          3656,
+          4387,
+          5119
+        ],
+        "rtol": 0.0002,
+        "atol": 0.0002,
+        "output_contract": "fp32",
+        "reference": "eight CPU FP64 dot products; BF16-rounded for BF16 acceptance",
+        "warp_reduce": {
+          "max_abs_error": 2.0032748579978943e-06,
+          "relative_l2_error": 1.0846903036750677e-07
+        },
+        "group128_w4": {
+          "max_abs_error": 2.1709129214286804e-06,
+          "relative_l2_error": 1.4159431489337281e-07
+        },
+        "group128_w8": {
+          "max_abs_error": 1.4317920431494713e-06,
+          "relative_l2_error": 7.926864376992433e-08
+        },
+        "group128_w16": {
+          "max_abs_error": 1.3028038665652275e-06,
+          "relative_l2_error": 8.359870415237999e-08
+        },
+        "all_row_comparisons": {
+          "group128_w4_vs_warp_reduce": {
+            "max_abs_error": 5.7220458984375e-06,
+            "relative_l2_error": 1.3546671185468003e-07
+          },
+          "group128_w8_vs_warp_reduce": {
+            "max_abs_error": 5.7220458984375e-06,
+            "relative_l2_error": 1.2951274717875057e-07
+          },
+          "group128_w16_vs_warp_reduce": {
+            "max_abs_error": 5.7220458984375e-06,
+            "relative_l2_error": 1.2853554394917503e-07
+          }
+        },
+        "passed": true
+      },
+      "graph_calls": 36,
+      "replays_per_trial": 8,
+      "trials": [
+        {
+          "pair": 0,
+          "order_index": 0,
+          "backend": "warp_reduce",
+          "us_per_gemv": 65.1128888130188
+        },
+        {
+          "pair": 0,
+          "order_index": 1,
+          "backend": "group128_w4",
+          "us_per_gemv": 34.983111752404106
+        },
+        {
+          "pair": 0,
+          "order_index": 2,
+          "backend": "group128_w8",
+          "us_per_gemv": 36.035554276572334
+        },
+        {
+          "pair": 0,
+          "order_index": 3,
+          "backend": "group128_w16",
+          "us_per_gemv": 38.57777847184075
+        },
+        {
+          "pair": 1,
+          "order_index": 0,
+          "backend": "group128_w4",
+          "us_per_gemv": 35.04000107447306
+        },
+        {
+          "pair": 1,
+          "order_index": 1,
+          "backend": "group128_w8",
+          "us_per_gemv": 37.4293327331543
+        },
+        {
+          "pair": 1,
+          "order_index": 2,
+          "backend": "group128_w16",
+          "us_per_gemv": 40.99911120202806
+        },
+        {
+          "pair": 1,
+          "order_index": 3,
+          "backend": "warp_reduce",
+          "us_per_gemv": 65.7528903749254
+        },
+        {
+          "pair": 2,
+          "order_index": 0,
+          "backend": "group128_w8",
+          "us_per_gemv": 41.56088829040527
+        },
+        {
+          "pair": 2,
+          "order_index": 1,
+          "backend": "group128_w16",
+          "us_per_gemv": 43.92533169852363
+        },
+        {
+          "pair": 2,
+          "order_index": 2,
+          "backend": "warp_reduce",
+          "us_per_gemv": 65.85244337717693
+        },
+        {
+          "pair": 2,
+          "order_index": 3,
+          "backend": "group128_w4",
+          "us_per_gemv": 40.16000032424927
+        },
+        {
+          "pair": 3,
+          "order_index": 0,
+          "backend": "group128_w16",
+          "us_per_gemv": 42.858666843838165
+        },
+        {
+          "pair": 3,
+          "order_index": 1,
+          "backend": "warp_reduce",
+          "us_per_gemv": 65.56089056862726
+        },
+        {
+          "pair": 3,
+          "order_index": 2,
+          "backend": "group128_w4",
+          "us_per_gemv": 40.44444362322489
+        },
+        {
+          "pair": 3,
+          "order_index": 3,
+          "backend": "group128_w8",
+          "us_per_gemv": 41.176888677808975
+        },
+        {
+          "pair": 4,
+          "order_index": 0,
+          "backend": "warp_reduce",
+          "us_per_gemv": 66.16533464855618
+        },
+        {
+          "pair": 4,
+          "order_index": 1,
+          "backend": "group128_w4",
+          "us_per_gemv": 40.99911120202806
+        },
+        {
+          "pair": 4,
+          "order_index": 2,
+          "backend": "group128_w8",
+          "us_per_gemv": 41.56088829040527
+        },
+        {
+          "pair": 4,
+          "order_index": 3,
+          "backend": "group128_w16",
+          "us_per_gemv": 43.960889180501304
+        }
+      ],
+      "summary": {
+        "warp_reduce": {
+          "median_us": 65.7528903749254,
+          "logical_weight_GB_per_s": 720.1167846768398
+        },
+        "group128_w4": {
+          "median_us": 40.16000032424927,
+          "logical_weight_GB_per_s": 1179.0278789268195
+        },
+        "group128_w8": {
+          "median_us": 41.176888677808975,
+          "logical_weight_GB_per_s": 1149.9110671156102
+        },
+        "group128_w16": {
+          "median_us": 42.858666843838165,
+          "logical_weight_GB_per_s": 1104.7884473991173
+        }
+      },
+      "paired_comparisons": {
+        "warp_reduce_over_group128_w4": {
+          "numerator_backend": "warp_reduce",
+          "denominator_backend": "group128_w4",
+          "ratios": [
+            1.861266352572084,
+            1.8765093709665135,
+            1.6397520628856703,
+            1.6210110634574153,
+            1.6138236344324277
+          ],
+          "median_ratio": 1.6397520628856703,
+          "median_denominator_latency_reduction_pct": 39.01517048619052
+        },
+        "warp_reduce_over_group128_w8": {
+          "numerator_backend": "warp_reduce",
+          "denominator_backend": "group128_w8",
+          "ratios": [
+            1.8069068207825627,
+            1.756720881018607,
+            1.5844811332480493,
+            1.5921768903331275,
+            1.5920096362288552
+          ],
+          "median_ratio": 1.5921768903331275,
+          "median_denominator_latency_reduction_pct": 37.19290827096653
+        },
+        "warp_reduce_over_group128_w16": {
+          "numerator_backend": "warp_reduce",
+          "denominator_backend": "group128_w16",
+          "ratios": [
+            1.687834069049542,
+            1.603763799925323,
+            1.499190577071733,
+            1.529699717620895,
+            1.5050954583035046
+          ],
+          "median_ratio": 1.529699717620895,
+          "median_denominator_latency_reduction_pct": 34.62769271113707
+        }
+      }
+    }
+  ],
+  "timing_scope": "CUDA-event device span / GEMV calls; includes required output cast/reduction and node/launch gaps",
+  "validation_scope": "all-row A/B comparison and eight CPU FP64 reference rows outside timing",
+  "output_contract": "fp32",
+  "excluded": [
+    "input allocation",
+    "correctness checks",
+    "Triton JIT/autotune",
+    "capture",
+    "warmup",
+    "D2H results"
+  ],
+  "limitations": [
+    "synthetic inputs, not checkpoint tensors",
+    "weight copies rotate by address; no explicit cache flush",
+    "one weight copy is a hot-reuse control; multiple copies are not full-model traffic",
+    "upstream autotune uses its original hot-input selection; no new full config sweep",
+    "standalone split-K includes its reduction, without Token Rush's fused Add+RMSNorm",
+    "no measured DRAM bandwidth, TPOT, or end-to-end speedup claim",
+    "profile-mode timings must not be used as formal benchmark results"
+  ],
+  "source_sha256": {
+    "csrc/adasprint/int4_gemv.cu": "6c56871330a01405fcf3ac8f8cb305511581a0dee9a3009fbefe2b8669d8cb3f",
+    "csrc/optimized/int4_gemv_warp_reduce.cu": "21ee4d4240a534a60c235cc2e8f8d8c9b0a1af3c8d4f9da8ea0412963333baaf",
+    "csrc/optimized/int4_gemv_group128.cu": "726c6aea843ef5a3f6448dbf7ca4a9fcc50dd5536c4b6802c6c15bbff8b848f0",
+    "setup_int4.py": "baaa67fac7fb353a09ebc68e0991a06c3762b22acd0d8abf9a560926045267d8",
+    "src/mini_llm/ops/int4_linear.py": "9101e954da6e1d1faed5d4771252cdbb9744ac985f2234258c4be42701b90658",
+    "benchmark/benchmark_int4_gemv.py": "6d62fc9e4735c3405c4df239a7681134d4e158d446d4476bb02a004354b4a6e9",
+    "benchmark/reference_backends/tokenrush.py": "152f612f273312f99ac25b0d40708d0ce636f6e4720a57476be27b3281439ee2",
+    "tools/prepare_tokenrush_reference.py": "f1b90628e6363a2ef41418074e3f287b326224017706798e6cb101c53f88aa26"
+  },
+  "git_commit": "22ef392d452af6a8cde5b0be56a92c4d58244df0",
+  "git_status": [
+    "?? results/int4_gemv_group128_sweep/"
+  ],
+  "nvidia_smi": "Wed Nov 25 14:02:33 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 5090        On  |   00000001:16:00.0 Off |                  N/A |\n|  0%   30C    P0             58W /  575W |       2MiB /  32607MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n",
+  "torch": "2.13.0+cu132",
+  "cuda": "13.2",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "compute_capability": [
+    12,
+    0
+  ],
+  "extension_artifacts": {
+    "warp_reduce": {
+      "module": "mini_llm.ops._int4_gemv_warp_reduce",
+      "path": "/workspace/mini-sweep-22ef392/src/mini_llm/ops/_int4_gemv_warp_reduce.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "1818f48236f0e2df4dfcb84782ec342c512083e033a0af944629079e2f918a26"
+    },
+    "group128_w4": {
+      "module": "mini_llm.ops._int4_gemv_group128",
+      "path": "/workspace/mini-sweep-22ef392/src/mini_llm/ops/_int4_gemv_group128.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "53746176f189d726e66891e49767f6ec36310c76342371ce30bb20ca92a0c895",
+      "symbol": "int4_gemv_group128_w4",
+      "warps": 4,
+      "threads": 128,
+      "implementation": "thread_fold4_final_warp_reduce"
+    },
+    "group128_w8": {
+      "module": "mini_llm.ops._int4_gemv_group128",
+      "path": "/workspace/mini-sweep-22ef392/src/mini_llm/ops/_int4_gemv_group128.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "53746176f189d726e66891e49767f6ec36310c76342371ce30bb20ca92a0c895",
+      "symbol": "int4_gemv_group128_w8",
+      "warps": 8,
+      "threads": 256,
+      "implementation": "thread_fold4_final_warp_reduce"
+    },
+    "group128_w16": {
+      "module": "mini_llm.ops._int4_gemv_group128",
+      "path": "/workspace/mini-sweep-22ef392/src/mini_llm/ops/_int4_gemv_group128.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "53746176f189d726e66891e49767f6ec36310c76342371ce30bb20ca92a0c895",
+      "symbol": "int4_gemv_group128_w16",
+      "warps": 16,
+      "threads": 512,
+      "implementation": "thread_fold4_final_warp_reduce"
+    }
+  }
+}

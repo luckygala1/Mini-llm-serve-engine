@@ -1,0 +1,96 @@
+22ef392d452af6a8cde5b0be56a92c4d58244df0
+Wed Nov 25 13:59:31 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5090        On  |   00000001:16:00.0 Off |                  N/A |
+|  0%   29C    P8              9W /  575W |       2MiB /  32607MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+2.13.0+cu132 13.2 NVIDIA GeForce RTX 5090
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Mon_Mar_02_09:52:23_PM_PST_2026
+Cuda compilation tools, release 13.2, V13.2.51
+Build cuda_13.2.r13.2/compiler.37434383_0
+Traceback (most recent call last):
+  File "/workspace/mini-sweep-22ef392/src/mini_llm/ops/int4_linear.py", line 31, in extension
+    result = getattr(importlib.import_module(module), symbol)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'mini_llm.ops._int4_gemv_warp_reduce'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/workspace/mini-sweep-22ef392/src/mini_llm/ops/int4_linear.py", line 33, in extension
+    raise RuntimeError(
+RuntimeError: Missing mini_llm.ops._int4_gemv_warp_reduce.int4_gemv_warp_reduce; run tools/import_adasprint_kernels.py, then python setup_int4.py build_ext --inplace in this repository. No dequantization fallback was used.
+running build_ext
+W1125 13:59:38.901000 1724 site-packages/torch/utils/cpp_extension.py:657] There are no g++ version bounds defined for CUDA version 13.2
+building 'mini_llm.ops._int4_gemv' extension
+creating /workspace/mini-sweep-22ef392/build/temp.linux-x86_64-cpython-312/workspace/mini-sweep-22ef392/csrc/adasprint
+[1/1] /usr/local/cuda/bin/nvcc -MD -MF /workspace/mini-sweep-22ef392/build/temp.linux-x86_64-cpython-312/workspace/mini-sweep-22ef392/csrc/adasprint/int4_gemv.o.d -I/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/include -I/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I/usr/local/cuda/include -I/workspace/venvs/qwen38-quant/include -I/usr/local/miniconda3/envs/py312/include/python3.12 -c -c /workspace/mini-sweep-22ef392/csrc/adasprint/int4_gemv.cu -o /workspace/mini-sweep-22ef392/build/temp.linux-x86_64-cpython-312/workspace/mini-sweep-22ef392/csrc/adasprint/int4_gemv.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -O3 -lineinfo -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_int4_gemv -gencode=arch=compute_120,code=sm_120 -std=c++20
+creating build/lib.linux-x86_64-cpython-312/mini_llm/ops
+g++ -pthread -B /usr/local/miniconda3/envs/py312/compiler_compat -fno-strict-overflow -Wsign-compare -DNDEBUG -O2 -Wall -fPIC -O2 -isystem /usr/local/miniconda3/envs/py312/include -fPIC -O2 -isystem /usr/local/miniconda3/envs/py312/include -pthread -B /usr/local/miniconda3/envs/py312/compiler_compat -shared -Wl,-rpath,/usr/local/miniconda3/envs/py312/lib -Wl,-rpath-link,/usr/local/miniconda3/envs/py312/lib -L/usr/local/miniconda3/envs/py312/lib -Wl,-rpath,/usr/local/miniconda3/envs/py312/lib -Wl,-rpath-link,/usr/local/miniconda3/envs/py312/lib -L/usr/local/miniconda3/envs/py312/lib /workspace/mini-sweep-22ef392/build/temp.linux-x86_64-cpython-312/workspace/mini-sweep-22ef392/csrc/adasprint/int4_gemv.o -L/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/lib -L/usr/local/cuda/lib64 -lc10 -ltorch -ltorch_cpu -ltorch_python -lcudart -lc10_cuda -ltorch_cuda -o build/lib.linux-x86_64-cpython-312/mini_llm/ops/_int4_gemv.cpython-312-x86_64-linux-gnu.so
+building 'mini_llm.ops._int4_gemv_warp_reduce' extension
+creating /workspace/mini-sweep-22ef392/build/temp.linux-x86_64-cpython-312/workspace/mini-sweep-22ef392/csrc/optimized
+[1/1] /usr/local/cuda/bin/nvcc -MD -MF /workspace/mini-sweep-22ef392/build/temp.linux-x86_64-cpython-312/workspace/mini-sweep-22ef392/csrc/optimized/int4_gemv_warp_reduce.o.d -I/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/include -I/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I/usr/local/cuda/include -I/workspace/venvs/qwen38-quant/include -I/usr/local/miniconda3/envs/py312/include/python3.12 -c -c /workspace/mini-sweep-22ef392/csrc/optimized/int4_gemv_warp_reduce.cu -o /workspace/mini-sweep-22ef392/build/temp.linux-x86_64-cpython-312/workspace/mini-sweep-22ef392/csrc/optimized/int4_gemv_warp_reduce.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -O3 -lineinfo -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_int4_gemv_warp_reduce -gencode=arch=compute_120,code=sm_120 -std=c++20
+g++ -pthread -B /usr/local/miniconda3/envs/py312/compiler_compat -fno-strict-overflow -Wsign-compare -DNDEBUG -O2 -Wall -fPIC -O2 -isystem /usr/local/miniconda3/envs/py312/include -fPIC -O2 -isystem /usr/local/miniconda3/envs/py312/include -pthread -B /usr/local/miniconda3/envs/py312/compiler_compat -shared -Wl,-rpath,/usr/local/miniconda3/envs/py312/lib -Wl,-rpath-link,/usr/local/miniconda3/envs/py312/lib -L/usr/local/miniconda3/envs/py312/lib -Wl,-rpath,/usr/local/miniconda3/envs/py312/lib -Wl,-rpath-link,/usr/local/miniconda3/envs/py312/lib -L/usr/local/miniconda3/envs/py312/lib /workspace/mini-sweep-22ef392/build/temp.linux-x86_64-cpython-312/workspace/mini-sweep-22ef392/csrc/optimized/int4_gemv_warp_reduce.o -L/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/lib -L/usr/local/cuda/lib64 -lc10 -ltorch -ltorch_cpu -ltorch_python -lcudart -lc10_cuda -ltorch_cuda -o build/lib.linux-x86_64-cpython-312/mini_llm/ops/_int4_gemv_warp_reduce.cpython-312-x86_64-linux-gnu.so
+building 'mini_llm.ops._int4_gemv_group128' extension
+[1/1] /usr/local/cuda/bin/nvcc -MD -MF /workspace/mini-sweep-22ef392/build/temp.linux-x86_64-cpython-312/workspace/mini-sweep-22ef392/csrc/optimized/int4_gemv_group128.o.d -I/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/include -I/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I/usr/local/cuda/include -I/workspace/venvs/qwen38-quant/include -I/usr/local/miniconda3/envs/py312/include/python3.12 -c -c /workspace/mini-sweep-22ef392/csrc/optimized/int4_gemv_group128.cu -o /workspace/mini-sweep-22ef392/build/temp.linux-x86_64-cpython-312/workspace/mini-sweep-22ef392/csrc/optimized/int4_gemv_group128.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -O3 -lineinfo --ptxas-options=-v -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_int4_gemv_group128 -gencode=arch=compute_120,code=sm_120 -std=c++20
+ptxas info    : 46 bytes gmem
+ptxas info    : Compiling entry function '_ZN3cub17_V_300200_SM_12006detail11EmptyKernelIvEEvv' for 'sm_120'
+ptxas info    : Function properties for _ZN3cub17_V_300200_SM_12006detail11EmptyKernelIvEEvv
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 4 registers, used 0 barriers
+ptxas info    : Compile time = 1.835 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi16EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi16EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 12.404 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 11.780 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi8EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi8EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 11.357 ms
+g++ -pthread -B /usr/local/miniconda3/envs/py312/compiler_compat -fno-strict-overflow -Wsign-compare -DNDEBUG -O2 -Wall -fPIC -O2 -isystem /usr/local/miniconda3/envs/py312/include -fPIC -O2 -isystem /usr/local/miniconda3/envs/py312/include -pthread -B /usr/local/miniconda3/envs/py312/compiler_compat -shared -Wl,-rpath,/usr/local/miniconda3/envs/py312/lib -Wl,-rpath-link,/usr/local/miniconda3/envs/py312/lib -L/usr/local/miniconda3/envs/py312/lib -Wl,-rpath,/usr/local/miniconda3/envs/py312/lib -Wl,-rpath-link,/usr/local/miniconda3/envs/py312/lib -L/usr/local/miniconda3/envs/py312/lib /workspace/mini-sweep-22ef392/build/temp.linux-x86_64-cpython-312/workspace/mini-sweep-22ef392/csrc/optimized/int4_gemv_group128.o -L/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/lib -L/usr/local/cuda/lib64 -lc10 -ltorch -ltorch_cpu -ltorch_python -lcudart -lc10_cuda -ltorch_cuda -o build/lib.linux-x86_64-cpython-312/mini_llm/ops/_int4_gemv_group128.cpython-312-x86_64-linux-gnu.so
+copying build/lib.linux-x86_64-cpython-312/mini_llm/ops/_int4_gemv.cpython-312-x86_64-linux-gnu.so -> src/mini_llm/ops
+copying build/lib.linux-x86_64-cpython-312/mini_llm/ops/_int4_gemv_warp_reduce.cpython-312-x86_64-linux-gnu.so -> src/mini_llm/ops
+copying build/lib.linux-x86_64-cpython-312/mini_llm/ops/_int4_gemv_group128.cpython-312-x86_64-linux-gnu.so -> src/mini_llm/ops
+....................                                                     [100%]
+20 passed in 1.48s
+{"case": "gate_up", "summary": {"warp_reduce": {"median_us": 71.23200098673503, "logical_weight_GB_per_s": 664.7259566499833}, "group128_w4": {"median_us": 41.06311003367106, "logical_weight_GB_per_s": 1153.0972681117917}, "group128_w8": {"median_us": 45.262220833036636, "logical_weight_GB_per_s": 1046.1210061844708}, "group128_w16": {"median_us": 55.1822218630049, "logical_weight_GB_per_s": 858.0618612557913}}, "paired_comparisons": {"warp_reduce_over_group128_w4": {"numerator_backend": "warp_reduce", "denominator_backend": "group128_w4", "ratios": [1.9702302735566863, 1.917713671408102, 1.7346957141903276, 1.728880051830124, 1.731158068597377], "median_ratio": 1.7346957141903276, "median_denominator_latency_reduction_pct": 42.353002211298374}, "warp_reduce_over_group128_w8": {"numerator_backend": "warp_reduce", "denominator_backend": "group128_w8", "ratios": [1.7393234445391321, 1.6585889680739339, 1.573762835224011, 1.5569230077076255, 1.5645830225229587], "median_ratio": 1.573762835224011, "median_denominator_latency_reduction_pct": 36.45802419411823}, "warp_reduce_over_group128_w16": {"numerator_backend": "warp_reduce", "denominator_backend": "group128_w16", "ratios": [1.3025265778347581, 1.312245724429976, 1.290850541748305, 1.2977686654611704, 1.2865622318242724], "median_ratio": 1.2977686654611704, "median_denominator_latency_reduction_pct": 22.94466443719817}}}
+{"case": "down", "summary": {"warp_reduce": {"median_us": 65.7528903749254, "logical_weight_GB_per_s": 720.1167846768398}, "group128_w4": {"median_us": 40.16000032424927, "logical_weight_GB_per_s": 1179.0278789268195}, "group128_w8": {"median_us": 41.176888677808975, "logical_weight_GB_per_s": 1149.9110671156102}, "group128_w16": {"median_us": 42.858666843838165, "logical_weight_GB_per_s": 1104.7884473991173}}, "paired_comparisons": {"warp_reduce_over_group128_w4": {"numerator_backend": "warp_reduce", "denominator_backend": "group128_w4", "ratios": [1.861266352572084, 1.8765093709665135, 1.6397520628856703, 1.6210110634574153, 1.6138236344324277], "median_ratio": 1.6397520628856703, "median_denominator_latency_reduction_pct": 39.01517048619052}, "warp_reduce_over_group128_w8": {"numerator_backend": "warp_reduce", "denominator_backend": "group128_w8", "ratios": [1.8069068207825627, 1.756720881018607, 1.5844811332480493, 1.5921768903331275, 1.5920096362288552], "median_ratio": 1.5921768903331275, "median_denominator_latency_reduction_pct": 37.19290827096653}, "warp_reduce_over_group128_w16": {"numerator_backend": "warp_reduce", "denominator_backend": "group128_w16", "ratios": [1.687834069049542, 1.603763799925323, 1.499190577071733, 1.529699717620895, 1.5050954583035046], "median_ratio": 1.529699717620895, "median_denominator_latency_reduction_pct": 34.62769271113707}}}
+Report: results/int4_gemv_group128_sweep/20261125_135931_crUkve/benchmark_fp32.json
+shape backend median_us paired_ratio faster_rounds_out_of_5
+gate_up group128_w4 41.06311003367106 1.7346957141903276 5
+gate_up group128_w8 45.262220833036636 1.573762835224011 5
+gate_up group128_w16 55.1822218630049 1.2977686654611704 5
+down group128_w4 40.16000032424927 1.6397520628856703 5
+down group128_w8 41.176888677808975 1.5921768903331275 5
+down group128_w16 42.858666843838165 1.529699717620895 5
