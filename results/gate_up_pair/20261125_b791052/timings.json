@@ -1,0 +1,139 @@
+{
+  "commit": "b7910527d6b08f749dbebe9a22ff34d0f2a23694",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.13.0+cu132",
+  "cuda": "13.2",
+  "extension_sha256": "53746176f189d726e66891e49767f6ec36310c76342371ce30bb20ca92a0c895",
+  "n": 17408,
+  "k": 5120,
+  "seed": 411,
+  "weight_pairs": 9,
+  "graph_calls": 36,
+  "replays": 8,
+  "finite": true,
+  "bitwise_equal": true,
+  "checked_inputs": 2,
+  "trials": [
+    {
+      "pair": 1,
+      "order": [
+        "separate",
+        "stacked"
+      ],
+      "us_per_gate_up": {
+        "separate": 70.73422273000081,
+        "stacked": 69.68177689446344
+      },
+      "ratio": 1.0151036021531332
+    },
+    {
+      "pair": 2,
+      "order": [
+        "stacked",
+        "separate"
+      ],
+      "us_per_gate_up": {
+        "stacked": 69.66044505437215,
+        "separate": 78.90133062998454
+      },
+      "ratio": 1.132656137473707
+    },
+    {
+      "pair": 3,
+      "order": [
+        "separate",
+        "stacked"
+      ],
+      "us_per_gate_up": {
+        "separate": 83.51644542482164,
+        "stacked": 82.65599939558241
+      },
+      "ratio": 1.0104099646187958
+    },
+    {
+      "pair": 4,
+      "order": [
+        "stacked",
+        "separate"
+      ],
+      "us_per_gate_up": {
+        "stacked": 80.15288909276326,
+        "separate": 81.45422405666775
+      },
+      "ratio": 1.0162356588593884
+    },
+    {
+      "pair": 5,
+      "order": [
+        "separate",
+        "stacked"
+      ],
+      "us_per_gate_up": {
+        "separate": 82.52800173229642,
+        "stacked": 82.62755473454793
+      },
+      "ratio": 0.9987951597675698
+    },
+    {
+      "pair": 6,
+      "order": [
+        "stacked",
+        "separate"
+      ],
+      "us_per_gate_up": {
+        "stacked": 82.57766564687093,
+        "separate": 83.46666892369588
+      },
+      "ratio": 1.0107656624810226
+    },
+    {
+      "pair": 7,
+      "order": [
+        "separate",
+        "stacked"
+      ],
+      "us_per_gate_up": {
+        "separate": 83.8222238752577,
+        "stacked": 82.92633295059204
+      },
+      "ratio": 1.010803455220906
+    },
+    {
+      "pair": 8,
+      "order": [
+        "stacked",
+        "separate"
+      ],
+      "us_per_gate_up": {
+        "stacked": 82.51366350385878,
+        "separate": 83.54489008585612
+      },
+      "ratio": 1.0124976463073794
+    },
+    {
+      "pair": 9,
+      "order": [
+        "separate",
+        "stacked"
+      ],
+      "us_per_gate_up": {
+        "separate": 84.24178096983168,
+        "stacked": 83.3244456185235
+      },
+      "ratio": 1.0110091983750835
+    },
+    {
+      "pair": 10,
+      "order": [
+        "stacked",
+        "separate"
+      ],
+      "us_per_gate_up": {
+        "stacked": 82.97599686516656,
+        "separate": 83.68000057008531
+      },
+      "ratio": 1.0084844259968666
+    }
+  ],
+  "median_ratio": 1.0109063267979947
+}
