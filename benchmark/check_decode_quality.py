@@ -19,10 +19,11 @@ from mini_llm.ops.int4_linear import Int4Linear
 from mini_llm.sampling_params import SamplingParams
 
 
-def run(engine, seq_id, tokens, gemv, fused):
+def run(engine, seq_id, tokens, gemv, fused, gated=False):
     for m in engine.model_runner.model.modules():
         if isinstance(m, RMSNorm):
             m.fuse_decode_norm = fused
+            m.fuse_gdn_norm = gated
         if isinstance(m, Int4Linear):
             m.gemv_backend = gemv
     prefix, targets = tokens[:64], tokens[64:81]
@@ -55,6 +56,7 @@ def main():
     p = argparse.ArgumentParser()
     for name in ("model","checkpoint","chunks","output"):
         p.add_argument("--"+name, type=Path, required=True)
+    p.add_argument("--gdn-only", action="store_true", help="Compare decoder norm alone with decoder + gated GDN norm")
     a=p.parse_args()
     with a.output.open("x") as out:
         report=dict(passed=False, cases=[])
@@ -72,6 +74,13 @@ def main():
                     for index in range(2):
                         ids=chunks[domain][index,:81].astype(int).tolist()
                         seq=3*len(report["cases"])
+                        if a.gdn_only:
+                            norm = run(engine,seq,ids,"mlp_w4",True)
+                            gated = run(engine,seq+1,ids,"mlp_w4",True,True)
+                            targets = ids[65:81]
+                            report["cases"].append(dict(domain=domain, row=index, prompt_length=64,
+                                decode_targets=targets, gated_vs_norm=compare(norm[1:], gated[1:], targets)))
+                            continue
                         base=run(engine,seq,ids,"warp_reduce",False)
                         mlp=run(engine,seq+1,ids,"mlp_w4",False)
                         norm=run(engine,seq+2,ids,"mlp_w4",True)
