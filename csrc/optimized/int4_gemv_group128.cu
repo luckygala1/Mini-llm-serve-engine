@@ -19,7 +19,7 @@
 // Wq: UINT8 [M,K/2], low nibble = even input position.
 // scales/mins: BF16 [M,K/128]; x: BF16 [K]; y: FP32 [M].
 // Host wrapper enforces group_size=128 and K divisible by 128.
-template<int Warps>
+template<int Warps, bool WarpPerRow = false>
 __global__ void int4_gemv_group128_kernel(
     const uint8_t* __restrict__ Wq,
     const __nv_bfloat16* __restrict__ scales,
@@ -30,10 +30,10 @@ __global__ void int4_gemv_group128_kernel(
     int K,
     int group_size
 ) {
-    const int row = blockIdx.x;
     const int tid = threadIdx.x;
     const int lane = tid % 32;
     const int warp_id = tid / 32;
+    const int64_t row = WarpPerRow ? static_cast<int64_t>(blockIdx.x) * Warps + warp_id : blockIdx.x;
     if (row >= M) return;
 
     const int row_bytes = K / 2;
@@ -44,7 +44,7 @@ __global__ void int4_gemv_group128_kernel(
     float acc = 0.0f;
     extern __shared__ float warp_sums[];
 
-    for (int group_idx = warp_id; group_idx < groups; group_idx += Warps) {
+    for (int group_idx = WarpPerRow ? 0 : warp_id; group_idx < groups; group_idx += (WarpPerRow ? 1 : Warps)) {
         // Reset for each group; scale/min differ between groups and rows.
         float sum_qx = 0.0f;
         float sum_x = 0.0f;
@@ -78,6 +78,11 @@ __global__ void int4_gemv_group128_kernel(
         acc += __shfl_down_sync(0xffffffffu, acc, offset);
     }
 
+    if constexpr (WarpPerRow) {
+        if (lane == 0) y[row] = acc;
+        return;
+    }
+
     // Warps with no assigned group also write zero. The block barrier is
     // outside the group loop because different warps may execute fewer groups.
     if (lane == 0) {
@@ -96,7 +101,7 @@ __global__ void int4_gemv_group128_kernel(
     }
 }
 
-template<int Warps>
+template<int Warps, bool WarpPerRow = false>
 torch::Tensor int4_gemv_group128(
     torch::Tensor Wq,
     torch::Tensor scales,
@@ -148,7 +153,8 @@ torch::Tensor int4_gemv_group128(
     const cudaStream_t stream = at::cuda::getCurrentCUDAStream();
 
     static_assert(Warps == 4 || Warps == 8 || Warps == 16);
-    int4_gemv_group128_kernel<Warps><<<M, Warps * 32, Warps * sizeof(float), stream>>>(
+    const int blocks = WarpPerRow ? (rows + Warps - 1) / Warps : M;
+    int4_gemv_group128_kernel<Warps, WarpPerRow><<<blocks, Warps * 32, WarpPerRow ? 0 : Warps * sizeof(float), stream>>>(
         Wq.data_ptr<uint8_t>(),
         reinterpret_cast<const __nv_bfloat16*>(scales.data_ptr<at::BFloat16>()),
         reinterpret_cast<const __nv_bfloat16*>(mins.data_ptr<at::BFloat16>()),
@@ -162,6 +168,7 @@ torch::Tensor int4_gemv_group128(
 PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
     m.def("int4_gemv_group128", &int4_gemv_group128<8>,
           "UINT4 g128 GEMV with thread-local four-value FP32 accumulation");
+    m.def("int4_gemv_group128_warp_row", &int4_gemv_group128<4, true>);
     m.def("int4_gemv_group128_w4", &int4_gemv_group128<4>);
     m.def("int4_gemv_group128_w8", &int4_gemv_group128<8>);
     m.def("int4_gemv_group128_w16", &int4_gemv_group128<16>);

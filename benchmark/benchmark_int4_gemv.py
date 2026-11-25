@@ -27,6 +27,7 @@ from reference_backends.tokenrush import DEFAULT_REFERENCE_SOURCE, TokenRushRefe
 
 CASES = {"gate_up": (17408, 5120), "down": (5120, 17408)}
 EXTENSIONS = {"baseline": "gemv", "warp_reduce": "gemv_warp_reduce",
+              "group128_warp_row": "gemv_group128_warp_row",
               "group128": "gemv_group128"}
 WARP_CONFIGS = {f"group128_w{w}": w for w in (4, 8, 16)}
 EXTENSIONS.update({name: f"gemv_{name}" for name in WARP_CONFIGS})
@@ -36,6 +37,7 @@ BACKEND_GROUPS = {
     "reference": ("warp_reduce", "tokenrush_triton"),
     "reference_splitk": ("warp_reduce", "tokenrush_splitk4"),
     "all": ("baseline", "warp_reduce", "tokenrush_triton"),
+    "warp_row_ab": ("group128_w4", "group128_warp_row"),
     "group128_sweep": ("warp_reduce", *WARP_CONFIGS),
     "group128_ab": ("warp_reduce", "group128"),
     "group128_reference": ("warp_reduce", "group128", "tokenrush_triton"),
