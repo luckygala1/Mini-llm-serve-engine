@@ -1,0 +1,179 @@
+{
+  "commit": "f5673a3f8ad2920162343c71dcde2796a7d5e726",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.13.0+cu132",
+  "cuda": "13.2",
+  "triton": "3.7.1",
+  "seed": 684,
+  "checks": [
+    {
+      "elements": 491520,
+      "different_bits": 0,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "state_exact": true
+    },
+    {
+      "elements": 491520,
+      "different_bits": 0,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "state_exact": true
+    },
+    {
+      "elements": 491520,
+      "different_bits": 0,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "state_exact": true
+    },
+    {
+      "elements": 491520,
+      "different_bits": 0,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "state_exact": true
+    },
+    {
+      "elements": 491520,
+      "different_bits": 0,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "state_exact": true
+    },
+    {
+      "elements": 491520,
+      "different_bits": 0,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "state_exact": true
+    },
+    {
+      "elements": 491520,
+      "different_bits": 0,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "state_exact": true
+    },
+    {
+      "elements": 491520,
+      "different_bits": 0,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "state_exact": true
+    }
+  ],
+  "trials": [
+    {
+      "order": [
+        "transformers",
+        "fused"
+      ],
+      "us_per_48": {
+        "transformers": 295.80798745155334,
+        "fused": 55.33599853515625
+      },
+      "ratio": 5.345670002929822
+    },
+    {
+      "order": [
+        "fused",
+        "transformers"
+      ],
+      "us_per_48": {
+        "fused": 55.337000638246536,
+        "transformers": 295.8720028400421
+      },
+      "ratio": 5.3467300256159564
+    },
+    {
+      "order": [
+        "transformers",
+        "fused"
+      ],
+      "us_per_48": {
+        "transformers": 295.9040105342865,
+        "fused": 55.33500015735626
+      },
+      "ratio": 5.347501756443907
+    },
+    {
+      "order": [
+        "fused",
+        "transformers"
+      ],
+      "us_per_48": {
+        "fused": 55.334001779556274,
+        "transformers": 295.74400186538696
+      },
+      "ratio": 5.344706552105051
+    },
+    {
+      "order": [
+        "transformers",
+        "fused"
+      ],
+      "us_per_48": {
+        "transformers": 296.00000381469727,
+        "fused": 55.33299967646599
+      },
+      "ratio": 5.349429916061298
+    },
+    {
+      "order": [
+        "fused",
+        "transformers"
+      ],
+      "us_per_48": {
+        "fused": 55.334001779556274,
+        "transformers": 295.9040105342865
+      },
+      "ratio": 5.347598240104357
+    },
+    {
+      "order": [
+        "transformers",
+        "fused"
+      ],
+      "us_per_48": {
+        "transformers": 295.9359884262085,
+        "fused": 55.332001298666
+      },
+      "ratio": 5.348369505538619
+    },
+    {
+      "order": [
+        "fused",
+        "transformers"
+      ],
+      "us_per_48": {
+        "fused": 55.334001779556274,
+        "transformers": 296.03201150894165
+      },
+      "ratio": 5.349911482785866
+    },
+    {
+      "order": [
+        "transformers",
+        "fused"
+      ],
+      "us_per_48": {
+        "transformers": 295.80798745155334,
+        "fused": 55.33299967646599
+      },
+      "ratio": 5.345959719898671
+    },
+    {
+      "order": [
+        "fused",
+        "transformers"
+      ],
+      "us_per_48": {
+        "fused": 55.33500015735626,
+        "transformers": 295.8720028400421
+      },
+      "ratio": 5.346923321562668
+    }
+  ],
+  "median_ratio": 5.347212539003287
+}
