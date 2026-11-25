@@ -1,0 +1,90 @@
+"""Teacher-forced single-row decode across archived tokenized text, code and math."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+from unittest.mock import patch
+
+import numpy as np
+import torch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from mini_llm.engine.hybrid_factory import build_hybrid_engine
+from mini_llm.engine.sequence import Sequence
+from mini_llm.models.qwen3_5.ops import RMSNorm
+from mini_llm.ops.int4_linear import Int4Linear
+from mini_llm.sampling_params import SamplingParams
+
+
+def run(engine, seq_id, tokens, gemv, fused):
+    for m in engine.model_runner.model.modules():
+        if isinstance(m, RMSNorm):
+            m.fuse_decode_norm = fused
+        if isinstance(m, Int4Linear):
+            m.gemv_backend = gemv
+    prefix, targets = tokens[:64], tokens[64:81]
+    seq = Sequence(seq_id, "teacher forcing", prefix, max_new_tokens=len(targets))
+    logits = []
+    def teacher(scores, params):
+        logits.append(scores[0].detach().float().cpu())
+        return scores.new_tensor([targets[len(logits)-1]], dtype=torch.long)
+    engine.add_request(seq)
+    with patch.object(engine.sampler, "sample", teacher):
+        for _ in targets:
+            engine.step(SamplingParams(temperature=0))
+    assert seq.output_token_ids == targets and not seq.block_table
+    assert not engine.scheduler.block_manager.used_block_ids and not engine.model_runner.gdn_states.seq_to_slot
+    values = torch.stack(logits)
+    assert torch.isfinite(values).all()
+    return values
+
+
+def compare(x, y, targets):
+    logp, logq = x.double().log_softmax(-1), y.double().log_softmax(-1)
+    rows = torch.arange(len(targets))
+    return dict(top1_agree=(x.argmax(-1)==y.argmax(-1)).tolist(),
+                reference_nll=(-logp[rows,targets]).tolist(), candidate_nll=(-logq[rows,targets]).tolist(),
+                kl=(logp.exp()*(logp-logq)).sum(-1).tolist(),
+                max_abs=(x-y).abs().amax(-1).tolist())
+
+
+def main():
+    p = argparse.ArgumentParser()
+    for name in ("model","checkpoint","chunks","output"):
+        p.add_argument("--"+name, type=Path, required=True)
+    a=p.parse_args()
+    with a.output.open("x") as out:
+        report=dict(passed=False, cases=[])
+        try:
+            assert not subprocess.check_output(["nvidia-smi","--query-compute-apps=pid","--format=csv,noheader"]).strip()
+            assert torch.cuda.mem_get_info()[0] >= 24*1024**3
+            report.update(commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True,cwd=ROOT).strip(),
+                          dataset_sha256=hashlib.sha256(a.chunks.read_bytes()).hexdigest(),
+                          checkpoint_index_sha256=hashlib.sha256((a.checkpoint/"quantized_index.json").read_bytes()).hexdigest(),
+                          torch=str(torch.__version__), gpu=torch.cuda.get_device_name(), cuda=torch.version.cuda)
+            engine,_=build_hybrid_engine(a.model,a.checkpoint,gemv_backend="mlp_w4",attention_backend="graph_paged",
+                                         decode_graph=False,max_num_batched_tokens=64)
+            with np.load(a.chunks,allow_pickle=False) as chunks:
+                for domain in ("wikitext2","code","math"):
+                    for index in range(2):
+                        ids=chunks[domain][index,:81].astype(int).tolist()
+                        seq=3*len(report["cases"])
+                        base=run(engine,seq,ids,"warp_reduce",False)
+                        mlp=run(engine,seq+1,ids,"mlp_w4",False)
+                        norm=run(engine,seq+2,ids,"mlp_w4",True)
+                        # Ignore the first prediction, which is produced by prefill.
+                        targets=ids[65:81]
+                        report["cases"].append(dict(domain=domain,row=index,prompt_length=64,decode_targets=targets,
+                            mlp_vs_base=compare(base[1:],mlp[1:],targets),
+                            norm_vs_mlp=compare(mlp[1:],norm[1:],targets),
+                            combined_vs_base=compare(base[1:],norm[1:],targets)))
+            report["passed"]=True
+        finally:
+            json.dump(report,out,indent=2,allow_nan=False)
+
+
+if __name__=="__main__":
+    main()
