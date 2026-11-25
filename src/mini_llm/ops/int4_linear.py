@@ -10,13 +10,16 @@ from torch.nn import functional as F
 
 
 GEMV_BACKENDS = {"baseline": "gemv", "warp_reduce": "gemv_warp_reduce",
-                 "mlp_w4": "gemv_warp_reduce", "mlp_lm_w4": "gemv_warp_reduce"}
+                 "mlp_w4": "gemv_warp_reduce", "mlp_lm_w4": "gemv_warp_reduce",
+                 "mlp_gdn_w4": "gemv_warp_reduce"}
 
 
 def gemv_kind(backend, n, k, group_size):
+    if backend == "mlp_gdn_w4" and group_size == 128 and (n, k) in {(10240, 5120), (6144, 5120)}:
+        return "gemv_group128_w4"
     if backend == "mlp_lm_w4" and group_size == 128 and (n, k) == (248320, 5120):
         return "gemv_group128_w4"
-    if backend in {"mlp_w4", "mlp_lm_w4"} and group_size == 128 and (n, k) in {(17408, 5120), (5120, 17408)}:
+    if backend in {"mlp_w4", "mlp_lm_w4", "mlp_gdn_w4"} and group_size == 128 and (n, k) in {(17408, 5120), (5120, 17408)}:
         return "gemv_group128_w4"
     return GEMV_BACKENDS[backend]
 
