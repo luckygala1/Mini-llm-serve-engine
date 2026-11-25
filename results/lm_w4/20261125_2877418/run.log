@@ -1,0 +1,18 @@
+From /tmp/mini-lm-w4.bundle
+ * branch            HEAD       -> FETCH_HEAD
+error: The following untracked working tree files would be overwritten by merge:
+	results/gdn_norm/20261125_1f9d0d1/quality.json
+	results/gdn_norm/20261125_1f9d0d1/quality.log
+	results/gdn_norm/20261125_1f9d0d1/report.json
+	results/gdn_norm/20261125_1f9d0d1/run.log
+Please move or remove them before you merge.
+Aborting
+Updating 86ceb7b..2877418
+Preparing worktree (detached HEAD 2877418)
+HEAD is now at 2877418 Evaluate a shape-specific four-warp GEMV for the full vocabulary head
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+ENGINE_COMPLETE
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+COMPLETE
