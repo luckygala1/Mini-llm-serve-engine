@@ -19,7 +19,7 @@
 // Wq: UINT8 [M,K/2], low nibble = even input position.
 // scales/mins: BF16 [M,K/128]; x: BF16 [K]; y: FP32 [M].
 // Host wrapper enforces group_size=128 and K divisible by 128.
-template<int Warps, bool WarpPerRow = false>
+template<int Warps, bool WarpPerRow = false, bool VectorLoad = false>
 __global__ void int4_gemv_group128_kernel(
     const uint8_t* __restrict__ Wq,
     const __nv_bfloat16* __restrict__ scales,
@@ -49,19 +49,32 @@ __global__ void int4_gemv_group128_kernel(
         float sum_qx = 0.0f;
         float sum_x = 0.0f;
 
-        #pragma unroll
-        for (int part = 0; part < 2; ++part) {
-            const int byte_idx = group_idx * group_bytes + part * 32 + lane;
-            const int j = byte_idx * 2;
-            const uint8_t packed =
-                Wq[static_cast<int64_t>(row) * row_bytes + byte_idx];
-            const int q0 = packed & 0x0F;
-            const int q1 = (packed >> 4) & 0x0F;
-            const float x0 = __bfloat162float(x[j]);
-            const float x1 = __bfloat162float(x[j + 1]);
+        if constexpr (VectorLoad) {
+            const int byte_idx = group_idx * group_bytes + 2 * lane;
+            const uint16_t packed = *reinterpret_cast<const uint16_t*>(Wq + row * row_bytes + byte_idx);
+            const ushort4 bits = *reinterpret_cast<const ushort4*>(x + 2 * byte_idx);
+            const float a = __bfloat162float(__ushort_as_bfloat16(bits.x));
+            const float b = __bfloat162float(__ushort_as_bfloat16(bits.y));
+            const float c = __bfloat162float(__ushort_as_bfloat16(bits.z));
+            const float d = __bfloat162float(__ushort_as_bfloat16(bits.w));
+            sum_qx = ((packed & 15) * a + ((packed >> 4) & 15) * b)
+                   + (((packed >> 8) & 15) * c + (packed >> 12) * d);
+            sum_x = (a + b) + (c + d);
+        } else {
+            #pragma unroll
+            for (int part = 0; part < 2; ++part) {
+                const int byte_idx = group_idx * group_bytes + part * 32 + lane;
+                const int j = byte_idx * 2;
+                const uint8_t packed =
+                    Wq[static_cast<int64_t>(row) * row_bytes + byte_idx];
+                const int q0 = packed & 0x0F;
+                const int q1 = (packed >> 4) & 0x0F;
+                const float x0 = __bfloat162float(x[j]);
+                const float x1 = __bfloat162float(x[j + 1]);
 
-            sum_qx += q0 * x0 + q1 * x1;
-            sum_x += x0 + x1;
+                sum_qx += q0 * x0 + q1 * x1;
+                sum_x += x0 + x1;
+            }
         }
 
         // All lanes use this group's parameters on their own four-value sums.
@@ -101,7 +114,7 @@ __global__ void int4_gemv_group128_kernel(
     }
 }
 
-template<int Warps, bool WarpPerRow = false>
+template<int Warps, bool WarpPerRow = false, bool VectorLoad = false>
 torch::Tensor int4_gemv_group128(
     torch::Tensor Wq,
     torch::Tensor scales,
@@ -148,13 +161,18 @@ torch::Tensor int4_gemv_group128(
     TORCH_CHECK(mins.size(0) == M && mins.size(1) == groups,
                 "Unexpected mins shape");
 
+    if constexpr (VectorLoad) {
+        TORCH_CHECK(reinterpret_cast<uintptr_t>(Wq.data_ptr()) % alignof(uint16_t) == 0 &&
+                    reinterpret_cast<uintptr_t>(x.data_ptr()) % alignof(ushort4) == 0,
+                    "vector GEMV requires aligned weight and activation addresses");
+    }
     c10::cuda::CUDAGuard device_guard(Wq.device());
     auto y = torch::empty({M}, x.options().dtype(torch::kFloat32));
     const cudaStream_t stream = at::cuda::getCurrentCUDAStream();
 
     static_assert(Warps == 4 || Warps == 8 || Warps == 16);
     const int blocks = WarpPerRow ? (rows + Warps - 1) / Warps : M;
-    int4_gemv_group128_kernel<Warps, WarpPerRow><<<blocks, Warps * 32, WarpPerRow ? 0 : Warps * sizeof(float), stream>>>(
+    int4_gemv_group128_kernel<Warps, WarpPerRow, VectorLoad><<<blocks, Warps * 32, WarpPerRow ? 0 : Warps * sizeof(float), stream>>>(
         Wq.data_ptr<uint8_t>(),
         reinterpret_cast<const __nv_bfloat16*>(scales.data_ptr<at::BFloat16>()),
         reinterpret_cast<const __nv_bfloat16*>(mins.data_ptr<at::BFloat16>()),
@@ -168,6 +186,7 @@ torch::Tensor int4_gemv_group128(
 PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
     m.def("int4_gemv_group128", &int4_gemv_group128<8>,
           "UINT4 g128 GEMV with thread-local four-value FP32 accumulation");
+    m.def("int4_gemv_group128_vec4", &int4_gemv_group128<4, false, true>);
     m.def("int4_gemv_group128_warp_row", &int4_gemv_group128<4, true>);
     m.def("int4_gemv_group128_w4", &int4_gemv_group128<4>);
     m.def("int4_gemv_group128_w8", &int4_gemv_group128<8>);

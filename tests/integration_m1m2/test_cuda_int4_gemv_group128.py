@@ -31,7 +31,7 @@ def inputs(n, k, group=128):
 
 
 @pytest.fixture(params=["gemv_group128", "gemv_group128_w4", "gemv_group128_w8", "gemv_group128_w16",
-                        "gemv_group128_warp_row"])
+                        "gemv_group128_warp_row", "gemv_group128_vec4"])
 def fn(request):
     return extension(request.param)
 
@@ -93,3 +93,14 @@ def test_group128_rejects_other_groups_and_partial_group(fn):
         q, scale, minimum, x, _ = inputs(3, k, group)
         with pytest.raises(RuntimeError, match="group_size|divisible|128"):
             fn(q.cuda(), scale.cuda(), minimum.cuda(), x.cuda(), group)
+
+
+@pytest.mark.parametrize("misalign", ["weight", "activation"])
+def test_vec4_rejects_unaligned_contiguous_views(misalign):
+    q, scale, minimum, x, _ = inputs(3, 128)
+    q, scale, minimum, x = (a.cuda() for a in (q, scale, minimum, x))
+    def offset_view(t):
+        return t.new_empty(t.numel() + 1)[1:].view_as(t).copy_(t)
+    with pytest.raises(RuntimeError, match="aligned"):
+        extension("gemv_group128_vec4")(offset_view(q) if misalign == "weight" else q,
+            scale, minimum, offset_view(x) if misalign == "activation" else x, 128)

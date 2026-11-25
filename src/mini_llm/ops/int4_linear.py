@@ -43,6 +43,7 @@ def extension(kind: str):
         "gemv": ("mini_llm.ops._int4_gemv", "int4_gemv"),
         "gemv_warp_reduce": ("mini_llm.ops._int4_gemv_warp_reduce", "int4_gemv_warp_reduce"),
         # Operator experiment only; not exposed through GEMV_BACKENDS yet.
+        "gemv_group128_vec4": ("mini_llm.ops._int4_gemv_group128", "int4_gemv_group128_vec4"),
         "gemv_group128_warp_row": ("mini_llm.ops._int4_gemv_group128", "int4_gemv_group128_warp_row"),
         "gemv_group128": ("mini_llm.ops._int4_gemv_group128", "int4_gemv_group128"),
         **{f"gemv_group128_w{warps}": ("mini_llm.ops._int4_gemv_group128", f"int4_gemv_group128_w{warps}")
