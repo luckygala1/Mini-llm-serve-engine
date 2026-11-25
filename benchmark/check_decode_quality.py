@@ -66,6 +66,7 @@ def main():
     p.add_argument("--outputs-only", action="store_true")
     p.add_argument("--query-only", action="store_true")
     p.add_argument("--kv-only", action="store_true")
+    p.add_argument("--down-vec4-only", action="store_true")
     p.add_argument("--epilogue-only", action="store_true")
     a=p.parse_args()
     with a.output.open("x") as out:
@@ -81,15 +82,17 @@ def main():
                                          decode_graph=False,max_num_batched_tokens=64)
             with np.load(a.chunks,allow_pickle=False) as chunks:
                 for domain in ("wikitext2","code","math"):
-                    for index in range(len(chunks[domain]) if a.cumulative or a.outputs_only or a.query_only or a.kv_only or a.epilogue_only else 2):
-                        ids=chunks[domain][index,:97 if a.cumulative or a.outputs_only or a.query_only or a.kv_only or a.epilogue_only else 81].astype(int).tolist()
+                    for index in range(len(chunks[domain]) if a.cumulative or a.outputs_only or a.query_only or a.kv_only or a.epilogue_only or a.down_vec4_only else 2):
+                        ids=chunks[domain][index,:97 if a.cumulative or a.outputs_only or a.query_only or a.kv_only or a.epilogue_only or a.down_vec4_only else 81].astype(int).tolist()
                         seq=3*len(report["cases"])
-                        if a.epilogue_only:
+                        if a.epilogue_only or a.down_vec4_only:
                             ref = run(engine,seq,ids,"decoder_w4",True,True)
-                            cand = run(engine,seq+1,ids,"decoder_w4",True,True,epilogue=True)
+                            cand = run(engine,seq+1,ids,"decoder_down_vec4" if a.down_vec4_only else "decoder_w4",
+                                       True,True,epilogue=a.epilogue_only)
                             targets = ids[65:]
                             report["cases"].append(dict(domain=domain,row=index,prompt_length=64,
-                                decode_targets=targets, epilogue=compare(ref[1:],cand[1:],targets)))
+                                decode_targets=targets, **{("down_vec4" if a.down_vec4_only else "epilogue"):
+                                    compare(ref[1:],cand[1:],targets)}))
                             continue
                         if a.kv_only:
                             ref = run(engine,seq,ids,"mlp_gdn_out_q_w4",True,True)
