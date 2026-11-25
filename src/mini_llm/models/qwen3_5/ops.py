@@ -18,8 +18,15 @@ class RMSNorm(nn.Module):
         super().__init__()
         self.weight = nn.Parameter(torch.ones(width) if gated else torch.zeros(width))
         self.eps, self.gated = eps, gated
+        self.fuse_decode_norm = False
 
     def forward(self, x, gate=None):
+        if (self.fuse_decode_norm and not self.gated and x.is_cuda and x.dtype == torch.bfloat16
+                and x.shape[-1] == 5120 and x.numel() == 5120 and x.is_contiguous()
+                and self.weight.shape == (5120,) and self.weight.is_contiguous()
+                and self.weight.device == x.device and not torch.is_grad_enabled()):
+            from mini_llm.ops.decode_rmsnorm import decode_rmsnorm
+            return decode_rmsnorm(x, self.weight, self.eps)
         z = x.float()
         z = z * torch.rsqrt(z.square().mean(-1, keepdim=True) + self.eps)
         if not self.gated:

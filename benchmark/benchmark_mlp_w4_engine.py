@@ -24,8 +24,13 @@ from mini_llm.sampling_params import SamplingParams
 def request(engine, layers, prompt, seq_id, backend, collect):
     runner = engine.model_runner
     assert not runner._graph_sessions
+    if backend in ("mlp_w4_norm", "mlp_w4"):
+        from mini_llm.models.qwen3_5.ops import RMSNorm
+        for module in runner.model.modules():
+            if isinstance(module, RMSNorm):
+                module.fuse_decode_norm = backend == "mlp_w4_norm"
     for layer in layers:
-        layer.gemv_backend = backend
+        layer.gemv_backend = "mlp_w4" if backend == "mlp_w4_norm" else backend
     runner.check_finite = collect
     sample = SamplingParams(temperature=0)
     seq = Sequence(seq_id, "fixed acceptance prompt", list(prompt), max_new_tokens=20)
@@ -65,6 +70,7 @@ def main():
     p = argparse.ArgumentParser()
     for key in ("model", "checkpoint", "prompt", "output"):
         p.add_argument("--"+key, type=Path, required=True)
+    p.add_argument("--compare-norm", action="store_true")
     a = p.parse_args()
     with a.output.open("x") as out:
         data = dict(passed=False, trials=[])
@@ -85,7 +91,7 @@ def main():
             kinds = Counter(gemv_kind("mlp_w4", m.out_features, m.in_features, m.group_size) for m in layers)
             data["layer_dispatch"] = dict(kinds)
             assert len(layers) == 401 and kinds["gemv_group128_w4"] == 192
-            modes = ("warp_reduce", "mlp_w4")
+            modes = ("mlp_w4", "mlp_w4_norm") if a.compare_norm else ("warp_reduce", "mlp_w4")
             data["diagnostics"] = []
             logits = []
             for i, mode in enumerate(modes):
