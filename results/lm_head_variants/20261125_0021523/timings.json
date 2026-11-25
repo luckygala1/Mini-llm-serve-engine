@@ -1,0 +1,331 @@
+{
+  "commit": "00215230d778f05170b0ef72671b0597691f14e9",
+  "checkpoint": "/workspace/qwen38-inference/checkpoints/qwen38-27b-gptq-mse-g128-rebuild-20261121-c21",
+  "checkpoint_index_sha256": "11b031f8ca1654b9e93a89bcafa7ff56beffd6937293898b8984af5561fdd5b7",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.13.0+cu132",
+  "cuda": "13.2",
+  "head_file": "model-00003.safetensors",
+  "seed": 271,
+  "quality": [
+    {
+      "reference_rows": [
+        0,
+        35474,
+        70948,
+        106422,
+        141896,
+        177370,
+        212844,
+        248319
+      ],
+      "rtol": 0.0002,
+      "atol": 0.0002,
+      "output_contract": "fp32",
+      "reference": "eight CPU FP64 dot products; BF16-rounded for BF16 acceptance",
+      "gemv_warp_reduce": {
+        "max_abs_error": 7.275957614183426e-08,
+        "relative_l2_error": 4.457883954683649e-08
+      },
+      "gemv_group128_w4": {
+        "max_abs_error": 1.2945383787155151e-07,
+        "relative_l2_error": 6.43904939298886e-08
+      },
+      "gemv_group128_vec4": {
+        "max_abs_error": 1.0896474123001099e-07,
+        "relative_l2_error": 5.4343176017633613e-08
+      },
+      "all_row_comparisons": {
+        "gemv_group128_w4_vs_gemv_warp_reduce": {
+          "max_abs_error": 9.5367431640625e-07,
+          "relative_l2_error": 1.087289215888004e-07
+        },
+        "gemv_group128_vec4_vs_gemv_warp_reduce": {
+          "max_abs_error": 9.5367431640625e-07,
+          "relative_l2_error": 1.0849424359817498e-07
+        }
+      },
+      "passed": true,
+      "adapter_outputs": {
+        "gemv_warp_reduce": {
+          "top1": 84348,
+          "unequal": 0,
+          "max_abs": 0.0
+        },
+        "gemv_group128_w4": {
+          "top1": 84348,
+          "unequal": 25,
+          "max_abs": 0.001953125
+        },
+        "gemv_group128_vec4": {
+          "top1": 84348,
+          "unequal": 25,
+          "max_abs": 0.00390625
+        }
+      }
+    },
+    {
+      "reference_rows": [
+        0,
+        35474,
+        70948,
+        106422,
+        141896,
+        177370,
+        212844,
+        248319
+      ],
+      "rtol": 0.0002,
+      "atol": 0.0002,
+      "output_contract": "fp32",
+      "reference": "eight CPU FP64 dot products; BF16-rounded for BF16 acceptance",
+      "gemv_warp_reduce": {
+        "max_abs_error": 2.5573535822331905e-07,
+        "relative_l2_error": 1.002561461810097e-07
+      },
+      "gemv_group128_w4": {
+        "max_abs_error": 1.1827796697616577e-07,
+        "relative_l2_error": 4.177547269214566e-08
+      },
+      "gemv_group128_vec4": {
+        "max_abs_error": 1.7654383555054665e-07,
+        "relative_l2_error": 5.4477918471084785e-08
+      },
+      "all_row_comparisons": {
+        "gemv_group128_w4_vs_gemv_warp_reduce": {
+          "max_abs_error": 9.5367431640625e-07,
+          "relative_l2_error": 1.0805553507415575e-07
+        },
+        "gemv_group128_vec4_vs_gemv_warp_reduce": {
+          "max_abs_error": 9.5367431640625e-07,
+          "relative_l2_error": 1.0890314601437155e-07
+        }
+      },
+      "passed": true,
+      "adapter_outputs": {
+        "gemv_warp_reduce": {
+          "top1": 58201,
+          "unequal": 0,
+          "max_abs": 0.0
+        },
+        "gemv_group128_w4": {
+          "top1": 58201,
+          "unequal": 25,
+          "max_abs": 0.00048828125
+        },
+        "gemv_group128_vec4": {
+          "top1": 58201,
+          "unequal": 32,
+          "max_abs": 0.001953125
+        }
+      }
+    },
+    {
+      "reference_rows": [
+        0,
+        35474,
+        70948,
+        106422,
+        141896,
+        177370,
+        212844,
+        248319
+      ],
+      "rtol": 0.0002,
+      "atol": 0.0002,
+      "output_contract": "fp32",
+      "reference": "eight CPU FP64 dot products; BF16-rounded for BF16 acceptance",
+      "gemv_warp_reduce": {
+        "max_abs_error": 1.4435499906539917e-07,
+        "relative_l2_error": 6.373843782001841e-08
+      },
+      "gemv_group128_w4": {
+        "max_abs_error": 1.300359144806862e-07,
+        "relative_l2_error": 5.8233133790041826e-08
+      },
+      "gemv_group128_vec4": {
+        "max_abs_error": 1.300359144806862e-07,
+        "relative_l2_error": 6.209276944968056e-08
+      },
+      "all_row_comparisons": {
+        "gemv_group128_w4_vs_gemv_warp_reduce": {
+          "max_abs_error": 9.5367431640625e-07,
+          "relative_l2_error": 1.0532746905796883e-07
+        },
+        "gemv_group128_vec4_vs_gemv_warp_reduce": {
+          "max_abs_error": 9.5367431640625e-07,
+          "relative_l2_error": 1.0520280829799073e-07
+        }
+      },
+      "passed": true,
+      "adapter_outputs": {
+        "gemv_warp_reduce": {
+          "top1": 106588,
+          "unequal": 0,
+          "max_abs": 0.0
+        },
+        "gemv_group128_w4": {
+          "top1": 106588,
+          "unequal": 33,
+          "max_abs": 0.00390625
+        },
+        "gemv_group128_vec4": {
+          "top1": 106588,
+          "unequal": 26,
+          "max_abs": 0.00390625
+        }
+      }
+    }
+  ],
+  "trials": [
+    {
+      "order": [
+        "gemv_warp_reduce",
+        "gemv_group128_w4",
+        "gemv_group128_vec4"
+      ],
+      "adapter_us": {
+        "gemv_warp_reduce": 957.7280282974243,
+        "gemv_group128_w4": 492.41599440574646,
+        "gemv_group128_vec4": 483.0079972743988
+      }
+    },
+    {
+      "order": [
+        "gemv_warp_reduce",
+        "gemv_group128_vec4",
+        "gemv_group128_w4"
+      ],
+      "adapter_us": {
+        "gemv_warp_reduce": 979.2320132255554,
+        "gemv_group128_vec4": 516.2240266799927,
+        "gemv_group128_w4": 574.6880173683167
+      }
+    },
+    {
+      "order": [
+        "gemv_group128_w4",
+        "gemv_warp_reduce",
+        "gemv_group128_vec4"
+      ],
+      "adapter_us": {
+        "gemv_group128_w4": 563.4570121765137,
+        "gemv_warp_reduce": 1008.7679624557495,
+        "gemv_group128_vec4": 516.2879824638367
+      }
+    },
+    {
+      "order": [
+        "gemv_group128_w4",
+        "gemv_group128_vec4",
+        "gemv_warp_reduce"
+      ],
+      "adapter_us": {
+        "gemv_group128_w4": 572.9910135269165,
+        "gemv_group128_vec4": 522.816002368927,
+        "gemv_warp_reduce": 1014.5920515060425
+      }
+    },
+    {
+      "order": [
+        "gemv_group128_vec4",
+        "gemv_warp_reduce",
+        "gemv_group128_w4"
+      ],
+      "adapter_us": {
+        "gemv_group128_vec4": 528.0640125274658,
+        "gemv_warp_reduce": 1016.4480209350586,
+        "gemv_group128_w4": 586.3999724388123
+      }
+    },
+    {
+      "order": [
+        "gemv_group128_vec4",
+        "gemv_group128_w4",
+        "gemv_warp_reduce"
+      ],
+      "adapter_us": {
+        "gemv_group128_vec4": 532.4159860610962,
+        "gemv_group128_w4": 592.2250151634216,
+        "gemv_warp_reduce": 1018.3039903640747
+      }
+    },
+    {
+      "order": [
+        "gemv_warp_reduce",
+        "gemv_group128_w4",
+        "gemv_group128_vec4"
+      ],
+      "adapter_us": {
+        "gemv_warp_reduce": 1016.4480209350586,
+        "gemv_group128_w4": 586.8480205535889,
+        "gemv_group128_vec4": 529.088020324707
+      }
+    },
+    {
+      "order": [
+        "gemv_warp_reduce",
+        "gemv_group128_vec4",
+        "gemv_group128_w4"
+      ],
+      "adapter_us": {
+        "gemv_warp_reduce": 1019.5839405059814,
+        "gemv_group128_vec4": 530.4960012435913,
+        "gemv_group128_w4": 593.824028968811
+      }
+    },
+    {
+      "order": [
+        "gemv_group128_w4",
+        "gemv_warp_reduce",
+        "gemv_group128_vec4"
+      ],
+      "adapter_us": {
+        "gemv_group128_w4": 584.3520164489746,
+        "gemv_warp_reduce": 1020.095944404602,
+        "gemv_group128_vec4": 529.4079780578613
+      }
+    },
+    {
+      "order": [
+        "gemv_group128_w4",
+        "gemv_group128_vec4",
+        "gemv_warp_reduce"
+      ],
+      "adapter_us": {
+        "gemv_group128_w4": 592.5440192222595,
+        "gemv_group128_vec4": 528.0640125274658,
+        "gemv_warp_reduce": 1021.7599868774414
+      }
+    },
+    {
+      "order": [
+        "gemv_group128_vec4",
+        "gemv_warp_reduce",
+        "gemv_group128_w4"
+      ],
+      "adapter_us": {
+        "gemv_group128_vec4": 531.0080051422119,
+        "gemv_warp_reduce": 1020.3520059585571,
+        "gemv_group128_w4": 591.0720229148865
+      }
+    },
+    {
+      "order": [
+        "gemv_group128_vec4",
+        "gemv_group128_w4",
+        "gemv_warp_reduce"
+      ],
+      "adapter_us": {
+        "gemv_group128_vec4": 527.999997138977,
+        "gemv_group128_w4": 594.5919752120972,
+        "gemv_warp_reduce": 1022.6559638977051
+      }
+    }
+  ],
+  "median_us": {
+    "gemv_warp_reduce": 1017.3760056495667,
+    "gemv_group128_w4": 586.6239964962006,
+    "gemv_group128_vec4": 528.0640125274658
+  }
+}
