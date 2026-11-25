@@ -15,13 +15,15 @@ sys.path.insert(0, str(ROOT / "src"))
 from mini_llm.engine.hybrid_factory import build_hybrid_engine
 from mini_llm.engine.sequence import Sequence
 from mini_llm.models.qwen3_5.ops import RMSNorm
-from mini_llm.models.qwen3_5.model import MLP
+from mini_llm.models.qwen3_5.model import GatedDeltaNet, MLP
 from mini_llm.ops.int4_linear import Int4Linear
 from mini_llm.sampling_params import SamplingParams
 
 
-def run(engine, seq_id, tokens, gemv, fused, gated=False, epilogue=False):
+def run(engine, seq_id, tokens, gemv, fused, gated=False, epilogue=False, conv=False):
     for m in engine.model_runner.model.modules():
+        if isinstance(m, GatedDeltaNet):
+            m.fuse_decode_conv = conv
         if isinstance(m, MLP):
             m.fuse_gate_up = epilogue
         if isinstance(m, RMSNorm):
@@ -67,6 +69,7 @@ def main():
     p.add_argument("--outputs-only", action="store_true")
     p.add_argument("--query-only", action="store_true")
     p.add_argument("--kv-only", action="store_true")
+    p.add_argument("--conv-only", action="store_true")
     p.add_argument("--head-vec4-only", action="store_true")
     p.add_argument("--mlp-vec4-only", action="store_true")
     p.add_argument("--down-vec4-only", action="store_true")
@@ -85,9 +88,16 @@ def main():
                                          decode_graph=False,max_num_batched_tokens=64)
             with np.load(a.chunks,allow_pickle=False) as chunks:
                 for domain in ("wikitext2","code","math"):
-                    for index in range(len(chunks[domain]) if a.cumulative_vec4 or a.cumulative or a.outputs_only or a.query_only or a.kv_only or a.epilogue_only or a.down_vec4_only or a.mlp_vec4_only or a.head_vec4_only else 2):
-                        ids=chunks[domain][index,:97 if a.cumulative_vec4 or a.cumulative or a.outputs_only or a.query_only or a.kv_only or a.epilogue_only or a.down_vec4_only or a.mlp_vec4_only or a.head_vec4_only else 81].astype(int).tolist()
+                    for index in range(len(chunks[domain]) if a.cumulative_vec4 or a.cumulative or a.outputs_only or a.query_only or a.kv_only or a.epilogue_only or a.down_vec4_only or a.mlp_vec4_only or a.head_vec4_only or a.conv_only else 2):
+                        ids=chunks[domain][index,:97 if a.cumulative_vec4 or a.cumulative or a.outputs_only or a.query_only or a.kv_only or a.epilogue_only or a.down_vec4_only or a.mlp_vec4_only or a.head_vec4_only or a.conv_only else 81].astype(int).tolist()
                         seq=3*len(report["cases"])
+                        if a.conv_only:
+                            ref = run(engine,seq,ids,"decoder_mlp_head_vec4",True,True)
+                            cand = run(engine,seq+1,ids,"decoder_mlp_head_vec4",True,True,conv=True)
+                            targets = ids[65:]
+                            report["cases"].append(dict(domain=domain,row=index,prompt_length=64,
+                                decode_targets=targets, conv=compare(ref[1:],cand[1:],targets)))
+                            continue
                         if a.head_vec4_only:
                             ref = run(engine,seq,ids,"decoder_mlp_vec4",True,True)
                             cand = run(engine,seq+1,ids,"decoder_mlp_head_vec4",True,True)

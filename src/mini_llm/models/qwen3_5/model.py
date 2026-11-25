@@ -41,6 +41,7 @@ class PagedAttention(nn.Module):
 class GatedDeltaNet(nn.Module):
     def __init__(self, cfg, layer_idx, backend):
         super().__init__()
+        self.fuse_decode_conv = False
         self.cfg, self.layer_idx, self.backend = cfg, layer_idx, backend
         h, hv, dk, dv = cfg.hidden_size, cfg.linear_num_value_heads, cfg.linear_key_head_dim, cfg.linear_value_head_dim
         vd = hv * dv
@@ -58,7 +59,12 @@ class GatedDeltaNet(nn.Module):
     def forward(self, x, state):
         c, t = self.cfg, x.shape[0]
         qkv = self.in_proj_qkv(x).T.unsqueeze(0)
-        qkv = conv_forward(qkv, state, self.conv1d.weight, self.backend).transpose(1, 2)
+        if self.fuse_decode_conv and state.initialized and t == 1:
+            from mini_llm.ops.gdn_conv_update import fused_conv_update
+            qkv = fused_conv_update(qkv, state.conv, self.conv1d.weight)
+        else:
+            qkv = conv_forward(qkv, state, self.conv1d.weight, self.backend)
+        qkv = qkv.transpose(1, 2)
         kd = c.linear_num_key_heads * c.linear_key_head_dim
         vd = c.linear_num_value_heads * c.linear_value_head_dim
         q, k, v = qkv.split((kd, kd, vd), dim=-1)

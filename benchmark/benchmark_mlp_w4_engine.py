@@ -25,15 +25,17 @@ def request(engine, layers, prompt, seq_id, backend, collect):
     runner = engine.model_runner
     assert not runner._graph_sessions
     from mini_llm.models.qwen3_5.ops import RMSNorm
-    from mini_llm.models.qwen3_5.model import MLP
+    from mini_llm.models.qwen3_5.model import GatedDeltaNet, MLP
     for module in runner.model.modules():
+        if isinstance(module, GatedDeltaNet):
+            module.fuse_decode_conv = backend == "head_vec4_conv"
         if isinstance(module, MLP):
             module.fuse_gate_up = backend == "decoder_w4_epilogue"
     norms = [m for m in runner.model.modules() if isinstance(m, RMSNorm)]
     for module in norms:
-        module.fuse_decode_norm = backend in {"mlp_w4_norm", "mlp_w4_gdn_norm", "mlp_w4_gdn_lm", "mlp_w4_gdn_inputs", "mlp_w4_outputs", "mlp_w4_query", "decoder_w4", "decoder_w4_epilogue", "decoder_down_vec4", "decoder_mlp_vec4", "decoder_mlp_head_vec4"}
-        module.fuse_gdn_norm = backend in {"mlp_w4_gdn_norm", "mlp_w4_gdn_lm", "mlp_w4_gdn_inputs", "mlp_w4_outputs", "mlp_w4_query", "decoder_w4", "decoder_w4_epilogue", "decoder_down_vec4", "decoder_mlp_vec4", "decoder_mlp_head_vec4"}
-    route = {"decoder_w4_epilogue": "decoder_w4", "mlp_w4_gdn_lm": "mlp_lm_w4", "mlp_w4_gdn_inputs": "mlp_gdn_w4",
+        module.fuse_decode_norm = backend in {"mlp_w4_norm", "mlp_w4_gdn_norm", "mlp_w4_gdn_lm", "mlp_w4_gdn_inputs", "mlp_w4_outputs", "mlp_w4_query", "decoder_w4", "decoder_w4_epilogue", "decoder_down_vec4", "decoder_mlp_vec4", "decoder_mlp_head_vec4", "head_vec4_conv"}
+        module.fuse_gdn_norm = backend in {"mlp_w4_gdn_norm", "mlp_w4_gdn_lm", "mlp_w4_gdn_inputs", "mlp_w4_outputs", "mlp_w4_query", "decoder_w4", "decoder_w4_epilogue", "decoder_down_vec4", "decoder_mlp_vec4", "decoder_mlp_head_vec4", "head_vec4_conv"}
+    route = {"head_vec4_conv": "decoder_mlp_head_vec4", "decoder_w4_epilogue": "decoder_w4", "mlp_w4_gdn_lm": "mlp_lm_w4", "mlp_w4_gdn_inputs": "mlp_gdn_w4",
              "mlp_w4_outputs": "mlp_gdn_out_w4", "mlp_w4_query": "mlp_gdn_out_q_w4"}.get(
         backend, "mlp_w4" if backend.startswith("mlp_w4") else backend)
     for layer in layers:
@@ -123,6 +125,7 @@ def main():
     p.add_argument("--compare-outputs", action="store_true")
     p.add_argument("--compare-query", action="store_true")
     p.add_argument("--compare-epilogue", action="store_true")
+    p.add_argument("--compare-conv", action="store_true")
     p.add_argument("--compare-head-vec4", action="store_true")
     p.add_argument("--compare-mlp-vec4", action="store_true")
     p.add_argument("--compare-down-vec4", action="store_true")
@@ -214,6 +217,8 @@ def main():
                 else:
                     assert len(changed) == 64 and all(n.endswith(".mlp.down_proj") for n in changed)
                 data["changed_modules"] = changed
+            if a.compare_conv:
+                modes = ("decoder_mlp_head_vec4", "head_vec4_conv")
             if a.compare_epilogue:
                 modes = ("decoder_w4", "decoder_w4_epilogue")
             logits = []
@@ -227,7 +232,14 @@ def main():
                         from mini_llm.ops import gate_up_epilogue
                         epilogue_probe = probes.enter_context(patch.object(gate_up_epilogue, "fused_gate_up",
                             wraps=gate_up_epilogue.fused_gate_up))
+                    if mode == "head_vec4_conv":
+                        from mini_llm.ops import gdn_conv_update
+                        probe = probes.enter_context(patch.object(gdn_conv_update, "fused_conv_update",
+                                                                 wraps=gdn_conv_update.fused_conv_update))
                     row, values = request(engine, layers, prompt, i, mode, True)
+                    if mode == "head_vec4_conv":
+                        data["diagnostic_host_conv_calls"] = probe.call_count
+                        assert probe.call_count >= 48
                     if mode == "decoder_w4_epilogue":
                         data["diagnostic_host_epilogue_calls"] = epilogue_probe.call_count
                         assert epilogue_probe.call_count >= 64
@@ -243,7 +255,7 @@ def main():
             expected = data["diagnostics"][0]["ids"]
             assert data["diagnostics"][1]["ids"] == expected and all(m["finite"] and m["argmax_equal"] for m in data["logits"])
             ratios = []
-            for pair in range(8 if a.cumulative_vec4 or a.cumulative or a.compare_outputs or a.compare_query or a.compare_kv or a.compare_epilogue or a.compare_down_vec4 or a.compare_mlp_vec4 or a.compare_head_vec4 else 5):
+            for pair in range(8 if a.cumulative_vec4 or a.cumulative or a.compare_outputs or a.compare_query or a.compare_kv or a.compare_epilogue or a.compare_down_vec4 or a.compare_mlp_vec4 or a.compare_head_vec4 or a.compare_conv else 5):
                 times = {}
                 for mode in (modes if pair%2==0 else modes[::-1]):
                     row, _ = request(engine, layers, prompt, 2+len(data["trials"]), mode, False)

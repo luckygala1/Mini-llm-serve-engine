@@ -9,38 +9,12 @@ from types import SimpleNamespace
 
 import torch
 import triton
-import triton.language as tl
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from mini_llm.models.qwen3_5.ops import conv_forward
 
 
-@triton.jit
-def _update(X, STATE, W, Y, C: tl.constexpr, BLOCK: tl.constexpr):
-    ch = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
-    valid = ch < C
-    base = ch * 4
-    a = tl.load(STATE + base + 1, valid, other=0.)
-    b = tl.load(STATE + base + 2, valid, other=0.)
-    c = tl.load(STATE + base + 3, valid, other=0.)
-    x = tl.load(X + ch, valid, other=0.)
-    acc = a.to(tl.float32) * tl.load(W + base, valid, other=0.).to(tl.float32)
-    acc = tl.fma(b.to(tl.float32), tl.load(W + base + 1, valid, other=0.).to(tl.float32), acc)
-    acc = tl.fma(c.to(tl.float32), tl.load(W + base + 2, valid, other=0.).to(tl.float32), acc)
-    acc = tl.fma(x.to(tl.float32), tl.load(W + base + 3, valid, other=0.).to(tl.float32), acc)
-    z = acc.to(tl.bfloat16).to(tl.float32)
-    tl.store(Y + ch, tl.div_rn(z, 1. + tl.exp(-z)), valid)
-    tl.store(STATE + base, a, valid)
-    tl.store(STATE + base + 1, b, valid)
-    tl.store(STATE + base + 2, c, valid)
-    tl.store(STATE + base + 3, x, valid)
-
-
-def fused(x, state, w):
-    channels = x.shape[1]
-    y = torch.empty_like(x)
-    _update[(triton.cdiv(channels, 256),)](x, state, w, y, channels, 256)
-    return y
+from mini_llm.ops.gdn_conv_update import fused_conv_update as fused
 
 
 def measure():

@@ -29,6 +29,7 @@ def main():
     p.add_argument("--attention-backend", choices=["naive", "graph_paged"], default="naive")
     p.add_argument("--gemv-backend", choices=["baseline", "warp_reduce", "mlp_w4", "mlp_lm_w4", "mlp_gdn_w4", "mlp_gdn_out_w4", "mlp_gdn_out_q_w4", "decoder_w4", "decoder_down_vec4", "decoder_mlp_vec4", "decoder_mlp_head_vec4"], default="baseline",
                    help="Choose the single-token INT4 kernel before Graph capture")
+    p.add_argument("--fused-gdn-conv", action="store_true")
     p.add_argument("--fused-gate-up", action="store_true")
     p.add_argument("--fused-gdn-norm", action="store_true")
     p.add_argument("--fused-decode-norm", action="store_true")
@@ -92,6 +93,12 @@ def main():
                 if isinstance(module, RMSNorm):
                     module.fuse_decode_norm = args.fused_decode_norm
                     module.fuse_gdn_norm = args.fused_gdn_norm
+        if args.fused_gdn_conv:
+            from mini_llm.models.qwen3_5.model import GatedDeltaNet
+            for module in engine.model_runner.model.modules():
+                if isinstance(module, GatedDeltaNet):
+                    module.fuse_decode_conv = True
+        report["fused_gdn_conv"] = args.fused_gdn_conv
         if args.fused_gate_up:
             from mini_llm.models.qwen3_5.model import MLP
             for module in engine.model_runner.model.modules():
