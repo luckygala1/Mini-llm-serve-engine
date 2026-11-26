@@ -1,0 +1,50 @@
+		Function : _Z25int4_gemv_group128_kernelILi4ELb0ELb1ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+        /*05b0*/                   LDG.E.U16.CONSTANT R9, desc[UR8][R30.64] ;          /* 0x000000081e097981 */
+        /*05d0*/                   LDG.E.64.CONSTANT R26, desc[UR8][R26.64] ;          /* 0x000000081a1a7981 */
+        /*0610*/                   LDG.E.U16.CONSTANT R30, desc[UR8][R30.64] ;         /* 0x000000081e1e7981 */
+        /*0680*/                   LDG.E.U16.CONSTANT R17, desc[UR8][R20.64+-0x10] ;   /* 0xfffff00814117981 */
+        /*0780*/                   LDG.E.U16.CONSTANT R13, desc[UR8][R24.64+-0x10] ;   /* 0xfffff008180d7981 */
+        /*07b0*/                   LDG.E.64.CONSTANT R26, desc[UR8][R26.64] ;          /* 0x000000081a1a7981 */
+        /*0860*/                   LDG.E.U16.CONSTANT R15, desc[UR8][R24.64+-0x8] ;    /* 0xfffff808180f7981 */
+        /*0980*/                   LDG.E.U16.CONSTANT R13, desc[UR8][R20.64+-0x8] ;    /* 0xfffff808140d7981 */
+        /*09f0*/                   LDG.E.U16.CONSTANT R11, desc[UR8][R26.64] ;         /* 0x000000081a0b7981 */
+        /*0a10*/                   LDG.E.64.CONSTANT R26, desc[UR8][R26.64] ;          /* 0x000000081a1a7981 */
+        /*0a90*/                   LDG.E.U16.CONSTANT R30, desc[UR8][R30.64] ;         /* 0x000000081e1e7981 */
+        /*0ab0*/                   LDG.E.64.CONSTANT R28, desc[UR8][R28.64] ;          /* 0x000000081c1c7981 */
+        /*0c50*/                   LDG.E.U16.CONSTANT R11, desc[UR8][R20.64] ;         /* 0x00000008140b7981 */
+        /*0c90*/                   LDG.E.U16.CONSTANT R13, desc[UR8][R20.64+0x8] ;     /* 0x00000808140d7981 */
+        /*0ca0*/                   LDG.E.U16.CONSTANT R15, desc[UR8][R24.64] ;         /* 0x00000008180f7981 */
+        /*0cb0*/                   LDG.E.U16.CONSTANT R17, desc[UR8][R24.64+0x8] ;     /* 0x0000080818117981 */
+        /*1160*/                   LDG.E.U16.CONSTANT R14, desc[UR8][R14.64] ;         /* 0x000000080e0e7981 */
+        /*1190*/                   LDG.E.64.CONSTANT R8, desc[UR8][R8.64] ;            /* 0x0000000808087981 */
+        /*11f0*/                   LDG.E.U16.CONSTANT R13, desc[UR8][R24.64] ;         /* 0x00000008180d7981 */
+        /*1210*/                   LDG.E.64.CONSTANT R10, desc[UR8][R10.64] ;          /* 0x000000080a0a7981 */
+        /*1260*/                   LDG.E.U16.CONSTANT R15, desc[UR8][R18.64] ;         /* 0x00000008120f7981 */
+        /*1270*/                   LDG.E.U16.CONSTANT R16, desc[UR8][R26.64] ;         /* 0x000000081a107981 */
+        /*1280*/                   LDG.E.U16.CONSTANT R17, desc[UR8][R18.64+0x8] ;     /* 0x0000080812117981 */
+        /*1290*/                   LDG.E.U16.CONSTANT R20, desc[UR8][R26.64+0x8] ;     /* 0x000008081a147981 */
+        /*1730*/                   LDG.E.U16.CONSTANT R22, desc[UR8][R22.64] ;         /* 0x0000000816167981 */
+        /*1770*/                   LDG.E.64.CONSTANT R2, desc[UR8][R8.64] ;            /* 0x0000000808027981 */
+        /*17c0*/                   LDG.E.U16.CONSTANT R12, desc[UR8][R12.64] ;         /* 0x000000080c0c7981 */
+        /*17d0*/                   LDG.E.U16.CONSTANT R17, desc[UR8][R10.64] ;         /* 0x000000080a117981 */
+		Function : _Z25int4_gemv_group128_kernelILi4ELb0ELb1ELb1EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+        /*04a0*/              @!P0 LDG.E.CONSTANT R22, desc[UR8][R14.64] ;             /* 0x000000080e168981 */
+        /*04d0*/                   LDG.E.64.CONSTANT R2, desc[UR8][R2.64] ;            /* 0x0000000802027981 */
+        /*0580*/                   LDG.E.64.CONSTANT R4, desc[UR8][R4.64] ;            /* 0x0000000804047981 */
+        /*05a0*/               @P0 LDG.E.CONSTANT R22, desc[UR8][R20.64] ;             /* 0x0000000814160981 */
+        /*0610*/                   LDG.E.U16.CONSTANT R14, desc[UR8][R28.64] ;         /* 0x000000081c0e7981 */
+        /*0620*/                   LDG.E.U16.CONSTANT R17, desc[UR8][R28.64+0x8] ;     /* 0x000008081c117981 */
+        /*0630*/                   LDG.E.U16.CONSTANT R15, desc[UR8][R26.64] ;         /* 0x000000081a0f7981 */
+        /*0640*/                   LDG.E.U16.CONSTANT R18, desc[UR8][R26.64+0x8] ;     /* 0x000008081a127981 */
+        /*0b30*/              @!P1 LDG.E.CONSTANT R22, desc[UR8][R20.64] ;             /* 0x0000000814169981 */
+        /*0b70*/                   LDG.E.64.CONSTANT R12, desc[UR8][R12.64] ;          /* 0x000000080c0c7981 */
+        /*0c70*/                   LDG.E.U16.CONSTANT R32, desc[UR8][R14.64] ;         /* 0x000000080e207981 */
+        /*0c90*/                   LDG.E.U16.CONSTANT R31, desc[UR8][R16.64] ;         /* 0x00000008101f7981 */
+        /*0cb0*/                   LDG.E.U16.CONSTANT R34, desc[UR8][R14.64+0x8] ;     /* 0x000008080e227981 */
+        /*0cc0*/                   LDG.E.64.CONSTANT R20, desc[UR8][R20.64] ;          /* 0x0000000814147981 */
+        /*0cd0*/                   LDG.E.U16.CONSTANT R35, desc[UR8][R16.64+0x8] ;     /* 0x0000080810237981 */
+        /*0cf0*/               @P1 LDG.E.CONSTANT R22, desc[UR8][R18.64] ;             /* 0x0000000812161981 */
+        /*1210*/                   LDG.E.64.CONSTANT R4, desc[UR8][R4.64] ;            /* 0x0000000804047981 */
+        /*1230*/              @!P0 LDG.E.CONSTANT R22, desc[UR8][R6.64] ;              /* 0x0000000806168981 */
+        /*12b0*/                   LDG.E.U16.CONSTANT R2, desc[UR8][R12.64] ;          /* 0x000000080c027981 */
+        /*12c0*/                   LDG.E.U16.CONSTANT R3, desc[UR8][R8.64] ;           /* 0x0000000808037981 */
