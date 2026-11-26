@@ -1,0 +1,94 @@
+--- a/csrc/adasprint/int4_bn_tile.cu
++++ b/csrc/adasprint/int4_bn_tile.cu
+@@ -28,7 +28,7 @@
+ constexpr int WDATA_K_STRIDE = BK + 2;
+ 
+ template <int BN>
+-__global__ void int4_gemm_bn_kernel(
++__global__ void paired_bn_kernel(
+     const uint8_t* __restrict__ Wq,
+     const __nv_bfloat16* __restrict__ scales,
+     const __nv_bfloat16* __restrict__ mins,
+@@ -102,8 +102,12 @@
+             __nv_bfloat16 value = __float2bfloat16(0.0f);
+ 
+             if (m < M && k < K) {
+-                const uint8_t packed =
+-                    Wq[m * packed_stride + (k >> 1)];
++                // [pair of rounds, warp, lane, round half, byte]
++                const int byte = k >> 1;
++                const int within = byte & 511;
++                const int offset = (byte & ~511) + ((within & 254) << 1)
++                                 + ((within >> 8) << 1) + (within & 1);
++                const uint8_t packed = Wq[m * packed_stride + offset];
+ 
+                 const int q = (k & 1)
+                     ? ((packed >> 4) & 0x0F)
+@@ -185,7 +189,7 @@
+ }
+ 
+ template <int BN>
+-torch::Tensor int4_gemm_impl(
++torch::Tensor paired_bn_impl(
+     torch::Tensor qweight,
+     torch::Tensor scales,
+     torch::Tensor mins,
+@@ -237,6 +241,7 @@
+     const int M = static_cast<int>(M64);
+     const int gs = static_cast<int>(group_size);
+ 
++    TORCH_CHECK(K % 1024 == 0 && gs == 128, "paired BN32 requires full round pairs and g128");
+     const int groups = (K - 1) / gs + 1;
+     const int packed_stride = K / 2 + K % 2;
+ 
+@@ -292,7 +297,7 @@
+             output.data_ptr<at::BFloat16>()
+         );
+ 
+-    int4_gemm_bn_kernel<BN><<<grid, block, 0, stream>>>(
++    paired_bn_kernel<BN><<<grid, block, 0, stream>>>(
+         q_ptr,
+         s_ptr,
+         mn_ptr,
+@@ -308,39 +313,6 @@
+     return output;
+ }
+ 
+-torch::Tensor int4_gemm_bn64(
+-    torch::Tensor qweight,
+-    torch::Tensor scales,
+-    torch::Tensor mins,
+-    torch::Tensor x,
+-    int64_t group_size
+-) {
+-    return int4_gemm_impl<64>(
+-        qweight, scales, mins, x, group_size
+-    );
++PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
++    m.def("paired_bn32", &paired_bn_impl<32>);
+ }
+-
+-torch::Tensor int4_gemm_bn32(
+-    torch::Tensor qweight,
+-    torch::Tensor scales,
+-    torch::Tensor mins,
+-    torch::Tensor x,
+-    int64_t group_size
+-) {
+-    return int4_gemm_impl<32>(
+-        qweight, scales, mins, x, group_size
+-    );
+-}
+-
+-PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
+-    m.def(
+-        "int4_gemm_bn64",
+-        &int4_gemm_bn64,
+-        "INT4 x BF16 GEMM, V2-E BN=64 (V2-D Layout B)"
+-    );
+-    m.def(
+-        "int4_gemm_bn32",
+-        &int4_gemm_bn32,
+-        "INT4 x BF16 GEMM, V2-E BN=32 (V2-D Layout B)"
+-    );
+-}
