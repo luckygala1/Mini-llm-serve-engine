@@ -1,0 +1,62 @@
+diff --git a/csrc/optimized/int4_gemv_group128.cu b/csrc/optimized/int4_gemv_group128.cu
+index 4875046..af2d59a 100644
+--- a/csrc/optimized/int4_gemv_group128.cu
++++ b/csrc/optimized/int4_gemv_group128.cu
+@@ -19,7 +19,7 @@
+ // Wq: UINT8 [M,K/2], low nibble = even input position.
+ // scales/mins: BF16 [M,K/128]; x: BF16 [K]; y: FP32 [M].
+ // Host wrapper enforces group_size=128 and K divisible by 128.
+-template<int Warps, bool WarpPerRow = false, bool VectorLoad = false>
++template<int Warps, bool WarpPerRow = false, bool VectorLoad = false, int FixedK = 0>
+ __global__ void int4_gemv_group128_kernel(
+     const uint8_t* __restrict__ Wq,
+     const __nv_bfloat16* __restrict__ scales,
+@@ -36,9 +36,9 @@ __global__ void int4_gemv_group128_kernel(
+     const int64_t row = WarpPerRow ? static_cast<int64_t>(blockIdx.x) * Warps + warp_id : blockIdx.x;
+     if (row >= M) return;
+ 
+-    const int row_bytes = K / 2;
+-    const int groups = K / group_size;
+-    const int group_bytes = group_size / 2;
++    const int row_bytes = (FixedK ? FixedK : K) / 2;
++    const int groups = FixedK ? FixedK / 128 : K / group_size;
++    const int group_bytes = FixedK ? 64 : group_size / 2;
+ 
+     // Each lane accumulates its own contributions across assigned groups.
+     float acc = 0.0f;
+@@ -114,7 +114,7 @@ __global__ void int4_gemv_group128_kernel(
+     }
+ }
+ 
+-template<int Warps, bool WarpPerRow = false, bool VectorLoad = false>
++template<int Warps, bool WarpPerRow = false, bool VectorLoad = false, int FixedK = 0>
+ torch::Tensor int4_gemv_group128(
+     torch::Tensor Wq,
+     torch::Tensor scales,
+@@ -154,6 +154,9 @@ torch::Tensor int4_gemv_group128(
+     TORCH_CHECK(columns % 128 == 0, "group128 candidate requires K divisible by 128");
+     const int M = static_cast<int>(rows);
+     const int K = static_cast<int>(columns);
++    if constexpr (FixedK) {
++        TORCH_CHECK(K == FixedK && M == 34816, "fixed-K candidate requires stacked 34816 x 5120");
++    }
+     const int groups = K / 128;
+     TORCH_CHECK(Wq.size(1) == K / 2, "Unexpected packed-weight shape");
+     TORCH_CHECK(scales.size(0) == M && scales.size(1) == groups,
+@@ -172,7 +175,7 @@ torch::Tensor int4_gemv_group128(
+ 
+     static_assert(Warps == 4 || Warps == 8 || Warps == 16);
+     const int blocks = WarpPerRow ? (rows + Warps - 1) / Warps : M;
+-    int4_gemv_group128_kernel<Warps, WarpPerRow, VectorLoad><<<blocks, Warps * 32, WarpPerRow ? 0 : Warps * sizeof(float), stream>>>(
++    int4_gemv_group128_kernel<Warps, WarpPerRow, VectorLoad, FixedK><<<blocks, Warps * 32, WarpPerRow ? 0 : Warps * sizeof(float), stream>>>(
+         Wq.data_ptr<uint8_t>(),
+         reinterpret_cast<const __nv_bfloat16*>(scales.data_ptr<at::BFloat16>()),
+         reinterpret_cast<const __nv_bfloat16*>(mins.data_ptr<at::BFloat16>()),
+@@ -187,6 +190,7 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
+     m.def("int4_gemv_group128", &int4_gemv_group128<8>,
+           "UINT4 g128 GEMV with thread-local four-value FP32 accumulation");
+     m.def("int4_gemv_group128_vec4", &int4_gemv_group128<4, false, true>);
++    m.def("int4_gemv_stacked_fixed_k", &int4_gemv_group128<4, false, true, 5120>);
+     m.def("int4_gemv_group128_warp_row", &int4_gemv_group128<4, true>);
+     m.def("int4_gemv_group128_w4", &int4_gemv_group128<4>);
+     m.def("int4_gemv_group128_w8", &int4_gemv_group128<8>);
