@@ -1,0 +1,19 @@
+{
+  "packed_linears": 15,
+  "dense_parameters": 13,
+  "consumed_tensor_keys": 58,
+  "torch": "2.14.0",
+  "kind": "CPU synthetic hybrid model",
+  "logits_shape": [
+    4,
+    127
+  ],
+  "generated": [
+    33,
+    63,
+    98,
+    83
+  ],
+  "finite": true,
+  "max_absolute_error": 0.0
+}
