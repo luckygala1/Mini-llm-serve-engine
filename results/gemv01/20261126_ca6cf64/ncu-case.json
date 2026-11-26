@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "passed": true,
+  "mode": "profile",
+  "created_utc": "2026-11-26T14:30:31.743825+00:00",
+  "arguments": {
+    "case": "gate_up",
+    "backend": "group128_vec4",
+    "output_contract": "fp32",
+    "tokenrush_source": "/workspace/gemv01-fixed-4uje/.references/tokenrush/b592bc6d91f0ea925b6a0179cbe65d1362b96381/quant.py",
+    "mode": "profile",
+    "output": "/tmp/gemv01-status/ncu-case.json",
+    "seed": 20261124,
+    "warmup": 10,
+    "graph_calls": 36,
+    "weight_copies": 9,
+    "replays": 8,
+    "pairs": 5,
+    "backend_names": [
+      "group128_vec4"
+    ]
+  },
+  "cases": [
+    {
+      "case": "gate_up",
+      "N": 17408,
+      "K": 5120,
+      "group_size": 128,
+      "input_kind": "synthetic_shape_matched",
+      "seed": 20261124,
+      "weight_copies": 9,
+      "logical_weight_bytes_per_copy": 47349760,
+      "logical_weight_working_set_bytes": 426147840,
+      "output_contract": "fp32",
+      "backend": "group128_vec4",
+      "profile_target_copy": 0,
+      "warmup_calls": 10,
+      "target_calls": 1,
+      "timing_kind": "profile_not_benchmark"
+    }
+  ],
+  "timing_scope": "not measured; profile-only eager launch",
+  "validation_scope": "finite profile output only",
+  "output_contract": "fp32",
+  "excluded": [
+    "input allocation",
+    "correctness checks",
+    "Triton JIT/autotune",
+    "capture",
+    "warmup",
+    "D2H results"
+  ],
+  "limitations": [
+    "synthetic inputs, not checkpoint tensors",
+    "weight copies rotate by address; no explicit cache flush",
+    "one weight copy is a hot-reuse control; multiple copies are not full-model traffic",
+    "upstream autotune uses its original hot-input selection; no new full config sweep",
+    "standalone split-K includes its reduction, without Token Rush's fused Add+RMSNorm",
+    "no measured DRAM bandwidth, TPOT, or end-to-end speedup claim",
+    "profile-mode timings must not be used as formal benchmark results"
+  ],
+  "source_sha256": {
+    "csrc/adasprint/int4_gemv.cu": "6c56871330a01405fcf3ac8f8cb305511581a0dee9a3009fbefe2b8669d8cb3f",
+    "csrc/optimized/int4_gemv_warp_reduce.cu": "21ee4d4240a534a60c235cc2e8f8d8c9b0a1af3c8d4f9da8ea0412963333baaf",
+    "csrc/optimized/int4_gemv_group128.cu": "eb78d943951156860855b1e3d27430743545a5fad4802548f5d4303e3c6de632",
+    "setup_int4.py": "baaa67fac7fb353a09ebc68e0991a06c3762b22acd0d8abf9a560926045267d8",
+    "src/mini_llm/ops/int4_linear.py": "aa68bda97ee58bfa763b24e64ee630c38257cd5ba991e3b1d414ec1386f6ae90",
+    "benchmark/benchmark_int4_gemv.py": "d2737c2658ae473837be5333568ee08e0fc2076d55f003f4c2d71f0b5be9a938",
+    "benchmark/reference_backends/tokenrush.py": "152f612f273312f99ac25b0d40708d0ce636f6e4720a57476be27b3281439ee2",
+    "tools/prepare_tokenrush_reference.py": "f1b90628e6363a2ef41418074e3f287b326224017706798e6cb101c53f88aa26"
+  },
+  "git_commit": "ca6cf6465f2dec2dc77c34ec4ca4d5155fce3865",
+  "git_status": [],
+  "nvidia_smi": "Thu Nov 26 14:30:31 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 5090        On  |   00000001:94:00.0 Off |                  N/A |\n|  0%   27C    P8             12W /  575W |       2MiB /  32607MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n",
+  "torch": "2.13.0+cu132",
+  "cuda": "13.2",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "compute_capability": [
+    12,
+    0
+  ],
+  "extension_artifacts": {
+    "group128_vec4": {
+      "module": "mini_llm.ops._int4_gemv_group128",
+      "path": "/workspace/mini-vec4-c8e32f6/src/mini_llm/ops/_int4_gemv_group128.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "5d6115586f2f28abc5195cc913055452d1c9180b5ad466fd61dd7d26fc0c94cf",
+      "implementation": "thread_fold4_final_warp_reduce"
+    }
+  }
+}

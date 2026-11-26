@@ -1,0 +1,10 @@
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2026 NVIDIA Corporation
+Version 2026.1.0.0 (build 37166530) (public-release)
+==PROF== Connected to process 4778 (/usr/bin/nvidia-smi)
+==PROF== Disconnected from process 4778
+==PROF== Connected to process 4773 (/usr/local/miniconda3/envs/py312/bin/python3.12)
+==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM
+{"case": "gate_up"}
+Report: /tmp/gemv01-status/ncu-case.json
+==PROF== Disconnected from process 4773

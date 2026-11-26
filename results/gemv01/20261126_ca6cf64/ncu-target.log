@@ -1,0 +1,15 @@
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2026 NVIDIA Corporation
+Version 2026.1.0.0 (build 37166530) (public-release)
+usage: benchmark_int4_gemv.py [-h]
+                              [--case {gate_up,down,gdn_qkv,gdn_z,all,gdn_inputs}]
+                              [--backend {baseline,warp_reduce,group128_vec4,group128_warp_row,group128,group128_w4,group128_w8,group128_w16,tokenrush_triton,tokenrush_splitk4,both,reference,reference_splitk,all,vec4_ab,warp_row_ab,group128_sweep,group128_ab,group128_reference}]
+                              [--output-contract {auto,fp32,bf16}]
+                              [--tokenrush-source TOKENRUSH_SOURCE]
+                              [--mode {benchmark,profile}] --output OUTPUT
+                              [--seed SEED] [--warmup WARMUP]
+                              [--graph-calls GRAPH_CALLS]
+                              [--weight-copies WEIGHT_COPIES]
+                              [--replays REPLAYS] [--pairs PAIRS]
+benchmark_int4_gemv.py: error: Output exists; choose a new report path to preserve previous results
+==ERROR== The application returned an error code (2).

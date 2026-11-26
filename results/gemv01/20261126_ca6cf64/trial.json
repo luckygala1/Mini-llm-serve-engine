@@ -1,0 +1,12 @@
+{
+  "replays": 32,
+  "input_position": 32,
+  "effective_kv_length": 33,
+  "token": 46265,
+  "restored_before_each": true,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.13.0+cu132",
+  "cuda": "13.2",
+  "checkpoint_index_sha256": "11b031f8ca1654b9e93a89bcafa7ff56beffd6937293898b8984af5561fdd5b7",
+  "commit": "ca6cf6465f2dec2dc77c34ec4ca4d5155fce3865"
+}
