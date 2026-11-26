@@ -1,0 +1,13 @@
+ninja: no work to do.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-7e01.qdstrm'
+[1/1] [0%                          ] prefill128.nsys-repProcessing events...
+[1/1] [0%                          ] prefill128.nsys-rep[1/1] [===========50%              ] prefill128.nsys-rep[1/1] [========================100%] prefill128.nsys-rep[1/1] [========================100%] prefill128.nsys-rep
+generated ids [283, 8137, 211388, 455, 283, 695, 8137, 211388, 455, 369, 449, 6163, 4383, 1116, 12069, 321, 283, 8137, 211388, 455]
+Generated:
+	/tmp/gemv08job-fVgj/prefill128.nsys-rep
+Generating SQLite file prefill128.sqlite from prefill128.nsys-rep
+Processing [prefill128.sqlite] with [/usr/local/cuda-13.2/nsight-systems-2025.6.3/host-linux-x64/reports/cuda_gpu_kern_sum.py] to [breakdown_cuda_gpu_kern_sum.csv]... PROCESSED
+

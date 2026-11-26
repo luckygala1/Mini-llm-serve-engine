@@ -1,0 +1,44 @@
+[
+  {
+    "grid_x": 544,
+    "grid_y": 8,
+    "calls": 128,
+    "total_ns": 481621565
+  },
+  {
+    "grid_x": 160,
+    "grid_y": 8,
+    "calls": 128,
+    "total_ns": 406452026
+  },
+  {
+    "grid_x": 320,
+    "grid_y": 8,
+    "calls": 48,
+    "total_ns": 113599664
+  },
+  {
+    "grid_x": 192,
+    "grid_y": 8,
+    "calls": 48,
+    "total_ns": 73150265
+  },
+  {
+    "grid_x": 7760,
+    "grid_y": 8,
+    "calls": 1,
+    "total_ns": 51313570
+  },
+  {
+    "grid_x": 384,
+    "grid_y": 8,
+    "calls": 16,
+    "total_ns": 44505531
+  },
+  {
+    "grid_x": 32,
+    "grid_y": 8,
+    "calls": 32,
+    "total_ns": 16379234
+  }
+]
