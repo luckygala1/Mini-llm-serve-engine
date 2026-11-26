@@ -1,0 +1,758 @@
+{
+  "prompt_ids": [
+    283,
+    8137,
+    211388,
+    455,
+    283,
+    695,
+    8137,
+    211388,
+    455,
+    369,
+    449,
+    6163,
+    4383,
+    1116,
+    12069,
+    321
+  ],
+  "checkpoint_index_sha256": "11b031f8ca1654b9e93a89bcafa7ff56beffd6937293898b8984af5561fdd5b7",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.13.0+cu132",
+  "micro": {
+    "checks": [
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      }
+    ],
+    "ms": [
+      [
+        4.695802688598633,
+        4.698645273844401,
+        4.7006025314331055,
+        4.688613255818685,
+        4.689807891845703,
+        4.692311922709147,
+        4.697314580281575,
+        4.691890716552734
+      ],
+      [
+        3.7859999338785806,
+        3.782101313273112,
+        3.7815945943196616,
+        3.780797322591146,
+        3.784015973409017,
+        3.781906763712565,
+        3.7860825856526694,
+        3.7831548055013022
+      ]
+    ]
+  },
+  "requests": [
+    {
+      "length": 128,
+      "shared": false,
+      "diagnostic": true,
+      "total_ms": 1624.803019221872,
+      "ttft_ms": 1122.3510559648275,
+      "first_decode_ms": 219.24762288108468,
+      "tpot_ms": 15.733574465331104,
+      "peak_bytes": 16930742272,
+      "ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 128,
+      "shared": true,
+      "diagnostic": true,
+      "total_ms": 1452.6023920625448,
+      "ttft_ms": 1060.931378044188,
+      "first_decode_ms": 120.21276634186506,
+      "tpot_ms": 15.081013759805096,
+      "peak_bytes": 16930742272,
+      "ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 128,
+      "shared": false,
+      "diagnostic": false,
+      "total_ms": 1535.9645457938313,
+      "ttft_ms": 1116.434991825372,
+      "first_decode_ms": 158.56862999498844,
+      "tpot_ms": 14.497829109637273,
+      "peak_bytes": 16902234112,
+      "ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 128,
+      "shared": true,
+      "diagnostic": false,
+      "total_ms": 1436.6563986986876,
+      "ttft_ms": 1046.7610945925117,
+      "first_decode_ms": 122.23140336573124,
+      "tpot_ms": 14.87021670780248,
+      "peak_bytes": 16902234112,
+      "ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 128,
+      "shared": true,
+      "diagnostic": false,
+      "total_ms": 1508.2417083904147,
+      "ttft_ms": 1066.8789753690362,
+      "first_decode_ms": 173.63054072484374,
+      "tpot_ms": 14.87401068314082,
+      "peak_bytes": 16902234112,
+      "ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 128,
+      "shared": false,
+      "diagnostic": false,
+      "total_ms": 1502.0866300910711,
+      "ttft_ms": 1116.8842213228345,
+      "first_decode_ms": 117.9115348495543,
+      "tpot_ms": 14.849492995482352,
+      "peak_bytes": 16902234112,
+      "ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 128,
+      "shared": false,
+      "diagnostic": false,
+      "total_ms": 1517.6060488447547,
+      "ttft_ms": 1122.6042029447854,
+      "first_decode_ms": 127.72111501544714,
+      "tpot_ms": 14.848929493584567,
+      "peak_bytes": 16902234112,
+      "ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 128,
+      "shared": true,
+      "diagnostic": false,
+      "total_ms": 1459.4731912948191,
+      "ttft_ms": 1059.6774541772902,
+      "first_decode_ms": 132.369517814368,
+      "tpot_ms": 14.857012183508939,
+      "peak_bytes": 16902234112,
+      "ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 128,
+      "shared": true,
+      "diagnostic": false,
+      "total_ms": 1504.1804420761764,
+      "ttft_ms": 1066.6665160097182,
+      "first_decode_ms": 170.04375392571092,
+      "tpot_ms": 14.859454007819295,
+      "peak_bytes": 16902234112,
+      "ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 128,
+      "shared": false,
+      "diagnostic": false,
+      "total_ms": 1504.9997088499367,
+      "ttft_ms": 1117.8046530112624,
+      "first_decode_ms": 118.9678218215704,
+      "tpot_ms": 14.901513000950217,
+      "peak_bytes": 16902234112,
+      "ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 128,
+      "shared": false,
+      "diagnostic": false,
+      "total_ms": 1497.0216220244765,
+      "ttft_ms": 1114.5913479849696,
+      "first_decode_ms": 124.76027989760041,
+      "tpot_ms": 14.31499967455036,
+      "peak_bytes": 16902234112,
+      "ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 128,
+      "shared": true,
+      "diagnostic": false,
+      "total_ms": 1476.980745792389,
+      "ttft_ms": 1059.563048183918,
+      "first_decode_ms": 149.93934473022819,
+      "tpot_ms": 14.859908493235707,
+      "peak_bytes": 16902234112,
+      "ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 128,
+      "shared": true,
+      "diagnostic": false,
+      "total_ms": 1455.7871320284903,
+      "ttft_ms": 1068.8716159202158,
+      "first_decode_ms": 119.33981906622648,
+      "tpot_ms": 14.865316502335999,
+      "peak_bytes": 16902234112,
+      "ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 128,
+      "shared": false,
+      "diagnostic": false,
+      "total_ms": 1505.5879298597574,
+      "ttft_ms": 1116.9537398964167,
+      "first_decode_ms": 120.97107525914907,
+      "tpot_ms": 14.87017303912176,
+      "peak_bytes": 16902234112,
+      "ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    }
+  ],
+  "step_errors": [
+    {
+      "finite": true,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "bitwise_equal": true
+    },
+    {
+      "finite": true,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "bitwise_equal": true
+    },
+    {
+      "finite": true,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "bitwise_equal": true
+    },
+    {
+      "finite": true,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "bitwise_equal": true
+    },
+    {
+      "finite": true,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "bitwise_equal": true
+    },
+    {
+      "finite": true,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "bitwise_equal": true
+    },
+    {
+      "finite": true,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "bitwise_equal": true
+    },
+    {
+      "finite": true,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "bitwise_equal": true
+    },
+    {
+      "finite": true,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "bitwise_equal": true
+    },
+    {
+      "finite": true,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "bitwise_equal": true
+    },
+    {
+      "finite": true,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "bitwise_equal": true
+    },
+    {
+      "finite": true,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "bitwise_equal": true
+    },
+    {
+      "finite": true,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "bitwise_equal": true
+    },
+    {
+      "finite": true,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "bitwise_equal": true
+    },
+    {
+      "finite": true,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "bitwise_equal": true
+    },
+    {
+      "finite": true,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "bitwise_equal": true
+    },
+    {
+      "finite": true,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "bitwise_equal": true
+    },
+    {
+      "finite": true,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "bitwise_equal": true
+    },
+    {
+      "finite": true,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "bitwise_equal": true
+    },
+    {
+      "finite": true,
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "bitwise_equal": true
+    }
+  ],
+  "passed": true
+}

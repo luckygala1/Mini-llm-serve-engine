@@ -1,0 +1,7 @@
+ninja: no work to do.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+Traceback (most recent call last):
+  File "/tmp/prefill10job-XYUF/trial.py", line 138, in <module>
+    assert x.numel()==128*17408
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError
