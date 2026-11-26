@@ -1,0 +1,350 @@
+{
+  "passed": true,
+  "stage": "complete",
+  "performance_claim": false,
+  "script_sha256": "59ee511686d7bf8c4a2f472a85cd44555a985338cd95f30a76d452f7c3d61380",
+  "nvidia_smi": "Thu Nov 26 14:53:41 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 5090        On  |   00000001:94:00.0 Off |                  N/A |\n|  0%   26C    P8             12W /  575W |       2MiB /  32607MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n",
+  "torch": "2.13.0+cu132",
+  "cuda": "13.2",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "checkpoint_index_sha256": "11b031f8ca1654b9e93a89bcafa7ff56beffd6937293898b8984af5561fdd5b7",
+  "prompt_ids": [
+    [
+      283,
+      8137,
+      211388,
+      455,
+      283,
+      695,
+      8137,
+      211388,
+      455,
+      369,
+      449,
+      6163,
+      4383,
+      1116,
+      12069,
+      321
+    ]
+  ],
+  "env_cuda_arch": null,
+  "fused_gdn_conv": true,
+  "stacked_gate_up": true,
+  "fused_gate_up": true,
+  "fused_gdn_norm": true,
+  "fused_decode_norm": true,
+  "model_load_count": 1,
+  "load": {
+    "quantized_modules": 401,
+    "unquantized_parameters_loaded": 450,
+    "checkpoint_index_sha256": "11b031f8ca1654b9e93a89bcafa7ff56beffd6937293898b8984af5561fdd5b7",
+    "linear_backend": "cuda",
+    "gemm_backend": "bn32",
+    "gemv_backend": "decoder_mlp_head_vec4",
+    "model_construction": "meta; tensor-by-tensor assignment, no full BF16 model copy"
+  },
+  "config": {
+    "hidden_size": 5120,
+    "intermediate_size": 17408,
+    "vocab_size": 248320,
+    "num_hidden_layers": 64,
+    "num_attention_heads": 24,
+    "num_key_value_heads": 4,
+    "head_dim": 256,
+    "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention"
+    ],
+    "linear_num_key_heads": 16,
+    "linear_num_value_heads": 48,
+    "linear_key_head_dim": 128,
+    "linear_value_head_dim": 128,
+    "linear_conv_kernel_dim": 4,
+    "rms_norm_eps": 1e-06,
+    "rope_theta": 10000000,
+    "partial_rotary_factor": 0.25,
+    "max_position_embeddings": 262144,
+    "attention_bias": false
+  },
+  "capabilities": {
+    "execution": "eager_prefill_graph_decode",
+    "int4_gemv": "decoder_mlp_head_vec4",
+    "attention": "graph_paged_decode_reference",
+    "paged_kv": true,
+    "prefix_cache": false,
+    "cuda_graph": true,
+    "decode_window_capacity": 1,
+    "request_execution": "serial_within_batch",
+    "gdn_backend": "transformers_5.22.2"
+  },
+  "decode_graph": {
+    "captures": 1,
+    "replays": 19,
+    "eager_fallbacks": 1,
+    "windows": 0,
+    "readbacks": 19,
+    "discarded_tokens": 0
+  },
+  "steps": [
+    {
+      "engine_step": 0,
+      "diagnostic_wall_ms": 1637.0177841745317,
+      "computed_tokens": 16,
+      "sampled_tokens": {
+        "1": 6228
+      }
+    },
+    {
+      "engine_step": 1,
+      "diagnostic_wall_ms": 540.2080579660833,
+      "computed_tokens": 17,
+      "sampled_tokens": {
+        "1": 11745
+      }
+    },
+    {
+      "engine_step": 2,
+      "diagnostic_wall_ms": 14.457810204476118,
+      "computed_tokens": 18,
+      "sampled_tokens": {
+        "1": 641
+      }
+    },
+    {
+      "engine_step": 3,
+      "diagnostic_wall_ms": 14.356979168951511,
+      "computed_tokens": 19,
+      "sampled_tokens": {
+        "1": 1216
+      }
+    },
+    {
+      "engine_step": 4,
+      "diagnostic_wall_ms": 14.353651087731123,
+      "computed_tokens": 20,
+      "sampled_tokens": {
+        "1": 369
+      }
+    },
+    {
+      "engine_step": 5,
+      "diagnostic_wall_ms": 14.338730834424496,
+      "computed_tokens": 21,
+      "sampled_tokens": {
+        "1": 1786
+      }
+    },
+    {
+      "engine_step": 6,
+      "diagnostic_wall_ms": 14.327064156532288,
+      "computed_tokens": 22,
+      "sampled_tokens": {
+        "1": 3750
+      }
+    },
+    {
+      "engine_step": 7,
+      "diagnostic_wall_ms": 14.326178003102541,
+      "computed_tokens": 23,
+      "sampled_tokens": {
+        "1": 364
+      }
+    },
+    {
+      "engine_step": 8,
+      "diagnostic_wall_ms": 14.311583247035742,
+      "computed_tokens": 24,
+      "sampled_tokens": {
+        "1": 780
+      }
+    },
+    {
+      "engine_step": 9,
+      "diagnostic_wall_ms": 14.338106848299503,
+      "computed_tokens": 25,
+      "sampled_tokens": {
+        "1": 3364
+      }
+    },
+    {
+      "engine_step": 10,
+      "diagnostic_wall_ms": 14.330097939819098,
+      "computed_tokens": 26,
+      "sampled_tokens": {
+        "1": 430
+      }
+    },
+    {
+      "engine_step": 11,
+      "diagnostic_wall_ms": 14.329700265079737,
+      "computed_tokens": 27,
+      "sampled_tokens": {
+        "1": 279
+      }
+    },
+    {
+      "engine_step": 12,
+      "diagnostic_wall_ms": 14.330257195979357,
+      "computed_tokens": 28,
+      "sampled_tokens": {
+        "1": 37755
+      }
+    },
+    {
+      "engine_step": 13,
+      "diagnostic_wall_ms": 14.326648786664009,
+      "computed_tokens": 29,
+      "sampled_tokens": {
+        "1": 757
+      }
+    },
+    {
+      "engine_step": 14,
+      "diagnostic_wall_ms": 14.315183740109205,
+      "computed_tokens": 30,
+      "sampled_tokens": {
+        "1": 2832
+      }
+    },
+    {
+      "engine_step": 15,
+      "diagnostic_wall_ms": 14.331141021102667,
+      "computed_tokens": 31,
+      "sampled_tokens": {
+        "1": 13
+      }
+    },
+    {
+      "engine_step": 16,
+      "diagnostic_wall_ms": 14.316297136247158,
+      "computed_tokens": 32,
+      "sampled_tokens": {
+        "1": 3629
+      }
+    },
+    {
+      "engine_step": 17,
+      "diagnostic_wall_ms": 14.419201761484146,
+      "computed_tokens": 33,
+      "sampled_tokens": {
+        "1": 46265
+      }
+    },
+    {
+      "engine_step": 18,
+      "diagnostic_wall_ms": 14.366324990987778,
+      "computed_tokens": 34,
+      "sampled_tokens": {
+        "1": 839
+      }
+    },
+    {
+      "engine_step": 19,
+      "diagnostic_wall_ms": 16.277828253805637,
+      "computed_tokens": 35,
+      "sampled_tokens": {
+        "1": 303
+      }
+    }
+  ],
+  "generated_ids": [
+    6228,
+    11745,
+    641,
+    1216,
+    369,
+    1786,
+    3750,
+    364,
+    780,
+    3364,
+    430,
+    279,
+    37755,
+    757,
+    2832,
+    13,
+    3629,
+    46265,
+    839,
+    303
+  ],
+  "int4_modules": 401,
+  "calls": {
+    "gemv_calls": 1348,
+    "gemm_calls": 401,
+    "reference_calls": 0,
+    "stacked_gemv_calls": 256
+  },
+  "logits_finite_checked": true,
+  "kv_released": true,
+  "gdn_released": true,
+  "decode_window_size": 1,
+  "finish_reason": "length",
+  "peak_allocated_gib": 15.721512794494629,
+  "peak_reserved_gib": 21.10546875,
+  "limitation": "Smoke execution is not HF numerical equivalence or a performance result"
+}

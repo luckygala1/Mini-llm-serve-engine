@@ -91,11 +91,46 @@ class MLP(nn.Module):
     def __init__(self, cfg):
         super().__init__()
         self.fuse_gate_up = False
+        self.stacked_gate_up = None
+        self.stacked_gemv_calls = 0
         self.gate_proj = nn.Linear(cfg.hidden_size, cfg.intermediate_size, bias=False)
         self.up_proj = nn.Linear(cfg.hidden_size, cfg.intermediate_size, bias=False)
         self.down_proj = nn.Linear(cfg.intermediate_size, cfg.hidden_size, bias=False)
 
+    def prepare_stacked_gate_up(self):
+        """Prepare read-only decode weights after model loading and device placement."""
+        from mini_llm.ops.int4_linear import Int4Linear, extension, gemv_kind
+        if self.stacked_gate_up is not None:
+            return
+        projections = (self.gate_proj, self.up_proj)
+        for proj in projections:
+            if not isinstance(proj, Int4Linear) or proj.backend != "cuda" or proj.bias is not None:
+                raise ValueError("Stacked gate/up requires two bias-free CUDA INT4 projections")
+            if (proj.out_features, proj.in_features, proj.group_size) != (17408, 5120, 128):
+                raise ValueError("Stacked gate/up requires the validated 17408 x 5120 g128 shape")
+            if gemv_kind(proj.gemv_backend, 17408, 5120, 128) != "gemv_group128_vec4":
+                raise ValueError("Stacked gate/up requires the Vec4 MLP route")
+        extension("gemv_group128_vec4")
+        fields = ("qweight", "scale", "minimum")
+        packed = [torch.cat([getattr(proj, name) for proj in projections]) for name in fields]
+        for name, tensor in zip(fields, packed):
+            gate, up = tensor.chunk(2)
+            setattr(self.gate_proj, name, gate)
+            setattr(self.up_proj, name, up)
+        self.stacked_gate_up = tuple(packed)
+
     def forward(self, x):
+        if self.stacked_gate_up is not None and x.numel() == x.shape[-1]:
+            from mini_llm.ops.int4_linear import extension
+            y = extension("gemv_group128_vec4")(*self.stacked_gate_up, x.reshape(-1).contiguous(), 128)
+            self.stacked_gemv_calls += 1
+            if not self.fuse_gate_up:
+                y = y.to(x.dtype)
+            gate, up = y.reshape(*x.shape[:-1], -1).chunk(2, dim=-1)
+            if self.fuse_gate_up:
+                from mini_llm.ops.gate_up_epilogue import fused_gate_up
+                return self.down_proj(fused_gate_up(gate, up))
+            return self.down_proj(F.silu(gate) * up)
         if self.fuse_gate_up and x.numel() == x.shape[-1]:
             from mini_llm.ops.gate_up_epilogue import fused_gate_up
             gate = self.gate_proj(x, raw_gemv=True)

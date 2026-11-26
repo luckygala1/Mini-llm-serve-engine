@@ -30,6 +30,7 @@ def main():
     p.add_argument("--gemv-backend", choices=["baseline", "warp_reduce", "mlp_w4", "mlp_lm_w4", "mlp_gdn_w4", "mlp_gdn_out_w4", "mlp_gdn_out_q_w4", "decoder_w4", "decoder_down_vec4", "decoder_mlp_vec4", "decoder_mlp_head_vec4"], default="baseline",
                    help="Choose the single-token INT4 kernel before Graph capture")
     p.add_argument("--fused-gdn-conv", action="store_true")
+    p.add_argument("--stacked-gate-up", action="store_true", help="Combine two Vec4 projections for single-token decode")
     p.add_argument("--fused-gate-up", action="store_true")
     p.add_argument("--fused-gdn-norm", action="store_true")
     p.add_argument("--fused-decode-norm", action="store_true")
@@ -49,6 +50,8 @@ def main():
         p.error("Token counts and capacities must be positive")
     if args.decode_window_size > 1 and not args.decode_graph:
         p.error("--decode-window-size > 1 requires --decode-graph")
+    if args.stacked_gate_up and args.gemv_backend not in ("decoder_mlp_vec4", "decoder_mlp_head_vec4"):
+        p.error("--stacked-gate-up requires a Vec4 MLP backend")
     result_dir = args.output_dir or ROOT / "results" / (
         "integration_m2_" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ_") + uuid4().hex[:6])
     result_dir.mkdir(parents=True, exist_ok=False)
@@ -99,11 +102,14 @@ def main():
                 if isinstance(module, GatedDeltaNet):
                     module.fuse_decode_conv = True
         report["fused_gdn_conv"] = args.fused_gdn_conv
-        if args.fused_gate_up:
+        if args.fused_gate_up or args.stacked_gate_up:
             from mini_llm.models.qwen3_5.model import MLP
             for module in engine.model_runner.model.modules():
                 if isinstance(module, MLP):
-                    module.fuse_gate_up = True
+                    module.fuse_gate_up = args.fused_gate_up
+                    if args.stacked_gate_up:
+                        module.prepare_stacked_gate_up()
+        report["stacked_gate_up"] = args.stacked_gate_up
         report["fused_gate_up"] = args.fused_gate_up
         report["fused_gdn_norm"] = args.fused_gdn_norm
         report["fused_decode_norm"] = args.fused_decode_norm
@@ -133,6 +139,9 @@ def main():
         linears = [m for m in engine.model_runner.model.modules() if isinstance(m, Int4Linear)]
         counts = {key: sum(getattr(m, key) for m in linears)
                   for key in ("gemv_calls", "gemm_calls", "reference_calls")}
+        stacked_calls = sum(getattr(m, "stacked_gemv_calls", 0) for m in engine.model_runner.model.modules())
+        counts["gemv_calls"] += stacked_calls
+        counts["stacked_gemv_calls"] = stacked_calls
         kv_released = not seq.block_table and not engine.scheduler.block_manager.used_block_ids
         gdn_released = not engine.model_runner.gdn_states.seq_to_slot
         if len(linears) != 401 or counts["reference_calls"] or not kv_released or not gdn_released:
