@@ -1,0 +1,33 @@
+Thu Nov 26 14:38:41 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5090        On  |   00000001:94:00.0 Off |                  N/A |
+|  0%   26C    P8             12W /  575W |       2MiB /  32607MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z14paired_gate_upPKtPK13__nv_bfloat16S3_S0_S3_S3_PK7ushort4PfS7_' for 'sm_120'
+ptxas info    : Function properties for _Z14paired_gate_upPKtPK13__nv_bfloat16S3_S0_S3_S3_PK7ushort4PfS7_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 32 bytes smem
+ptxas info    : Compile time = 11.608 ms
+Traceback (most recent call last):
+  File "/tmp/gemv01-status/pair-e56u/v2/measure.py", line 49, in <module>
+    check(call(pair, True), call(pair, False))
+  File "/tmp/gemv01-status/pair-e56u/v2/measure.py", line 45, in check
+    assert torch.isfinite(t).all() and torch.equal(t,r), (float((t-r).abs().max()),float((t-r).norm()/r.norm()),int((t!=r).sum()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (0.0001220703125, 5.5465516624053635e-08, 5845)
