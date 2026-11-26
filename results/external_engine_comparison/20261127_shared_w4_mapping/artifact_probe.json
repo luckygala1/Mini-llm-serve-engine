@@ -1,0 +1,16 @@
+{
+  "repository": "abihsoro/Qwen3.8-27B-AWQ-INT4",
+  "revision": "f2e0cac39907e7b1ed7fdb210363dd33cc18f993",
+  "attempts": [
+    {
+      "host": "hf-mirror.com",
+      "verified": true,
+      "header_sha256": "edfa0b96309db8a9c098a17904c004c6f1080e189c6b717a0bfde1c18fa7179b",
+      "first_row_sha256": {
+        "weight_shape": "7acd10fb9be3d798c256e4ff71b817cf7b0cf62082198552282304cc9e4b6b45",
+        "weight_packed": "9fd9cc74cdd44090b896e59ea71c7a964f526e6b7c4f1e83135ca3d87d14b515",
+        "weight_scale": "73d2ba8a9518e67c9da1c6aa550106386c5b1216b9fff4631da3feb02c96b33a"
+      }
+    }
+  ]
+}

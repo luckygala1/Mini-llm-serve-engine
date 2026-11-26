@@ -1,0 +1,9 @@
+{
+  "packed_linears": 496,
+  "dense_parameters": 355,
+  "covered_tensor_keys": 1843,
+  "total_tensor_keys": 1843,
+  "unmapped_keys": [],
+  "model_device": "meta",
+  "full_weight_values_tested": false
+}

@@ -1,0 +1,13 @@
+{
+  "tensor": "model.layers.0.mlp.down_proj",
+  "row": 0,
+  "shape": [
+    5120,
+    17408
+  ],
+  "compared_weights": 17408,
+  "compared_groups": 136,
+  "distinct_codes": 16,
+  "max_absolute_weight_error": 0,
+  "official_and_mirror_row_hashes_equal": true
+}
