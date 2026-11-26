@@ -1,0 +1,4 @@
+qwen38-quant
+Qwen3.8-27B
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         200G   26G  175G  13% /
