@@ -1,0 +1,49 @@
+{
+  "repository": "abihsoro/Qwen3.8-27B-AWQ-INT4",
+  "revision": "f2e0cac39907e7b1ed7fdb210363dd33cc18f993",
+  "published_size": 17646863912,
+  "published_sha256": "c99b7605df7431d56d1917c4e8487e62d2dad4e00d839fac2dc01beb7dcbbe91",
+  "header_size": 215840,
+  "header_sha256": "edfa0b96309db8a9c098a17904c004c6f1080e189c6b717a0bfde1c18fa7179b",
+  "config_sha256": "5a7682704f8c5d356fad32a7d1ae1d6bd4949962d3096a37e56aa4c6d8f12014",
+  "architecture": [
+    "Qwen3_5ForCausalLM"
+  ],
+  "group": {
+    "actorder": null,
+    "block_structure": null,
+    "dynamic": false,
+    "group_size": 128,
+    "num_bits": 4,
+    "observer": "memoryless_minmax",
+    "observer_kwargs": {},
+    "scale_dtype": null,
+    "strategy": "group",
+    "symmetric": true,
+    "type": "int",
+    "zp_dtype": null
+  },
+  "packed_projections": {
+    "down_proj": 64,
+    "gate_proj": 64,
+    "in_proj_a": 48,
+    "in_proj_b": 48,
+    "in_proj_qkv": 48,
+    "in_proj_z": 48,
+    "k_proj": 16,
+    "o_proj": 16,
+    "out_proj": 48,
+    "q_proj": 16,
+    "up_proj": 64,
+    "v_proj": 16
+  },
+  "packed_count": 496,
+  "lm_head": {
+    "shape": [
+      248320,
+      5120
+    ],
+    "dtype": "BF16"
+  },
+  "full_file_verified": false
+}

@@ -1,0 +1,66 @@
+Preparing worktree (detached HEAD f24c929)
+HEAD is now at f24c929 Expose validated stacked Vec4 MLP decode and verify graph nodes on RTX 5090
+Thu Nov 26 15:23:40 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5090        On  |   00000001:94:00.0 Off |                  N/A |
+|  0%   26C    P8             12W /  575W |       2MiB /  32607MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+running build_ext
+W1126 15:23:43.049000 22157 site-packages/torch/utils/cpp_extension.py:657] There are no g++ version bounds defined for CUDA version 13.2
+building 'mini_llm.ops._int4_gemv_group128' extension
+creating /workspace/gemv05-jKlW/build/temp.linux-x86_64-cpython-312/workspace/gemv05-jKlW/csrc/optimized
+[1/1] /usr/local/cuda/bin/nvcc -MD -MF /workspace/gemv05-jKlW/build/temp.linux-x86_64-cpython-312/workspace/gemv05-jKlW/csrc/optimized/int4_gemv_group128.o.d -I/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/include -I/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I/usr/local/cuda/include -I/workspace/venvs/qwen38-quant/include -I/usr/local/miniconda3/envs/py312/include/python3.12 -c -c /workspace/gemv05-jKlW/csrc/optimized/int4_gemv_group128.cu -o /workspace/gemv05-jKlW/build/temp.linux-x86_64-cpython-312/workspace/gemv05-jKlW/csrc/optimized/int4_gemv_group128.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -O3 -lineinfo --ptxas-options=-v -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_int4_gemv_group128 -gencode=arch=compute_120,code=sm_120 -std=c++20
+ptxas info    : 46 bytes gmem
+ptxas info    : Compiling entry function '_ZN3cub17_V_300200_SM_12006detail11EmptyKernelIvEEvv' for 'sm_120'
+ptxas info    : Function properties for _ZN3cub17_V_300200_SM_12006detail11EmptyKernelIvEEvv
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 4 registers, used 0 barriers
+ptxas info    : Compile time = 1.856 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi16ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi16ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 12.645 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 12.128 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4ELb1ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4ELb1ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers
+ptxas info    : Compile time = 11.007 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4ELb0ELb1ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4ELb0ELb1ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 18.599 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4ELb0ELb1ELb1EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4ELb0ELb1ELb1EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 18.039 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi8ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi8ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 15.227 ms
+creating build/lib.linux-x86_64-cpython-312/mini_llm/ops
+g++ -pthread -B /usr/local/miniconda3/envs/py312/compiler_compat -fno-strict-overflow -Wsign-compare -DNDEBUG -O2 -Wall -fPIC -O2 -isystem /usr/local/miniconda3/envs/py312/include -fPIC -O2 -isystem /usr/local/miniconda3/envs/py312/include -pthread -B /usr/local/miniconda3/envs/py312/compiler_compat -shared -Wl,-rpath,/usr/local/miniconda3/envs/py312/lib -Wl,-rpath-link,/usr/local/miniconda3/envs/py312/lib -L/usr/local/miniconda3/envs/py312/lib -Wl,-rpath,/usr/local/miniconda3/envs/py312/lib -Wl,-rpath-link,/usr/local/miniconda3/envs/py312/lib -L/usr/local/miniconda3/envs/py312/lib /workspace/gemv05-jKlW/build/temp.linux-x86_64-cpython-312/workspace/gemv05-jKlW/csrc/optimized/int4_gemv_group128.o -L/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/lib -L/usr/local/cuda/lib64 -lc10 -ltorch -ltorch_cpu -ltorch_python -lcudart -lc10_cuda -ltorch_cuda -o build/lib.linux-x86_64-cpython-312/mini_llm/ops/_int4_gemv_group128.cpython-312-x86_64-linux-gnu.so
+copying build/lib.linux-x86_64-cpython-312/mini_llm/ops/_int4_gemv_group128.cpython-312-x86_64-linux-gnu.so -> src/mini_llm/ops
