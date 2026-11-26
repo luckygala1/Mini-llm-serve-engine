@@ -1,0 +1,1 @@
+{'original': {'model_type': 'qwen3_5', 'status': 'RuntimeError: Unknown gguf model_type: qwen3_5'}, 'text': {'model_type': 'qwen3_5_text', 'status': 'RuntimeError: Unknown gguf model_type: qwen3_5_text'}} 401 2956288 31956
