@@ -1,6 +1,5 @@
 """Single-request smoke and timings on the fixed public W4 artifact."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import time
@@ -17,29 +16,12 @@ from mini_llm.ops.int4_linear import Int4Linear
 from mini_llm.sampling_params import SamplingParams
 from shared_w4 import load_linears_and_dense
 
-MODEL_SHA = "c99b7605df7431d56d1917c4e8487e62d2dad4e00d839fac2dc01beb7dcbbe91"
-CONFIG_SHA = "5a7682704f8c5d356fad32a7d1ae1d6bd4949962d3096a37e56aa4c6d8f12014"
-
-
-def sha256(path):
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(8*1024**2), b""):
-            h.update(chunk)
-    return h.hexdigest()
+from workload import CONFIG_SHA, MODEL_SHA, verified_inputs
 
 
 @torch.inference_mode()
 def run(model_dir, prompt_artifact, output):
-    file = model_dir / "model.safetensors"
-    if file.stat().st_size != 17646863912 or sha256(file) != MODEL_SHA:
-        raise ValueError("Full public checkpoint checksum mismatch")
-    if sha256(model_dir/"config.json") != CONFIG_SHA:
-        raise ValueError("Public model configuration checksum mismatch")
-    ids = torch.load(prompt_artifact,map_location="cpu",weights_only=True)["input_ids"]
-    if ids.shape != (1,16):
-        raise ValueError("Expected the fixed 16-token artifact")
-    prompt = ids[0].tolist()*8
+    file, prompt = verified_inputs(model_dir, prompt_artifact)
     cfg = Qwen35Config.from_path(model_dir)
     with torch.device("meta"):
         model = Qwen35ForCausalLM(cfg, GraphPagedAttentionBackend())
