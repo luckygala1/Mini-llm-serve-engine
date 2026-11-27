@@ -1,0 +1,11 @@
+--- a/src/mini_llm/ops/int4_linear.py
++++ b/src/mini_llm/ops/int4_linear.py
+@@ -42,7 +42,7 @@
+ 
+ def gemm_kernel_for_rows(backend, rows):
+     if backend == "ordered_qkv_tiled":
+-        use_bm32 = 49 <= rows <= 64 or 81 <= rows <= 128
++        use_bm32 = 17 <= rows <= 32 or 49 <= rows <= 64 or 81 <= rows <= 128
+         return "ordered_bm32_bn32" if use_bm32 else "ordered_bn32"
+     if backend == "ordered_down_tiled" and 97 <= rows <= 128:
+         return "ordered_bm64_bn32"

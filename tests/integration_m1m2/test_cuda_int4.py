@@ -51,3 +51,17 @@ def test_ordered_prefill_down64_boundaries():
     gate = gemm_kind(backend, "mlp.gate_proj", (17408, 5120), 128)
     assert gemm_kernel_for_rows(gate, 97) == "ordered_bm32_bn32"
     assert gemm_kind(backend, "mlp.down_proj", (5120, 17408), 64) == "bn32"
+
+
+def test_gdn_qkv_tiled_route():
+    from mini_llm.ops.int4_linear import gemm_kind, gemm_kernel_for_rows
+
+    mode = "ordered_prefill_qkv_tiled"
+    qkv = gemm_kind(mode, "layers.3.linear_attn.in_proj_qkv", (10240, 5120), 128)
+    expected = set(range(49, 65)) | set(range(81, 129))
+    actual = {rows for rows in range(2, 131) if gemm_kernel_for_rows(qkv, rows) == "ordered_bm32_bn32"}
+    assert actual == expected
+    assert gemm_kind(mode, "linear_attn.in_proj_qkv", (10240, 5120), 64) == "bn32"
+    assert gemm_kind(mode, "linear_attn.in_proj_qkv", (5120, 5120), 128) == "bn32"
+    assert gemm_kind(mode, "mlp.down_proj", (5120, 17408), 128) == "ordered_down_tiled"
+    assert gemm_kind("ordered_prefill_down64", "linear_attn.in_proj_qkv", (10240, 5120), 128) == "ordered_bn32"

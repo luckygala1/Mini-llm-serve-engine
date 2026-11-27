@@ -1,0 +1,1987 @@
+{
+  "prompt_ids": [
+    283,
+    8137,
+    211388,
+    455,
+    283,
+    695,
+    8137,
+    211388,
+    455,
+    369,
+    449,
+    6163,
+    4383,
+    1116,
+    12069,
+    321
+  ],
+  "checkpoint_index_sha256": "11b031f8ca1654b9e93a89bcafa7ff56beffd6937293898b8984af5561fdd5b7",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.13.0+cu132",
+  "micro": {},
+  "requests": [
+    {
+      "length": 17,
+      "ordered_prefill": false,
+      "dispatch": {
+        "ordered_bn32": 336,
+        "bn32": 65,
+        "gemv_group128_w4": 416,
+        "gemv_group128_vec4": 258
+      },
+      "gemm_calls": 401,
+      "diagnostic": true,
+      "total_ms": 2676.729772007093,
+      "ttft_ms": 1772.5960730022052,
+      "first_decode_ms": 599.8392040055478,
+      "tpot_ms": 16.905249722185545,
+      "peak_bytes": 16882556928,
+      "ids": [
+        6228,
+        11745,
+        283,
+        641,
+        1216,
+        369,
+        1786,
+        3750,
+        364,
+        780,
+        3364,
+        430,
+        283,
+        3629,
+        283,
+        303,
+        279,
+        220,
+        17,
+        15
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 17,
+      "ordered_prefill": true,
+      "dispatch": {
+        "ordered_bn32": 336,
+        "bn32": 65,
+        "gemv_group128_w4": 416,
+        "gemv_group128_vec4": 258
+      },
+      "gemm_calls": 401,
+      "diagnostic": true,
+      "total_ms": 883.4104349953122,
+      "ttft_ms": 401.44289800082333,
+      "first_decode_ms": 176.47351500636432,
+      "tpot_ms": 16.971890110451366,
+      "peak_bytes": 16882556928,
+      "ids": [
+        6228,
+        11745,
+        283,
+        641,
+        1216,
+        369,
+        1786,
+        3750,
+        364,
+        780,
+        3364,
+        430,
+        283,
+        3629,
+        283,
+        303,
+        279,
+        220,
+        17,
+        15
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 32,
+      "ordered_prefill": false,
+      "dispatch": {
+        "ordered_bn32": 336,
+        "bn32": 65,
+        "gemv_group128_w4": 416,
+        "gemv_group128_vec4": 258
+      },
+      "gemm_calls": 401,
+      "diagnostic": true,
+      "total_ms": 845.1233079977101,
+      "ttft_ms": 404.5897019968834,
+      "first_decode_ms": 148.1951530004153,
+      "tpot_ms": 16.24102516668952,
+      "peak_bytes": 16882556928,
+      "ids": [
+        198,
+        248044,
+        760,
+        220,
+        16,
+        24,
+        24,
+        21,
+        4006,
+        24,
+        22,
+        3098,
+        557,
+        279,
+        220,
+        16,
+        15,
+        337,
+        3098,
+        314
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 32,
+      "ordered_prefill": true,
+      "dispatch": {
+        "ordered_bn32": 336,
+        "bn32": 65,
+        "gemv_group128_w4": 416,
+        "gemv_group128_vec4": 258
+      },
+      "gemm_calls": 401,
+      "diagnostic": true,
+      "total_ms": 858.7205970106879,
+      "ttft_ms": 403.35287401103415,
+      "first_decode_ms": 168.65225799847394,
+      "tpot_ms": 15.928636944509991,
+      "peak_bytes": 16882556928,
+      "ids": [
+        198,
+        248044,
+        760,
+        220,
+        16,
+        24,
+        24,
+        21,
+        4006,
+        24,
+        22,
+        3098,
+        557,
+        279,
+        220,
+        16,
+        15,
+        337,
+        3098,
+        314
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 48,
+      "ordered_prefill": false,
+      "dispatch": {
+        "ordered_bn32": 336,
+        "bn32": 65,
+        "gemv_group128_w4": 416,
+        "gemv_group128_vec4": 258
+      },
+      "gemm_calls": 401,
+      "diagnostic": true,
+      "total_ms": 927.4401570000919,
+      "ttft_ms": 405.75335099129006,
+      "first_decode_ms": 262.81392900273204,
+      "tpot_ms": 14.381826500337208,
+      "peak_bytes": 16882556928,
+      "ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 48,
+      "ordered_prefill": true,
+      "dispatch": {
+        "ordered_bn32": 336,
+        "bn32": 65,
+        "gemv_group128_w4": 416,
+        "gemv_group128_vec4": 258
+      },
+      "gemm_calls": 401,
+      "diagnostic": true,
+      "total_ms": 898.1919740035664,
+      "ttft_ms": 414.2829220072599,
+      "first_decode_ms": 218.83838200301398,
+      "tpot_ms": 14.726148332960697,
+      "peak_bytes": 16882556928,
+      "ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 49,
+      "ordered_prefill": false,
+      "dispatch": {
+        "ordered_bn32": 144,
+        "ordered_bm32_bn32": 192,
+        "bn32": 65,
+        "gemv_group128_w4": 416,
+        "gemv_group128_vec4": 258
+      },
+      "gemm_calls": 401,
+      "diagnostic": true,
+      "total_ms": 921.9287390005775,
+      "ttft_ms": 478.60566699819174,
+      "first_decode_ms": 178.43796400120482,
+      "tpot_ms": 14.71583933339894,
+      "peak_bytes": 16882556928,
+      "ids": [
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455,
+        283
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 49,
+      "ordered_prefill": true,
+      "dispatch": {
+        "ordered_bm32_bn32": 240,
+        "ordered_bn32": 96,
+        "bn32": 65,
+        "gemv_group128_w4": 416,
+        "gemv_group128_vec4": 258
+      },
+      "gemm_calls": 401,
+      "diagnostic": true,
+      "total_ms": 895.8472139929654,
+      "ttft_ms": 462.1710509964032,
+      "first_decode_ms": 168.11529100232292,
+      "tpot_ms": 14.753381777457738,
+      "peak_bytes": 16882556928,
+      "ids": [
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455,
+        283
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 64,
+      "ordered_prefill": false,
+      "dispatch": {
+        "ordered_bn32": 144,
+        "ordered_bm32_bn32": 192,
+        "bn32": 65,
+        "gemv_group128_w4": 416,
+        "gemv_group128_vec4": 258
+      },
+      "gemm_calls": 401,
+      "diagnostic": true,
+      "total_ms": 905.2363920054631,
+      "ttft_ms": 479.4073829980334,
+      "first_decode_ms": 159.9610789999133,
+      "tpot_ms": 14.770440555973133,
+      "peak_bytes": 16882556928,
+      "ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 64,
+      "ordered_prefill": true,
+      "dispatch": {
+        "ordered_bm32_bn32": 240,
+        "ordered_bn32": 96,
+        "bn32": 65,
+        "gemv_group128_w4": 416,
+        "gemv_group128_vec4": 258
+      },
+      "gemm_calls": 401,
+      "diagnostic": true,
+      "total_ms": 879.5799559884472,
+      "ttft_ms": 464.0461509989109,
+      "first_decode_ms": 149.05724900017958,
+      "tpot_ms": 14.804253110519817,
+      "peak_bytes": 16882556928,
+      "ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 65,
+      "ordered_prefill": false,
+      "dispatch": {
+        "ordered_bn32": 144,
+        "ordered_bm32_bn32": 192,
+        "bn32": 65,
+        "gemv_group128_w4": 416,
+        "gemv_group128_vec4": 258
+      },
+      "gemm_calls": 401,
+      "diagnostic": true,
+      "total_ms": 1016.9145679974463,
+      "ttft_ms": 606.5118580008857,
+      "first_decode_ms": 146.15539299848024,
+      "tpot_ms": 14.680406499893353,
+      "peak_bytes": 16882556928,
+      "ids": [
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455,
+        283
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 65,
+      "ordered_prefill": true,
+      "dispatch": {
+        "ordered_bn32": 144,
+        "ordered_bm32_bn32": 192,
+        "bn32": 65,
+        "gemv_group128_w4": 416,
+        "gemv_group128_vec4": 258
+      },
+      "gemm_calls": 401,
+      "diagnostic": true,
+      "total_ms": 1051.7407150036888,
+      "ttft_ms": 605.0156239944045,
+      "first_decode_ms": 185.06747600622475,
+      "tpot_ms": 14.536534166836645,
+      "peak_bytes": 16882556928,
+      "ids": [
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455,
+        283
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 80,
+      "ordered_prefill": false,
+      "dispatch": {
+        "ordered_bn32": 144,
+        "ordered_bm32_bn32": 192,
+        "bn32": 65,
+        "gemv_group128_w4": 416,
+        "gemv_group128_vec4": 258
+      },
+      "gemm_calls": 401,
+      "diagnostic": true,
+      "total_ms": 1001.1821780062746,
+      "ttft_ms": 582.5852410052903,
+      "first_decode_ms": 153.81924899702426,
+      "tpot_ms": 14.709871555775559,
+      "peak_bytes": 16882556928,
+      "ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 80,
+      "ordered_prefill": true,
+      "dispatch": {
+        "ordered_bn32": 144,
+        "ordered_bm32_bn32": 192,
+        "bn32": 65,
+        "gemv_group128_w4": 416,
+        "gemv_group128_vec4": 258
+      },
+      "gemm_calls": 401,
+      "diagnostic": true,
+      "total_ms": 1008.586940006353,
+      "ttft_ms": 594.261391001055,
+      "first_decode_ms": 149.04188799846452,
+      "tpot_ms": 14.737981167046302,
+      "peak_bytes": 16882556928,
+      "ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 81,
+      "ordered_prefill": false,
+      "dispatch": {
+        "ordered_bn32": 144,
+        "ordered_bm32_bn32": 192,
+        "bn32": 65,
+        "gemv_group128_w4": 416,
+        "gemv_group128_vec4": 258
+      },
+      "gemm_calls": 401,
+      "diagnostic": true,
+      "total_ms": 1069.8031969950534,
+      "ttft_ms": 630.58602399542,
+      "first_decode_ms": 173.87546399550047,
+      "tpot_ms": 14.741206055785167,
+      "peak_bytes": 16882556928,
+      "ids": [
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455,
+        283
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 81,
+      "ordered_prefill": true,
+      "dispatch": {
+        "ordered_bm32_bn32": 240,
+        "ordered_bn32": 96,
+        "bn32": 65,
+        "gemv_group128_w4": 416,
+        "gemv_group128_vec4": 258
+      },
+      "gemm_calls": 401,
+      "diagnostic": true,
+      "total_ms": 1133.0046720104292,
+      "ttft_ms": 623.0771650007227,
+      "first_decode_ms": 244.8893719993066,
+      "tpot_ms": 14.724340833911103,
+      "peak_bytes": 16882556928,
+      "ids": [
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455,
+        283
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 128,
+      "ordered_prefill": false,
+      "dispatch": {
+        "ordered_bn32": 144,
+        "ordered_bm32_bn32": 128,
+        "ordered_bm64_bn32": 64,
+        "bn32": 65,
+        "gemv_group128_w4": 416,
+        "gemv_group128_vec4": 258
+      },
+      "gemm_calls": 401,
+      "diagnostic": true,
+      "total_ms": 1193.6049600044498,
+      "ttft_ms": 782.1163710032124,
+      "first_decode_ms": 147.6722359948326,
+      "tpot_ms": 14.656464055911378,
+      "peak_bytes": 16882556928,
+      "ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    },
+    {
+      "length": 128,
+      "ordered_prefill": true,
+      "dispatch": {
+        "ordered_bm32_bn32": 176,
+        "ordered_bn32": 96,
+        "ordered_bm64_bn32": 64,
+        "bn32": 65,
+        "gemv_group128_w4": 416,
+        "gemv_group128_vec4": 258
+      },
+      "gemm_calls": 401,
+      "diagnostic": true,
+      "total_ms": 1170.256129000336,
+      "ttft_ms": 761.4965419925284,
+      "first_decode_ms": 144.6878730057506,
+      "tpot_ms": 14.670650777892055,
+      "peak_bytes": 16882556928,
+      "ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      }
+    }
+  ],
+  "step_errors": {
+    "17": [
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      }
+    ],
+    "32": [
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      }
+    ],
+    "48": [
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      }
+    ],
+    "49": [
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      }
+    ],
+    "64": [
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      }
+    ],
+    "65": [
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      }
+    ],
+    "80": [
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      }
+    ],
+    "81": [
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      }
+    ],
+    "128": [
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      },
+      {
+        "finite": true,
+        "max_abs": 0.0,
+        "rel_l2": 0.0,
+        "bitwise_equal": true
+      }
+    ]
+  },
+  "passed": true
+}
