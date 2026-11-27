@@ -1,0 +1,58 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.13.0+cu132",
+  "checkpoint_sha": "11b031f8ca1654b9e93a89bcafa7ff56beffd6937293898b8984af5561fdd5b7",
+  "activation_seed": 20261127,
+  "pairs": 12,
+  "layers": [
+    0,
+    15,
+    32,
+    63
+  ],
+  "cases": [
+    {
+      "role": "mlp.gate_up",
+      "rows": 128,
+      "finite": true,
+      "bitwise_equal": true,
+      "bm32_ms": [
+        2.3384199142456055,
+        2.3369998931884766,
+        2.338599920272827,
+        2.337480068206787,
+        2.3374359607696533,
+        2.338144063949585,
+        2.336872100830078,
+        2.338655948638916,
+        2.3378000259399414,
+        2.337912082672119,
+        2.33732008934021,
+        2.336944103240967
+      ],
+      "bm64_ms": [
+        2.2656280994415283,
+        2.2636160850524902,
+        2.263184070587158,
+        2.2620561122894287,
+        2.261904001235962,
+        2.263472080230713,
+        2.264676094055176,
+        2.2646679878234863,
+        2.2589640617370605,
+        2.2622199058532715,
+        2.2627599239349365,
+        2.26476788520813
+      ],
+      "reduction_pct": 3.1918143131924537,
+      "wins": 12
+    }
+  ],
+  "weight_names": [
+    "model.language_model.layers.0.mlp.gate_proj.weight",
+    "model.language_model.layers.15.mlp.up_proj.weight",
+    "model.language_model.layers.32.mlp.gate_proj.weight",
+    "model.language_model.layers.63.mlp.up_proj.weight"
+  ],
+  "passed": true
+}
