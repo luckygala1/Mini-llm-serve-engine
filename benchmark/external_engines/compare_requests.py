@@ -13,6 +13,8 @@ def compare(directory):
     for engine in ("mini", "vllm", "sglang"):
         with (directory / f"{engine}.json").open() as source:
             result = json.load(source)
+        if result.get("engine_timing"):
+            raise ValueError("Use uninstrumented trials for the primary comparison")
         if engine != "mini" and result.get("engine") != engine:
             raise ValueError(f"Unexpected engine in {engine}.json")
         workload = [result[key] for key in ("model_sha256", "config_sha256", "prompt_ids")]
