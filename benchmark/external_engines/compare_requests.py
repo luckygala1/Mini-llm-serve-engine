@@ -40,8 +40,14 @@ def compare(directory):
         summaries[engine] = dict(request_ms=times, median_ms=median(times),
                                  min_ms=min(times), max_ms=max(times),
                                  different_token_indices_vs_mini=different)
+        # Includes Prefill and all 20 generated IDs in a single resident request.
+        output_rates = [1000 * len(tokens) / t for t in times]
+        summaries[engine]["median_request_output_tokens_per_s"] = median(output_rates)
         if engine != "mini":
-            summaries[engine]["median_request_ms_over_mini"] = median(times) / summaries["mini"]["median_ms"]
+            mini_ms = summaries["mini"]["median_ms"]
+            external_ms = summaries[engine]["median_ms"]
+            summaries[engine]["median_request_ms_over_mini"] = external_ms / mini_ms
+            summaries[engine]["mini_request_latency_reduction_pct_vs_external"] = 100 * (1 - mini_ms / external_ms)
     return dict(model_sha256=identity[0], config_sha256=identity[1], prompt_ids=identity[2],
                 metric="synchronous 128-input / 20-output token request completion", engines=summaries)
 
