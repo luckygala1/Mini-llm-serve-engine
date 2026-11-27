@@ -1,0 +1,82 @@
+{
+  "2-16": {
+    "lengths": 15,
+    "positive_lengths": 0,
+    "all_six_faster_lengths": 0,
+    "faster_pairs": 0,
+    "pairs": 90,
+    "min_paired_pct": -15.744770891518566,
+    "max_paired_pct": -13.168090553018452,
+    "median_of_length_medians_pct": -15.030281981105642
+  },
+  "17-32": {
+    "lengths": 16,
+    "positive_lengths": 16,
+    "all_six_faster_lengths": 16,
+    "faster_pairs": 96,
+    "pairs": 96,
+    "min_paired_pct": 7.421904034037441,
+    "max_paired_pct": 11.887925247403608,
+    "median_of_length_medians_pct": 11.002293592261239
+  },
+  "33-48": {
+    "lengths": 16,
+    "positive_lengths": 0,
+    "all_six_faster_lengths": 0,
+    "faster_pairs": 4,
+    "pairs": 96,
+    "min_paired_pct": -0.36466051839767477,
+    "max_paired_pct": -0.03800965223691444,
+    "median_of_length_medians_pct": -0.17964351552318125
+  },
+  "49-64": {
+    "lengths": 16,
+    "positive_lengths": 16,
+    "all_six_faster_lengths": 16,
+    "faster_pairs": 96,
+    "pairs": 96,
+    "min_paired_pct": 28.946465533795205,
+    "max_paired_pct": 29.112970584658616,
+    "median_of_length_medians_pct": 29.02261368980776
+  },
+  "65-80": {
+    "lengths": 16,
+    "positive_lengths": 1,
+    "all_six_faster_lengths": 0,
+    "faster_pairs": 17,
+    "pairs": 96,
+    "min_paired_pct": -1.6829761198510096,
+    "max_paired_pct": 0.07964971081756977,
+    "median_of_length_medians_pct": -1.6248462385922924
+  },
+  "81-96": {
+    "lengths": 16,
+    "positive_lengths": 16,
+    "all_six_faster_lengths": 16,
+    "faster_pairs": 96,
+    "pairs": 96,
+    "min_paired_pct": 12.918696261395397,
+    "max_paired_pct": 14.782879651948278,
+    "median_of_length_medians_pct": 13.557077440744102
+  },
+  "97-112": {
+    "lengths": 16,
+    "positive_lengths": 16,
+    "all_six_faster_lengths": 16,
+    "faster_pairs": 96,
+    "pairs": 96,
+    "min_paired_pct": 12.564183942163137,
+    "max_paired_pct": 12.64030983126807,
+    "median_of_length_medians_pct": 12.607614018879328
+  },
+  "113-128": {
+    "lengths": 16,
+    "positive_lengths": 16,
+    "all_six_faster_lengths": 16,
+    "faster_pairs": 96,
+    "pairs": 96,
+    "min_paired_pct": 22.558712224627577,
+    "max_paired_pct": 22.66728177946822,
+    "median_of_length_medians_pct": 22.623725802005033
+  }
+}
