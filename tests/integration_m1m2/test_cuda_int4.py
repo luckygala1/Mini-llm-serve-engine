@@ -38,3 +38,16 @@ def test_ordered_prefill_tiled_routing_boundaries():
     assert gemm_kind("ordered_prefill", "mlp.down_proj", (5120, 17408), 128) == "ordered_bn32"
     assert gemm_kind("ordered_prefill_tiled", "linear_attn.in_proj_z", (6144, 5120), 128) == "ordered_bn32"
     assert gemm_kind("ordered_prefill_tiled", "self_attn.o_proj", (5120, 17408), 128) == "bn32"
+
+
+def test_ordered_prefill_down64_boundaries():
+    from mini_llm.ops.int4_linear import gemm_kind, gemm_kernel_for_rows
+
+    backend = "ordered_prefill_down64"
+    down = gemm_kind(backend, "layers.2.mlp.down_proj", (5120, 17408), 128)
+    assert [gemm_kernel_for_rows(down, n) for n in (48, 49, 96, 97, 128, 129)] == [
+        "ordered_bn32", "ordered_bm32_bn32", "ordered_bm32_bn32",
+        "ordered_bm64_bn32", "ordered_bm64_bn32", "ordered_bn32"]
+    gate = gemm_kind(backend, "mlp.gate_proj", (17408, 5120), 128)
+    assert gemm_kernel_for_rows(gate, 97) == "ordered_bm32_bn32"
+    assert gemm_kind(backend, "mlp.down_proj", (5120, 17408), 64) == "bn32"

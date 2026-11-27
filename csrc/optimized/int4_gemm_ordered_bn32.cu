@@ -287,5 +287,6 @@ torch::Tensor ordered_gemm_impl(
 
 PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
     m.def("ordered_bn32", &ordered_gemm_impl<16, 32>);
+    m.def("ordered_bm64_bn32", &ordered_gemm_impl<64, 32>);
     m.def("ordered_bm32_bn32", &ordered_gemm_impl<32, 32>);
 }

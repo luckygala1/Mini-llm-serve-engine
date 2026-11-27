@@ -27,7 +27,7 @@ def main():
     p.add_argument("--num-blocks", type=int, default=64)
     p.add_argument("--prefill-chunk", type=int, default=16)
     p.add_argument("--attention-backend", choices=["naive", "graph_paged"], default="naive")
-    p.add_argument("--gemm-backend", choices=["bn32", "baseline", "ordered_prefill", "ordered_prefill_tiled"], default="bn32")
+    p.add_argument("--gemm-backend", choices=["bn32", "baseline", "ordered_prefill", "ordered_prefill_tiled", "ordered_prefill_down64"], default="bn32")
     p.add_argument("--gemv-backend", choices=["baseline", "warp_reduce", "mlp_w4", "mlp_lm_w4", "mlp_gdn_w4", "mlp_gdn_out_w4", "mlp_gdn_out_q_w4", "decoder_w4", "decoder_down_vec4", "decoder_mlp_vec4", "decoder_mlp_head_vec4"], default="baseline",
                    help="Choose the single-token INT4 kernel before Graph capture")
     p.add_argument("--fused-gdn-conv", action="store_true")
