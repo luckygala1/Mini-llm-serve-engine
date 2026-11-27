@@ -54,9 +54,43 @@ def compare(directory, mini_report=None):
                 metric="synchronous 128-input / 20-output token request completion", engines=summaries)
 
 
+def summarize_samples(samples):
+    if len(samples) != 5 or any(not math.isfinite(x) or x <= 0 for x in samples):
+        raise ValueError("Expected five positive finite timing samples")
+    return dict(samples=samples, median=median(samples), minimum=min(samples), maximum=max(samples))
+
+
+def diagnostic_summary(directory, diagnostic_dir, mini_report=None):
+    # Validate the uninstrumented controls before pairing instrumented trials.
+    primary = compare(directory, mini_report)
+    mini = json.loads((mini_report or directory / "mini.json").read_text())
+    measured = mini["trials"][1:]
+    diagnostics = {"mini": {key: summarize_samples([row[key] for row in measured])
+                            for key in ("ttft_ms", "tpot_including_first_decode_ms", "tpot_steady_ms")}}
+    for engine in ("vllm", "sglang"):
+        control = json.loads((directory / f"{engine}.json").read_text())
+        run = json.loads((diagnostic_dir / f"{engine}.json").read_text())
+        for field in ("engine", "version", "model_sha256", "config_sha256", "prompt_ids"):
+            if run[field] != control[field]:
+                raise ValueError(f"{engine} diagnostic differs from control in {field}")
+        rows = run["trials"]
+        if run.get("engine_timing") is not True or [r["warmup"] for r in rows] != [True] + [False]*5:
+            raise ValueError(f"{engine} diagnostic is incomplete or lacks instrumentation")
+        for row, baseline in zip(rows, control["trials"]):
+            if row["passed"] is not True or row["token_ids"] != baseline["token_ids"]:
+                raise ValueError(f"{engine} diagnostic tokens differ from validated control")
+        diagnostics[engine] = {key: summarize_samples([row["framework_timing"][key] for row in rows[1:]])
+                               for key in ("ttft_ms", "tpot_ms")}
+        diagnostics[engine]["version"] = run["version"]
+    return dict(primary=primary, within_engine_diagnostics_ms=diagnostics)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("directory", type=Path)
     parser.add_argument("--mini-report", type=Path, help="Alternate Mini run on the same checkpoint and prompt")
+    parser.add_argument("--diagnostic-dir", type=Path, help="Separate instrumented vllm.json and sglang.json")
     args = parser.parse_args()
-    print(json.dumps(compare(args.directory, args.mini_report), indent=2))
+    result = (diagnostic_summary(args.directory, args.diagnostic_dir, args.mini_report)
+              if args.diagnostic_dir else compare(args.directory, args.mini_report))
+    print(json.dumps(result, indent=2))
