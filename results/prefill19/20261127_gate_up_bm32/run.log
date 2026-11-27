@@ -1,0 +1,5 @@
+trial.py: OK
+../prefill18/prefill18_bm32.so: OK
+NVIDIA GeForce RTX 5090, 32149 MiB, 0 %
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+EXPERIMENT_COMPLETE
