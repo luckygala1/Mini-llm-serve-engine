@@ -119,7 +119,11 @@ def build_hybrid_engine(model_path, checkpoint_path, *, device="cuda", block_siz
         extension("gemv_group128_w4")
     if gemv_backend in {"decoder_down_vec4", "decoder_mlp_vec4", "decoder_mlp_head_vec4"}:
         extension("gemv_group128_vec4")
-    extension(gemm_backend)
+    if gemm_backend == "ordered_prefill":
+        extension("ordered_bn32")
+        extension("bn32")
+    else:
+        extension(gemm_backend)
     hf_gdn_ops()
     if attention_backend not in {"naive", "graph_paged"}:
         raise ValueError("Unknown attention backend")

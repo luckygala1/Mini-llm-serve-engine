@@ -7,10 +7,10 @@ from torch import nn
 
 from mini_llm.models.qwen3_5.loader import replace_module
 from mini_llm.models.qwen3_5.ops import TextRotary
-from mini_llm.ops.int4_linear import Int4Linear
+from mini_llm.ops.int4_linear import Int4Linear, gemm_kind
 
 
-def load_linears_and_dense(model, filename, device, *, expected_linears, linear_backend):
+def load_linears_and_dense(model, filename, device, *, expected_linears, linear_backend, gemm_backend="bn32"):
     """Populate a meta-model, retaining only the INT4 codes and BF16 group parameters."""
     if sys.byteorder != "little":
         raise ValueError("W4 int32 byte views require a little-endian host")
@@ -50,7 +50,7 @@ def load_linears_and_dense(model, filename, device, *, expected_linears, linear_
             qweight = words.contiguous().view(torch.uint8).to(device)
             replace_module(model, name, Int4Linear(
                 qweight, scales, minimum, (n, k), 128, backend=linear_backend,
-                gemm_backend="bn32", gemv_backend="decoder_mlp_head_vec4",
+                gemm_backend=gemm_kind(gemm_backend, name, (n, k), 128), gemv_backend="decoder_mlp_head_vec4",
             ))
             count += 1
         if count != expected_linears:

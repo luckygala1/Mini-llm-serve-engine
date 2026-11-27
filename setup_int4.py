@@ -26,11 +26,16 @@ for filename in modules.values():
 sources = {name: manifest_path.parent / filename for name, filename in modules.items()}
 sources["_int4_gemv_warp_reduce"] = ROOT / "csrc/optimized/int4_gemv_warp_reduce.cu"
 sources["_int4_gemv_group128"] = ROOT / "csrc/optimized/int4_gemv_group128.cu"
+sources["_int4_ordered_bn32"] = ROOT / "csrc/optimized/int4_gemm_ordered_bn32.cu"
+ordered_only = "--ordered-bn32-only" in sys.argv
 gemv_only = "--gemv-only" in sys.argv
 group128_only = "--group128-only" in sys.argv
-if gemv_only and group128_only:
-    raise SystemExit("Choose only one of --gemv-only and --group128-only")
-if gemv_only:
+if sum((gemv_only, group128_only, ordered_only)) > 1:
+    raise SystemExit("Choose only one extension build scope")
+if ordered_only:
+    sys.argv.remove("--ordered-bn32-only")
+    sources = {"_int4_ordered_bn32": sources["_int4_ordered_bn32"]}
+elif gemv_only:
     sys.argv.remove("--gemv-only")
     sources = {name: path for name, path in sources.items()
                if name in {"_int4_gemv", "_int4_gemv_warp_reduce", "_int4_gemv_group128"}}

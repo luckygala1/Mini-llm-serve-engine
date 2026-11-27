@@ -27,6 +27,7 @@ def main():
     p.add_argument("--num-blocks", type=int, default=64)
     p.add_argument("--prefill-chunk", type=int, default=16)
     p.add_argument("--attention-backend", choices=["naive", "graph_paged"], default="naive")
+    p.add_argument("--gemm-backend", choices=["bn32", "baseline", "ordered_prefill"], default="bn32")
     p.add_argument("--gemv-backend", choices=["baseline", "warp_reduce", "mlp_w4", "mlp_lm_w4", "mlp_gdn_w4", "mlp_gdn_out_w4", "mlp_gdn_out_q_w4", "decoder_w4", "decoder_down_vec4", "decoder_mlp_vec4", "decoder_mlp_head_vec4"], default="baseline",
                    help="Choose the single-token INT4 kernel before Graph capture")
     p.add_argument("--fused-gdn-conv", action="store_true")
@@ -85,7 +86,7 @@ def main():
         engine, config = build_hybrid_engine(args.model, args.checkpoint, num_blocks=args.num_blocks,
                                              block_size=args.block_size, max_num_batched_tokens=args.prefill_chunk,
                                              attention_backend=args.attention_backend,
-                                             gemv_backend=args.gemv_backend,
+                                             gemm_backend=args.gemm_backend, gemv_backend=args.gemv_backend,
                                              decode_graph=args.decode_graph,
                                              graph_max_blocks=args.graph_max_blocks,
                                              graph_warmup_steps=args.graph_warmup_steps,

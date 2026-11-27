@@ -8,7 +8,7 @@ import torch
 from torch import nn
 from safetensors import safe_open
 
-from mini_llm.ops.int4_linear import GEMV_BACKENDS, Int4Linear
+from mini_llm.ops.int4_linear import GEMV_BACKENDS, Int4Linear, gemm_kind
 from .ops import TextRotary
 
 PREFIX = "model.language_model."
@@ -90,7 +90,7 @@ def load_int4_weights(model, model_dir: str | Path, checkpoint_dir: str | Path, 
             key = source_name[:-len("weight")] + "bias"
             bias = read_tensor(local_file(model_dir, weight_map[key]), key, device, torch.bfloat16)
         layer = Int4Linear(q, scale, minimum, tuple(meta["shape"]), meta["group_size"], bias,
-                          backend=linear_backend, gemm_backend=gemm_backend,
+                          backend=linear_backend, gemm_backend=gemm_kind(gemm_backend, target, meta["shape"], meta["group_size"]),
                           gemv_backend=gemv_backend)
         replace_module(model, target, layer)
         loaded.append(target)

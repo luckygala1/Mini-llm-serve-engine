@@ -17,6 +17,19 @@ GEMV_BACKENDS = {"baseline": "gemv", "warp_reduce": "gemv_warp_reduce",
                  "decoder_mlp_head_vec4": "gemv_warp_reduce"}
 
 
+def gemm_kind(backend, name, shape, group_size):
+    if backend != "ordered_prefill":
+        return backend
+    # Limit the route to the exact projections measured on the 27B checkpoint.
+    role = ".".join(name.split(".")[-2:])
+    shapes = {
+        "mlp.gate_proj": (17408, 5120), "mlp.up_proj": (17408, 5120),
+        "mlp.down_proj": (5120, 17408), "linear_attn.in_proj_qkv": (10240, 5120),
+        "linear_attn.out_proj": (5120, 6144), "linear_attn.in_proj_z": (6144, 5120),
+    }
+    return "ordered_bn32" if group_size == 128 and shapes.get(role) == tuple(shape) else "bn32"
+
+
 def gemv_kind(backend, n, k, group_size):
     if backend == "decoder_mlp_head_vec4":
         if group_size == 128 and (n, k) == (248320, 5120):
@@ -63,6 +76,7 @@ def extension(kind: str):
         **{f"gemv_group128_w{warps}": ("mini_llm.ops._int4_gemv_group128", f"int4_gemv_group128_w{warps}")
            for warps in (4, 8, 16)},
         "baseline": ("mini_llm.ops._int4_gemm", "int4_gemm"),
+        "ordered_bn32": ("mini_llm.ops._int4_ordered_bn32", "ordered_bn32"),
         "bn32": ("mini_llm.ops._int4_bn_tile", "int4_gemm_bn32"),
     }
     if kind not in names:
@@ -95,7 +109,7 @@ class Int4Linear(nn.Module):
         super().__init__()
         self.out_features, self.in_features = map(int, shape)
         self.group_size = int(group_size)
-        if backend not in {"cuda", "reference"} or gemm_backend not in {"baseline", "bn32"}:
+        if backend not in {"cuda", "reference"} or gemm_backend not in {"baseline", "bn32", "ordered_bn32"}:
             raise ValueError("Unsupported INT4 backend")
         if gemv_backend not in GEMV_BACKENDS:
             raise ValueError(f"Unsupported INT4 GEMV backend: {gemv_backend}")
