@@ -11,23 +11,12 @@
 #include <c10/cuda/CUDAGuard.h>
 #include <c10/cuda/CUDAException.h>
 
-// V2-E isolates BN tile width.
-// Both variants use the V2-D preferred W shared-memory layout:
-//     wdata[BN][BK + 2]
-//
-// Only BN changes:
-//     BN=64: 4 outputs per thread, 160 CTAs at T<=16
-//     BN=32: 2 outputs per thread, 320 CTAs at T<=16
-//
-// BM, BK, THREADS, arithmetic order, dequantization, and output
-// precision are identical between the two variants.
-
-constexpr int BM = 16;
+// Both token tile heights retain the same 32-channel weight tile and K order.
 constexpr int BK = 128;
 constexpr int THREADS = 256;
 constexpr int WDATA_K_STRIDE = BK + 2;
 
-template <int BN>
+template <int BM, int BN>
 __global__ void ordered_gemm_bn_kernel(
     const uint8_t* __restrict__ Wq,
     const __nv_bfloat16* __restrict__ scales,
@@ -172,7 +161,7 @@ __global__ void ordered_gemm_bn_kernel(
     }
 }
 
-template <int BN>
+template <int BM, int BN>
 torch::Tensor ordered_gemm_impl(
     torch::Tensor qweight,
     torch::Tensor scales,
@@ -280,7 +269,7 @@ torch::Tensor ordered_gemm_impl(
             output.data_ptr<at::BFloat16>()
         );
 
-    ordered_gemm_bn_kernel<BN><<<grid, block, 0, stream>>>(
+    ordered_gemm_bn_kernel<BM, BN><<<grid, block, 0, stream>>>(
         q_ptr,
         s_ptr,
         mn_ptr,
@@ -297,5 +286,6 @@ torch::Tensor ordered_gemm_impl(
 }
 
 PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
-    m.def("ordered_bn32", &ordered_gemm_impl<32>);
+    m.def("ordered_bn32", &ordered_gemm_impl<16, 32>);
+    m.def("ordered_bm32_bn32", &ordered_gemm_impl<32, 32>);
 }

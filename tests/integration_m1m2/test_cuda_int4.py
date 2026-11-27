@@ -26,3 +26,15 @@ def test_migrated_cuda_and_reference_on_exact_power_two_inputs(rows):
     assert op.gemv_calls == (rows == 1)
     assert op.gemm_calls == (rows != 1)
     assert op.reference_calls == 0
+
+
+def test_ordered_prefill_tiled_routing_boundaries():
+    from mini_llm.ops.int4_linear import gemm_kind, gemm_kernel_for_rows
+
+    kind = gemm_kind("ordered_prefill_tiled", "layers.2.mlp.down_proj", (5120, 17408), 128)
+    assert kind == "ordered_mlp_tiled"
+    assert [gemm_kernel_for_rows(kind, n) for n in (2, 48, 49, 128, 129)] == [
+        "ordered_bn32", "ordered_bn32", "ordered_bm32_bn32", "ordered_bm32_bn32", "ordered_bn32"]
+    assert gemm_kind("ordered_prefill", "mlp.down_proj", (5120, 17408), 128) == "ordered_bn32"
+    assert gemm_kind("ordered_prefill_tiled", "linear_attn.in_proj_z", (6144, 5120), 128) == "ordered_bn32"
+    assert gemm_kind("ordered_prefill_tiled", "self_attn.o_proj", (5120, 17408), 128) == "bn32"

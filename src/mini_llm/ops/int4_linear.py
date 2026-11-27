@@ -18,7 +18,7 @@ GEMV_BACKENDS = {"baseline": "gemv", "warp_reduce": "gemv_warp_reduce",
 
 
 def gemm_kind(backend, name, shape, group_size):
-    if backend != "ordered_prefill":
+    if backend not in {"ordered_prefill", "ordered_prefill_tiled"}:
         return backend
     # Limit the route to the exact projections measured on the 27B checkpoint.
     role = ".".join(name.split(".")[-2:])
@@ -27,7 +27,17 @@ def gemm_kind(backend, name, shape, group_size):
         "mlp.down_proj": (5120, 17408), "linear_attn.in_proj_qkv": (10240, 5120),
         "linear_attn.out_proj": (5120, 6144), "linear_attn.in_proj_z": (6144, 5120),
     }
-    return "ordered_bn32" if group_size == 128 and shapes.get(role) == tuple(shape) else "bn32"
+    if group_size != 128 or shapes.get(role) != tuple(shape):
+        return "bn32"
+    if backend == "ordered_prefill_tiled" and role.startswith("mlp."):
+        return "ordered_mlp_tiled"
+    return "ordered_bn32"
+
+
+def gemm_kernel_for_rows(backend, rows):
+    if backend == "ordered_mlp_tiled":
+        return "ordered_bm32_bn32" if 49 <= rows <= 128 else "ordered_bn32"
+    return backend
 
 
 def gemv_kind(backend, n, k, group_size):
@@ -76,6 +86,7 @@ def extension(kind: str):
         **{f"gemv_group128_w{warps}": ("mini_llm.ops._int4_gemv_group128", f"int4_gemv_group128_w{warps}")
            for warps in (4, 8, 16)},
         "baseline": ("mini_llm.ops._int4_gemm", "int4_gemm"),
+        "ordered_bm32_bn32": ("mini_llm.ops._int4_ordered_bn32", "ordered_bm32_bn32"),
         "ordered_bn32": ("mini_llm.ops._int4_ordered_bn32", "ordered_bn32"),
         "bn32": ("mini_llm.ops._int4_bn_tile", "int4_gemm_bn32"),
     }
@@ -109,7 +120,7 @@ class Int4Linear(nn.Module):
         super().__init__()
         self.out_features, self.in_features = map(int, shape)
         self.group_size = int(group_size)
-        if backend not in {"cuda", "reference"} or gemm_backend not in {"baseline", "bn32", "ordered_bn32"}:
+        if backend not in {"cuda", "reference"} or gemm_backend not in {"baseline", "bn32", "ordered_bn32", "ordered_mlp_tiled"}:
             raise ValueError("Unsupported INT4 backend")
         if gemv_backend not in GEMV_BACKENDS:
             raise ValueError(f"Unsupported INT4 GEMV backend: {gemv_backend}")
@@ -126,6 +137,8 @@ class Int4Linear(nn.Module):
         if bias is not None and (bias.shape != (n,) or bias.device != qweight.device):
             raise ValueError("Bias shape/device mismatch")
         self.backend, self.gemm_backend = backend, gemm_backend
+        if gemm_backend == "ordered_mlp_tiled" and qweight.is_cuda and torch.cuda.get_device_capability(qweight.device) != (12, 0):
+            self.gemm_backend = "ordered_bn32"
         self.gemv_backend = gemv_backend
         self.register_buffer("qweight", qweight.detach().contiguous())
         self.register_buffer("scale", scale.detach().contiguous())
@@ -169,7 +182,7 @@ class Int4Linear(nn.Module):
             if not x.is_cuda:
                 raise ValueError("CUDA backend requires CUDA tensors; use reference explicitly for CPU tests")
             kind = (gemv_kind(self.gemv_backend, self.out_features, self.in_features, self.group_size)
-                    if single else self.gemm_backend)
+                    if single else gemm_kernel_for_rows(self.gemm_backend, flat.shape[0]))
             fn = extension(kind)
             y = fn(self.qweight, self.scale, self.minimum,
                    flat.reshape(-1) if single else flat, self.group_size)
