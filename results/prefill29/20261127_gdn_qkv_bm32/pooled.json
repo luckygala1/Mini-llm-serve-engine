@@ -1,0 +1,30 @@
+{
+  "projection_gpu_ms": {
+    "pairs": 16,
+    "wins": 16,
+    "median_reduction_pct": 22.6299196508137,
+    "worst_pct": 22.16794400484857,
+    "best_pct": 23.030872187184283
+  },
+  "ttft_ms": {
+    "pairs": 12,
+    "wins": 12,
+    "median_reduction_pct": 2.678624792894979,
+    "worst_pct": 0.7481938050260761,
+    "best_pct": 6.333633465598821
+  },
+  "total_ms": {
+    "pairs": 12,
+    "wins": 9,
+    "median_reduction_pct": 1.5545007830069402,
+    "worst_pct": -6.595259432955891,
+    "best_pct": 11.026167991879564
+  },
+  "tpot_ms": {
+    "pairs": 12,
+    "wins": 6,
+    "median_reduction_pct": -0.013871280953248188,
+    "worst_pct": -1.293119186442726,
+    "best_pct": 0.18169023628727965
+  }
+}
