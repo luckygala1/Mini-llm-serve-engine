@@ -64,10 +64,14 @@ def run(model_dir, prompt_artifact, output):
         assert all(m.reference_calls==0 for m in model.modules() if isinstance(m,Int4Linear))
         if index:
             assert seq.output_token_ids==result["trials"][0]["token_ids"]
+        # step() returns the CPU-visible token. The final device fence is a
+        # separate measurement and can include work after token delivery.
+        token_ready_ms = [(mark - start) * 1000 for mark in marks]
         result["trials"].append(dict(diagnostic=runner.check_finite,token_ids=seq.output_token_ids,graph=delta,
-            ttft_ms=1000*(marks[0]-start),total_ms=1000*(end-start),
-            tpot_including_first_decode_ms=1000*(end-marks[0])/19,
-            tpot_steady_ms=1000*(end-marks[1])/18,peak_allocated_bytes=torch.cuda.max_memory_allocated()))
+            token_ready_ms=token_ready_ms, ttft_ms=token_ready_ms[0], total_ms=token_ready_ms[-1],
+            post_token_sync_ms=1000*(end-marks[-1]),
+            tpot_including_first_decode_ms=(token_ready_ms[-1]-token_ready_ms[0])/19,
+            tpot_steady_ms=(token_ready_ms[-1]-token_ready_ms[1])/18,peak_allocated_bytes=torch.cuda.max_memory_allocated()))
         output.write_text(json.dumps(result,indent=2)+"\n")
 
 
