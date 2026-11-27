@@ -1,0 +1,39 @@
+{
+  "gate_up": {
+    "count": 88,
+    "long_length_count": 80,
+    "long_positive": 80,
+    "long_all_pairs_faster": 80,
+    "long_min_pct": 4.795194975324568,
+    "long_max_pct": 23.13743747446989,
+    "nonpositive_rows": [],
+    "lengths_below_3pct": []
+  },
+  "down": {
+    "count": 88,
+    "long_length_count": 80,
+    "long_positive": 80,
+    "long_all_pairs_faster": 80,
+    "long_min_pct": 1.910965537109094,
+    "long_max_pct": 30.03415703215223,
+    "nonpositive_rows": [],
+    "lengths_below_3pct": [
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64
+    ]
+  }
+}
