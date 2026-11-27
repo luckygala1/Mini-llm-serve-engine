@@ -1,0 +1,10 @@
+--- csrc/optimized/int4_gemm_ordered_bn32.cu
++++ candidate.cu
+@@ -286,6 +286,5 @@
+ }
+ 
+ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
+-    m.def("ordered_bn32", &ordered_gemm_impl<16, 32>);
+-    m.def("ordered_bm32_bn32", &ordered_gemm_impl<32, 32>);
++    m.def("bm64", &ordered_gemm_impl<64, 32>);
+ }
