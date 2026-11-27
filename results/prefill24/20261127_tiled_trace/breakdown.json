@@ -1,0 +1,70 @@
+{
+  "kernels": 4716,
+  "gemms": 401,
+  "summed_gpu_ms": 789.782866,
+  "kernel_union_ms": 789.782866,
+  "first_to_last_kernel_ms": 809.693635,
+  "internal_kernel_gaps_ms": 19.910769,
+  "groups": {
+    "mlp.down_proj": {
+      "calls": 64,
+      "ms": 170.50572,
+      "pct": 21.588936319112296
+    },
+    "mlp.gate_proj": {
+      "calls": 64,
+      "ms": 149.805562,
+      "pct": 18.96794276618303
+    },
+    "mlp.up_proj": {
+      "calls": 64,
+      "ms": 149.581462,
+      "pct": 18.9395678786478
+    },
+    "linear_attn.in_proj_qkv": {
+      "calls": 48,
+      "ms": 91.460064,
+      "pct": 11.580406202430833
+    },
+    "linear_attn.out_proj": {
+      "calls": 48,
+      "ms": 64.06759,
+      "pct": 8.112051141914744
+    },
+    "linear_attn.in_proj_z": {
+      "calls": 48,
+      "ms": 58.937795,
+      "pct": 7.4625314801397575
+    },
+    "self_attn.q_proj": {
+      "calls": 16,
+      "ms": 44.283417,
+      "pct": 5.607036934630081
+    },
+    "self_attn.o_proj": {
+      "calls": 16,
+      "ms": 26.815821,
+      "pct": 3.395340941721569
+    },
+    "other": {
+      "calls": 4315,
+      "ms": 11.384163,
+      "pct": 1.441429472591268
+    },
+    "self_attn.k_proj": {
+      "calls": 16,
+      "ms": 8.169712,
+      "pct": 1.0344250744988939
+    },
+    "self_attn.v_proj": {
+      "calls": 16,
+      "ms": 8.169038,
+      "pct": 1.034339734587253
+    },
+    "lm_head": {
+      "calls": 1,
+      "ms": 6.602522,
+      "pct": 0.8359920535424733
+    }
+  }
+}
