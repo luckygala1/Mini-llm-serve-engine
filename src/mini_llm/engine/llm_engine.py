@@ -38,13 +38,10 @@ class LLMEngine:
         else:
             # Eager returns logits; the engine samples only completed query tails.
             batch = runner.prepare_eager(scheduled, seq_map, sampling_params)
-            logits = runner.execute_eager(batch, sampling_params)
-            next_tokens = None
-            if batch.logits_indices.numel():
-                sample_logits = logits.index_select(0, batch.logits_indices)
-                next_tokens = self.sampler.sample(sample_logits, sampling_params)
-            elif batch.sample_seq_ids:
-                raise RuntimeError("Eager sampling requires logits indices")
+            sample_logits = runner.execute_eager_for_sampling(batch, sampling_params)
+            if sample_logits.shape[0] != len(batch.sample_seq_ids):
+                raise RuntimeError("Eager sampled-logit count does not match batch requests")
+            next_tokens = self.sampler.sample(sample_logits, sampling_params) if batch.sample_seq_ids else None
             self.scheduler.mark_computed(scheduled)
             token_ids = next_tokens.tolist() if next_tokens is not None else []
 

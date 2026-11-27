@@ -55,5 +55,9 @@ class ModelRunner:
         return self.model(input_ids=batch.input_ids, positions=batch.positions,
                           attention_metadata=batch.attention_metadata, kv_cache=self.kv_cache)
 
+    def execute_eager_for_sampling(self, batch: PreparedBatch, sampling_params):
+        logits = self.execute_eager(batch, sampling_params)
+        return logits.index_select(0, batch.logits_indices)
+
     def free_sequence(self, seq) -> None:
         self.kv_cache.free_sequence(seq)

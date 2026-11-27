@@ -1,0 +1,18 @@
+input.tgz: OK
+407311c24d48bf051e402767fd53fa9c85ce9a8f6538056f38120bda2c37b4d9  /root/.cache/torch_extensions/py312_cu132/prefill09_ordered/prefill09_ordered.so
+f24c92912f98da739562fd6bf1833ddad483da29
+NVIDIA GeForce RTX 5090, 32149 MiB, 0 %
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+.....................                                                    [100%]
+21 passed in 2.83s
+/tmp/prefill10job-XYUF/corrected/official/prefill14/repo/src/mini_llm/__init__.py
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+Traceback (most recent call last):
+  File "/tmp/prefill10job-XYUF/corrected/official/prefill14/trial.py", line 164, in <module>
+    row,logits=run_request(128,i,candidate,i<2)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/prefill10job-XYUF/corrected/official/prefill14/trial.py", line 137, in run_request
+    assert head_calls == [16 if shared else 128]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -293,3 +293,63 @@ def test_eager_fallback_invalidates_feedback_before_graph_resume(tiny_config, mo
     assert runner.decode_graph_stats["eager_fallbacks"] == 1
     assert runner.decode_graph_stats["replays"] == 1
     runner.free_sequence(seq)
+
+
+def test_tail_tile_mixed_prefill_preserves_logits_and_state(tiny_config):
+    def exercise(compact):
+        runner = make_engine(tiny_config, chunk=40).model_runner
+        runner.prefill_tail_tile = compact
+        seqs = {8: Sequence(8, "", [6] * 22, max_new_tokens=4),
+                3: Sequence(3, "", [2, 4, 7], max_new_tokens=4)}
+        outputs, head_rows, kv = [], [], []
+        def record_rows(module, args):
+            head_rows.append(args[0].shape[0])
+        hook = runner.model.lm_head.register_forward_pre_hook(record_rows)
+        try:
+            for plan in ({8: 2}, {3: 3, 8: 2}, {8: 18, 3: 1}):
+                batch = runner.prepare_eager(SchedulerOutput(plan), seqs)
+                logits = runner.execute_eager_for_sampling(batch, SamplingParams(temperature=0))
+                outputs.append((list(batch.sample_seq_ids), logits.clone()))
+                for sid, count in plan.items():
+                    seqs[sid].num_computed_tokens += count
+                for sid, row in zip(batch.sample_seq_ids, logits):
+                    seqs[sid].append_token(int(row.argmax()))
+                for cache in (runner.kv_cache.k_cache, runner.kv_cache.v_cache):
+                    kv.append(cache.flatten(1, 2)[:, batch.attention_metadata.slot_mapping.long()].clone())
+        finally:
+            hook.remove()
+        return outputs, head_rows, kv, runner.gdn_states
+
+    ref, full_rows, ref_kv, ref_states = exercise(False)
+    got, tail_rows, got_kv, got_states = exercise(True)
+    assert full_rows == [2, 3, 2, 18, 1]
+    assert tail_rows == [3, 16, 1]
+    for (ids, rows), (expected_ids, expected_rows) in zip(got, ref):
+        assert ids == expected_ids
+        torch.testing.assert_close(rows, expected_rows)
+    assert [ids for ids, _ in got] == [[], [3], [8, 3]]
+    for a, b in zip(ref_kv, got_kv):
+        torch.testing.assert_close(a, b, rtol=0, atol=0)
+    assert got_states.processed_tokens == ref_states.processed_tokens == {8: 22, 3: 4}
+    for attr in ("conv", "recurrent"):
+        torch.testing.assert_close(getattr(got_states, attr), getattr(ref_states, attr), rtol=0, atol=0)
+
+
+def test_tail_tile_keeps_full_logits_for_direct_and_finite_checks(tiny_config):
+    runner = make_engine(tiny_config, chunk=32).model_runner
+    runner.prefill_tail_tile = True
+    seq = Sequence(1, "", [2] * 18, max_new_tokens=2)
+    batch = runner.prepare_eager(SchedulerOutput({1: 18}), {1: seq})
+    full = runner.execute_eager(batch)
+    assert full.shape == (18, tiny_config.vocab_size)
+    runner.free_sequence(seq)
+    runner.check_finite = True
+    batch = runner.prepare_eager(SchedulerOutput({1: 18}), {1: seq})
+    rows = []
+    hook = runner.model.lm_head.register_forward_pre_hook(lambda m, args: rows.append(args[0].shape[0]))
+    try:
+        sampled = runner.execute_eager_for_sampling(batch, SamplingParams(temperature=0))
+    finally:
+        hook.remove()
+    assert rows == [18]
+    torch.testing.assert_close(sampled, full[-1:])

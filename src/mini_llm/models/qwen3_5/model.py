@@ -196,7 +196,7 @@ class Qwen35ForCausalLM(nn.Module):
             x = layer(x, cos, sin, metadata, kv_cache, request_id, gdn_states)
         return self.lm_head(self.norm(x))
 
-    def forward(self, input_ids, positions, attention_metadata, kv_cache, gdn_states):
+    def forward(self, input_ids, positions, attention_metadata, kv_cache, gdn_states, *, sample_seq_ids=None):
         """Eager entry for prefill and general batches; returns flattened logits."""
         if input_ids.ndim != 1 or positions.shape != input_ids.shape or input_ids.numel() == 0:
             raise ValueError("Expected nonempty flattened input_ids/positions")
@@ -210,6 +210,10 @@ class Qwen35ForCausalLM(nn.Module):
             raise ValueError("Malformed query_start_loc")
         if len(set(metadata.seq_ids)) != len(metadata.seq_ids):
             raise ValueError("Duplicate request in one batch")
+        if sample_seq_ids is not None:
+            selected = set(sample_seq_ids)
+            if [sid for sid in metadata.seq_ids if sid in selected] != list(sample_seq_ids):
+                raise ValueError("Sampled requests must follow metadata order")
         results = []
         for i, request_id in enumerate(metadata.seq_ids):
             start, end = offsets[i], offsets[i + 1]
@@ -224,5 +228,12 @@ class Qwen35ForCausalLM(nn.Module):
             cos, sin = self.rotary_emb(positions[start:end], x.dtype)
             for layer in self.layers:
                 x = layer(x, cos, sin, submeta, kv_cache, request_id, gdn_states)
-            results.append(self.lm_head(self.norm(x)))
+            if sample_seq_ids is None:
+                results.append(self.lm_head(self.norm(x)))
+            elif request_id in selected:
+                # Keep the multi-row INT4 GEMM arithmetic for multi-token chunks.
+                # The BN32 projection uses tiles of 16 token rows.
+                results.append(self.lm_head(self.norm(x)[-16:])[-1:])
+        if not results:
+            return x.new_empty((0, self.config.vocab_size))
         return torch.cat(results, dim=0)

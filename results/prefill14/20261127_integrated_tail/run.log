@@ -1,0 +1,6 @@
+trial.py: OK
+407311c24d48bf051e402767fd53fa9c85ce9a8f6538056f38120bda2c37b4d9  /root/.cache/torch_extensions/py312_cu132/prefill09_ordered/prefill09_ordered.so
+f24c92912f98da739562fd6bf1833ddad483da29
+NVIDIA GeForce RTX 5090, 32149 MiB, 0 %
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+EXPERIMENT_COMPLETE

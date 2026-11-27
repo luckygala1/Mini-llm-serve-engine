@@ -14,6 +14,7 @@ class HybridModelRunner(ModelRunner):
         self._pending = None
         self._poisoned = False
         self.check_finite = False
+        self.prefill_tail_tile = False
         self.decode_graph_enabled = False
         self.decode_graph_max_blocks = 0
         self.decode_graph_warmup_steps = 3
@@ -213,7 +214,7 @@ class HybridModelRunner(ModelRunner):
         return session
 
     @torch.inference_mode()
-    def execute_eager(self, batch: PreparedBatch, sampling_params=None) -> torch.Tensor:
+    def execute_eager(self, batch: PreparedBatch, sampling_params=None, *, sample_seq_ids=None) -> torch.Tensor:
         """Run the model directly and return logits; sampling belongs to the engine."""
         with self._execution_guard(batch, PreparedBatch):
             if self.decode_graph_enabled:
@@ -226,9 +227,15 @@ class HybridModelRunner(ModelRunner):
                 input_ids=batch.input_ids, positions=batch.positions,
                 attention_metadata=batch.attention_metadata, kv_cache=self.kv_cache,
                 gdn_states=self.gdn_states,
+                **({} if sample_seq_ids is None else {"sample_seq_ids": sample_seq_ids}),
             )
             self._check_logits(logits)
         return logits
+
+    def execute_eager_for_sampling(self, batch: PreparedBatch, sampling_params):
+        if self.prefill_tail_tile and not self.check_finite and any(batch.attention_metadata.is_prefill):
+            return self.execute_eager(batch, sampling_params, sample_seq_ids=batch.sample_seq_ids)
+        return super().execute_eager_for_sampling(batch, sampling_params)
 
     @torch.inference_mode()
     def execute_graph_decode(self, batch: GraphDecodeBatch, sampling_params=None):
