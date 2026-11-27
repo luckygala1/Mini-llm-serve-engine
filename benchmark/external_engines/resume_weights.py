@@ -1,12 +1,13 @@
 """Resume the pinned public W4 checkpoint from its existing Linux sparse file."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from email.utils import parsedate_to_datetime
 import errno
 import fcntl
 import hashlib
 import os
 from pathlib import Path
 import time
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 SIZE = 17646863912
@@ -24,6 +25,20 @@ def allocated(fd, start, stop):
         if exc.errno in (errno.ENXIO, errno.EINVAL, errno.ENOTSUP):
             return False
         raise
+
+
+def retry_delay(header, attempt):
+    delay = min(60 * 2**attempt, 600)
+    if header:
+        try:
+            requested = int(header)
+        except ValueError:
+            try:
+                requested = parsedate_to_datetime(header).timestamp() - time.time()
+            except (TypeError, ValueError, OverflowError):
+                return delay
+        delay = max(delay, requested)
+    return delay
 
 
 def resume(directory):
@@ -51,7 +66,7 @@ def resume(directory):
             interval = f"{start}-{stop-1}"
             request = Request(f"{URL}?bytes={interval}", headers={
                 "Range": f"bytes={interval}", "Accept-Encoding": "identity"})
-            for attempt in range(3):
+            for attempt in range(8):
                 try:
                     with urlopen(request, timeout=60) as response:
                         if response.status != 206 or response.headers["Content-Range"] != f"bytes {interval}/{SIZE}":
@@ -63,17 +78,23 @@ def resume(directory):
                                 raise OSError("Incomplete range")
                             pos += len(buf)
                     return stop-start
+                except HTTPError as error:
+                    if error.code not in (429, 500, 502, 503, 504) or attempt == 7:
+                        raise
+                    delay = retry_delay(error.headers.get("Retry-After"), attempt)
+                    print(f"HTTP {error.code} for {interval}; waiting {delay:.0f}s", flush=True)
+                    error.close()
+                    time.sleep(delay)
                 except OSError:
-                    if attempt == 2:
+                    if attempt >= 2:
                         raise
                     time.sleep(2**attempt)
 
         done = SIZE - sum(b-a for a, b in missing)
         print("Allocated bytes reused pending full hash:", done, flush=True)
-        with ThreadPoolExecutor(4) as pool:
-            for length in pool.map(fetch, missing):
-                done += length
-                print("Completed bytes:", done, flush=True)
+        for bounds in missing:
+            done += fetch(bounds)
+            print("Completed bytes:", done, flush=True)
         os.fsync(fd)
         file.seek(0)
         if hashlib.file_digest(file, "sha256").hexdigest() != SHA256:
