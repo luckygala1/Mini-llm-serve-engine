@@ -27,3 +27,5 @@ On SM120, `--gemm-backend ordered_prefill_down64` extends the tiled route to use
 The optional `ordered_prefill_qkv_tiled` mode inherits the down64 route and dispatches the SM120 GDN QKV projection (N=10240, K=5120, g128) to BM32 at 49–64 and 81–128 rows. The report records eligible QKV modules in `qkv_tiled_linears`. Shared-weight timings require a separate run.
 
 Select `ordered_prefill_gdn_out` to retain the QKV route and also tile the SM120 GDN output projection (N=5120, K=6144, g128) at 49–128 rows. The public runner records the number of eligible output modules in `out_tiled_linears`. Its timing must be measured on the shared checkpoint.
+
+On SM120, `ordered_prefill_gate_up64` extends the GDN output route by using BM64 for the 128 MLP gate/up projections (N=17408, K=5120, g128) at 97–128 rows. The shared-weight report records their count in `gate_up64_linears`.
