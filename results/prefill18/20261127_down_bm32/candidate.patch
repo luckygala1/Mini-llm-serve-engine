@@ -1,0 +1,17 @@
+--- a/csrc/optimized/int4_gemm_ordered_bn32.cu
++++ b/candidate.cu
+@@ -25 +25 @@
+-constexpr int BM = 16;
++constexpr int BM = 32;
+@@ -31 +31 @@
+-__global__ void ordered_gemm_bn_kernel(
++__global__ void bm32_gemm_bn_kernel(
+@@ -176 +176 @@
+-torch::Tensor ordered_gemm_impl(
++torch::Tensor bm32_gemm_impl(
+@@ -283 +283 @@
+-    ordered_gemm_bn_kernel<BN><<<grid, block, 0, stream>>>(
++    bm32_gemm_bn_kernel<BN><<<grid, block, 0, stream>>>(
+@@ -300 +300 @@
+-    m.def("ordered_bn32", &ordered_gemm_impl<32>);
++    m.def("ordered_bn32", &bm32_gemm_impl<32>);

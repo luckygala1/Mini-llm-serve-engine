@@ -1,0 +1,7 @@
+trial.py: OK
+../prefill16pkg/csrc/optimized/int4_gemm_ordered_bn32.cu: OK
+9686cb4a52b5aea48b41683a95dfcd5ab3820debb935f5d826d437148e588739  candidate.cu
+98c2f7e9164a54687f6a5974175393f0310daba82f0842498a3d73d3ca193139  prefill18_bm32.so
+NVIDIA GeForce RTX 5090, 32149 MiB, 0 %
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+EXPERIMENT_COMPLETE
