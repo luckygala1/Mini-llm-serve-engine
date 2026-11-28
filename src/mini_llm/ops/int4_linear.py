@@ -124,6 +124,11 @@ def extension(kind: str):
             "mini_llm.ops._int4_gemv_group128", "int4_gemv_adjacent_rows"),
         "gemv_group128_vec4_paired_down": (
             "mini_llm.ops._int4_gemv_group128", "int4_gemv_symmetric_vec4_pairloads"),
+        "gemv_group128_gdn_lane": ("mini_llm.ops._int4_gemv_group128", "lane_pack_symmetric_w4"),
+        "gemv_group128_gdn_lane_pair": ("mini_llm.ops._int4_gemv_group128", "lane_pack_pair_w4"),
+        **{f"{kind}_{layout}": ("mini_llm.ops._int4_ordered_bn32", f"{kind}_{layout}")
+           for kind in ("ordered_bn32", "ordered_bm32_bn32")
+           for layout in ("gdn_lane", "gdn_lane_pair")},
         "gemv_group128_warp_row": ("mini_llm.ops._int4_gemv_group128", "int4_gemv_group128_warp_row"),
         "gemv_group128": ("mini_llm.ops._int4_gemv_group128", "int4_gemv_group128"),
         **{f"gemv_group128_w{warps}": ("mini_llm.ops._int4_gemv_group128", f"int4_gemv_group128_w{warps}")
@@ -165,7 +170,8 @@ class Int4Linear(nn.Module):
                  minimum: torch.Tensor, shape: tuple[int, int], group_size: int = 128,
                  bias: torch.Tensor | None = None, *, backend: str = "cuda",
                  gemm_backend: str = "bn32", gemv_backend: str = "baseline",
-                 symmetric_vec4: bool = False, paired_down: bool = False, paired_gate_up: bool = False):
+                 symmetric_vec4: bool = False, paired_down: bool = False, paired_gate_up: bool = False,
+                 gdn_lane_layout: str | None = None):
         super().__init__()
         self.out_features, self.in_features = map(int, shape)
         self.group_size = int(group_size)
@@ -216,6 +222,31 @@ class Int4Linear(nn.Module):
                 extension(gemm_kernel_for_rows(self.gemm_backend, rows) + "_paired_gate_up")
             qweight = qweight.reshape(n // 2, 2, k // 4, 2).permute(0, 2, 1, 3)
             qweight = qweight.contiguous().view(n, k // 2)
+        if gdn_lane_layout is not None:
+            shape_ok = (
+                gdn_lane_layout == "gdn_lane_pair"
+                and ((n, k, self.gemm_backend) == (10240, 5120, "ordered_qkv_tiled")
+                     or (n, k, self.gemm_backend) == (6144, 5120, "ordered_bn32"))
+                or gdn_lane_layout == "gdn_lane"
+                and (n, k, self.gemm_backend) == (5120, 6144, "ordered_out_tiled")
+            )
+            if (not shape_ok or symmetric_vec4 or backend != "cuda" or not qweight.is_cuda
+                    or torch.cuda.get_device_capability(qweight.device) != (12, 0)
+                    or gemv_kind(gemv_backend, n, k, g) != "gemv_group128_w4"):
+                raise ValueError("GDN lane layout requires the measured SM120 g128 W4 and ordered GEMM route")
+            exact_min = -8.0 * scale.float()
+            if not torch.isfinite(exact_min).all() or not torch.equal(minimum.float(), exact_min):
+                raise ValueError("GDN lane layout requires minimum == -8 * scale exactly")
+            extension("gemv_group128_" + gdn_lane_layout)
+            for kind in {gemm_kernel_for_rows(self.gemm_backend, rows) for rows in (2, 50)}:
+                extension(kind + "_" + gdn_lane_layout)
+            groups = k // 128
+            if gdn_lane_layout == "gdn_lane_pair":
+                qweight = qweight.reshape(n // 2, 2, groups, 2, 32).permute(0, 2, 4, 1, 3)
+            else:
+                qweight = qweight.reshape(n, groups, 2, 32).transpose(2, 3)
+            qweight = qweight.contiguous().view(n, k // 2)
+        self.gdn_lane_layout = gdn_lane_layout
         self.paired_gate_up = paired_gate_up
         self.paired_down = paired_down
         self.symmetric_vec4 = symmetric_vec4
@@ -227,6 +258,8 @@ class Int4Linear(nn.Module):
         self.gemv_calls = self.gemm_calls = self.reference_calls = 0
 
     def decode_gemv_kind(self):
+        if self.gdn_lane_layout is not None:
+            return "gemv_group128_" + self.gdn_lane_layout
         if self.paired_gate_up:
             return "gemv_group128_vec4_paired_gate_up"
         if self.paired_down:
@@ -246,6 +279,14 @@ class Int4Linear(nn.Module):
         if self.paired_gate_up:
             n, k = self.out_features, self.in_features
             packed = packed.reshape(n // 2, k // 4, 2, 2).permute(0, 2, 1, 3)
+            packed = packed.contiguous().view(n, k // 2)
+        if self.gdn_lane_layout is not None:
+            n, k = self.out_features, self.in_features
+            groups = k // 128
+            if self.gdn_lane_layout == "gdn_lane_pair":
+                packed = packed.reshape(n // 2, groups, 32, 2, 2).permute(0, 3, 1, 4, 2)
+            else:
+                packed = packed.reshape(n, groups, 32, 2).transpose(2, 3)
             packed = packed.contiguous().view(n, k // 2)
         q[:, 0::2] = packed & 15
         q[:, 1::2] = packed >> 4
@@ -285,6 +326,8 @@ class Int4Linear(nn.Module):
                     kind += "_paired_down"
                 elif self.paired_gate_up:
                     kind += "_paired_gate_up"
+                elif self.gdn_lane_layout is not None:
+                    kind += "_" + self.gdn_lane_layout
             fn = extension(kind)
             y = fn(self.qweight, self.scale, self.minimum,
                    flat.reshape(-1) if single else flat, self.group_size)

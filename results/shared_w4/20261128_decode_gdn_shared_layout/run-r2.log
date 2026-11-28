@@ -1,0 +1,18 @@
+gdn_shared_run.py: OK
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+MINI_TRIAL repeat128 repetition=1 tpot=14.1340
+MINI_TRIAL repeat128 repetition=2 tpot=14.3715
+MINI_TRIAL repeat128 repetition=3 tpot=14.1690
+MINI_TRIAL wiki2048 repetition=1 tpot=16.7442
+MINI_TRIAL wiki2048 repetition=2 tpot=16.7658
+MINI_TRIAL wiki2048 repetition=3 tpot=16.6820
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+MINI_TRIAL repeat128 repetition=1 tpot=13.8250
+MINI_TRIAL repeat128 repetition=2 tpot=13.9635
+MINI_TRIAL repeat128 repetition=3 tpot=13.9487
+MINI_TRIAL wiki2048 repetition=1 tpot=16.4490
+MINI_TRIAL wiki2048 repetition=2 tpot=16.4468
+MINI_TRIAL wiki2048 repetition=3 tpot=16.4902
+GDN_SHARED_LAYOUT_COMPLETE
+GDN_SHARED_CLI_COMPLETE
+NVIDIA Nsight Systems version 2025.6.3.343-256337165561v0

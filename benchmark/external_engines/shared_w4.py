@@ -10,8 +10,10 @@ from mini_llm.models.qwen3_5.ops import TextRotary
 from mini_llm.ops.int4_linear import Int4Linear, gemm_kind
 
 
-def load_linears_and_dense(model, filename, device, *, expected_linears, linear_backend, gemm_backend="bn32", symmetric_vec4=False, paired_down=False, paired_gate_up=False):
+def load_linears_and_dense(model, filename, device, *, expected_linears, linear_backend, gemm_backend="bn32", symmetric_vec4=False, paired_down=False, paired_gate_up=False, gdn_lane_pack=False):
     """Populate a meta-model, retaining only the INT4 codes and BF16 group parameters."""
+    if gdn_lane_pack and gemm_backend != "ordered_prefill_gdn_ab":
+        raise ValueError("GDN lane packing requires ordered_prefill_gdn_ab")
     if sys.byteorder != "little":
         raise ValueError("W4 int32 byte views require a little-endian host")
     used = set()
@@ -48,11 +50,18 @@ def load_linears_and_dense(model, filename, device, *, expected_linears, linear_
             if not torch.isfinite(minimum).all() or not torch.equal(minimum.float(), exact_min):
                 raise ValueError(f"Unrepresentable BF16 minimum: {name}")
             qweight = words.contiguous().view(torch.uint8).to(device)
+            role = ".".join(name.split(".")[-2:])
+            gdn_layout = {
+                "linear_attn.in_proj_qkv": "gdn_lane_pair",
+                "linear_attn.in_proj_z": "gdn_lane_pair",
+                "linear_attn.out_proj": "gdn_lane",
+            }.get(role) if gdn_lane_pack else None
             replace_module(model, name, Int4Linear(
                 qweight, scales, minimum, (n, k), 128, backend=linear_backend,
                 gemm_backend=gemm_kind(gemm_backend, name, (n, k), 128), gemv_backend="decoder_mlp_head_vec4",
                 symmetric_vec4=symmetric_vec4 and name.endswith(
                     (".mlp.gate_proj", ".mlp.up_proj", ".mlp.down_proj")),
+                gdn_lane_layout=gdn_layout,
                 paired_down=paired_down and name.endswith(".mlp.down_proj"),
                 paired_gate_up=paired_gate_up and name.endswith((".mlp.gate_proj", ".mlp.up_proj")),
             ))

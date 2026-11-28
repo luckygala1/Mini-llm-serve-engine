@@ -19,7 +19,7 @@
 // Wq: UINT8 [M,K/2], low nibble = even input position.
 // scales/mins: BF16 [M,K/128]; x: BF16 [K]; y: FP32 [M].
 // Host wrapper enforces group_size=128 and K divisible by 128.
-template<int Warps, bool WarpPerRow = false, bool VectorLoad = false, bool Symmetric = false, bool PairLoads = false>
+template<int Warps, bool WarpPerRow = false, bool VectorLoad = false, bool Symmetric = false, bool PairLoads = false, bool LanePacked = false>
 __global__ void int4_gemv_group128_kernel(
     const uint8_t* __restrict__ Wq,
     const __nv_bfloat16* __restrict__ scales,
@@ -72,12 +72,18 @@ __global__ void int4_gemv_group128_kernel(
                    + (((packed >> 8) & 15) * c + (packed >> 12) * d);
             sum_x = (a + b) + (c + d);
         } else {
+            uint16_t combined = 0;
+            if constexpr (LanePacked) {
+                const auto* group = Wq + row * row_bytes + group_idx * group_bytes;
+                combined = reinterpret_cast<const uint16_t*>(group)[lane];
+            }
             #pragma unroll
             for (int part = 0; part < 2; ++part) {
                 const int byte_idx = group_idx * group_bytes + part * 32 + lane;
                 const int j = byte_idx * 2;
-                const uint8_t packed =
-                    Wq[static_cast<int64_t>(row) * row_bytes + byte_idx];
+                const uint8_t packed = LanePacked
+                    ? static_cast<uint8_t>(combined >> (8 * part))
+                    : Wq[static_cast<int64_t>(row) * row_bytes + byte_idx];
                 const int q0 = packed & 0x0F;
                 const int q1 = (packed >> 4) & 0x0F;
                 const float x0 = __bfloat162float(x[j]);
@@ -126,7 +132,7 @@ __global__ void int4_gemv_group128_kernel(
     }
 }
 
-template<int Warps, bool AdjacentRows>
+template<int Warps, bool AdjacentRows, bool LanePacked = false>
 __global__ void int4_gemv_symmetric_rowpair_kernel(
     const uint8_t* __restrict__ Wq,
     const __nv_bfloat16* __restrict__ scales,
@@ -151,12 +157,22 @@ __global__ void int4_gemv_symmetric_rowpair_kernel(
     extern __shared__ float warp_sums[];
     for (int group_idx = warp_id; group_idx < groups; group_idx += Warps) {
         const int byte_idx = group_idx * group_bytes + 2 * lane;
-        const ushort4 bits = *reinterpret_cast<const ushort4*>(x + 2 * byte_idx);
-        const float a = __bfloat162float(__ushort_as_bfloat16(bits.x));
-        const float b = __bfloat162float(__ushort_as_bfloat16(bits.y));
-        const float c = __bfloat162float(__ushort_as_bfloat16(bits.z));
-        const float d = __bfloat162float(__ushort_as_bfloat16(bits.w));
-        const float sum_x = (a + b) + (c + d);
+        float activations[4];
+        if constexpr (LanePacked) {
+            #pragma unroll
+            for (int part = 0; part < 2; ++part) {
+                const int j = 2 * (group_idx * group_bytes + part * 32 + lane);
+                activations[part*2] = __bfloat162float(x[j]);
+                activations[part*2+1] = __bfloat162float(x[j+1]);
+            }
+        } else {
+            const ushort4 bits = *reinterpret_cast<const ushort4*>(x + 2 * byte_idx);
+            activations[0] = __bfloat162float(__ushort_as_bfloat16(bits.x));
+            activations[1] = __bfloat162float(__ushort_as_bfloat16(bits.y));
+            activations[2] = __bfloat162float(__ushort_as_bfloat16(bits.z));
+            activations[3] = __bfloat162float(__ushort_as_bfloat16(bits.w));
+        }
+        const float sum_x = (activations[0] + activations[1]) + (activations[2] + activations[3]);
         uint32_t both = 0;
         if constexpr (AdjacentRows) {
             both = *reinterpret_cast<const uint32_t*>(Wq + 2 * (pair * row_bytes + byte_idx));
@@ -170,8 +186,18 @@ __global__ void int4_gemv_symmetric_rowpair_kernel(
             } else {
                 packed = static_cast<uint16_t>(both >> (16 * r));
             }
-            const float sum_qx = ((packed & 15) * a + ((packed >> 4) & 15) * b)
-                               + (((packed >> 8) & 15) * c + (packed >> 12) * d);
+            float sum_qx;
+            if constexpr (LanePacked) {
+                sum_qx = 0.0f;
+                #pragma unroll
+                for (int part = 0; part < 2; ++part) {
+                    uint8_t halves = packed >> (8 * part);
+                    sum_qx += (halves & 15) * activations[2*part] + (halves >> 4) * activations[2*part+1];
+                }
+            } else {
+                sum_qx = ((packed & 15) * activations[0] + ((packed >> 4) & 15) * activations[1])
+                       + (((packed >> 8) & 15) * activations[2] + (packed >> 12) * activations[3]);
+            }
             const float scale = __bfloat162float(scales[row * groups + group_idx]);
             const float min_val = -8.0f * scale;
             accum[r] += sum_qx * scale + min_val * sum_x;
@@ -200,7 +226,7 @@ __global__ void int4_gemv_symmetric_rowpair_kernel(
 }
 
 
-template<int Warps, bool WarpPerRow = false, bool VectorLoad = false, bool Symmetric = false, bool RowPair = false, bool PairLoads = false, bool AdjacentRows = false>
+template<int Warps, bool WarpPerRow = false, bool VectorLoad = false, bool Symmetric = false, bool RowPair = false, bool PairLoads = false, bool AdjacentRows = false, bool LanePacked = false>
 torch::Tensor int4_gemv_group128(
     torch::Tensor Wq,
     torch::Tensor scales,
@@ -252,6 +278,11 @@ torch::Tensor int4_gemv_group128(
                     reinterpret_cast<uintptr_t>(x.data_ptr()) % alignof(ushort4) == 0,
                     "vector GEMV requires aligned weight and activation addresses");
     }
+    if constexpr (LanePacked) {
+        static_assert(!WarpPerRow && !PairLoads);
+        TORCH_CHECK(reinterpret_cast<uintptr_t>(Wq.data_ptr()) % alignof(uint16_t) == 0,
+                    "Lane-packed weights require two-byte alignment");
+    }
     if constexpr (PairLoads) {
         static_assert(!WarpPerRow && !RowPair && VectorLoad && Symmetric);
         TORCH_CHECK(K % (2 * Warps * 128) == 0, "Paired loads require complete pairs of group rounds");
@@ -271,7 +302,7 @@ torch::Tensor int4_gemv_group128(
             TORCH_CHECK(reinterpret_cast<uintptr_t>(Wq.data_ptr()) % alignof(uint32_t) == 0,
                         "Packed row layouts require four-byte alignment");
         }
-        int4_gemv_symmetric_rowpair_kernel<Warps, AdjacentRows><<<M / 2, Warps * 32, 2 * Warps * sizeof(float), stream>>>(
+        int4_gemv_symmetric_rowpair_kernel<Warps, AdjacentRows, LanePacked><<<M / 2, Warps * 32, 2 * Warps * sizeof(float), stream>>>(
             Wq.data_ptr<uint8_t>(),
             reinterpret_cast<const __nv_bfloat16*>(scales.data_ptr<at::BFloat16>()),
             reinterpret_cast<const __nv_bfloat16*>(mins.data_ptr<at::BFloat16>()),
@@ -279,7 +310,7 @@ torch::Tensor int4_gemv_group128(
             y.data_ptr<float>(), M, K, static_cast<int>(group_size)
         );
     } else {
-        int4_gemv_group128_kernel<Warps, WarpPerRow, VectorLoad, Symmetric, PairLoads><<<blocks, Warps * 32, WarpPerRow ? 0 : Warps * sizeof(float), stream>>>(
+        int4_gemv_group128_kernel<Warps, WarpPerRow, VectorLoad, Symmetric, PairLoads, LanePacked><<<blocks, Warps * 32, WarpPerRow ? 0 : Warps * sizeof(float), stream>>>(
             Wq.data_ptr<uint8_t>(),
             reinterpret_cast<const __nv_bfloat16*>(scales.data_ptr<at::BFloat16>()),
             reinterpret_cast<const __nv_bfloat16*>(mins.data_ptr<at::BFloat16>()),
@@ -303,6 +334,9 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
     m.def("int4_gemv_group128_w4", &int4_gemv_group128<4>);
     m.def("int4_gemv_group128_w8", &int4_gemv_group128<8>);
     m.def("int4_gemv_group128_w16", &int4_gemv_group128<16>);
+    m.def("lane_pack_w4", &int4_gemv_group128<4, false, false, false, false, false, false, true>);
+    m.def("lane_pack_symmetric_w4", &int4_gemv_group128<4, false, false, true, false, false, false, true>);
+    m.def("lane_pack_pair_w4", &int4_gemv_group128<4, false, true, true, true, false, true, true>);
     // Report the algorithm actually compiled into the imported extension.
     m.attr("implementation") = "thread_fold4_final_warp_reduce";
 }

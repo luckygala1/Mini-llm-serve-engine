@@ -15,7 +15,7 @@
 constexpr int BK = 128;
 constexpr int WDATA_K_STRIDE = BK + 2;
 
-template <int BM, int BN, int THREADS = 256, int UNROLL = 1, bool PairLoads = false, bool AdjacentRows = false>
+template <int BM, int BN, int THREADS = 256, int UNROLL = 1, bool PairLoads = false, bool AdjacentRows = false, bool LanePacked = false>
 __global__ void ordered_gemm_bn_kernel(
     const uint8_t* __restrict__ Wq,
     const __nv_bfloat16* __restrict__ scales,
@@ -97,10 +97,25 @@ __global__ void ordered_gemm_bn_kernel(
                     byte = (byte & ~511) + ((within & 254) << 1)
                            + ((within >> 8) << 1) + (within & 1);
                 }
-                const int64_t offset = AdjacentRows
-                    ? 2LL * ((m >> 1) * static_cast<int64_t>(packed_stride) + (byte & ~1))
-                        + ((m & 1) << 1) + (byte & 1)
-                    : m * packed_stride + byte;
+                int64_t offset;
+                if constexpr (LanePacked) {
+                    // Keep the original K order. Within a g128 group lane l
+                    // holds packed bytes l and l+32, for one or two rows.
+                    const int group_base = byte & ~63;
+                    const int lane = byte & 31;
+                    const int half = (byte >> 5) & 1;
+                    if constexpr (AdjacentRows) {
+                        offset = 2LL * ((m >> 1) * static_cast<int64_t>(packed_stride) + group_base)
+                                 + (lane << 2) + ((m & 1) << 1) + half;
+                    } else {
+                        offset = m * static_cast<int64_t>(packed_stride) + group_base + (lane << 1) + half;
+                    }
+                } else if constexpr (AdjacentRows) {
+                    offset = 2LL * ((m >> 1) * static_cast<int64_t>(packed_stride) + (byte & ~1))
+                             + ((m & 1) << 1) + (byte & 1);
+                } else {
+                    offset = m * packed_stride + byte;
+                }
                 const uint8_t packed = Wq[offset];
 
                 const int q = (k & 1)
@@ -170,7 +185,7 @@ __global__ void ordered_gemm_bn_kernel(
     }
 }
 
-template <int BM, int BN, int THREADS = 256, int UNROLL = 1, bool PairLoads = false, bool AdjacentRows = false>
+template <int BM, int BN, int THREADS = 256, int UNROLL = 1, bool PairLoads = false, bool AdjacentRows = false, bool LanePacked = false>
 torch::Tensor ordered_gemm_impl(
     torch::Tensor qweight,
     torch::Tensor scales,
@@ -223,7 +238,10 @@ torch::Tensor ordered_gemm_impl(
     const int M = static_cast<int>(M64);
     const int gs = static_cast<int>(group_size);
 
-    static_assert(!PairLoads || !AdjacentRows);
+    static_assert(!PairLoads || (!AdjacentRows && !LanePacked));
+    if constexpr (LanePacked) {
+        TORCH_CHECK(K % 128 == 0 && gs == 128, "Lane-packed GEMM requires complete g128 groups");
+    }
     if constexpr (AdjacentRows) {
         TORCH_CHECK(M % 2 == 0 && K % 4 == 0 && gs == 128, "Adjacent rows require even M, K divisible by four and g128");
     }
@@ -285,7 +303,7 @@ torch::Tensor ordered_gemm_impl(
             output.data_ptr<at::BFloat16>()
         );
 
-    ordered_gemm_bn_kernel<BM, BN, THREADS, UNROLL, PairLoads, AdjacentRows><<<grid, block, 0, stream>>>(
+    ordered_gemm_bn_kernel<BM, BN, THREADS, UNROLL, PairLoads, AdjacentRows, LanePacked><<<grid, block, 0, stream>>>(
         q_ptr,
         s_ptr,
         mn_ptr,
@@ -302,6 +320,10 @@ torch::Tensor ordered_gemm_impl(
 }
 
 PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
+    m.def("ordered_bn32_gdn_lane", &ordered_gemm_impl<16, 32, 256, 1, false, false, true>);
+    m.def("ordered_bm32_bn32_gdn_lane", &ordered_gemm_impl<32, 32, 256, 1, false, false, true>);
+    m.def("ordered_bn32_gdn_lane_pair", &ordered_gemm_impl<16, 32, 256, 1, false, true, true>);
+    m.def("ordered_bm32_bn32_gdn_lane_pair", &ordered_gemm_impl<32, 32, 256, 1, false, true, true>);
     m.def("ordered_gdn_ab", &ordered_gemm_impl<8, 16, 128, 32>);
     m.def("ordered_bn32", &ordered_gemm_impl<16, 32>);
     m.def("ordered_bm64_bn32", &ordered_gemm_impl<64, 32>);

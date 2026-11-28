@@ -21,7 +21,7 @@ from workload import CONFIG_SHA, MODEL_SHA, sha256, verified_inputs
 
 
 @torch.inference_mode()
-def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=False, symmetric_vec4=False, stack_gdn_ab=False, fused_kv_gather=False, rowpair_gate_up=False, paired_down=False, paired_gate_up=False, compact_kv=False, corpus=None, varlen_kv=False):
+def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=False, symmetric_vec4=False, stack_gdn_ab=False, fused_kv_gather=False, rowpair_gate_up=False, paired_down=False, paired_gate_up=False, compact_kv=False, corpus=None, varlen_kv=False, gdn_lane_pack=False):
     if rowpair_gate_up and not symmetric_vec4:
         raise ValueError("Row-paired gate/up requires --symmetric-vec4")
     if paired_down and (not symmetric_vec4 or gemm_backend != "ordered_prefill_gdn_ab"):
@@ -55,7 +55,7 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=
     with torch.device("meta"):
         model = Qwen35ForCausalLM(cfg, attention)
     loaded = load_linears_and_dense(model,file,"cuda",expected_linears=496,linear_backend="cuda",gemm_backend=gemm_backend,
-                                 symmetric_vec4=symmetric_vec4, paired_down=paired_down, paired_gate_up=paired_gate_up)
+                                 symmetric_vec4=symmetric_vec4, paired_down=paired_down, paired_gate_up=paired_gate_up, gdn_lane_pack=gdn_lane_pack)
     if loaded != {"packed_linears":496,"dense_parameters":355,"consumed_tensor_keys":1843}:
         raise RuntimeError(f"Incomplete public checkpoint mapping: {loaded}")
     symmetric_count = sum(isinstance(m, Int4Linear) and m.symmetric_vec4 for m in model.modules())
@@ -67,6 +67,10 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=
     paired_gate_up_count = sum(isinstance(m, Int4Linear) and m.paired_gate_up for m in model.modules())
     if paired_gate_up_count != (128 if paired_gate_up else 0):
         raise RuntimeError(f"Unexpected packed gate/up projection count: {paired_gate_up_count}")
+    gdn_lane_count = sum(isinstance(m, Int4Linear) and m.gdn_lane_layout is not None
+                         for m in model.modules())
+    if gdn_lane_count != (144 if gdn_lane_pack else 0):
+        raise RuntimeError(f"Unexpected lane-packed GDN projection count: {gdn_lane_count}")
     attention_qo = gemm_backend in {"ordered_prefill_attention_qo", "ordered_prefill_gdn_ab"}
     gdn_ab_count = sum(isinstance(m, Int4Linear) and m.gemm_backend == "ordered_gdn_ab_tiled" for m in model.modules())
     expected_gdn_ab = 96 if gemm_backend == "ordered_prefill_gdn_ab" and torch.cuda.get_device_capability() == (12, 0) else 0
@@ -126,7 +130,7 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=
     runner.enable_decode_graph(max_blocks=graph_blocks, warmup_steps=1, reuse=graph_reuse)
     sample = SamplingParams(temperature=0)
     result = dict(model_sha256=MODEL_SHA,config_sha256=CONFIG_SHA,prompt_ids=prompt,
-                  corpus_sha256=corpus_sha256,graph_blocks=graph_blocks,
+                  corpus_sha256=corpus_sha256,graph_blocks=graph_blocks,gdn_lane_linears=gdn_lane_count,
                   torch=str(torch.__version__),gpu=torch.cuda.get_device_name(),loaded=loaded,gemm_backend=gemm_backend,ordered_linears=ordered_count,tiled_linears=tiled_count,down64_linears=down64_count,qkv_tiled_linears=qkv_count,out_tiled_linears=out_count,gate_up64_linears=gate_up_count,attention_qo_linears=qo_count,gdn_ab_linears=gdn_ab_count,graph_reuse=graph_reuse,symmetric_vec4_linears=symmetric_count,symmetric_vec4_stacks=symmetric_stacks,stacked_gdn_ab=stacked_ab_count,fused_kv_gather=fused_kv_gather,compact_kv=compact_kv,varlen_kv=varlen_kv,rowpair_gate_up=rowpair_gate_up,paired_down_linears=paired_down_count,paired_gate_up_linears=paired_gate_up_count,trials=[])
     for index in range(7 if graph_reuse else 6):
         seed = graph_reuse and index == 1
@@ -183,7 +187,8 @@ if __name__ == "__main__":
     parser.add_argument("--compact-kv", action="store_true")
     parser.add_argument("--corpus", type=Path, help="Use the 2048-token WikiText benchmark slice")
     parser.add_argument("--varlen-kv", action="store_true")
+    parser.add_argument("--gdn-lane-pack", action="store_true")
     args=parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new result path")
-    run(args.model,args.prompt_artifact,args.output,args.gemm_backend,graph_reuse=args.reuse_decode_graph, symmetric_vec4=args.symmetric_vec4, stack_gdn_ab=args.stack_gdn_ab, fused_kv_gather=args.fused_kv_gather, rowpair_gate_up=args.rowpair_gate_up, paired_down=args.paired_down, paired_gate_up=args.paired_gate_up, compact_kv=args.compact_kv, corpus=args.corpus, varlen_kv=args.varlen_kv)
+    run(args.model,args.prompt_artifact,args.output,args.gemm_backend,graph_reuse=args.reuse_decode_graph, symmetric_vec4=args.symmetric_vec4, stack_gdn_ab=args.stack_gdn_ab, fused_kv_gather=args.fused_kv_gather, rowpair_gate_up=args.rowpair_gate_up, paired_down=args.paired_down, paired_gate_up=args.paired_gate_up, compact_kv=args.compact_kv, corpus=args.corpus, varlen_kv=args.varlen_kv, gdn_lane_pack=args.gdn_lane_pack)

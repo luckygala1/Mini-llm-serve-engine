@@ -91,3 +91,14 @@ valid length and retains an aligned masked tail where needed by the
 reference normalization. For longer graphs, `--compact-kv` still selects
 the compact layout. This path uses the ATen efficient-attention op
 verified on RTX 5090 with PyTorch 2.13.0+cu132. See [the measured results](../../results/shared_w4/20261128_decode_sdpa_order/SUMMARY.md).
+
+`--gdn-lane-pack` packs the 48 GDN QKV, 48 GDN Z and 48 GDN output
+projections when loading the pinned Shared-W4 checkpoint. It requires
+SM120, `--gemm-backend ordered_prefill_gdn_ab`, and rebuilt group128 and
+ordered BN32 extensions. QKV and Z interleave adjacent rows and the two
+bytes used by each lane. GDN output interleaves the lane bytes within
+each row. Ordered Prefill GEMM and Decode GEMV read the same allocation.
+The loader verifies the exact symmetric BF16 scale/minimum relation
+before dropping the original layout. The option is opt-in and the
+original checkpoint is unchanged.
+See [the RTX 5090 integration results](../../results/shared_w4/20261128_decode_gdn_shared_layout/SUMMARY.md).
