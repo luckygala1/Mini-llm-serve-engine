@@ -84,6 +84,7 @@ class DecodeGraphSession:
         self.feedback_ready = False
         self.expected_next_position: int | None = None
         self.owner_stream_id: int | None = None
+        self._captured_storage = None
         self.capture_stream = None
         self.closed = False
 
@@ -93,6 +94,27 @@ class DecodeGraphSession:
         if self.owner_stream_id is not None:
             if torch.cuda.current_stream(self.device).cuda_stream != self.owner_stream_id:
                 raise RuntimeError("Graph Replay must use the captured owner CUDA stream")
+
+    def _pool_addresses(self):
+        return (self.kv_cache.k_cache.data_ptr(), self.kv_cache.v_cache.data_ptr(),
+                self.gdn_states.conv.data_ptr(), self.gdn_states.recurrent.data_ptr())
+
+    def try_rebind(self, request_id: int, *, max_blocks: int, max_window_steps: int,
+                   check_finite: bool) -> bool:
+        """Bind a drained graph to a newly prefilled request in the captured GDN slot."""
+        if (self.closed or self.graph is None
+                or self._captured_storage != self._pool_addresses()
+                or self.static_inputs.block_table.shape[1] != max_blocks
+                or self.max_window_steps != max_window_steps or self.check_finite != check_finite
+                or self.gdn_states.seq_to_slot.get(request_id) != self.gdn_slot
+                or torch.cuda.current_stream(self.device).cuda_stream != self.owner_stream_id):
+            return False
+        if not all(state.initialized for state in self.gdn_states._views[request_id].values()):
+            return False
+        self.request_id = request_id
+        self.static_inputs.rebind(request_id)
+        self.invalidate_feedback()
+        return True
 
     def _run_model_with_static_inputs(self):
         return self.model.forward_decode_token(
@@ -187,6 +209,7 @@ class DecodeGraphSession:
             self.expected_next_position = None
             self.capture_stream = side
             self.owner_stream_id = owner.cuda_stream
+            self._captured_storage = self._pool_addresses()
         except BaseException:
             try:
                 owner.wait_stream(side)

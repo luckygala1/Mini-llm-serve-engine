@@ -33,3 +33,7 @@ On SM120, `ordered_prefill_gate_up64` extends the GDN output route by using BM64
 On SM120, `ordered_prefill_attention_qo` extends `ordered_prefill_gate_up64` to the measured g128 Attention Q and O shapes (12288×5120 and 5120×6144). It uses BM32 for 49–96 rows and BM64 for 97–128 rows. The eligible module count is reported as `attention_qo_linears`.
 
 On SM120 with the rebuilt ordered extension, `ordered_prefill_gdn_ab` extends `ordered_prefill_attention_qo` to g128 GDN a/b (48×5120) for 2–128 rows. Reports list the eligible module count in `gdn_ab_linears`.
+
+Use `--reuse-decode-graph` to measure warm, cross-request Decode Graph on a single GDN slot. The benchmark runs its usual finite-check diagnostic, then records one separate unmeasured non-diagnostic capture under `graph_seed`. All five measured requests must replay the retained graph and report one reuse with zero captures. Record cold capture separately when comparing engines.
+
+Library callers can enable this mode with `build_hybrid_engine(..., decode_graph=True, graph_reuse=True, max_num_seqs=1)` or `runner.enable_decode_graph(reuse=True, ...)`. The runner retains at most one idle graph after request resources are returned. Use `runner.clear_decode_graph_cache()` after draining requests before changing weights, buffers, or model execution flags, and to release idle graph memory. Graph reconfiguration clears the idle capture automatically.

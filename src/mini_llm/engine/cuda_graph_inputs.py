@@ -33,6 +33,12 @@ class StaticDecodeInputs:
             positions=self.positions, is_prefill=[False],
         )
 
+    def rebind(self, seq_id: int) -> None:
+        """Invalidate CPU metadata for the next initial-state upload."""
+        self.seq_id = seq_id
+        self.metadata.seq_ids[:] = [seq_id]
+        self._uploaded_block_ids = None
+
     def _copy_block_table(self, block_ids: tuple[int, ...]) -> None:
         if not block_ids or len(block_ids) > self.block_table.shape[1]:
             raise RuntimeError("Graph Block Table is empty or exceeds the captured bucket")

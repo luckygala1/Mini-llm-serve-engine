@@ -20,7 +20,7 @@ from workload import CONFIG_SHA, MODEL_SHA, verified_inputs
 
 
 @torch.inference_mode()
-def run(model_dir, prompt_artifact, output, gemm_backend="bn32"):
+def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=False):
     file, prompt = verified_inputs(model_dir, prompt_artifact)
     cfg = Qwen35Config.from_path(model_dir)
     with torch.device("meta"):
@@ -66,11 +66,12 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32"):
             m.fuse_decode_norm = m.fuse_gdn_norm = True
     engine = assemble_hybrid_engine(model,cfg,max_num_batched_tokens=128)
     runner = engine.model_runner
-    runner.enable_decode_graph(max_blocks=10,warmup_steps=1)
+    runner.enable_decode_graph(max_blocks=10,warmup_steps=1,reuse=graph_reuse)
     sample = SamplingParams(temperature=0)
     result = dict(model_sha256=MODEL_SHA,config_sha256=CONFIG_SHA,prompt_ids=prompt,
-                  torch=str(torch.__version__),gpu=torch.cuda.get_device_name(),loaded=loaded,gemm_backend=gemm_backend,ordered_linears=ordered_count,tiled_linears=tiled_count,down64_linears=down64_count,qkv_tiled_linears=qkv_count,out_tiled_linears=out_count,gate_up64_linears=gate_up_count,attention_qo_linears=qo_count,gdn_ab_linears=gdn_ab_count,trials=[])
-    for index in range(6):
+                  torch=str(torch.__version__),gpu=torch.cuda.get_device_name(),loaded=loaded,gemm_backend=gemm_backend,ordered_linears=ordered_count,tiled_linears=tiled_count,down64_linears=down64_count,qkv_tiled_linears=qkv_count,out_tiled_linears=out_count,gate_up64_linears=gate_up_count,attention_qo_linears=qo_count,gdn_ab_linears=gdn_ab_count,graph_reuse=graph_reuse,trials=[])
+    for index in range(7 if graph_reuse else 6):
+        seed = graph_reuse and index == 1
         seq = Sequence(index,"shared W4 fixed input",prompt.copy(),max_new_tokens=20)
         runner.check_finite = index==0
         before = runner.decode_graph_stats.copy()
@@ -86,7 +87,8 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32"):
         end=time.perf_counter()
         delta={k:v-before[k] for k,v in runner.decode_graph_stats.items()}
         assert seq.is_finished and len(seq.output_token_ids)==20
-        assert tuple(delta[k] for k in ("captures","replays","eager_fallbacks"))==(1,19,1)
+        reused = int(graph_reuse and index > 1)
+        assert tuple(delta[k] for k in ("captures","replays","eager_fallbacks","reuses"))==(1-reused,19,1,reused)
         assert not (seq.block_table or runner._graph_sessions or runner.gdn_states.seq_to_slot or
                     engine.scheduler.block_manager.used_block_ids)
         assert all(m.reference_calls==0 for m in model.modules() if isinstance(m,Int4Linear))
@@ -95,12 +97,17 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32"):
         # step() returns the CPU-visible token. The final device fence is a
         # separate measurement and can include work after token delivery.
         token_ready_ms = [(mark - start) * 1000 for mark in marks]
-        result["trials"].append(dict(diagnostic=runner.check_finite,token_ids=seq.output_token_ids,graph=delta,
+        trial = dict(diagnostic=runner.check_finite,token_ids=seq.output_token_ids,graph=delta,
             token_ready_ms=token_ready_ms, ttft_ms=token_ready_ms[0], total_ms=token_ready_ms[-1],
             post_token_sync_ms=1000*(end-marks[-1]),
             tpot_including_first_decode_ms=(token_ready_ms[-1]-token_ready_ms[0])/19,
-            tpot_steady_ms=(token_ready_ms[-1]-token_ready_ms[1])/18,peak_allocated_bytes=torch.cuda.max_memory_allocated()))
+            tpot_steady_ms=(token_ready_ms[-1]-token_ready_ms[1])/18,peak_allocated_bytes=torch.cuda.max_memory_allocated())
+        if seed:
+            result["graph_seed"] = trial
+        else:
+            result["trials"].append(trial)
         output.write_text(json.dumps(result,indent=2)+"\n")
+    runner.clear_decode_graph_cache()
 
 
 if __name__ == "__main__":
@@ -108,7 +115,8 @@ if __name__ == "__main__":
     for name in ("model","prompt-artifact","output"):
         parser.add_argument("--"+name,type=Path,required=True)
     parser.add_argument("--gemm-backend", choices=["bn32", "ordered_prefill", "ordered_prefill_tiled", "ordered_prefill_down64", "ordered_prefill_qkv_tiled", "ordered_prefill_gdn_out", "ordered_prefill_gate_up64", "ordered_prefill_attention_qo", "ordered_prefill_gdn_ab"], default="bn32")
+    parser.add_argument("--reuse-decode-graph", action="store_true")
     args=parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new result path")
-    run(args.model,args.prompt_artifact,args.output,args.gemm_backend)
+    run(args.model,args.prompt_artifact,args.output,args.gemm_backend,graph_reuse=args.reuse_decode_graph)

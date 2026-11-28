@@ -20,8 +20,11 @@ class HybridModelRunner(ModelRunner):
         self.decode_graph_warmup_steps = 3
         self.decode_graph_max_window_steps = 1
         self._graph_sessions = {}
+        self._idle_graph_session = None
+        self._graph_release_fence = None
+        self.decode_graph_reuse = False
         self.decode_graph_stats = {"captures": 0, "replays": 0, "eager_fallbacks": 0,
-                                   "windows": 0, "readbacks": 0, "discarded_tokens": 0}
+                                   "windows": 0, "readbacks": 0, "discarded_tokens": 0, "reuses": 0}
         self._token_readback_host = None
         self._token_readback_event = None
         self._token_readback_pending = False
@@ -30,7 +33,7 @@ class HybridModelRunner(ModelRunner):
         self._window_readback_complete = False
         self._window_output_tokens = None
 
-    def enable_decode_graph(self, *, max_blocks=4, warmup_steps=3, max_window_steps=1):
+    def enable_decode_graph(self, *, max_blocks=4, warmup_steps=3, max_window_steps=1, reuse=False):
         from mini_llm.attention.graph_paged import GraphPagedAttentionBackend
         if not str(self.device).startswith("cuda") or not torch.cuda.is_available():
             raise RuntimeError("Decode Graph requires CUDA")
@@ -41,12 +44,25 @@ class HybridModelRunner(ModelRunner):
         for layer in self.model.layers:
             if layer.kind == "full_attention" and not isinstance(layer.self_attn.backend, GraphPagedAttentionBackend):
                 raise ValueError("Decode Graph requires graph_paged Attention")
+        if reuse and self.gdn_states.capacity != 1:
+            raise ValueError("Decode Graph reuse requires one GDN slot")
+        self.clear_decode_graph_cache()
         self.decode_graph_enabled = True
+        self.decode_graph_reuse = reuse
         self.decode_graph_max_blocks = max_blocks
         self.decode_graph_warmup_steps = warmup_steps
         self.decode_graph_max_window_steps = max_window_steps
         self._token_readback_host = None
         self._token_readback_event = None
+
+    def clear_decode_graph_cache(self):
+        """Release the idle captured graph before changing model or cache storage."""
+        if self._graph_sessions or self._pending is not None or self._token_readback_pending:
+            raise RuntimeError("Finish active Graph work before clearing the Graph cache")
+        idle = self._idle_graph_session
+        if idle is not None:
+            idle.close()
+            self._idle_graph_session = None
 
     def can_use_decode_graph(self, scheduler_output, seq_map, sampling_params=None) -> bool:
         """CPU-only eligibility query; does not allocate resources or prepare a batch."""
@@ -92,6 +108,12 @@ class HybridModelRunner(ModelRunner):
             plan[seq_id] = (start, n)
         if required > len(manager.free_block_ids) or len(new_ids) > len(self.gdn_states.free_slots):
             raise RuntimeError("Insufficient KV/GDN capacity; preemption is not implemented")
+        if self._graph_release_fence is not None:
+            release_event, release_stream = self._graph_release_fence
+            stream = torch.cuda.current_stream(self.device)
+            if stream.cuda_stream != release_stream:
+                stream.wait_event(release_event)
+            self._graph_release_fence = None
         try:
             for seq_id, (start, _) in plan.items():
                 self.gdn_states.acquire(seq_id, start)
@@ -198,6 +220,18 @@ class HybridModelRunner(ModelRunner):
     def _get_graph_session(self, batch):
         session = self._graph_sessions.get(batch.seq_id)
         if session is None:
+            idle = self._idle_graph_session
+            self._idle_graph_session = None
+            if idle is not None:
+                if (self.decode_graph_reuse and idle.model is self.model
+                        and idle.kv_cache is self.kv_cache and idle.gdn_states is self.gdn_states
+                        and idle.try_rebind(batch.seq_id, max_blocks=self.decode_graph_max_blocks,
+                                            max_window_steps=self.decode_graph_max_window_steps,
+                                            check_finite=self.check_finite)):
+                    self._graph_sessions[batch.seq_id] = idle
+                    self.decode_graph_stats["reuses"] += 1
+                    return idle
+                idle.close()
             from .cuda_graph_runner import DecodeGraphSession
             session = DecodeGraphSession(
                 self.model, self.kv_cache, self.gdn_states, batch.seq_id,
@@ -330,8 +364,26 @@ class HybridModelRunner(ModelRunner):
             raise RuntimeError("Complete pending execution/readback before releasing request state")
         if seq.seq_id not in self.gdn_states.seq_to_slot:
             raise RuntimeError("Missing GDN request during resource release")
-        session = self._graph_sessions.pop(seq.seq_id, None)
-        if session is not None:
+        session = self._graph_sessions.get(seq.seq_id)
+        keep = self.decode_graph_reuse and seq.is_finished and session is not None
+        if keep:
+            session._check_live()
+            if self._idle_graph_session is not None:
+                raise RuntimeError("Single-slot Graph cache already contains a session")
+        self._graph_sessions.pop(seq.seq_id, None)
+        if session is not None and not keep:
             session.close()
-        self.kv_cache.free_sequence(seq)
-        self.gdn_states.release(seq.seq_id)
+        try:
+            self.kv_cache.free_sequence(seq)
+            self.gdn_states.release(seq.seq_id)
+            if self.decode_graph_reuse:
+                # The next Prefill must see the released slot's queued reset,
+                # even when it runs on a different CUDA stream.
+                stream = torch.cuda.current_stream(self.device)
+                self._graph_release_fence = (stream.record_event(), stream.cuda_stream)
+        except BaseException:
+            if keep:
+                session.close()
+            raise
+        if keep:
+            self._idle_graph_session = session

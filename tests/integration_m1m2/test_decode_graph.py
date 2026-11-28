@@ -143,3 +143,63 @@ def test_pinned_async_token_readback_roundtrip(tiny_config):
     assert runner._token_readback_host.is_pinned()
     assert runner.wait_graph_token_readback() == [12345]
     assert not runner._token_readback_pending
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="Cross-request CUDA Graph requires GPU")
+@torch.inference_mode()
+@pytest.mark.parametrize("window", [1, 2])
+def test_graph_reuse_keeps_requests_isolated(tiny_config, window):
+    from mini_llm.attention.graph_paged import GraphPagedAttentionBackend
+    from mini_llm.engine.hybrid_factory import assemble_hybrid_engine
+    from mini_llm.engine.sequence import Sequence
+    from mini_llm.models.qwen3_5.model import Qwen35ForCausalLM
+    from mini_llm.sampling_params import SamplingParams
+
+    def make_engine(reuse):
+        torch.manual_seed(214)
+        model = Qwen35ForCausalLM(tiny_config, GraphPagedAttentionBackend(), gdn_backend="reference")
+        engine = assemble_hybrid_engine(model, tiny_config, device="cuda", dtype=torch.float32,
+                                        block_size=4, num_blocks=16, max_num_seqs=1)
+        engine.model_runner.enable_decode_graph(max_blocks=4, warmup_steps=1, max_window_steps=window, reuse=reuse)
+        return engine
+
+    base, reuse = make_engine(False), make_engine(True)
+    runner = reuse.model_runner
+    sample = SamplingParams(temperature=0)
+
+    def tokens(engine, seq_id, ids, stop=()):
+        seq = Sequence(seq_id, "reuse test", ids, max_new_tokens=5, stop_token_ids=stop)
+        engine.add_request(seq)
+        while not seq.is_finished:
+            if window > 1:
+                engine.step_decode_window(sample, max_steps=window)
+            else:
+                engine.step(sample)
+        assert not (seq.block_table or engine.model_runner._graph_sessions
+                    or engine.model_runner.gdn_states.seq_to_slot
+                    or engine.scheduler.block_manager.used_block_ids)
+        return seq.output_token_ids
+
+    for offset, ids in enumerate(([2, 5, 7], [11, 13, 17, 19, 21], [3, 6])):
+        assert tokens(base, 500+offset, ids) == tokens(reuse, 600+offset, ids)
+    assert runner.decode_graph_stats["captures"] == 1
+    assert runner.decode_graph_stats["reuses"] == 2
+    old = runner._idle_graph_session
+    runner.check_finite = True
+    assert tokens(base, 520, [2,5,7]) == tokens(reuse, 620, [2,5,7])
+    assert old.closed and runner.decode_graph_stats["captures"] == 2
+    last = runner._idle_graph_session
+    runner.enable_decode_graph(max_blocks=4,warmup_steps=1,max_window_steps=window,reuse=True)
+    assert last.closed and runner._idle_graph_session is None
+    expected = tokens(base, 521, [3,6])
+    side = torch.cuda.Stream()
+    assert tokens(reuse, 621, [3,6]) == expected
+    assert runner.decode_graph_stats["captures"] == 3
+    last = runner._idle_graph_session
+    with torch.cuda.stream(side):
+        assert tokens(reuse, 622, [3,6]) == expected
+        assert old.closed and last.closed and runner.decode_graph_stats["captures"] == 4
+        assert tokens(reuse, 623, [3,6]) == expected
+    assert runner.decode_graph_stats["reuses"] == 3
+    runner.clear_decode_graph_cache()
+    assert runner._idle_graph_session is None
