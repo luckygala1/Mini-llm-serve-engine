@@ -1,0 +1,115 @@
+{
+  "projection_errors": {
+    "original_vs_fp32": {
+      "median": 5.2002540542162023e-05,
+      "maximum": 0.00021451761131174862
+    },
+    "tensorcore_vs_fp32": {
+      "median": 0.00013881537597626448,
+      "maximum": 0.0005289703258313239
+    },
+    "tensorcore_vs_original": {
+      "median": 0.00013746281183557585,
+      "maximum": 0.0005289434338919818
+    }
+  },
+  "late_layer_sweep": [
+    {
+      "start_layer": 64,
+      "projections": 0,
+      "prefill": 0.0,
+      "max_relative_l2": 0.0
+    },
+    {
+      "start_layer": 56,
+      "projections": 18,
+      "prefill": 0.0062250374194510695,
+      "max_relative_l2": 0.010376561167638175
+    },
+    {
+      "start_layer": 48,
+      "projections": 36,
+      "prefill": 0.010966386327904852,
+      "max_relative_l2": 0.010966386327904852
+    },
+    {
+      "start_layer": 40,
+      "projections": 54,
+      "prefill": 0.010755642467945782,
+      "max_relative_l2": 0.014500478600230361
+    },
+    {
+      "start_layer": 32,
+      "projections": 72,
+      "prefill": 0.012696175839160887,
+      "max_relative_l2": 0.018347577729238944
+    },
+    {
+      "start_layer": 0,
+      "projections": 144,
+      "prefill": 0.055456343936246016,
+      "max_relative_l2": 0.5673214705620689
+    }
+  ],
+  "metrics": {
+    "ttft_ms": {
+      "baseline": 392.84330399823375,
+      "candidate": 312.4291994899977,
+      "median_paired_drop_pct": 20.476466564466435,
+      "paired_drop_pct": [
+        19.477315363847424,
+        20.43641548158992,
+        20.3999782751213,
+        20.516517647342948,
+        21.240390980493263,
+        21.707756487327057
+      ],
+      "wins": 6
+    },
+    "total_ms": {
+      "baseline": 842.2748835000675,
+      "candidate": 764.1671565070283,
+      "median_paired_drop_pct": 10.125116817546015,
+      "paired_drop_pct": [
+        8.407603873251357,
+        9.291686176557,
+        9.488156983792727,
+        13.770536423213088,
+        10.762076651299301,
+        13.316631142999336
+      ],
+      "wins": 6
+    },
+    "tpot_steady_ms": {
+      "baseline": 16.399776194399845,
+      "candidate": 16.346826694239603,
+      "median_paired_drop_pct": 0.3993133252079506,
+      "paired_drop_pct": [
+        1.4524596020287328,
+        -0.07226316761683726,
+        0.5684998467117564,
+        0.027357321903631604,
+        0.23012680370414484,
+        5.5811942327295805
+      ],
+      "wins": 5
+    },
+    "peak_allocated_bytes": {
+      "baseline": 18686337024.0,
+      "candidate": 18686337024.0,
+      "median_paired_drop_pct": 0.0,
+      "paired_drop_pct": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    }
+  },
+  "paired_prefill_relative_l2": 0.012696175839160887,
+  "paired_max_relative_l2": 0.018347577729238944,
+  "paired_max_absolute": 0.375
+}

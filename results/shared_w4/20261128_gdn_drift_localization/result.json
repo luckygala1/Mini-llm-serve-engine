@@ -1,0 +1,4880 @@
+{
+  "model_sha256": "c99b7605df7431d56d1917c4e8487e62d2dad4e00d839fac2dc01beb7dcbbe91",
+  "config_sha256": "5a7682704f8c5d356fad32a7d1ae1d6bd4949962d3096a37e56aa4c6d8f12014",
+  "prompt_ids": [
+    283,
+    8137,
+    211388,
+    455,
+    283,
+    695,
+    8137,
+    211388,
+    455,
+    369,
+    449,
+    6163,
+    4383,
+    1116,
+    12069,
+    321,
+    283,
+    8137,
+    211388,
+    455,
+    283,
+    695,
+    8137,
+    211388,
+    455,
+    369,
+    449,
+    6163,
+    4383,
+    1116,
+    12069,
+    321,
+    283,
+    8137,
+    211388,
+    455,
+    283,
+    695,
+    8137,
+    211388,
+    455,
+    369,
+    449,
+    6163,
+    4383,
+    1116,
+    12069,
+    321,
+    283,
+    8137,
+    211388,
+    455,
+    283,
+    695,
+    8137,
+    211388,
+    455,
+    369,
+    449,
+    6163,
+    4383,
+    1116,
+    12069,
+    321,
+    283,
+    8137,
+    211388,
+    455,
+    283,
+    695,
+    8137,
+    211388,
+    455,
+    369,
+    449,
+    6163,
+    4383,
+    1116,
+    12069,
+    321,
+    283,
+    8137,
+    211388,
+    455,
+    283,
+    695,
+    8137,
+    211388,
+    455,
+    369,
+    449,
+    6163,
+    4383,
+    1116,
+    12069,
+    321,
+    283,
+    8137,
+    211388,
+    455,
+    283,
+    695,
+    8137,
+    211388,
+    455,
+    369,
+    449,
+    6163,
+    4383,
+    1116,
+    12069,
+    321,
+    283,
+    8137,
+    211388,
+    455,
+    283,
+    695,
+    8137,
+    211388,
+    455,
+    369,
+    449,
+    6163,
+    4383,
+    1116,
+    12069,
+    321
+  ],
+  "torch": "2.13.0+cu132",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "loaded": {
+    "packed_linears": 496,
+    "dense_parameters": 355,
+    "consumed_tensor_keys": 1843
+  },
+  "gemm_backend": "ordered_prefill_gate_up64",
+  "ordered_linears": 336,
+  "tiled_linears": 192,
+  "down64_linears": 64,
+  "qkv_tiled_linears": 48,
+  "out_tiled_linears": 48,
+  "gate_up64_linears": 128,
+  "trials": [
+    {
+      "roles": [],
+      "logits_by_step": [
+        {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "same_argmax": true
+        }
+      ],
+      "candidate_projections": 192,
+      "diagnostic": true,
+      "token_ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      },
+      "token_ready_ms": [
+        6509.149302000878,
+        6845.354602002772,
+        6862.466253980529,
+        6879.46839799406,
+        6896.397256001364,
+        6913.438299990958,
+        6930.361663980875,
+        6947.296639002161,
+        6964.458337984979,
+        6981.484805990476,
+        6998.515831975965,
+        7015.492075996008,
+        7032.474658975843,
+        7049.825956986751,
+        7066.8210159929,
+        7083.807841001544,
+        7100.820753985317,
+        7118.21238900302,
+        7135.227905004285,
+        7154.701567982556
+      ],
+      "ttft_ms": 6509.149302000878,
+      "total_ms": 7154.701567982556,
+      "post_token_sync_ms": 0.03557599848136306,
+      "tpot_including_first_decode_ms": 33.97643505166726,
+      "tpot_steady_ms": 17.185942554432486,
+      "peak_allocated_bytes": 19234873856
+    },
+    {
+      "roles": [
+        "in_proj_qkv",
+        "in_proj_z",
+        "out_proj"
+      ],
+      "logits_by_step": [
+        {
+          "finite": true,
+          "max_abs": 0.703125,
+          "relative_l2": 0.055456343936246016,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.59375,
+          "relative_l2": 0.020964318316293622,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 3.29296875,
+          "relative_l2": 0.10412034657127012,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 1.453125,
+          "relative_l2": 0.07415874970980349,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 1.281005859375,
+          "relative_l2": 0.0599279988902386,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 1.8984375,
+          "relative_l2": 0.04538449380314209,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 1.6953125,
+          "relative_l2": 0.03495194760032232,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.623046875,
+          "relative_l2": 0.021063148397201355,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 8.7265625,
+          "relative_l2": 0.5673214705620689,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 1.3125,
+          "relative_l2": 0.07868710980255253,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.84375,
+          "relative_l2": 0.04653167533344527,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 3.3125,
+          "relative_l2": 0.167137962708966,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 1.84375,
+          "relative_l2": 0.059436630711814535,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.78125,
+          "relative_l2": 0.04735893298049191,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.828125,
+          "relative_l2": 0.031958230564599246,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.9375,
+          "relative_l2": 0.03468840992310774,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.734375,
+          "relative_l2": 0.04888322315937732,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.671875,
+          "relative_l2": 0.021016230517897454,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 0.87890625,
+          "relative_l2": 0.03264431857936256,
+          "same_argmax": true
+        },
+        {
+          "finite": true,
+          "max_abs": 1.875,
+          "relative_l2": 0.09533503757877654,
+          "same_argmax": true
+        }
+      ],
+      "candidate_projections": 336,
+      "diagnostic": true,
+      "token_ids": [
+        283,
+        8137,
+        211388,
+        455,
+        283,
+        695,
+        8137,
+        211388,
+        455,
+        369,
+        449,
+        6163,
+        4383,
+        1116,
+        12069,
+        321,
+        283,
+        8137,
+        211388,
+        455
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0
+      },
+      "token_ready_ms": [
+        696.1396139813587,
+        830.7549599849153,
+        847.2076269972604,
+        863.6423459975049,
+        880.0246639875695,
+        896.4601269981358,
+        912.8498270001728,
+        929.2398050019983,
+        945.6259550061077,
+        962.0097090082709,
+        978.368916985346,
+        994.8155309830327,
+        1011.3261459919158,
+        1027.7533890039194,
+        1044.2788040090818,
+        1060.7109559932724,
+        1077.0919869828504,
+        1093.5487719834782,
+        1109.9528049817309,
+        1129.3280980025884
+      ],
+      "ttft_ms": 696.1396139813587,
+      "total_ms": 1129.3280980025884,
+      "post_token_sync_ms": 0.043823005398735404,
+      "tpot_including_first_decode_ms": 22.799393895854195,
+      "tpot_steady_ms": 16.587396556537392,
+      "peak_allocated_bytes": 18715303936
+    }
+  ],
+  "projection_stats": {
+    "layers.0.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 4.2401119571877643e-05,
+        "base_l2": 4035.73388671875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.0001457605103496462,
+        "base_l2": 4035.73388671875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.0001474133605370298,
+        "base_l2": 4035.734375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.0.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 4.400035322760232e-05,
+        "base_l2": 2181.866943359375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00017706943617668003,
+        "base_l2": 2181.866943359375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00018086614727508277,
+        "base_l2": 2181.8671875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.0.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.00048828125,
+        "relative_l2": 8.172709385689814e-06,
+        "base_l2": 161.5944061279297,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 2.027463779086247e-05,
+        "base_l2": 161.5944061279297,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.001953125,
+        "relative_l2": 1.983621041290462e-05,
+        "base_l2": 161.5944061279297,
+        "bitwise_equal": false
+      }
+    },
+    "layers.1.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 9.499398584011942e-05,
+        "base_l2": 425.3457946777344,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.00014358620683196932,
+        "base_l2": 425.3457946777344,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00016465985390823334,
+        "base_l2": 425.34619140625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.1.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 5.341419091564603e-05,
+        "base_l2": 353.4967346191406,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 0.00013899542682338506,
+        "base_l2": 353.4967346191406,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0078125,
+        "relative_l2": 0.00013518826744984835,
+        "base_l2": 353.49664306640625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.1.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.0009765625,
+        "relative_l2": 3.839745477307588e-05,
+        "base_l2": 39.34019470214844,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.00048828125,
+        "relative_l2": 5.5316257203230634e-05,
+        "base_l2": 39.34019470214844,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0009765625,
+        "relative_l2": 5.9594938647933304e-05,
+        "base_l2": 39.3401985168457,
+        "bitwise_equal": false
+      }
+    },
+    "layers.2.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 5.691116166417487e-05,
+        "base_l2": 505.9560546875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.0001430972188245505,
+        "base_l2": 505.9560546875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.00014774651208426803,
+        "base_l2": 505.9562072753906,
+        "bitwise_equal": false
+      }
+    },
+    "layers.2.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 6.676890916423872e-05,
+        "base_l2": 449.09857177734375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.00014209208893589675,
+        "base_l2": 449.09857177734375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.00013621838297694921,
+        "base_l2": 449.09844970703125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.2.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.0009765625,
+        "relative_l2": 4.295550752431154e-05,
+        "base_l2": 40.044132232666016,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 0.00012467232591006905,
+        "base_l2": 40.044132232666016,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.001953125,
+        "relative_l2": 0.00012582297495100647,
+        "base_l2": 40.04413604736328,
+        "bitwise_equal": false
+      }
+    },
+    "layers.4.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 5.216444333200343e-05,
+        "base_l2": 528.7157592773438,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.00014463163097389042,
+        "base_l2": 528.7157592773438,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.00014427305723074824,
+        "base_l2": 528.7157592773438,
+        "bitwise_equal": false
+      }
+    },
+    "layers.4.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 4.418324169819243e-05,
+        "base_l2": 440.894287109375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.00014345285308081657,
+        "base_l2": 440.894287109375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.00014759138866793364,
+        "base_l2": 440.8944396972656,
+        "bitwise_equal": false
+      }
+    },
+    "layers.4.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.0009765625,
+        "relative_l2": 4.8691246774978936e-05,
+        "base_l2": 43.77867126464844,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0009765625,
+        "relative_l2": 9.55363575485535e-05,
+        "base_l2": 43.77867126464844,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0009765625,
+        "relative_l2": 9.559624595567584e-05,
+        "base_l2": 43.77866744995117,
+        "bitwise_equal": false
+      }
+    },
+    "layers.5.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 4.3537547753658146e-05,
+        "base_l2": 598.1573486328125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.00012977667211089283,
+        "base_l2": 598.1573486328125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.0001261669531231746,
+        "base_l2": 598.1572265625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.5.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 6.313716585282236e-05,
+        "base_l2": 617.5960693359375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001443785586161539,
+        "base_l2": 617.5960693359375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00015108368825167418,
+        "base_l2": 617.5963134765625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.5.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 0.00021451761131174862,
+        "base_l2": 36.9038200378418,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0009765625,
+        "relative_l2": 7.685097807552665e-05,
+        "base_l2": 36.9038200378418,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0078125,
+        "relative_l2": 0.00022488916874863207,
+        "base_l2": 36.90422821044922,
+        "bitwise_equal": false
+      }
+    },
+    "layers.6.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 4.203438584227115e-05,
+        "base_l2": 642.2743530273438,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.0001378856977680698,
+        "base_l2": 642.2743530273438,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.00013641585246659815,
+        "base_l2": 642.2742919921875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.6.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 4.732321758638136e-05,
+        "base_l2": 796.1292114257812,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001278004056075588,
+        "base_l2": 796.1292114257812,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00012799147225450724,
+        "base_l2": 796.1292114257812,
+        "bitwise_equal": false
+      }
+    },
+    "layers.6.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.0009765625,
+        "relative_l2": 4.2543932067928836e-05,
+        "base_l2": 50.319820404052734,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0009765625,
+        "relative_l2": 8.352662553079426e-05,
+        "base_l2": 50.319820404052734,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0009765625,
+        "relative_l2": 8.406264532823116e-05,
+        "base_l2": 50.319820404052734,
+        "bitwise_equal": false
+      }
+    },
+    "layers.8.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 4.933640593662858e-05,
+        "base_l2": 688.3175048828125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.00012767141743097454,
+        "base_l2": 688.3175048828125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.00013089367712382227,
+        "base_l2": 688.317626953125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.8.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 6.802461575716734e-05,
+        "base_l2": 647.5765380859375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.00011220484884688631,
+        "base_l2": 647.5765380859375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00012352877820376307,
+        "base_l2": 647.5767822265625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.8.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.00048828125,
+        "relative_l2": 3.489990922389552e-05,
+        "base_l2": 55.630035400390625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0009765625,
+        "relative_l2": 9.003096056403592e-05,
+        "base_l2": 55.630035400390625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0009765625,
+        "relative_l2": 9.13043986656703e-05,
+        "base_l2": 55.63003921508789,
+        "bitwise_equal": false
+      }
+    },
+    "layers.9.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 4.669353074859828e-05,
+        "base_l2": 657.1546630859375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.0001349072699667886,
+        "base_l2": 657.1546630859375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.00013731060607824475,
+        "base_l2": 657.15478515625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.9.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 4.236567474436015e-05,
+        "base_l2": 754.1309814453125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014484088751487434,
+        "base_l2": 754.1309814453125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014045667194295675,
+        "base_l2": 754.130859375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.9.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.0009765625,
+        "relative_l2": 5.0909169658552855e-05,
+        "base_l2": 44.385223388671875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0009765625,
+        "relative_l2": 0.00011687631194945425,
+        "base_l2": 44.385223388671875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0009765625,
+        "relative_l2": 0.00011833989265142009,
+        "base_l2": 44.38522720336914,
+        "bitwise_equal": false
+      }
+    },
+    "layers.10.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 6.30878857919015e-05,
+        "base_l2": 693.8181762695312,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014807730622123927,
+        "base_l2": 693.8181762695312,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00015505730698350817,
+        "base_l2": 693.8184204101562,
+        "bitwise_equal": false
+      }
+    },
+    "layers.10.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 4.721605364466086e-05,
+        "base_l2": 752.65234375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001429353142157197,
+        "base_l2": 752.65234375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001451196294510737,
+        "base_l2": 752.6524047851562,
+        "bitwise_equal": false
+      }
+    },
+    "layers.10.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 5.6176912039518356e-05,
+        "base_l2": 64.86467742919922,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 8.566982432967052e-05,
+        "base_l2": 64.86467742919922,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0009765625,
+        "relative_l2": 8.337873441632837e-05,
+        "base_l2": 64.86467742919922,
+        "bitwise_equal": false
+      }
+    },
+    "layers.12.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 5.3036510507809e-05,
+        "base_l2": 756.8623046875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014580371498595923,
+        "base_l2": 756.8623046875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001470730931032449,
+        "base_l2": 756.8623657226562,
+        "bitwise_equal": false
+      }
+    },
+    "layers.12.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 6.129012035671622e-05,
+        "base_l2": 887.5590209960938,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014578689297195524,
+        "base_l2": 887.5590209960938,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.000138060117023997,
+        "base_l2": 887.5586547851562,
+        "bitwise_equal": false
+      }
+    },
+    "layers.12.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 7.119678775779903e-05,
+        "base_l2": 53.958492279052734,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0009765625,
+        "relative_l2": 0.00011850481678266078,
+        "base_l2": 53.958492279052734,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.001953125,
+        "relative_l2": 0.00012459821300581098,
+        "base_l2": 53.95850372314453,
+        "bitwise_equal": false
+      }
+    },
+    "layers.13.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 5.008393418393098e-05,
+        "base_l2": 725.9898681640625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.0001339145819656551,
+        "base_l2": 725.9898681640625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.0001376965083181858,
+        "base_l2": 725.989990234375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.13.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 5.377756315283477e-05,
+        "base_l2": 951.2166748046875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00012881933071184903,
+        "base_l2": 951.2166748046875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00012405056622810662,
+        "base_l2": 951.2164306640625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.13.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 7.449075928889215e-05,
+        "base_l2": 55.14215850830078,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 0.00012532674008980393,
+        "base_l2": 55.14215850830078,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.001953125,
+        "relative_l2": 0.0001249534689122811,
+        "base_l2": 55.142154693603516,
+        "bitwise_equal": false
+      }
+    },
+    "layers.14.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 4.5877957745688036e-05,
+        "base_l2": 803.0982055664062,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00017059248057194054,
+        "base_l2": 803.0982055664062,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.0001719519350444898,
+        "base_l2": 803.0983276367188,
+        "bitwise_equal": false
+      }
+    },
+    "layers.14.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 6.484353070845827e-05,
+        "base_l2": 873.5283813476562,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00015624480147380382,
+        "base_l2": 873.5283813476562,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00015667181287426502,
+        "base_l2": 873.5283813476562,
+        "bitwise_equal": false
+      }
+    },
+    "layers.14.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.0009765625,
+        "relative_l2": 4.306143455323763e-05,
+        "base_l2": 71.83229064941406,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 9.673697786638513e-05,
+        "base_l2": 71.83229064941406,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.001953125,
+        "relative_l2": 9.526059147901833e-05,
+        "base_l2": 71.83228302001953,
+        "bitwise_equal": false
+      }
+    },
+    "layers.16.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 3.8562739064218476e-05,
+        "base_l2": 794.5786743164062,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001474605523981154,
+        "base_l2": 794.5786743164062,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014853430911898613,
+        "base_l2": 794.5786743164062,
+        "bitwise_equal": false
+      }
+    },
+    "layers.16.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 3.630058199632913e-05,
+        "base_l2": 957.0240478515625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001248078333446756,
+        "base_l2": 957.0240478515625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001246133033419028,
+        "base_l2": 957.0240478515625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.16.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.0009765625,
+        "relative_l2": 6.00901767029427e-05,
+        "base_l2": 60.71553039550781,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0005289703258313239,
+        "base_l2": 60.71553039550781,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0005289434338919818,
+        "base_l2": 60.71552658081055,
+        "bitwise_equal": false
+      }
+    },
+    "layers.17.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 6.044303881935775e-05,
+        "base_l2": 862.0452270507812,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00014511073823086917,
+        "base_l2": 862.0452270507812,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00015158651513047516,
+        "base_l2": 862.0454711914062,
+        "bitwise_equal": false
+      }
+    },
+    "layers.17.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 5.8392459322931245e-05,
+        "base_l2": 1145.9083251953125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001388239616062492,
+        "base_l2": 1145.9083251953125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001285423495573923,
+        "base_l2": 1145.90771484375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.17.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.0009765625,
+        "relative_l2": 7.20186872058548e-05,
+        "base_l2": 56.550785064697266,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 0.0001174927456304431,
+        "base_l2": 56.550785064697266,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.001953125,
+        "relative_l2": 0.00012023030285490677,
+        "base_l2": 56.55078887939453,
+        "bitwise_equal": false
+      }
+    },
+    "layers.18.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 4.4603777496377006e-05,
+        "base_l2": 916.2684936523438,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00015121878823265433,
+        "base_l2": 916.2684936523438,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001526177511550486,
+        "base_l2": 916.2685546875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.18.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 4.077684207004495e-05,
+        "base_l2": 1068.5877685546875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013446623052004725,
+        "base_l2": 1068.5877685546875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013071110879536718,
+        "base_l2": 1068.5875244140625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.18.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 5.66236958547961e-05,
+        "base_l2": 93.21319580078125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 0.00010971005394821987,
+        "base_l2": 93.21319580078125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.001953125,
+        "relative_l2": 0.00010696227400330827,
+        "base_l2": 93.21319580078125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.20.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 5.5453205277444795e-05,
+        "base_l2": 1512.243408203125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.000144046702189371,
+        "base_l2": 1512.243408203125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00013819040032103658,
+        "base_l2": 1512.2430419921875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.20.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 7.072983862599358e-05,
+        "base_l2": 1378.6116943359375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00015566842921543866,
+        "base_l2": 1378.6116943359375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.0001516991906100884,
+        "base_l2": 1378.611572265625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.20.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 6.30793219897896e-05,
+        "base_l2": 100.9744644165039,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.00011508006718941033,
+        "base_l2": 100.9744644165039,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.00011429718870203942,
+        "base_l2": 100.9744644165039,
+        "bitwise_equal": false
+      }
+    },
+    "layers.21.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 4.102363527636044e-05,
+        "base_l2": 1373.953125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013016023149248213,
+        "base_l2": 1373.953125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001302853343077004,
+        "base_l2": 1373.9532470703125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.21.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 6.0477847000584006e-05,
+        "base_l2": 1396.029541015625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.000144153818837367,
+        "base_l2": 1396.029541015625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00013656209921464324,
+        "base_l2": 1396.0291748046875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.21.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 6.399201811291277e-05,
+        "base_l2": 144.52281188964844,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 0.00011365136742824689,
+        "base_l2": 144.52281188964844,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0078125,
+        "relative_l2": 0.00012679857900366187,
+        "base_l2": 144.5229034423828,
+        "bitwise_equal": false
+      }
+    },
+    "layers.22.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 5.321978824213147e-05,
+        "base_l2": 1129.177001953125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00014610393554903567,
+        "base_l2": 1129.177001953125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.0001428664691047743,
+        "base_l2": 1129.1767578125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.22.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 4.147487925365567e-05,
+        "base_l2": 1167.8885498046875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00014518536045216024,
+        "base_l2": 1167.8885498046875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00014256728172767907,
+        "base_l2": 1167.888427734375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.22.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 4.6339304390130565e-05,
+        "base_l2": 100.16619873046875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.00011257254664087668,
+        "base_l2": 100.16619873046875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.00011743229697458446,
+        "base_l2": 100.16622161865234,
+        "bitwise_equal": false
+      }
+    },
+    "layers.24.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 4.8964906454784796e-05,
+        "base_l2": 1117.37744140625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014085035945754498,
+        "base_l2": 1117.37744140625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013932862202636898,
+        "base_l2": 1117.3773193359375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.24.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 5.532005525310524e-05,
+        "base_l2": 988.6829223632812,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014658180589322,
+        "base_l2": 988.6829223632812,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014684494817629457,
+        "base_l2": 988.6829223632812,
+        "bitwise_equal": false
+      }
+    },
+    "layers.24.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 5.5826887546572834e-05,
+        "base_l2": 117.8081283569336,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.00013409763050731272,
+        "base_l2": 117.8081283569336,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.00013568572467193007,
+        "base_l2": 117.80814361572266,
+        "bitwise_equal": false
+      }
+    },
+    "layers.25.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 3.876699702232145e-05,
+        "base_l2": 1193.7127685546875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001451619027648121,
+        "base_l2": 1193.7127685546875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014610504149459302,
+        "base_l2": 1193.712890625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.25.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 4.577166328090243e-05,
+        "base_l2": 1188.7547607421875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001334311964455992,
+        "base_l2": 1188.7547607421875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001301454467466101,
+        "base_l2": 1188.754638671875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.25.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 5.4655381973134354e-05,
+        "base_l2": 120.85749053955078,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.00011541505227796733,
+        "base_l2": 120.85749053955078,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.00011193679529242218,
+        "base_l2": 120.85746765136719,
+        "bitwise_equal": false
+      }
+    },
+    "layers.26.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 4.279634958948009e-05,
+        "base_l2": 1108.0726318359375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014822138473391533,
+        "base_l2": 1108.0726318359375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001472628937335685,
+        "base_l2": 1108.0726318359375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.26.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 6.407335604308173e-05,
+        "base_l2": 1119.4552001953125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00015698619245085865,
+        "base_l2": 1119.4552001953125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00015581953630317003,
+        "base_l2": 1119.4552001953125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.26.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 5.8801942941499874e-05,
+        "base_l2": 124.69564056396484,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 0.00011145372991450131,
+        "base_l2": 124.69564056396484,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.001953125,
+        "relative_l2": 0.00010993098840117455,
+        "base_l2": 124.69563293457031,
+        "bitwise_equal": false
+      }
+    },
+    "layers.28.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 4.838868335355073e-05,
+        "base_l2": 1132.4796142578125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014149821072351187,
+        "base_l2": 1132.4796142578125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001433927536709234,
+        "base_l2": 1132.479736328125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.28.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 3.667865166789852e-05,
+        "base_l2": 1118.634765625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00015003886073827744,
+        "base_l2": 1118.634765625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014998461119830608,
+        "base_l2": 1118.634765625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.28.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 6.001320434734225e-05,
+        "base_l2": 123.71540832519531,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.00013215058424975723,
+        "base_l2": 123.71540832519531,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.00013402300828602165,
+        "base_l2": 123.71541595458984,
+        "bitwise_equal": false
+      }
+    },
+    "layers.29.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 5.9149355365661904e-05,
+        "base_l2": 1093.9835205078125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013932610454503447,
+        "base_l2": 1093.9835205078125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013524737732950598,
+        "base_l2": 1093.983154296875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.29.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 2.935695374617353e-05,
+        "base_l2": 1349.4925537109375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013801403110846877,
+        "base_l2": 1349.4925537109375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001379285240545869,
+        "base_l2": 1349.4925537109375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.29.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 4.730689033749513e-05,
+        "base_l2": 117.21260070800781,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.00013352802488952875,
+        "base_l2": 117.21260070800781,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.0001372650294797495,
+        "base_l2": 117.2126235961914,
+        "bitwise_equal": false
+      }
+    },
+    "layers.30.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 5.5619660997763276e-05,
+        "base_l2": 1142.151611328125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00015603042265865952,
+        "base_l2": 1142.151611328125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00015087361680343747,
+        "base_l2": 1142.1513671875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.30.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 4.152347901253961e-05,
+        "base_l2": 1218.1182861328125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014046671276446432,
+        "base_l2": 1218.1182861328125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013796113489661366,
+        "base_l2": 1218.1181640625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.30.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 9.090675303013995e-05,
+        "base_l2": 147.38331604003906,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 0.00013394224515650421,
+        "base_l2": 147.38331604003906,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.00011847441783174872,
+        "base_l2": 147.38319396972656,
+        "bitwise_equal": false
+      }
+    },
+    "layers.32.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 5.56239319848828e-05,
+        "base_l2": 1176.7274169921875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014442495012190193,
+        "base_l2": 1176.7274169921875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001469255075789988,
+        "base_l2": 1176.7275390625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.32.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 4.9152149586007e-05,
+        "base_l2": 1266.6595458984375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014225259656086564,
+        "base_l2": 1266.6595458984375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014196030679158866,
+        "base_l2": 1266.659423828125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.32.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 5.006630817661062e-05,
+        "base_l2": 150.89419555664062,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.0001267044572159648,
+        "base_l2": 150.89419555664062,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.0001292279630433768,
+        "base_l2": 150.89422607421875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.33.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 4.183304190519266e-05,
+        "base_l2": 1197.7122802734375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014216150157153606,
+        "base_l2": 1197.7122802734375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001409789256285876,
+        "base_l2": 1197.712158203125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.33.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 3.889533400069922e-05,
+        "base_l2": 1629.0869140625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.000135078516905196,
+        "base_l2": 1629.0869140625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013414084969554096,
+        "base_l2": 1629.0869140625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.33.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 6.074935299693607e-05,
+        "base_l2": 137.649658203125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.00012554416025523096,
+        "base_l2": 137.649658203125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.00012350815813988447,
+        "base_l2": 137.64964294433594,
+        "bitwise_equal": false
+      }
+    },
+    "layers.34.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 4.636730227502994e-05,
+        "base_l2": 1231.36474609375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013265635061543435,
+        "base_l2": 1231.36474609375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013209808093961328,
+        "base_l2": 1231.36474609375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.34.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 4.973518298356794e-05,
+        "base_l2": 1319.5396728515625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001331384846707806,
+        "base_l2": 1319.5396728515625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001284504251088947,
+        "base_l2": 1319.5394287109375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.34.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 7.10901222191751e-05,
+        "base_l2": 154.91493225097656,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.0001074327519745566,
+        "base_l2": 154.91493225097656,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.001953125,
+        "relative_l2": 0.00010130542796105146,
+        "base_l2": 154.91490173339844,
+        "bitwise_equal": false
+      }
+    },
+    "layers.36.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 5.123799201101065e-05,
+        "base_l2": 1724.8114013671875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.0001423045905539766,
+        "base_l2": 1724.8114013671875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00014188587374519557,
+        "base_l2": 1724.811279296875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.36.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 5.2920091548003256e-05,
+        "base_l2": 1569.4210205078125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013132969615980983,
+        "base_l2": 1569.4210205078125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013413299166131765,
+        "base_l2": 1569.4212646484375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.36.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 7.328659557970241e-05,
+        "base_l2": 147.8284912109375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.00011563330190256238,
+        "base_l2": 147.8284912109375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.0001162629559985362,
+        "base_l2": 147.8284912109375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.37.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 7.324197213165462e-05,
+        "base_l2": 1701.793212890625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00014536343223880976,
+        "base_l2": 1701.793212890625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.0001548068830743432,
+        "base_l2": 1701.7940673828125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.37.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 4.212235216982663e-05,
+        "base_l2": 1793.556640625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00015241384971886873,
+        "base_l2": 1793.556640625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00015380217519123107,
+        "base_l2": 1793.5567626953125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.37.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 5.48693242308218e-05,
+        "base_l2": 145.41067504882812,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.0001335790439043194,
+        "base_l2": 145.41067504882812,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.00013302720617502928,
+        "base_l2": 145.41067504882812,
+        "bitwise_equal": false
+      }
+    },
+    "layers.38.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 4.3785177695099264e-05,
+        "base_l2": 1332.49072265625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00015472862287424505,
+        "base_l2": 1332.49072265625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00015474982501473278,
+        "base_l2": 1332.49072265625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.38.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 5.319574847817421e-05,
+        "base_l2": 1551.4505615234375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001449529081583023,
+        "base_l2": 1551.4505615234375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014216415002010763,
+        "base_l2": 1551.450439453125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.38.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 6.148553802631795e-05,
+        "base_l2": 91.48617553710938,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 0.0001212175702676177,
+        "base_l2": 91.48617553710938,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.001953125,
+        "relative_l2": 0.00011832114978460595,
+        "base_l2": 91.48616790771484,
+        "bitwise_equal": false
+      }
+    },
+    "layers.40.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 4.651837298297323e-05,
+        "base_l2": 1343.5958251953125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013199982640799135,
+        "base_l2": 1343.5958251953125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013307275366969407,
+        "base_l2": 1343.5958251953125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.40.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 4.73956206406001e-05,
+        "base_l2": 1234.3662109375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013500219210982323,
+        "base_l2": 1234.3662109375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013670283078681678,
+        "base_l2": 1234.3662109375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.40.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 7.700176502112299e-05,
+        "base_l2": 172.95835876464844,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 0.0001386744115734473,
+        "base_l2": 172.95835876464844,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0078125,
+        "relative_l2": 0.0001324736949754879,
+        "base_l2": 172.9583282470703,
+        "bitwise_equal": false
+      }
+    },
+    "layers.41.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 5.3016708989162e-05,
+        "base_l2": 1280.164794921875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013621198013424873,
+        "base_l2": 1280.164794921875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013386624050326645,
+        "base_l2": 1280.1646728515625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.41.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 4.580965105560608e-05,
+        "base_l2": 1306.227783203125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013880679034627974,
+        "base_l2": 1306.227783203125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.000136584960273467,
+        "base_l2": 1306.2276611328125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.41.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.001953125,
+        "relative_l2": 3.995411316282116e-05,
+        "base_l2": 152.45474243164062,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 9.451036021346226e-05,
+        "base_l2": 152.45474243164062,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.00390625,
+        "relative_l2": 9.538463928038254e-05,
+        "base_l2": 152.45474243164062,
+        "bitwise_equal": false
+      }
+    },
+    "layers.42.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 3.885704427375458e-05,
+        "base_l2": 1217.826904296875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014655213453806937,
+        "base_l2": 1217.826904296875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014470818859990686,
+        "base_l2": 1217.82666015625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.42.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 5.8847635955316946e-05,
+        "base_l2": 1252.4658203125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014057151565793902,
+        "base_l2": 1252.4658203125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014429121802095324,
+        "base_l2": 1252.4659423828125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.42.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 4.853126665693708e-05,
+        "base_l2": 166.7138671875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.0001050104692694731,
+        "base_l2": 166.7138671875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.0001046718389261514,
+        "base_l2": 166.71388244628906,
+        "bitwise_equal": false
+      }
+    },
+    "layers.44.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 5.664987111231312e-05,
+        "base_l2": 1298.532470703125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00015827949391677976,
+        "base_l2": 1298.532470703125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00015818221436347812,
+        "base_l2": 1298.532470703125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.44.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 5.225221684668213e-05,
+        "base_l2": 1246.5343017578125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014568616461474448,
+        "base_l2": 1246.5343017578125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014631850353907794,
+        "base_l2": 1246.534423828125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.44.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 7.151291356422007e-05,
+        "base_l2": 145.45455932617188,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.0001343092881143093,
+        "base_l2": 145.45455932617188,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.0001294829708058387,
+        "base_l2": 145.45452880859375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.45.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 4.275518222129904e-05,
+        "base_l2": 1192.0274658203125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014363437367137522,
+        "base_l2": 1192.0274658203125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001435731101082638,
+        "base_l2": 1192.0274658203125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.45.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 4.9942922487389296e-05,
+        "base_l2": 1397.72412109375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013770801888313144,
+        "base_l2": 1397.72412109375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013739310088567436,
+        "base_l2": 1397.7239990234375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.45.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 6.611779099330306e-05,
+        "base_l2": 164.2638397216797,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.00012349932512734085,
+        "base_l2": 164.2638397216797,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.0001273240050068125,
+        "base_l2": 164.2638702392578,
+        "bitwise_equal": false
+      }
+    },
+    "layers.46.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 5.14030471094884e-05,
+        "base_l2": 1263.5960693359375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014212737733032554,
+        "base_l2": 1263.5960693359375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001392388658132404,
+        "base_l2": 1263.595947265625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.46.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 4.526187331066467e-05,
+        "base_l2": 1361.534423828125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013270914496388286,
+        "base_l2": 1361.534423828125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001305545592913404,
+        "base_l2": 1361.5343017578125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.46.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 6.54175310046412e-05,
+        "base_l2": 195.6648712158203,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.00011762126814574003,
+        "base_l2": 195.6648712158203,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.00011790751159423962,
+        "base_l2": 195.6648712158203,
+        "bitwise_equal": false
+      }
+    },
+    "layers.48.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 7.510127761634067e-05,
+        "base_l2": 1361.0128173828125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00015913059178274125,
+        "base_l2": 1361.0128173828125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.0001655791566008702,
+        "base_l2": 1361.0133056640625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.48.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 4.490301580517553e-05,
+        "base_l2": 1393.9853515625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00015410923515446484,
+        "base_l2": 1393.9853515625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001531320158392191,
+        "base_l2": 1393.9853515625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.48.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 5.259280442260206e-05,
+        "base_l2": 202.443115234375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.00013348297215998173,
+        "base_l2": 202.443115234375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.0001367105869576335,
+        "base_l2": 202.44314575195312,
+        "bitwise_equal": false
+      }
+    },
+    "layers.49.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 4.191809784970246e-05,
+        "base_l2": 1419.859619140625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.0001423830253770575,
+        "base_l2": 1419.859619140625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00014000960800331086,
+        "base_l2": 1419.8594970703125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.49.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 4.892482320428826e-05,
+        "base_l2": 1805.1158447265625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013702327851206064,
+        "base_l2": 1805.1158447265625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013753252278547734,
+        "base_l2": 1805.115966796875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.49.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 6.150967965368181e-05,
+        "base_l2": 231.9019317626953,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.0001159550593001768,
+        "base_l2": 231.9019317626953,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.00390625,
+        "relative_l2": 0.00012029310164507478,
+        "base_l2": 231.90196228027344,
+        "bitwise_equal": false
+      }
+    },
+    "layers.50.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 4.3921088945353404e-05,
+        "base_l2": 1509.0130615234375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00016732762742321938,
+        "base_l2": 1509.0130615234375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.0001657359825912863,
+        "base_l2": 1509.012939453125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.50.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 5.329103805706836e-05,
+        "base_l2": 1766.38330078125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00015266674745362252,
+        "base_l2": 1766.38330078125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.0001536164345452562,
+        "base_l2": 1766.3834228515625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.50.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 6.094590207794681e-05,
+        "base_l2": 323.3857727050781,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.00012314501509536058,
+        "base_l2": 323.3857727050781,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.00012249911378603429,
+        "base_l2": 323.3857727050781,
+        "bitwise_equal": false
+      }
+    },
+    "layers.52.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 6.567021773662418e-05,
+        "base_l2": 2180.1162109375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00014785575331188738,
+        "base_l2": 2180.1162109375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00015230229473672807,
+        "base_l2": 2180.116455078125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.52.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 5.453812627820298e-05,
+        "base_l2": 1914.79736328125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014496241055894643,
+        "base_l2": 1914.79736328125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014566040772479028,
+        "base_l2": 1914.7974853515625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.52.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 5.518177567864768e-05,
+        "base_l2": 323.50933837890625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 0.00013617746299132705,
+        "base_l2": 323.50933837890625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0078125,
+        "relative_l2": 0.00013714918168261647,
+        "base_l2": 323.50933837890625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.53.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 4.9059250159189105e-05,
+        "base_l2": 2127.4755859375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00015727823483757675,
+        "base_l2": 2127.4755859375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00015689083375036716,
+        "base_l2": 2127.4755859375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.53.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 4.348536458564922e-05,
+        "base_l2": 1792.77099609375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014039305096957833,
+        "base_l2": 1792.77099609375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00013759432476945221,
+        "base_l2": 1792.770751953125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.53.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 5.8883586461888626e-05,
+        "base_l2": 274.3891906738281,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 0.00012074041296727955,
+        "base_l2": 274.3891906738281,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0078125,
+        "relative_l2": 0.00012143594358349219,
+        "base_l2": 274.38922119140625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.54.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 5.0010272389044985e-05,
+        "base_l2": 1880.87158203125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00015032367082312703,
+        "base_l2": 1880.87158203125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.0001524955005152151,
+        "base_l2": 1880.871826171875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.54.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 4.6205332182580605e-05,
+        "base_l2": 2012.57568359375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00014729586837347597,
+        "base_l2": 2012.57568359375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00014897102664690465,
+        "base_l2": 2012.5758056640625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.54.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 7.425354124279693e-05,
+        "base_l2": 265.53729248046875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00015734635235276073,
+        "base_l2": 265.53729248046875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00015974388225004077,
+        "base_l2": 265.5373229980469,
+        "bitwise_equal": false
+      }
+    },
+    "layers.56.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 5.8029847423313186e-05,
+        "base_l2": 2232.916748046875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00015622713544871658,
+        "base_l2": 2232.916748046875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00015409359184559435,
+        "base_l2": 2232.916259765625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.56.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 5.7052733609452844e-05,
+        "base_l2": 1865.6038818359375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00014400504005607218,
+        "base_l2": 1865.6038818359375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00014454052143264562,
+        "base_l2": 1865.6038818359375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.56.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 6.501148891402408e-05,
+        "base_l2": 314.7390441894531,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 0.00012623198563233018,
+        "base_l2": 314.7390441894531,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0078125,
+        "relative_l2": 0.00012933342077303678,
+        "base_l2": 314.73907470703125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.57.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 4.656404416891746e-05,
+        "base_l2": 2513.4970703125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.0001561061799293384,
+        "base_l2": 2513.4970703125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.0001540457597002387,
+        "base_l2": 2513.496826171875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.57.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 5.589605643763207e-05,
+        "base_l2": 2016.6983642578125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00015813081699889153,
+        "base_l2": 2016.6983642578125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.0001552437897771597,
+        "base_l2": 2016.6981201171875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.57.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 5.4639069276163355e-05,
+        "base_l2": 272.0633239746094,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 0.00012249893916305155,
+        "base_l2": 272.0633239746094,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0078125,
+        "relative_l2": 0.000117112162115518,
+        "base_l2": 272.063232421875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.58.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 4.210059705656022e-05,
+        "base_l2": 2191.781005859375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00013798600411973894,
+        "base_l2": 2191.781005859375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00013921770732849836,
+        "base_l2": 2191.781005859375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.58.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 4.5146371121518314e-05,
+        "base_l2": 2059.5703125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0001468260888941586,
+        "base_l2": 2059.5703125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00014482633559964597,
+        "base_l2": 2059.56982421875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.58.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 4.169984458712861e-05,
+        "base_l2": 342.894775390625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.00390625,
+        "relative_l2": 7.813218689989299e-05,
+        "base_l2": 342.894775390625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0078125,
+        "relative_l2": 8.187873754650354e-05,
+        "base_l2": 342.89483642578125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.60.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 5.958505062153563e-05,
+        "base_l2": 2892.59619140625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.0001354466803604737,
+        "base_l2": 2892.59619140625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.000131917156977579,
+        "base_l2": 2892.595947265625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.60.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 5.0236172683071345e-05,
+        "base_l2": 2625.0771484375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.0001438452600268647,
+        "base_l2": 2625.0771484375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00014611824008170515,
+        "base_l2": 2625.077392578125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.60.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 4.604658897733316e-05,
+        "base_l2": 642.7651977539062,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.00010374058911111206,
+        "base_l2": 642.7651977539062,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.00010317273699911311,
+        "base_l2": 642.7651977539062,
+        "bitwise_equal": false
+      }
+    },
+    "layers.61.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 4.2558054701657966e-05,
+        "base_l2": 2184.7939453125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.0001413707504980266,
+        "base_l2": 2184.7939453125,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.0001383464696118608,
+        "base_l2": 2184.793701171875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.61.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 4.98734661960043e-05,
+        "base_l2": 2280.452880859375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00014670914970338345,
+        "base_l2": 2280.452880859375,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.0001477213518228382,
+        "base_l2": 2280.452880859375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.61.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 6.896329432493076e-05,
+        "base_l2": 465.1429138183594,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0078125,
+        "relative_l2": 0.00012864958262071013,
+        "base_l2": 465.1429138183594,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0078125,
+        "relative_l2": 0.00013349165965337306,
+        "base_l2": 465.14300537109375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.62.linear_attn.in_proj_qkv": {
+      "original_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 5.184063775232062e-05,
+        "base_l2": 2734.750244140625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.125,
+        "relative_l2": 0.00015727500431239605,
+        "base_l2": 2734.750244140625,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.125,
+        "relative_l2": 0.0001551929017296061,
+        "base_l2": 2734.75,
+        "bitwise_equal": false
+      }
+    },
+    "layers.62.linear_attn.in_proj_z": {
+      "original_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 5.915328802075237e-05,
+        "base_l2": 2618.410888671875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00014122441643849015,
+        "base_l2": 2618.410888671875,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00013843340275343508,
+        "base_l2": 2618.41064453125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.62.linear_attn.out_proj": {
+      "original_vs_fp32": {
+        "max_abs": 0.015625,
+        "relative_l2": 6.290457531576976e-05,
+        "base_l2": 936.7503051757812,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_fp32": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00012135977885918692,
+        "base_l2": 936.7503051757812,
+        "bitwise_equal": false
+      },
+      "tensorcore_vs_original": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00012189550761831924,
+        "base_l2": 936.7503051757812,
+        "bitwise_equal": false
+      }
+    }
+  },
+  "boundary_drift": {
+    "layers.0.linear_attn": {
+      "output": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.0007169854361563921,
+        "base_l2": 161.5756072998047,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.042616844177246094,
+        "relative_l2": 0.0005655052373185754,
+        "base_l2": 299.822509765625,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.000150725434650667,
+        "base_l2": 717.7011108398438,
+        "bitwise_equal": false
+      }
+    },
+    "layers.0": {
+      "output": {
+        "max_abs": 0.125,
+        "relative_l2": 0.0012091348180547357,
+        "base_l2": 176.5518798828125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.1.linear_attn": {
+      "output": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.00354944821447134,
+        "base_l2": 39.33908462524414,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.0021207034587860107,
+        "relative_l2": 0.0033616747241467237,
+        "base_l2": 3.128619432449341,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.0022362959571182728,
+        "base_l2": 67.05938720703125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.1": {
+      "output": {
+        "max_abs": 0.125,
+        "relative_l2": 0.0016046942910179496,
+        "base_l2": 216.26040649414062,
+        "bitwise_equal": false
+      }
+    },
+    "layers.2.linear_attn": {
+      "output": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.007317075040191412,
+        "base_l2": 40.044334411621094,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.0014253854751586914,
+        "relative_l2": 0.0037545927334576845,
+        "base_l2": 2.521101713180542,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.0033502818550914526,
+        "base_l2": 71.46528625488281,
+        "bitwise_equal": false
+      }
+    },
+    "layers.2": {
+      "output": {
+        "max_abs": 0.25,
+        "relative_l2": 0.0038316904101520777,
+        "base_l2": 203.8910675048828,
+        "bitwise_equal": false
+      }
+    },
+    "layers.3": {
+      "output": {
+        "max_abs": 0.25,
+        "relative_l2": 0.0032425650861114264,
+        "base_l2": 300.3030090332031,
+        "bitwise_equal": false
+      }
+    },
+    "layers.4.linear_attn": {
+      "output": {
+        "max_abs": 0.1875,
+        "relative_l2": 0.011684617958962917,
+        "base_l2": 43.77848815917969,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.002062290906906128,
+        "relative_l2": 0.006790476385504007,
+        "base_l2": 2.200942039489746,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.015625,
+        "relative_l2": 0.0053437240421772,
+        "base_l2": 75.33659362792969,
+        "bitwise_equal": false
+      }
+    },
+    "layers.4": {
+      "output": {
+        "max_abs": 0.25,
+        "relative_l2": 0.003491590963676572,
+        "base_l2": 330.9998474121094,
+        "bitwise_equal": false
+      }
+    },
+    "layers.5.linear_attn": {
+      "output": {
+        "max_abs": 0.15625,
+        "relative_l2": 0.012106698006391525,
+        "base_l2": 36.904335021972656,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.0014811456203460693,
+        "relative_l2": 0.007290243171155453,
+        "base_l2": 1.8756977319717407,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.005568217020481825,
+        "base_l2": 84.03457641601562,
+        "bitwise_equal": false
+      }
+    },
+    "layers.5": {
+      "output": {
+        "max_abs": 0.25,
+        "relative_l2": 0.0036972120869904757,
+        "base_l2": 365.7590026855469,
+        "bitwise_equal": false
+      }
+    },
+    "layers.6.linear_attn": {
+      "output": {
+        "max_abs": 0.1015625,
+        "relative_l2": 0.010056497529149055,
+        "base_l2": 50.31992721557617,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.0030084848403930664,
+        "relative_l2": 0.005602322053164244,
+        "base_l2": 2.838559865951538,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.006752159912139177,
+        "base_l2": 92.14041900634766,
+        "bitwise_equal": false
+      }
+    },
+    "layers.6": {
+      "output": {
+        "max_abs": 0.375,
+        "relative_l2": 0.004252156242728233,
+        "base_l2": 390.00506591796875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.7": {
+      "output": {
+        "max_abs": 0.5,
+        "relative_l2": 0.00433015963062644,
+        "base_l2": 450.4460754394531,
+        "bitwise_equal": false
+      }
+    },
+    "layers.8.linear_attn": {
+      "output": {
+        "max_abs": 0.21875,
+        "relative_l2": 0.012972337193787098,
+        "base_l2": 55.63020706176758,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.0014020055532455444,
+        "relative_l2": 0.007706775795668364,
+        "base_l2": 1.8997793197631836,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.007737495470792055,
+        "base_l2": 100.35773468017578,
+        "bitwise_equal": false
+      }
+    },
+    "layers.8": {
+      "output": {
+        "max_abs": 0.25,
+        "relative_l2": 0.0042127459309995174,
+        "base_l2": 503.3936462402344,
+        "bitwise_equal": false
+      }
+    },
+    "layers.9.linear_attn": {
+      "output": {
+        "max_abs": 0.15625,
+        "relative_l2": 0.014233624562621117,
+        "base_l2": 44.386356353759766,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.004684362560510635,
+        "relative_l2": 0.0052821156568825245,
+        "base_l2": 3.7016966342926025,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.007481031585484743,
+        "base_l2": 98.12077331542969,
+        "bitwise_equal": false
+      }
+    },
+    "layers.9": {
+      "output": {
+        "max_abs": 0.25,
+        "relative_l2": 0.004459455609321594,
+        "base_l2": 531.8936157226562,
+        "bitwise_equal": false
+      }
+    },
+    "layers.10.linear_attn": {
+      "output": {
+        "max_abs": 0.125,
+        "relative_l2": 0.010596676729619503,
+        "base_l2": 64.86541748046875,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.0019658803939819336,
+        "relative_l2": 0.0056450506672263145,
+        "base_l2": 3.019639492034912,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.008352134376764297,
+        "base_l2": 104.84420013427734,
+        "bitwise_equal": false
+      }
+    },
+    "layers.10": {
+      "output": {
+        "max_abs": 0.25,
+        "relative_l2": 0.004526022356003523,
+        "base_l2": 567.6941528320312,
+        "bitwise_equal": false
+      }
+    },
+    "layers.11": {
+      "output": {
+        "max_abs": 0.5,
+        "relative_l2": 0.004515414126217365,
+        "base_l2": 625.9421997070312,
+        "bitwise_equal": false
+      }
+    },
+    "layers.12.linear_attn": {
+      "output": {
+        "max_abs": 0.078125,
+        "relative_l2": 0.014618393033742905,
+        "base_l2": 53.95960998535156,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.006170094013214111,
+        "relative_l2": 0.007785717025399208,
+        "base_l2": 2.6534433364868164,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.00789761170744896,
+        "base_l2": 112.5284194946289,
+        "bitwise_equal": false
+      }
+    },
+    "layers.12": {
+      "output": {
+        "max_abs": 0.5,
+        "relative_l2": 0.00464939558878541,
+        "base_l2": 659.1692504882812,
+        "bitwise_equal": false
+      }
+    },
+    "layers.13.linear_attn": {
+      "output": {
+        "max_abs": 0.0703125,
+        "relative_l2": 0.014609416015446186,
+        "base_l2": 55.14347839355469,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.003381006419658661,
+        "relative_l2": 0.00724424235522747,
+        "base_l2": 2.8270821571350098,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.008073304779827595,
+        "base_l2": 108.30049133300781,
+        "bitwise_equal": false
+      }
+    },
+    "layers.13": {
+      "output": {
+        "max_abs": 0.5,
+        "relative_l2": 0.004795602988451719,
+        "base_l2": 684.04638671875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.14.linear_attn": {
+      "output": {
+        "max_abs": 0.1015625,
+        "relative_l2": 0.012489578686654568,
+        "base_l2": 71.83235168457031,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.0037401914596557617,
+        "relative_l2": 0.008342929184436798,
+        "base_l2": 2.937711715698242,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.008259684778749943,
+        "base_l2": 120.63484191894531,
+        "bitwise_equal": false
+      }
+    },
+    "layers.14": {
+      "output": {
+        "max_abs": 0.5,
+        "relative_l2": 0.005012032110244036,
+        "base_l2": 706.3614501953125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.15": {
+      "output": {
+        "max_abs": 0.5,
+        "relative_l2": 0.00516101997345686,
+        "base_l2": 731.5570068359375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.16.linear_attn": {
+      "output": {
+        "max_abs": 0.078125,
+        "relative_l2": 0.016059502959251404,
+        "base_l2": 60.71686553955078,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.002641811966896057,
+        "relative_l2": 0.008817254565656185,
+        "base_l2": 2.4173531532287598,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.008279791101813316,
+        "base_l2": 118.54188537597656,
+        "bitwise_equal": false
+      }
+    },
+    "layers.16": {
+      "output": {
+        "max_abs": 0.5,
+        "relative_l2": 0.005388271063566208,
+        "base_l2": 743.6613159179688,
+        "bitwise_equal": false
+      }
+    },
+    "layers.17.linear_attn": {
+      "output": {
+        "max_abs": 0.04296875,
+        "relative_l2": 0.01791086234152317,
+        "base_l2": 56.55220031738281,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.0020929723978042603,
+        "relative_l2": 0.007723770570009947,
+        "base_l2": 2.9165422916412354,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.0625,
+        "relative_l2": 0.007988214492797852,
+        "base_l2": 130.69601440429688,
+        "bitwise_equal": false
+      }
+    },
+    "layers.17": {
+      "output": {
+        "max_abs": 0.5,
+        "relative_l2": 0.0057751331478357315,
+        "base_l2": 739.1434936523438,
+        "bitwise_equal": false
+      }
+    },
+    "layers.18.linear_attn": {
+      "output": {
+        "max_abs": 0.1484375,
+        "relative_l2": 0.01458029355853796,
+        "base_l2": 93.21531677246094,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.008852720260620117,
+        "relative_l2": 0.007492457050830126,
+        "base_l2": 5.0438551902771,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.03125,
+        "relative_l2": 0.008248507976531982,
+        "base_l2": 135.4463653564453,
+        "bitwise_equal": false
+      }
+    },
+    "layers.18": {
+      "output": {
+        "max_abs": 1.0,
+        "relative_l2": 0.006570002995431423,
+        "base_l2": 723.5247192382812,
+        "bitwise_equal": false
+      }
+    },
+    "layers.19": {
+      "output": {
+        "max_abs": 1.25,
+        "relative_l2": 0.007844879291951656,
+        "base_l2": 688.8722534179688,
+        "bitwise_equal": false
+      }
+    },
+    "layers.20.linear_attn": {
+      "output": {
+        "max_abs": 0.359375,
+        "relative_l2": 0.021685384213924408,
+        "base_l2": 100.97705078125,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.009151645004749298,
+        "relative_l2": 0.009444435127079487,
+        "base_l2": 7.904359817504883,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.078125,
+        "relative_l2": 0.006789043080061674,
+        "base_l2": 247.5465087890625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.20": {
+      "output": {
+        "max_abs": 1.25,
+        "relative_l2": 0.008854871615767479,
+        "base_l2": 664.4957885742188,
+        "bitwise_equal": false
+      }
+    },
+    "layers.21.linear_attn": {
+      "output": {
+        "max_abs": 0.375,
+        "relative_l2": 0.015076477080583572,
+        "base_l2": 144.52391052246094,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.007211118936538696,
+        "relative_l2": 0.011044151149690151,
+        "base_l2": 6.6482744216918945,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.0703125,
+        "relative_l2": 0.008572632446885109,
+        "base_l2": 211.59434509277344,
+        "bitwise_equal": false
+      }
+    },
+    "layers.21": {
+      "output": {
+        "max_abs": 1.0,
+        "relative_l2": 0.008697232231497765,
+        "base_l2": 723.7677001953125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.22.linear_attn": {
+      "output": {
+        "max_abs": 0.1875,
+        "relative_l2": 0.020711496472358704,
+        "base_l2": 100.1682357788086,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.002622809261083603,
+        "relative_l2": 0.010035322979092598,
+        "base_l2": 3.5278072357177734,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.09375,
+        "relative_l2": 0.010289130732417107,
+        "base_l2": 167.2022705078125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.22": {
+      "output": {
+        "max_abs": 1.0,
+        "relative_l2": 0.008712674491107464,
+        "base_l2": 765.90234375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.23": {
+      "output": {
+        "max_abs": 1.25,
+        "relative_l2": 0.009762611240148544,
+        "base_l2": 734.7933349609375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.24.linear_attn": {
+      "output": {
+        "max_abs": 0.5,
+        "relative_l2": 0.025260256603360176,
+        "base_l2": 117.81104278564453,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.005529098212718964,
+        "relative_l2": 0.011699759401381016,
+        "base_l2": 4.944020748138428,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.1875,
+        "relative_l2": 0.014198511838912964,
+        "base_l2": 170.13949584960938,
+        "bitwise_equal": false
+      }
+    },
+    "layers.24": {
+      "output": {
+        "max_abs": 1.0,
+        "relative_l2": 0.010858473367989063,
+        "base_l2": 740.027099609375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.25.linear_attn": {
+      "output": {
+        "max_abs": 0.21875,
+        "relative_l2": 0.028443792834877968,
+        "base_l2": 120.8601303100586,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.004639327526092529,
+        "relative_l2": 0.011054078117012978,
+        "base_l2": 5.136667251586914,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.30078125,
+        "relative_l2": 0.01925079897046089,
+        "base_l2": 180.55210876464844,
+        "bitwise_equal": false
+      }
+    },
+    "layers.25": {
+      "output": {
+        "max_abs": 0.75,
+        "relative_l2": 0.011425432749092579,
+        "base_l2": 777.8734741210938,
+        "bitwise_equal": false
+      }
+    },
+    "layers.26.linear_attn": {
+      "output": {
+        "max_abs": 0.30908203125,
+        "relative_l2": 0.034045275300741196,
+        "base_l2": 124.69851684570312,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.007623087614774704,
+        "relative_l2": 0.012835932895541191,
+        "base_l2": 5.198435306549072,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.321533203125,
+        "relative_l2": 0.0235480647534132,
+        "base_l2": 160.79991149902344,
+        "bitwise_equal": false
+      }
+    },
+    "layers.26": {
+      "output": {
+        "max_abs": 1.0,
+        "relative_l2": 0.012935923412442207,
+        "base_l2": 823.5368041992188,
+        "bitwise_equal": false
+      }
+    },
+    "layers.27": {
+      "output": {
+        "max_abs": 1.0,
+        "relative_l2": 0.015505620278418064,
+        "base_l2": 827.1282348632812,
+        "bitwise_equal": false
+      }
+    },
+    "layers.28.linear_attn": {
+      "output": {
+        "max_abs": 0.625,
+        "relative_l2": 0.04788510501384735,
+        "base_l2": 123.71812438964844,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.005210191011428833,
+        "relative_l2": 0.016352739185094833,
+        "base_l2": 4.729467868804932,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.3125,
+        "relative_l2": 0.03153715282678604,
+        "base_l2": 168.6817626953125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.28": {
+      "output": {
+        "max_abs": 1.25,
+        "relative_l2": 0.01869923062622547,
+        "base_l2": 821.1383056640625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.29.linear_attn": {
+      "output": {
+        "max_abs": 0.984375,
+        "relative_l2": 0.058560822159051895,
+        "base_l2": 117.21540832519531,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.007350802421569824,
+        "relative_l2": 0.01889285258948803,
+        "base_l2": 4.9074859619140625,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.28125,
+        "relative_l2": 0.03560052067041397,
+        "base_l2": 167.77536010742188,
+        "bitwise_equal": false
+      }
+    },
+    "layers.29": {
+      "output": {
+        "max_abs": 2.5,
+        "relative_l2": 0.0217179786413908,
+        "base_l2": 834.7212524414062,
+        "bitwise_equal": false
+      }
+    },
+    "layers.30.linear_attn": {
+      "output": {
+        "max_abs": 1.09375,
+        "relative_l2": 0.06945928931236267,
+        "base_l2": 147.3863983154297,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.03126195818185806,
+        "relative_l2": 0.02487773634493351,
+        "base_l2": 5.786852836608887,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.265625,
+        "relative_l2": 0.037433985620737076,
+        "base_l2": 177.72447204589844,
+        "bitwise_equal": false
+      }
+    },
+    "layers.30": {
+      "output": {
+        "max_abs": 2.25,
+        "relative_l2": 0.02906646579504013,
+        "base_l2": 853.6531372070312,
+        "bitwise_equal": false
+      }
+    },
+    "layers.31": {
+      "output": {
+        "max_abs": 4.0,
+        "relative_l2": 0.041091129183769226,
+        "base_l2": 887.2667846679688,
+        "bitwise_equal": false
+      }
+    },
+    "layers.32.linear_attn": {
+      "output": {
+        "max_abs": 2.296875,
+        "relative_l2": 0.13955411314964294,
+        "base_l2": 150.89761352539062,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.03505752980709076,
+        "relative_l2": 0.05005281791090965,
+        "base_l2": 4.664975166320801,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 1.078125,
+        "relative_l2": 0.07206089794635773,
+        "base_l2": 193.96316528320312,
+        "bitwise_equal": false
+      }
+    },
+    "layers.32": {
+      "output": {
+        "max_abs": 4.0,
+        "relative_l2": 0.05235997214913368,
+        "base_l2": 872.9146118164062,
+        "bitwise_equal": false
+      }
+    },
+    "layers.33.linear_attn": {
+      "output": {
+        "max_abs": 2.671875,
+        "relative_l2": 0.17644165456295013,
+        "base_l2": 137.65257263183594,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.07601793110370636,
+        "relative_l2": 0.07083351165056229,
+        "base_l2": 5.3482232093811035,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 1.900390625,
+        "relative_l2": 0.10225755721330643,
+        "base_l2": 194.6221466064453,
+        "bitwise_equal": false
+      }
+    },
+    "layers.33": {
+      "output": {
+        "max_abs": 5.75,
+        "relative_l2": 0.0631396472454071,
+        "base_l2": 860.3508911132812,
+        "bitwise_equal": false
+      }
+    },
+    "layers.34.linear_attn": {
+      "output": {
+        "max_abs": 1.65625,
+        "relative_l2": 0.18733535706996918,
+        "base_l2": 154.91867065429688,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.04201141744852066,
+        "relative_l2": 0.05441119149327278,
+        "base_l2": 5.718703746795654,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 1.03125,
+        "relative_l2": 0.09475645422935486,
+        "base_l2": 202.68836975097656,
+        "bitwise_equal": false
+      }
+    },
+    "layers.34": {
+      "output": {
+        "max_abs": 8.25,
+        "relative_l2": 0.08629517257213593,
+        "base_l2": 838.6895141601562,
+        "bitwise_equal": false
+      }
+    },
+    "layers.35": {
+      "output": {
+        "max_abs": 8.75,
+        "relative_l2": 0.10289493203163147,
+        "base_l2": 879.07763671875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.36.linear_attn": {
+      "output": {
+        "max_abs": 4.5,
+        "relative_l2": 0.21637500822544098,
+        "base_l2": 147.8318328857422,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.03771571069955826,
+        "relative_l2": 0.04470746964216232,
+        "base_l2": 11.051528930664062,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.75,
+        "relative_l2": 0.06480653584003448,
+        "base_l2": 291.98193359375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.36": {
+      "output": {
+        "max_abs": 9.25,
+        "relative_l2": 0.11070623248815536,
+        "base_l2": 872.333251953125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.37.linear_attn": {
+      "output": {
+        "max_abs": 4.75,
+        "relative_l2": 0.19971762597560883,
+        "base_l2": 145.41322326660156,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.06406563520431519,
+        "relative_l2": 0.07686683535575867,
+        "base_l2": 8.444945335388184,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.90625,
+        "relative_l2": 0.06482953578233719,
+        "base_l2": 290.9261474609375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.37": {
+      "output": {
+        "max_abs": 9.25,
+        "relative_l2": 0.11142545938491821,
+        "base_l2": 905.5465698242188,
+        "bitwise_equal": false
+      }
+    },
+    "layers.38.linear_attn": {
+      "output": {
+        "max_abs": 3.328125,
+        "relative_l2": 0.2495092898607254,
+        "base_l2": 91.48883056640625,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.03508320450782776,
+        "relative_l2": 0.1335991770029068,
+        "base_l2": 4.377023696899414,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 1.0625,
+        "relative_l2": 0.08548635244369507,
+        "base_l2": 231.25595092773438,
+        "bitwise_equal": false
+      }
+    },
+    "layers.38": {
+      "output": {
+        "max_abs": 8.75,
+        "relative_l2": 0.10921892523765564,
+        "base_l2": 917.4617309570312,
+        "bitwise_equal": false
+      }
+    },
+    "layers.39": {
+      "output": {
+        "max_abs": 9.5,
+        "relative_l2": 0.1130794882774353,
+        "base_l2": 906.8934326171875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.40.linear_attn": {
+      "output": {
+        "max_abs": 2.3125,
+        "relative_l2": 0.16023904085159302,
+        "base_l2": 172.96246337890625,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.06473252177238464,
+        "relative_l2": 0.04201371967792511,
+        "base_l2": 12.860406875610352,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.74609375,
+        "relative_l2": 0.0919506624341011,
+        "base_l2": 224.23983764648438,
+        "bitwise_equal": false
+      }
+    },
+    "layers.40": {
+      "output": {
+        "max_abs": 7.5,
+        "relative_l2": 0.11416859924793243,
+        "base_l2": 885.1155395507812,
+        "bitwise_equal": false
+      }
+    },
+    "layers.41.linear_attn": {
+      "output": {
+        "max_abs": 2.012939453125,
+        "relative_l2": 0.17809197306632996,
+        "base_l2": 152.45831298828125,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.3285295367240906,
+        "relative_l2": 0.10356493294239044,
+        "base_l2": 5.522860050201416,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.90625,
+        "relative_l2": 0.10444618761539459,
+        "base_l2": 215.07330322265625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.41": {
+      "output": {
+        "max_abs": 7.25,
+        "relative_l2": 0.11556436121463776,
+        "base_l2": 907.5675048828125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.42.linear_attn": {
+      "output": {
+        "max_abs": 14.4375,
+        "relative_l2": 0.2884867787361145,
+        "base_l2": 166.7175750732422,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.034589558839797974,
+        "relative_l2": 0.09052500873804092,
+        "base_l2": 5.460915565490723,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.67578125,
+        "relative_l2": 0.1078803688287735,
+        "base_l2": 202.8599395751953,
+        "bitwise_equal": false
+      }
+    },
+    "layers.42": {
+      "output": {
+        "max_abs": 36.3046875,
+        "relative_l2": 0.14975543320178986,
+        "base_l2": 924.6434936523438,
+        "bitwise_equal": false
+      }
+    },
+    "layers.43": {
+      "output": {
+        "max_abs": 37.609375,
+        "relative_l2": 0.14556008577346802,
+        "base_l2": 975.8715209960938,
+        "bitwise_equal": false
+      }
+    },
+    "layers.44.linear_attn": {
+      "output": {
+        "max_abs": 6.828125,
+        "relative_l2": 0.25021931529045105,
+        "base_l2": 145.4580535888672,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.016144275665283203,
+        "relative_l2": 0.09147484600543976,
+        "base_l2": 5.089968204498291,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 0.8125,
+        "relative_l2": 0.12033368647098541,
+        "base_l2": 213.1385498046875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.44": {
+      "output": {
+        "max_abs": 39.5625,
+        "relative_l2": 0.14675572514533997,
+        "base_l2": 984.2322998046875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.45.linear_attn": {
+      "output": {
+        "max_abs": 2.421875,
+        "relative_l2": 0.22851161658763885,
+        "base_l2": 164.26812744140625,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.029945915564894676,
+        "relative_l2": 0.11353656649589539,
+        "base_l2": 4.997230052947998,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 1.046875,
+        "relative_l2": 0.14244985580444336,
+        "base_l2": 196.5079345703125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.45": {
+      "output": {
+        "max_abs": 39.9375,
+        "relative_l2": 0.14837783575057983,
+        "base_l2": 1019.2470703125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.46.linear_attn": {
+      "output": {
+        "max_abs": 17.384765625,
+        "relative_l2": 0.2648388147354126,
+        "base_l2": 195.6697998046875,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.036901094019412994,
+        "relative_l2": 0.097134068608284,
+        "base_l2": 5.3936285972595215,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 1.1171875,
+        "relative_l2": 0.14246536791324615,
+        "base_l2": 208.69827270507812,
+        "bitwise_equal": false
+      }
+    },
+    "layers.46": {
+      "output": {
+        "max_abs": 61.8046875,
+        "relative_l2": 0.16873051226139069,
+        "base_l2": 1024.2183837890625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.47": {
+      "output": {
+        "max_abs": 53.890625,
+        "relative_l2": 0.1568862795829773,
+        "base_l2": 1146.25439453125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.48.linear_attn": {
+      "output": {
+        "max_abs": 6.796875,
+        "relative_l2": 0.22615481913089752,
+        "base_l2": 202.4482421875,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.03913213312625885,
+        "relative_l2": 0.10251817107200623,
+        "base_l2": 5.438791751861572,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 1.921875,
+        "relative_l2": 0.1605357974767685,
+        "base_l2": 233.5259246826172,
+        "bitwise_equal": false
+      }
+    },
+    "layers.48": {
+      "output": {
+        "max_abs": 50.265625,
+        "relative_l2": 0.1619112491607666,
+        "base_l2": 1146.875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.49.linear_attn": {
+      "output": {
+        "max_abs": 7.4375,
+        "relative_l2": 0.2703295946121216,
+        "base_l2": 231.9066925048828,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.1402066946029663,
+        "relative_l2": 0.13685360550880432,
+        "base_l2": 6.097546100616455,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 1.90625,
+        "relative_l2": 0.17393375933170319,
+        "base_l2": 241.85740661621094,
+        "bitwise_equal": false
+      }
+    },
+    "layers.49": {
+      "output": {
+        "max_abs": 51.828125,
+        "relative_l2": 0.17501191794872284,
+        "base_l2": 1178.3197021484375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.50.linear_attn": {
+      "output": {
+        "max_abs": 22.53125,
+        "relative_l2": 0.2943200170993805,
+        "base_l2": 323.3924560546875,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.050665631890296936,
+        "relative_l2": 0.10579398274421692,
+        "base_l2": 6.209344863891602,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 1.703125,
+        "relative_l2": 0.15942096710205078,
+        "base_l2": 250.54991149902344,
+        "bitwise_equal": false
+      }
+    },
+    "layers.50": {
+      "output": {
+        "max_abs": 94.25,
+        "relative_l2": 0.24512441456317902,
+        "base_l2": 1244.8302001953125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.51": {
+      "output": {
+        "max_abs": 35.75,
+        "relative_l2": 0.2006993293762207,
+        "base_l2": 1444.7034912109375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.52.linear_attn": {
+      "output": {
+        "max_abs": 34.125,
+        "relative_l2": 0.2734667956829071,
+        "base_l2": 323.5166015625,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.13396930694580078,
+        "relative_l2": 0.06981872022151947,
+        "base_l2": 18.69477081298828,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 1.7783203125,
+        "relative_l2": 0.10796713829040527,
+        "base_l2": 367.7132568359375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.52": {
+      "output": {
+        "max_abs": 49.25,
+        "relative_l2": 0.21527919173240662,
+        "base_l2": 1549.791748046875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.53.linear_attn": {
+      "output": {
+        "max_abs": 5.921875,
+        "relative_l2": 0.27087604999542236,
+        "base_l2": 274.3950500488281,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.06958989053964615,
+        "relative_l2": 0.09911013394594193,
+        "base_l2": 13.423100471496582,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 1.3203125,
+        "relative_l2": 0.10279832035303116,
+        "base_l2": 372.8734130859375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.53": {
+      "output": {
+        "max_abs": 56.5,
+        "relative_l2": 0.2232416272163391,
+        "base_l2": 1676.072265625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.54.linear_attn": {
+      "output": {
+        "max_abs": 34.28125,
+        "relative_l2": 0.3220369815826416,
+        "base_l2": 265.5419616699219,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.08074551820755005,
+        "relative_l2": 0.13036803901195526,
+        "base_l2": 9.45386791229248,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 1.296875,
+        "relative_l2": 0.11376405507326126,
+        "base_l2": 328.5181579589844,
+        "bitwise_equal": false
+      }
+    },
+    "layers.54": {
+      "output": {
+        "max_abs": 362.0,
+        "relative_l2": 0.3465598225593567,
+        "base_l2": 2239.579345703125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.55": {
+      "output": {
+        "max_abs": 179.25,
+        "relative_l2": 0.2609679102897644,
+        "base_l2": 2218.26611328125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.56.linear_attn": {
+      "output": {
+        "max_abs": 29.0,
+        "relative_l2": 0.24622029066085815,
+        "base_l2": 314.7466125488281,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.14666283130645752,
+        "relative_l2": 0.1229000836610794,
+        "base_l2": 19.076393127441406,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 1.1796875,
+        "relative_l2": 0.08863015472888947,
+        "base_l2": 414.7976989746094,
+        "bitwise_equal": false
+      }
+    },
+    "layers.56": {
+      "output": {
+        "max_abs": 154.0,
+        "relative_l2": 0.25077322125434875,
+        "base_l2": 2334.851806640625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.57.linear_attn": {
+      "output": {
+        "max_abs": 20.5234375,
+        "relative_l2": 0.24070365726947784,
+        "base_l2": 272.0677795410156,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.16471201181411743,
+        "relative_l2": 0.11911527067422867,
+        "base_l2": 16.568958282470703,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 1.765625,
+        "relative_l2": 0.08097951114177704,
+        "base_l2": 460.113525390625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.57": {
+      "output": {
+        "max_abs": 178.25,
+        "relative_l2": 0.24881693720817566,
+        "base_l2": 2487.957275390625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.58.linear_attn": {
+      "output": {
+        "max_abs": 106.125,
+        "relative_l2": 0.5110358595848083,
+        "base_l2": 342.8948059082031,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.17531603574752808,
+        "relative_l2": 0.08799506723880768,
+        "base_l2": 17.435277938842773,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 1.3291015625,
+        "relative_l2": 0.09301247447729111,
+        "base_l2": 400.4545593261719,
+        "bitwise_equal": false
+      }
+    },
+    "layers.58": {
+      "output": {
+        "max_abs": 654.75,
+        "relative_l2": 0.39057397842407227,
+        "base_l2": 3039.34423828125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.59": {
+      "output": {
+        "max_abs": 191.25,
+        "relative_l2": 0.2158866822719574,
+        "base_l2": 2959.697021484375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.60.linear_attn": {
+      "output": {
+        "max_abs": 60.875,
+        "relative_l2": 0.26324501633644104,
+        "base_l2": 642.7777709960938,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.2666572034358978,
+        "relative_l2": 0.13467448949813843,
+        "base_l2": 22.607467651367188,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 5.4375,
+        "relative_l2": 0.07759857177734375,
+        "base_l2": 551.5147094726562,
+        "bitwise_equal": false
+      }
+    },
+    "layers.60": {
+      "output": {
+        "max_abs": 124.0,
+        "relative_l2": 0.19780488312244415,
+        "base_l2": 3256.483154296875,
+        "bitwise_equal": false
+      }
+    },
+    "layers.61.linear_attn": {
+      "output": {
+        "max_abs": 11.8671875,
+        "relative_l2": 0.3066348731517792,
+        "base_l2": 465.1522521972656,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.08116047829389572,
+        "relative_l2": 0.09454113990068436,
+        "base_l2": 11.32277774810791,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 1.3125,
+        "relative_l2": 0.08690130710601807,
+        "base_l2": 407.0162353515625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.61": {
+      "output": {
+        "max_abs": 141.5,
+        "relative_l2": 0.19865922629833221,
+        "base_l2": 3586.05615234375,
+        "bitwise_equal": false
+      }
+    },
+    "layers.62.linear_attn": {
+      "output": {
+        "max_abs": 41.5625,
+        "relative_l2": 0.25601986050605774,
+        "base_l2": 936.7691040039062,
+        "bitwise_equal": false
+      },
+      "recurrent": {
+        "max_abs": 0.1121804416179657,
+        "relative_l2": 0.08754155784845352,
+        "base_l2": 21.840896606445312,
+        "bitwise_equal": false
+      },
+      "conv": {
+        "max_abs": 2.25,
+        "relative_l2": 0.07458456605672836,
+        "base_l2": 497.25616455078125,
+        "bitwise_equal": false
+      }
+    },
+    "layers.62": {
+      "output": {
+        "max_abs": 167.0,
+        "relative_l2": 0.22171014547348022,
+        "base_l2": 3956.2119140625,
+        "bitwise_equal": false
+      }
+    },
+    "layers.63": {
+      "output": {
+        "max_abs": 142.0,
+        "relative_l2": 0.1792500615119934,
+        "base_l2": 6050.10888671875,
+        "bitwise_equal": false
+      }
+    }
+  }
+}
