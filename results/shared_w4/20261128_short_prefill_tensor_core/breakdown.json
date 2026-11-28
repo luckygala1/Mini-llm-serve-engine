@@ -1,0 +1,160 @@
+{
+  "math49": {
+    "kernels": 4621,
+    "kernel_sum_ms": 463.448073,
+    "union_ms": 463.448073,
+    "span_ms": 477.857237,
+    "gap_ms": 14.409164,
+    "groups": {
+      "mlp.down_proj/ordered_bm32_bn32": {
+        "calls": 64,
+        "gpu_ms": 113.11201,
+        "pct_sum": 24.406619983939386
+      },
+      "mlp.gate_proj/ordered_bm32_bn32": {
+        "calls": 64,
+        "gpu_ms": 84.234451,
+        "pct_sum": 18.17559634129712
+      },
+      "mlp.up_proj/ordered_bm32_bn32": {
+        "calls": 64,
+        "gpu_ms": 84.154099,
+        "pct_sum": 18.158258476565077
+      },
+      "linear_attn.in_proj_qkv/ordered_bm32_bn32": {
+        "calls": 48,
+        "gpu_ms": 39.088656,
+        "pct_sum": 8.434311906179833
+      },
+      "linear_attn.in_proj_z/ordered_bn32": {
+        "calls": 48,
+        "gpu_ms": 32.570591,
+        "pct_sum": 7.027883574779692
+      },
+      "linear_attn.out_proj/ordered_bm32_bn32": {
+        "calls": 48,
+        "gpu_ms": 30.112546,
+        "pct_sum": 6.497501608988242
+      },
+      "self_attn.q_proj/ordered_bm32_bn32": {
+        "calls": 16,
+        "gpu_ms": 15.69244,
+        "pct_sum": 3.386019041662948
+      },
+      "linear_attn.in_proj_b/ordered_gdn_ab": {
+        "calls": 48,
+        "gpu_ms": 14.562185,
+        "pct_sum": 3.1421395078278813
+      },
+      "linear_attn.in_proj_a/ordered_gdn_ab": {
+        "calls": 48,
+        "gpu_ms": 14.546825,
+        "pct_sum": 3.1388252206628553
+      },
+      "self_attn.o_proj/ordered_bm32_bn32": {
+        "calls": 16,
+        "gpu_ms": 10.064736,
+        "pct_sum": 2.171707379178163
+      },
+      "outside_projection_ranges": {
+        "calls": 4124,
+        "gpu_ms": 7.910458,
+        "pct_sum": 1.7068704048748953
+      },
+      "self_attn.v_proj/bn32": {
+        "calls": 16,
+        "gpu_ms": 7.908764,
+        "pct_sum": 1.7065048838815648
+      },
+      "self_attn.k_proj/bn32": {
+        "calls": 16,
+        "gpu_ms": 7.900188,
+        "pct_sum": 1.704654406881092
+      },
+      "lm_head/dense": {
+        "calls": 1,
+        "gpu_ms": 1.590124,
+        "pct_sum": 0.34310726328125224
+      }
+    }
+  },
+  "wiki97": {
+    "kernels": 4621,
+    "kernel_sum_ms": 709.867357,
+    "union_ms": 709.867357,
+    "span_ms": 723.964004,
+    "gap_ms": 14.096647,
+    "groups": {
+      "mlp.down_proj/ordered_bm64_bn32": {
+        "calls": 64,
+        "gpu_ms": 151.257056,
+        "pct_sum": 21.307791449832788
+      },
+      "mlp.gate_proj/ordered_bm64_bn32": {
+        "calls": 64,
+        "gpu_ms": 145.325714,
+        "pct_sum": 20.472235068558028
+      },
+      "mlp.up_proj/ordered_bm64_bn32": {
+        "calls": 64,
+        "gpu_ms": 145.320009,
+        "pct_sum": 20.471431397288494
+      },
+      "linear_attn.in_proj_qkv/ordered_bm32_bn32": {
+        "calls": 48,
+        "gpu_ms": 71.436376,
+        "pct_sum": 10.063341453239975
+      },
+      "linear_attn.in_proj_z/ordered_bn32": {
+        "calls": 48,
+        "gpu_ms": 54.110413,
+        "pct_sum": 7.6226089939785755
+      },
+      "linear_attn.out_proj/ordered_bm32_bn32": {
+        "calls": 48,
+        "gpu_ms": 45.294241,
+        "pct_sum": 6.380662605957806
+      },
+      "self_attn.q_proj/ordered_bm64_bn32": {
+        "calls": 16,
+        "gpu_ms": 26.755371,
+        "pct_sum": 3.7690662538804416
+      },
+      "linear_attn.in_proj_b/ordered_gdn_ab": {
+        "calls": 48,
+        "gpu_ms": 14.504236,
+        "pct_sum": 2.043231859723337
+      },
+      "linear_attn.in_proj_a/ordered_gdn_ab": {
+        "calls": 48,
+        "gpu_ms": 14.490252,
+        "pct_sum": 2.0412619142311117
+      },
+      "self_attn.o_proj/ordered_bm64_bn32": {
+        "calls": 16,
+        "gpu_ms": 13.505076,
+        "pct_sum": 1.902478803515401
+      },
+      "outside_projection_ranges": {
+        "calls": 4124,
+        "gpu_ms": 9.873191,
+        "pct_sum": 1.390850121877065
+      },
+      "self_attn.v_proj/bn32": {
+        "calls": 16,
+        "gpu_ms": 8.125979,
+        "pct_sum": 1.1447179420027902
+      },
+      "self_attn.k_proj/bn32": {
+        "calls": 16,
+        "gpu_ms": 8.115257,
+        "pct_sum": 1.1432075189787887
+      },
+      "lm_head/dense": {
+        "calls": 1,
+        "gpu_ms": 1.754186,
+        "pct_sum": 0.24711461693540024
+      }
+    }
+  }
+}

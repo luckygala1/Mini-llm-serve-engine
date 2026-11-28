@@ -1,0 +1,1890 @@
+{
+  "complete": true,
+  "model_sha256": "c99b7605df7431d56d1917c4e8487e62d2dad4e00d839fac2dc01beb7dcbbe91",
+  "config_sha256": "5a7682704f8c5d356fad32a7d1ae1d6bd4949962d3096a37e56aa4c6d8f12014",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.13.0+cu132",
+  "prompts": {
+    "math49": [
+      2500,
+      1691,
+      1467,
+      1292,
+      7005,
+      30,
+      198,
+      15666,
+      25,
+      457,
+      800,
+      61607,
+      220,
+      16,
+      17,
+      14,
+      21,
+      15,
+      283,
+      393,
+      2362,
+      16,
+      17,
+      14,
+      21,
+      15,
+      28,
+      15,
+      13,
+      17,
+      2372,
+      15,
+      13,
+      17,
+      791,
+      9104,
+      13,
+      198,
+      32853,
+      220,
+      20,
+      15,
+      4276,
+      11,
+      1292,
+      14857,
+      220,
+      15,
+      13
+    ],
+    "wiki97": [
+      506,
+      279,
+      15717,
+      6930,
+      25385,
+      641,
+      357,
+      3286,
+      314,
+      211388,
+      455,
+      359,
+      82,
+      4906,
+      303,
+      561,
+      21316,
+      383,
+      7043,
+      7246,
+      1384,
+      430,
+      328,
+      73403,
+      90727,
+      328,
+      303,
+      279,
+      3364,
+      1116,
+      321,
+      551,
+      3816,
+      8751,
+      8120,
+      303,
+      561,
+      40292,
+      1116,
+      321,
+      54217,
+      11429,
+      641,
+      1216,
+      9434,
+      303,
+      279,
+      12069,
+      3878,
+      19594,
+      3629,
+      1526,
+      290,
+      303,
+      220,
+      17,
+      15,
+      15,
+      17,
+      430,
+      328,
+      2604,
+      334,
+      1587,
+      1701,
+      416,
+      328,
+      303,
+      279,
+      8961,
+      328,
+      29501,
+      61176,
+      72,
+      2179,
+      328,
+      1116,
+      321,
+      995,
+      264,
+      3364,
+      430,
+      264,
+      2086,
+      3542,
+      328,
+      75692,
+      54499,
+      328,
+      383,
+      561,
+      8333,
+      641,
+      695,
+      1216,
+      995,
+      264
+    ]
+  },
+  "loaded": {
+    "packed_linears": 496,
+    "dense_parameters": 355,
+    "consumed_tensor_keys": 1843
+  },
+  "trials": [
+    {
+      "prompt": "math49",
+      "candidate": false,
+      "diagnostic": true,
+      "seed": true,
+      "token_ids": [
+        17,
+        9,
+        20,
+        15,
+        283,
+        393,
+        2362,
+        15,
+        13,
+        17,
+        9,
+        20,
+        15,
+        28,
+        16,
+        15,
+        2372,
+        16,
+        15,
+        13
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 0
+      },
+      "applied_projections": 0,
+      "ttft_ms": 4890.987624996342,
+      "steady_tpot_ms": 16.830274443944088,
+      "total_ms": 5534.861522988649,
+      "peak_bytes": 18686337536
+    },
+    {
+      "prompt": "math49",
+      "candidate": false,
+      "diagnostic": true,
+      "seed": false,
+      "token_ids": [
+        17,
+        9,
+        20,
+        15,
+        283,
+        393,
+        2362,
+        15,
+        13,
+        17,
+        9,
+        20,
+        15,
+        28,
+        16,
+        15,
+        2372,
+        16,
+        15,
+        13
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 0,
+      "ttft_ms": 476.26202600076795,
+      "steady_tpot_ms": 16.326619832802358,
+      "total_ms": 786.6735910065472,
+      "peak_bytes": 18612039168
+    },
+    {
+      "prompt": "math49",
+      "candidate": true,
+      "diagnostic": true,
+      "seed": false,
+      "token_ids": [
+        17,
+        9,
+        20,
+        15,
+        283,
+        393,
+        2362,
+        15,
+        13,
+        17,
+        9,
+        20,
+        15,
+        28,
+        16,
+        15,
+        2372,
+        16,
+        15,
+        13
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 192,
+      "ttft_ms": 292.67275900929235,
+      "steady_tpot_ms": 16.82881516656683,
+      "total_ms": 612.6664929906838,
+      "peak_bytes": 18712059392
+    },
+    {
+      "prompt": "wiki97",
+      "candidate": false,
+      "diagnostic": true,
+      "seed": false,
+      "token_ids": [
+        43741,
+        3364,
+        430,
+        328,
+        2832,
+        13,
+        3629,
+        328,
+        303,
+        279,
+        17557,
+        3878,
+        52037,
+        1116,
+        321,
+        9434,
+        303,
+        279,
+        220,
+        17
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 0,
+      "ttft_ms": 719.559858989669,
+      "steady_tpot_ms": 16.60205216547992,
+      "total_ms": 1035.0753809907474,
+      "peak_bytes": 18695476224
+    },
+    {
+      "prompt": "wiki97",
+      "candidate": true,
+      "diagnostic": true,
+      "seed": false,
+      "token_ids": [
+        43741,
+        3364,
+        430,
+        328,
+        2832,
+        13,
+        3629,
+        328,
+        303,
+        279,
+        17557,
+        3878,
+        52037,
+        1116,
+        321,
+        9434,
+        303,
+        279,
+        220,
+        17
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 192,
+      "ttft_ms": 322.20024400157854,
+      "steady_tpot_ms": 16.072966944193467,
+      "total_ms": 627.8475690050982,
+      "peak_bytes": 18715878400
+    },
+    {
+      "prompt": "math49",
+      "candidate": false,
+      "diagnostic": false,
+      "seed": true,
+      "token_ids": [
+        17,
+        9,
+        20,
+        15,
+        283,
+        393,
+        2362,
+        15,
+        13,
+        17,
+        9,
+        20,
+        15,
+        28,
+        16,
+        15,
+        2372,
+        16,
+        15,
+        13
+      ],
+      "graph": {
+        "captures": 1,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 0
+      },
+      "applied_projections": 0,
+      "ttft_ms": 457.35026997863315,
+      "steady_tpot_ms": 16.12170350078183,
+      "total_ms": 876.165397989098,
+      "peak_bytes": 18686337024
+    },
+    {
+      "prompt": "math49",
+      "candidate": false,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        17,
+        9,
+        20,
+        15,
+        283,
+        393,
+        2362,
+        15,
+        13,
+        17,
+        9,
+        20,
+        15,
+        28,
+        16,
+        15,
+        2372,
+        16,
+        15,
+        13
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 0,
+      "ttft_ms": 477.4916839960497,
+      "steady_tpot_ms": 16.12357261183206,
+      "total_ms": 784.0763590065762,
+      "peak_bytes": 18576051200
+    },
+    {
+      "prompt": "math49",
+      "candidate": true,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        17,
+        9,
+        20,
+        15,
+        283,
+        393,
+        2362,
+        15,
+        13,
+        17,
+        9,
+        20,
+        15,
+        28,
+        16,
+        15,
+        2372,
+        16,
+        15,
+        13
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 192,
+      "ttft_ms": 235.99815199850127,
+      "steady_tpot_ms": 16.108917945530266,
+      "total_ms": 542.2840130049735,
+      "peak_bytes": 18712058880
+    },
+    {
+      "prompt": "math49",
+      "candidate": true,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        17,
+        9,
+        20,
+        15,
+        283,
+        393,
+        2362,
+        15,
+        13,
+        17,
+        9,
+        20,
+        15,
+        28,
+        16,
+        15,
+        2372,
+        16,
+        15,
+        13
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 192,
+      "ttft_ms": 235.77509500319138,
+      "steady_tpot_ms": 16.107626500241977,
+      "total_ms": 542.0214559999295,
+      "peak_bytes": 18712058880
+    },
+    {
+      "prompt": "math49",
+      "candidate": false,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        17,
+        9,
+        20,
+        15,
+        283,
+        393,
+        2362,
+        15,
+        13,
+        17,
+        9,
+        20,
+        15,
+        28,
+        16,
+        15,
+        2372,
+        16,
+        15,
+        13
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 0,
+      "ttft_ms": 473.2442300010007,
+      "steady_tpot_ms": 16.161208278693568,
+      "total_ms": 780.4663190036081,
+      "peak_bytes": 18576051200
+    },
+    {
+      "prompt": "math49",
+      "candidate": false,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        17,
+        9,
+        20,
+        15,
+        283,
+        393,
+        2362,
+        15,
+        13,
+        17,
+        9,
+        20,
+        15,
+        28,
+        16,
+        15,
+        2372,
+        16,
+        15,
+        13
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 0,
+      "ttft_ms": 473.827795998659,
+      "steady_tpot_ms": 16.13475316682727,
+      "total_ms": 780.6031450163573,
+      "peak_bytes": 18576051200
+    },
+    {
+      "prompt": "math49",
+      "candidate": true,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        17,
+        9,
+        20,
+        15,
+        283,
+        393,
+        2362,
+        15,
+        13,
+        17,
+        9,
+        20,
+        15,
+        28,
+        16,
+        15,
+        2372,
+        16,
+        15,
+        13
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 192,
+      "ttft_ms": 235.96879598335363,
+      "steady_tpot_ms": 16.121470222262563,
+      "total_ms": 542.4562179832719,
+      "peak_bytes": 18712058880
+    },
+    {
+      "prompt": "math49",
+      "candidate": true,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        17,
+        9,
+        20,
+        15,
+        283,
+        393,
+        2362,
+        15,
+        13,
+        17,
+        9,
+        20,
+        15,
+        28,
+        16,
+        15,
+        2372,
+        16,
+        15,
+        13
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 192,
+      "ttft_ms": 236.2030190124642,
+      "steady_tpot_ms": 16.119402944847632,
+      "total_ms": 542.667033005273,
+      "peak_bytes": 18712058880
+    },
+    {
+      "prompt": "math49",
+      "candidate": false,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        17,
+        9,
+        20,
+        15,
+        283,
+        393,
+        2362,
+        15,
+        13,
+        17,
+        9,
+        20,
+        15,
+        28,
+        16,
+        15,
+        2372,
+        16,
+        15,
+        13
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 0,
+      "ttft_ms": 473.7264939758461,
+      "steady_tpot_ms": 16.11096294396298,
+      "total_ms": 780.0687319831923,
+      "peak_bytes": 18576051200
+    },
+    {
+      "prompt": "math49",
+      "candidate": false,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        17,
+        9,
+        20,
+        15,
+        283,
+        393,
+        2362,
+        15,
+        13,
+        17,
+        9,
+        20,
+        15,
+        28,
+        16,
+        15,
+        2372,
+        16,
+        15,
+        13
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 0,
+      "ttft_ms": 473.44413201790303,
+      "steady_tpot_ms": 16.130682110087946,
+      "total_ms": 780.198541993741,
+      "peak_bytes": 18576051200
+    },
+    {
+      "prompt": "math49",
+      "candidate": true,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        17,
+        9,
+        20,
+        15,
+        283,
+        393,
+        2362,
+        15,
+        13,
+        17,
+        9,
+        20,
+        15,
+        28,
+        16,
+        15,
+        2372,
+        16,
+        15,
+        13
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 192,
+      "ttft_ms": 236.020140000619,
+      "steady_tpot_ms": 16.136043278189998,
+      "total_ms": 542.8169239894487,
+      "peak_bytes": 18712058880
+    },
+    {
+      "prompt": "math49",
+      "candidate": true,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        17,
+        9,
+        20,
+        15,
+        283,
+        393,
+        2362,
+        15,
+        13,
+        17,
+        9,
+        20,
+        15,
+        28,
+        16,
+        15,
+        2372,
+        16,
+        15,
+        13
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 192,
+      "ttft_ms": 236.4217110152822,
+      "steady_tpot_ms": 16.11038838907714,
+      "total_ms": 542.7327200013679,
+      "peak_bytes": 18712058880
+    },
+    {
+      "prompt": "math49",
+      "candidate": false,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        17,
+        9,
+        20,
+        15,
+        283,
+        393,
+        2362,
+        15,
+        13,
+        17,
+        9,
+        20,
+        15,
+        28,
+        16,
+        15,
+        2372,
+        16,
+        15,
+        13
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 0,
+      "ttft_ms": 473.67316400050186,
+      "steady_tpot_ms": 15.526727445022617,
+      "total_ms": 769.4682200090028,
+      "peak_bytes": 18576051200
+    },
+    {
+      "prompt": "wiki97",
+      "candidate": false,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        43741,
+        3364,
+        430,
+        328,
+        2832,
+        13,
+        3629,
+        328,
+        303,
+        279,
+        17557,
+        3878,
+        52037,
+        1116,
+        321,
+        9434,
+        303,
+        279,
+        220,
+        17
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 0,
+      "ttft_ms": 690.4262620082591,
+      "steady_tpot_ms": 15.80437383219962,
+      "total_ms": 990.5355539813172,
+      "peak_bytes": 18624233984
+    },
+    {
+      "prompt": "wiki97",
+      "candidate": true,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        43741,
+        3364,
+        430,
+        328,
+        2832,
+        13,
+        3629,
+        328,
+        303,
+        279,
+        17557,
+        3878,
+        52037,
+        1116,
+        321,
+        9434,
+        303,
+        279,
+        220,
+        17
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 192,
+      "ttft_ms": 331.2276340147946,
+      "steady_tpot_ms": 16.165747554623522,
+      "total_ms": 638.6547329893801,
+      "peak_bytes": 18715877888
+    },
+    {
+      "prompt": "wiki97",
+      "candidate": true,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        43741,
+        3364,
+        430,
+        328,
+        2832,
+        13,
+        3629,
+        328,
+        303,
+        279,
+        17557,
+        3878,
+        52037,
+        1116,
+        321,
+        9434,
+        303,
+        279,
+        220,
+        17
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 192,
+      "ttft_ms": 331.58483501756564,
+      "steady_tpot_ms": 16.16508422173663,
+      "total_ms": 638.9773260161746,
+      "peak_bytes": 18715877888
+    },
+    {
+      "prompt": "wiki97",
+      "candidate": false,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        43741,
+        3364,
+        430,
+        328,
+        2832,
+        13,
+        3629,
+        328,
+        303,
+        279,
+        17557,
+        3878,
+        52037,
+        1116,
+        321,
+        9434,
+        303,
+        279,
+        220,
+        17
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 0,
+      "ttft_ms": 720.3652400057763,
+      "steady_tpot_ms": 16.18306944470128,
+      "total_ms": 1028.0859500053339,
+      "peak_bytes": 18624233984
+    },
+    {
+      "prompt": "wiki97",
+      "candidate": false,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        43741,
+        3364,
+        430,
+        328,
+        2832,
+        13,
+        3629,
+        328,
+        303,
+        279,
+        17557,
+        3878,
+        52037,
+        1116,
+        321,
+        9434,
+        303,
+        279,
+        220,
+        17
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 0,
+      "ttft_ms": 719.9591789976694,
+      "steady_tpot_ms": 16.156654665893356,
+      "total_ms": 1027.1985819854308,
+      "peak_bytes": 18624233984
+    },
+    {
+      "prompt": "wiki97",
+      "candidate": true,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        43741,
+        3364,
+        430,
+        328,
+        2832,
+        13,
+        3629,
+        328,
+        303,
+        279,
+        17557,
+        3878,
+        52037,
+        1116,
+        321,
+        9434,
+        303,
+        279,
+        220,
+        17
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 192,
+      "ttft_ms": 331.2585359963123,
+      "steady_tpot_ms": 16.16785461212405,
+      "total_ms": 638.6783200141508,
+      "peak_bytes": 18715877888
+    },
+    {
+      "prompt": "wiki97",
+      "candidate": true,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        43741,
+        3364,
+        430,
+        328,
+        2832,
+        13,
+        3629,
+        328,
+        303,
+        279,
+        17557,
+        3878,
+        52037,
+        1116,
+        321,
+        9434,
+        303,
+        279,
+        220,
+        17
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 192,
+      "ttft_ms": 332.49248200445436,
+      "steady_tpot_ms": 16.159981445525773,
+      "total_ms": 640.1181429973803,
+      "peak_bytes": 18715877888
+    },
+    {
+      "prompt": "wiki97",
+      "candidate": false,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        43741,
+        3364,
+        430,
+        328,
+        2832,
+        13,
+        3629,
+        328,
+        303,
+        279,
+        17557,
+        3878,
+        52037,
+        1116,
+        321,
+        9434,
+        303,
+        279,
+        220,
+        17
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 0,
+      "ttft_ms": 720.0314800138585,
+      "steady_tpot_ms": 16.18020511199979,
+      "total_ms": 1027.7098250226118,
+      "peak_bytes": 18624233984
+    },
+    {
+      "prompt": "wiki97",
+      "candidate": false,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        43741,
+        3364,
+        430,
+        328,
+        2832,
+        13,
+        3629,
+        328,
+        303,
+        279,
+        17557,
+        3878,
+        52037,
+        1116,
+        321,
+        9434,
+        303,
+        279,
+        220,
+        17
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 0,
+      "ttft_ms": 720.0578560004942,
+      "steady_tpot_ms": 16.160740777397425,
+      "total_ms": 1027.39059299347,
+      "peak_bytes": 18624233984
+    },
+    {
+      "prompt": "wiki97",
+      "candidate": true,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        43741,
+        3364,
+        430,
+        328,
+        2832,
+        13,
+        3629,
+        328,
+        303,
+        279,
+        17557,
+        3878,
+        52037,
+        1116,
+        321,
+        9434,
+        303,
+        279,
+        220,
+        17
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 192,
+      "ttft_ms": 331.6590109898243,
+      "steady_tpot_ms": 16.16537833372907,
+      "total_ms": 639.0747079858556,
+      "peak_bytes": 18715877888
+    },
+    {
+      "prompt": "wiki97",
+      "candidate": true,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        43741,
+        3364,
+        430,
+        328,
+        2832,
+        13,
+        3629,
+        328,
+        303,
+        279,
+        17557,
+        3878,
+        52037,
+        1116,
+        321,
+        9434,
+        303,
+        279,
+        220,
+        17
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 192,
+      "ttft_ms": 331.05111500481144,
+      "steady_tpot_ms": 16.16252188978251,
+      "total_ms": 638.4311480214819,
+      "peak_bytes": 18715877888
+    },
+    {
+      "prompt": "wiki97",
+      "candidate": false,
+      "diagnostic": false,
+      "seed": false,
+      "token_ids": [
+        43741,
+        3364,
+        430,
+        328,
+        2832,
+        13,
+        3629,
+        328,
+        303,
+        279,
+        17557,
+        3878,
+        52037,
+        1116,
+        321,
+        9434,
+        303,
+        279,
+        220,
+        17
+      ],
+      "graph": {
+        "captures": 0,
+        "replays": 19,
+        "eager_fallbacks": 1,
+        "windows": 0,
+        "readbacks": 19,
+        "discarded_tokens": 0,
+        "reuses": 1
+      },
+      "applied_projections": 0,
+      "ttft_ms": 720.015381986741,
+      "steady_tpot_ms": 16.167112778122018,
+      "total_ms": 1027.5437819946092,
+      "peak_bytes": 18624233984
+    }
+  ],
+  "diagnostics": {
+    "math49": {
+      "all_finite": true,
+      "sequence_equal": true,
+      "same_context": [
+        {
+          "max_abs": 0.390625,
+          "relative_l2": 0.01517457730348698,
+          "argmax": [
+            17,
+            17
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.3125,
+          "relative_l2": 0.01721731950600197,
+          "argmax": [
+            9,
+            9
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.296875,
+          "relative_l2": 0.015071833876282836,
+          "argmax": [
+            20,
+            20
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 1.3515625,
+          "relative_l2": 0.040609567230853565,
+          "argmax": [
+            15,
+            15
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.4375,
+          "relative_l2": 0.024965871635725362,
+          "argmax": [
+            283,
+            283
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.67437744140625,
+          "relative_l2": 0.022078099383157763,
+          "argmax": [
+            393,
+            393
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.373046875,
+          "relative_l2": 0.027491917067813783,
+          "argmax": [
+            2362,
+            2362
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.28125,
+          "relative_l2": 0.01897709842134577,
+          "argmax": [
+            15,
+            15
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.1875,
+          "relative_l2": 0.00885087319899058,
+          "argmax": [
+            13,
+            13
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.375,
+          "relative_l2": 0.014042302383792624,
+          "argmax": [
+            17,
+            17
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.34375,
+          "relative_l2": 0.013958894858324,
+          "argmax": [
+            9,
+            9
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.265625,
+          "relative_l2": 0.01471172712994852,
+          "argmax": [
+            20,
+            20
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.9375,
+          "relative_l2": 0.025091280162928543,
+          "argmax": [
+            15,
+            15
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.25,
+          "relative_l2": 0.012968825992260933,
+          "argmax": [
+            28,
+            28
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.21875,
+          "relative_l2": 0.020149408341784317,
+          "argmax": [
+            16,
+            16
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.4375,
+          "relative_l2": 0.024494402170786356,
+          "argmax": [
+            15,
+            15
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.40625,
+          "relative_l2": 0.031084711084540497,
+          "argmax": [
+            2372,
+            2372
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.40625,
+          "relative_l2": 0.018656523322680172,
+          "argmax": [
+            16,
+            16
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.4375,
+          "relative_l2": 0.017102323419176824,
+          "argmax": [
+            15,
+            15
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.423828125,
+          "relative_l2": 0.03436363500313562,
+          "argmax": [
+            13,
+            13
+          ],
+          "bitwise_equal": false
+        }
+      ]
+    },
+    "wiki97": {
+      "all_finite": true,
+      "sequence_equal": true,
+      "same_context": [
+        {
+          "max_abs": 0.125,
+          "relative_l2": 0.006468551688329833,
+          "argmax": [
+            43741,
+            43741
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.125,
+          "relative_l2": 0.006793825291659029,
+          "argmax": [
+            3364,
+            3364
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.125,
+          "relative_l2": 0.006732276606990309,
+          "argmax": [
+            430,
+            430
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.125,
+          "relative_l2": 0.004685447459479416,
+          "argmax": [
+            328,
+            328
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.09375,
+          "relative_l2": 0.0042690872970706836,
+          "argmax": [
+            2832,
+            2832
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.09375,
+          "relative_l2": 0.004701686679993676,
+          "argmax": [
+            13,
+            13
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.105224609375,
+          "relative_l2": 0.003990223831563837,
+          "argmax": [
+            3629,
+            3629
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.09375,
+          "relative_l2": 0.004747722207220312,
+          "argmax": [
+            328,
+            328
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.125,
+          "relative_l2": 0.004440091351904582,
+          "argmax": [
+            303,
+            303
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.125,
+          "relative_l2": 0.005909523684763182,
+          "argmax": [
+            279,
+            279
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.125,
+          "relative_l2": 0.006216831540711134,
+          "argmax": [
+            17557,
+            17557
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.125,
+          "relative_l2": 0.005818913221859044,
+          "argmax": [
+            3878,
+            3878
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.125,
+          "relative_l2": 0.005959742902037315,
+          "argmax": [
+            52037,
+            52037
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.75,
+          "relative_l2": 0.06028972758577517,
+          "argmax": [
+            1116,
+            1116
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.125,
+          "relative_l2": 0.00911582369492852,
+          "argmax": [
+            321,
+            321
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.125,
+          "relative_l2": 0.007028451777817159,
+          "argmax": [
+            9434,
+            9434
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.140625,
+          "relative_l2": 0.011702020220018088,
+          "argmax": [
+            303,
+            303
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.125,
+          "relative_l2": 0.0065081724160081095,
+          "argmax": [
+            279,
+            279
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.109375,
+          "relative_l2": 0.0058341575423908505,
+          "argmax": [
+            220,
+            220
+          ],
+          "bitwise_equal": false
+        },
+        {
+          "max_abs": 0.125,
+          "relative_l2": 0.008041219822223397,
+          "argmax": [
+            17,
+            17
+          ],
+          "bitwise_equal": false
+        }
+      ]
+    }
+  },
+  "pairs": {
+    "math49": {
+      "ttft_ms": {
+        "baseline_median": 473.699828988174,
+        "candidate_median": 236.00914599956013,
+        "paired_drop_pct": 50.163620550837244,
+        "paired_drops_pct": [
+          50.575442482375536,
+          50.17898157940714,
+          50.199461075090355,
+          50.13936902070174,
+          50.148259522267345,
+          50.087585917146924
+        ],
+        "wins": 6
+      },
+      "steady_tpot_ms": {
+        "baseline_median": 16.127127360960003,
+        "candidate_median": 16.114895666962386,
+        "paired_drop_pct": 0.024544606696969007,
+        "paired_drops_pct": [
+          0.09088969705783878,
+          0.3315456216366641,
+          0.08232505590489714,
+          -0.05238669416600672,
+          -0.033235842510959124,
+          -3.759072516221873
+        ],
+        "wins": 3
+      },
+      "total_ms": {
+        "baseline_median": 780.3324304986745,
+        "candidate_median": 542.5616254942724,
+        "paired_drop_pct": 30.470750040100093,
+        "paired_drops_pct": [
+          30.837856954130505,
+          30.551589120218814,
+          30.508066557699443,
+          30.433433522500742,
+          30.42579615666554,
+          29.46651909873317
+        ],
+        "wins": 6
+      }
+    },
+    "wiki97": {
+      "ttft_ms": {
+        "baseline_median": 720.0234310002998,
+        "candidate_median": 331.42168550693896,
+        "paired_drop_pct": 53.95492519671984,
+        "paired_drops_pct": [
+          52.02563224473168,
+          53.96990073883814,
+          53.989261383195085,
+          53.822507593965916,
+          53.93994965460155,
+          54.021660746838364
+        ],
+        "wins": 6
+      },
+      "steady_tpot_ms": {
+        "baseline_median": 16.16392677775972,
+        "candidate_median": 16.16523127773285,
+        "paired_drop_pct": -0.00014998512657959928,
+        "paired_drops_pct": [
+          -2.2865424866605144,
+          0.11113604267786181,
+          -0.06932094831695323,
+          0.12499017369698162,
+          -0.02869643412715117,
+          0.028396463873991973
+        ],
+        "wins": 3
+      },
+      "total_ms": {
+        "baseline_median": 1027.4671874940395,
+        "candidate_median": 638.8278230151627,
+        "paired_drop_pct": 37.80980559637064,
+        "paired_drops_pct": [
+          35.52429991812025,
+          37.84786904121591,
+          37.82328643993304,
+          37.71411662982823,
+          37.79632475280824,
+          37.86822914910779
+        ],
+        "wins": 6
+      }
+    }
+  }
+}
