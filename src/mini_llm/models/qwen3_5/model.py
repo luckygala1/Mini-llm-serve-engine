@@ -92,6 +92,7 @@ class MLP(nn.Module):
         super().__init__()
         self.fuse_gate_up = False
         self.stacked_gate_up = None
+        self.stacked_gemv_kernel = None
         self.stacked_gemv_calls = 0
         self.gate_proj = nn.Linear(cfg.hidden_size, cfg.intermediate_size, bias=False)
         self.up_proj = nn.Linear(cfg.hidden_size, cfg.intermediate_size, bias=False)
@@ -99,7 +100,7 @@ class MLP(nn.Module):
 
     def prepare_stacked_gate_up(self):
         """Prepare read-only decode weights after model loading and device placement."""
-        from mini_llm.ops.int4_linear import Int4Linear, extension, gemv_kind
+        from mini_llm.ops.int4_linear import Int4Linear, extension
         if self.stacked_gate_up is not None:
             return
         projections = (self.gate_proj, self.up_proj)
@@ -108,9 +109,12 @@ class MLP(nn.Module):
                 raise ValueError("Stacked gate/up requires two bias-free CUDA INT4 projections")
             if (proj.out_features, proj.in_features, proj.group_size) != (17408, 5120, 128):
                 raise ValueError("Stacked gate/up requires the validated 17408 x 5120 g128 shape")
-            if gemv_kind(proj.gemv_backend, 17408, 5120, 128) != "gemv_group128_vec4":
-                raise ValueError("Stacked gate/up requires the Vec4 MLP route")
-        extension("gemv_group128_vec4")
+        gate_kind, up_kind = (proj.decode_gemv_kind() for proj in projections)
+        if gate_kind != up_kind or gate_kind not in {
+            "gemv_group128_vec4", "gemv_group128_vec4_symmetric"
+        }:
+            raise ValueError("Stacked gate/up requires matching Vec4 MLP routes")
+        extension(gate_kind)
         fields = ("qweight", "scale", "minimum")
         packed = [torch.cat([getattr(proj, name) for proj in projections]) for name in fields]
         for name, tensor in zip(fields, packed):
@@ -118,11 +122,12 @@ class MLP(nn.Module):
             setattr(self.gate_proj, name, gate)
             setattr(self.up_proj, name, up)
         self.stacked_gate_up = tuple(packed)
+        self.stacked_gemv_kernel = gate_kind
 
     def forward(self, x):
         if self.stacked_gate_up is not None and x.numel() == x.shape[-1]:
             from mini_llm.ops.int4_linear import extension
-            y = extension("gemv_group128_vec4")(*self.stacked_gate_up, x.reshape(-1).contiguous(), 128)
+            y = extension(self.stacked_gemv_kernel)(*self.stacked_gate_up, x.reshape(-1).contiguous(), 128)
             self.stacked_gemv_calls += 1
             if not self.fuse_gate_up:
                 y = y.to(x.dtype)

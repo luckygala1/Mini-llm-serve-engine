@@ -1,0 +1,17 @@
+--- csrc/optimized/int4_gemv_group128.cu
++++ csrc/optimized/int4_gemv_group128.cu
+@@ -22 +22 @@
+-template<int Warps, bool WarpPerRow = false, bool VectorLoad = false>
++template<int Warps, bool WarpPerRow = false, bool VectorLoad = false, bool Symmetric = false>
+@@ -84 +84,2 @@
+-        const float min_val = __bfloat162float(mins[param_idx]);
++        // Valid only after the caller verifies every stored min == -8*scale.
++        const float min_val = Symmetric ? -8.0f * scale : __bfloat162float(mins[param_idx]);
+@@ -117 +118 @@
+-template<int Warps, bool WarpPerRow = false, bool VectorLoad = false>
++template<int Warps, bool WarpPerRow = false, bool VectorLoad = false, bool Symmetric = false>
+@@ -175 +176 @@
+-    int4_gemv_group128_kernel<Warps, WarpPerRow, VectorLoad><<<blocks, Warps * 32, WarpPerRow ? 0 : Warps * sizeof(float), stream>>>(
++    int4_gemv_group128_kernel<Warps, WarpPerRow, VectorLoad, Symmetric><<<blocks, Warps * 32, WarpPerRow ? 0 : Warps * sizeof(float), stream>>>(
+@@ -189,0 +191 @@
++    m.def("int4_gemv_group128_vec4_symmetric", &int4_gemv_group128<4, false, true, true>);

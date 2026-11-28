@@ -19,7 +19,7 @@
 // Wq: UINT8 [M,K/2], low nibble = even input position.
 // scales/mins: BF16 [M,K/128]; x: BF16 [K]; y: FP32 [M].
 // Host wrapper enforces group_size=128 and K divisible by 128.
-template<int Warps, bool WarpPerRow = false, bool VectorLoad = false>
+template<int Warps, bool WarpPerRow = false, bool VectorLoad = false, bool Symmetric = false>
 __global__ void int4_gemv_group128_kernel(
     const uint8_t* __restrict__ Wq,
     const __nv_bfloat16* __restrict__ scales,
@@ -81,7 +81,8 @@ __global__ void int4_gemv_group128_kernel(
         // Do not delay scale/min until after the group loop: they vary by group.
         const int64_t param_idx = static_cast<int64_t>(row) * groups + group_idx;
         const float scale = __bfloat162float(scales[param_idx]);
-        const float min_val = __bfloat162float(mins[param_idx]);
+        // Valid only after the caller verifies every stored min == -8*scale.
+        const float min_val = Symmetric ? -8.0f * scale : __bfloat162float(mins[param_idx]);
         acc += sum_qx * scale + min_val * sum_x;
     }
 
@@ -114,7 +115,7 @@ __global__ void int4_gemv_group128_kernel(
     }
 }
 
-template<int Warps, bool WarpPerRow = false, bool VectorLoad = false>
+template<int Warps, bool WarpPerRow = false, bool VectorLoad = false, bool Symmetric = false>
 torch::Tensor int4_gemv_group128(
     torch::Tensor Wq,
     torch::Tensor scales,
@@ -172,7 +173,7 @@ torch::Tensor int4_gemv_group128(
 
     static_assert(Warps == 4 || Warps == 8 || Warps == 16);
     const int blocks = WarpPerRow ? (rows + Warps - 1) / Warps : M;
-    int4_gemv_group128_kernel<Warps, WarpPerRow, VectorLoad><<<blocks, Warps * 32, WarpPerRow ? 0 : Warps * sizeof(float), stream>>>(
+    int4_gemv_group128_kernel<Warps, WarpPerRow, VectorLoad, Symmetric><<<blocks, Warps * 32, WarpPerRow ? 0 : Warps * sizeof(float), stream>>>(
         Wq.data_ptr<uint8_t>(),
         reinterpret_cast<const __nv_bfloat16*>(scales.data_ptr<at::BFloat16>()),
         reinterpret_cast<const __nv_bfloat16*>(mins.data_ptr<at::BFloat16>()),
@@ -187,6 +188,7 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
     m.def("int4_gemv_group128", &int4_gemv_group128<8>,
           "UINT4 g128 GEMV with thread-local four-value FP32 accumulation");
     m.def("int4_gemv_group128_vec4", &int4_gemv_group128<4, false, true>);
+    m.def("int4_gemv_group128_vec4_symmetric", &int4_gemv_group128<4, false, true, true>);
     m.def("int4_gemv_group128_warp_row", &int4_gemv_group128<4, true>);
     m.def("int4_gemv_group128_w4", &int4_gemv_group128<4>);
     m.def("int4_gemv_group128_w8", &int4_gemv_group128<8>);

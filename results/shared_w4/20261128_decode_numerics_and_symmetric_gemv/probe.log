@@ -1,0 +1,46 @@
+input.tgz: OK
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+name, memory.free [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 5090, 32149 MiB, 0 %
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF symmetric.cuda.o.d -DTORCH_EXTENSION_NAME=int4_group128_symmetric_probe -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/include -isystem /usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/local/miniconda3/envs/py312/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -O3 -lineinfo --ptxas-options=-v -std=c++20 -c /workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-symmetric-gemv/symmetric.cu -o symmetric.cuda.o
+ptxas info    : 46 bytes gmem
+ptxas info    : Compiling entry function '_ZN3cub17_V_300200_SM_12006detail11EmptyKernelIvEEvv' for 'sm_120'
+ptxas info    : Function properties for _ZN3cub17_V_300200_SM_12006detail11EmptyKernelIvEEvv
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 4 registers, used 0 barriers
+ptxas info    : Compile time = 2.154 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi16ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi16ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 16.625 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 15.965 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4ELb1ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4ELb1ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers
+ptxas info    : Compile time = 14.537 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4ELb0ELb1ELb1EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4ELb0ELb1ELb1EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 23.186 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4ELb0ELb1ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4ELb0ELb1ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 23.941 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi8ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi8ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 15.026 ms
+[2/2] c++ symmetric.cuda.o -shared -L/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o int4_group128_symmetric_probe.so
+stacked_gate_up 5.1245262467585935
+down 2.5821823372737587
+PROBE_COMPLETE

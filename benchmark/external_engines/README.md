@@ -37,3 +37,12 @@ On SM120 with the rebuilt ordered extension, `ordered_prefill_gdn_ab` extends `o
 Use `--reuse-decode-graph` to measure warm, cross-request Decode Graph on a single GDN slot. The benchmark runs its usual finite-check diagnostic, then records one separate unmeasured non-diagnostic capture under `graph_seed`. All five measured requests must replay the retained graph and report one reuse with zero captures. Record cold capture separately when comparing engines.
 
 Library callers can enable this mode with `build_hybrid_engine(..., decode_graph=True, graph_reuse=True, max_num_seqs=1)` or `runner.enable_decode_graph(reuse=True, ...)`. The runner retains at most one idle graph after request resources are returned. Use `runner.clear_decode_graph_cache()` after draining requests before changing weights, buffers, or model execution flags, and to release idle graph memory. Graph reconfiguration clears the idle capture automatically.
+
+For shared symmetric AWQ g128 on SM120, build the group128 extension with
+`python setup_int4.py --group128-only build_ext --inplace`. Pass
+`--symmetric-vec4` to select the reduced-parameter-read MLP Decode path.
+The loader verifies the exact BF16 minimum relation for each eligible
+projection before capture. Keep the model weights read-only after loading,
+as with the existing stacked gate/up path. Prefill continues to use the
+stored scales and minima. Reports record the 192 eligible projections and
+64 stacked gate/up groups when enabled.

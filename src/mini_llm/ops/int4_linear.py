@@ -116,6 +116,8 @@ def extension(kind: str):
         "gemv_warp_reduce": ("mini_llm.ops._int4_gemv_warp_reduce", "int4_gemv_warp_reduce"),
         # Operator experiment only; not exposed through GEMV_BACKENDS yet.
         "gemv_group128_vec4": ("mini_llm.ops._int4_gemv_group128", "int4_gemv_group128_vec4"),
+        "gemv_group128_vec4_symmetric": (
+            "mini_llm.ops._int4_gemv_group128", "int4_gemv_group128_vec4_symmetric"),
         "gemv_group128_warp_row": ("mini_llm.ops._int4_gemv_group128", "int4_gemv_group128_warp_row"),
         "gemv_group128": ("mini_llm.ops._int4_gemv_group128", "int4_gemv_group128"),
         **{f"gemv_group128_w{warps}": ("mini_llm.ops._int4_gemv_group128", f"int4_gemv_group128_w{warps}")
@@ -153,7 +155,8 @@ class Int4Linear(nn.Module):
     def __init__(self, qweight: torch.Tensor, scale: torch.Tensor,
                  minimum: torch.Tensor, shape: tuple[int, int], group_size: int = 128,
                  bias: torch.Tensor | None = None, *, backend: str = "cuda",
-                 gemm_backend: str = "bn32", gemv_backend: str = "baseline"):
+                 gemm_backend: str = "bn32", gemv_backend: str = "baseline",
+                 symmetric_vec4: bool = False):
         super().__init__()
         self.out_features, self.in_features = map(int, shape)
         self.group_size = int(group_size)
@@ -177,12 +180,27 @@ class Int4Linear(nn.Module):
         if gemm_backend in {"ordered_mlp_tiled", "ordered_down_tiled", "ordered_qkv_tiled", "ordered_out_tiled", "ordered_gate_up_tiled", "ordered_qo_tiled", "ordered_gdn_ab_tiled"} and qweight.is_cuda and torch.cuda.get_device_capability(qweight.device) != (12, 0):
             self.gemm_backend = "bn32" if gemm_backend in {"ordered_qo_tiled", "ordered_gdn_ab_tiled"} else "ordered_bn32"
         self.gemv_backend = gemv_backend
+        if symmetric_vec4:
+            if (backend != "cuda" or not qweight.is_cuda
+                    or torch.cuda.get_device_capability(qweight.device) != (12, 0)
+                    or gemv_kind(gemv_backend, n, k, g) != "gemv_group128_vec4"):
+                raise ValueError("Symmetric Vec4 requires an eligible CUDA GEMV on SM120")
+            exact_min = -8.0 * scale.float()
+            if not torch.isfinite(exact_min).all() or not torch.equal(minimum.float(), exact_min):
+                raise ValueError("Symmetric Vec4 requires minimum == -8 * scale exactly")
+            extension("gemv_group128_vec4_symmetric")
+        self.symmetric_vec4 = symmetric_vec4
         self.register_buffer("qweight", qweight.detach().contiguous())
         self.register_buffer("scale", scale.detach().contiguous())
         self.register_buffer("minimum", minimum.detach().contiguous())
         self.register_buffer("bias", None if bias is None else bias.detach().contiguous())
         # Python diagnostics: not valid as replay kernel counters.
         self.gemv_calls = self.gemm_calls = self.reference_calls = 0
+
+    def decode_gemv_kind(self):
+        if self.symmetric_vec4:
+            return "gemv_group128_vec4_symmetric"
+        return gemv_kind(self.gemv_backend, self.out_features, self.in_features, self.group_size)
 
     def dequantize(self) -> torch.Tensor:
         q = torch.empty((self.out_features, self.in_features),
@@ -218,7 +236,7 @@ class Int4Linear(nn.Module):
         else:
             if not x.is_cuda:
                 raise ValueError("CUDA backend requires CUDA tensors; use reference explicitly for CPU tests")
-            kind = (gemv_kind(self.gemv_backend, self.out_features, self.in_features, self.group_size)
+            kind = (self.decode_gemv_kind()
                     if single else gemm_kernel_for_rows(self.gemm_backend, flat.shape[0]))
             fn = extension(kind)
             y = fn(self.qweight, self.scale, self.minimum,
