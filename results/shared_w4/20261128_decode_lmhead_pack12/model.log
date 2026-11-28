@@ -1,0 +1,13 @@
+model_ab.py: OK
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+FULL_DIAGNOSTIC_COMPLETE repeat128
+PAIR_COMPLETE repeat128 1
+PAIR_COMPLETE repeat128 2
+PAIR_COMPLETE repeat128 3
+PAIR_COMPLETE repeat128 4
+FULL_DIAGNOSTIC_COMPLETE wiki2048
+PAIR_COMPLETE wiki2048 1
+PAIR_COMPLETE wiki2048 2
+PAIR_COMPLETE wiki2048 3
+PAIR_COMPLETE wiki2048 4
+LM_HEAD_PACK12_MODEL_COMPLETE
