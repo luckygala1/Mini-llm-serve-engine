@@ -21,3 +21,23 @@
 峰值已分配显存实测差 47.53 MiB。两条路径的逻辑 INT4 权重存储完全相等，原型的 2.58 GiB 重复权重已省去。短档和长档 TTFT 的独立复测也已列出，差异需进一步配对才能判断 Prefill 增量。
 
 复现使用 `gdn_shared_run.py mini --model MODEL --prompt-artifact PROMPT --history ../20261128_raw_decode_baseline/mini.json --output NEW_PATH`，候选加入 `--gdn-lane-pack`。常规入口及构建步骤见 [Shared-W4 README](../../../benchmark/external_engines/README.md)。
+
+## 集成后的长档 GPU 节点
+
+另起独立请求，从第 33 个输出后采集 32 次连续 Decode Replay。完整序列仍与历史 vLLM 一致。每步 2361 个 GPU kernel，kernel 首尾跨度中位 16.342 ms，忙时间并集 15.773 ms，内部间隙 0.569 ms。正式 TPOT 采用无 Profiler 运行。Nsight 采集和导出成功，远端分析步骤发现旧路径没有解析脚本，随后用仓库中已归档的 `analyze_nodes.py` 在本机处理同一份 SQLite。原始 Nsight 报告和 SQLite 留在 `/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-gdn-shared-layout-1`，对应 SHA256 见 `trace.sha256`。
+
+| Kernel 组 | 每步调用数 | 每步 GPU 累计均值 |
+|---|---:|---:|
+| MLP Gate/Up 相邻行 GEMV | 64 | 3.751 ms |
+| Attention SDPA | 16 | 2.683 ms |
+| MLP Down GEMV | 64 | 2.369 ms |
+| BF16 LM Head | 1 | 1.627 ms |
+| GDN QKV lane-pair GEMV | 48 | 0.974 ms |
+| GDN Z lane-pair GEMV | 48 | 0.619 ms |
+| GDN Out lane-packed GEMV | 48 | 0.606 ms |
+
+## LM Head 无损布局的前置测量
+
+直接扫描同权重 safetensors 中 `lm_head.weight` 的 1,271,398,400 个 BF16 元素。原始存储 2,542,796,800 字节。前 15 种指数覆盖 99.9764%，前 7 种覆盖 97.0255%。为保持精确 BF16 位模式，保留符号和尾数，并为其余指数保留逃逸编码。4 位索引模型的理想载荷为 12.0019 bits/weight，约比 16 位原始布局少 24.99%。该估算未包含布局元数据、地址对齐和 GPU 解码成本。每 128 个连续 K 权重为一组时，99.2969% 的组可用同组基准加 4 位指数差表示，剩余组需保留原值或走精确逃逸路径。完整指数直方图和分组统计见 `head_distribution.json`。
+
+下一轮先用实际 LM Head 输入对照原 BF16 GEMV，验证解包逐位一致、候选 logits 和 Argmax，以及 CUDA Graph Replay 时间。仅在 GPU 微基准有收益时进入 256-token 整机配对。

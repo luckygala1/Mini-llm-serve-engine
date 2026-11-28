@@ -16,3 +16,4 @@ MINI_TRIAL wiki2048 repetition=3 tpot=16.4902
 GDN_SHARED_LAYOUT_COMPLETE
 GDN_SHARED_CLI_COMPLETE
 NVIDIA Nsight Systems version 2025.6.3.343-256337165561v0
+/workspace/venvs/qwen38-quant/bin/python: can't open file '/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-gdn-shared-layout-1/../raw-decode-shared-v2/analyze_nodes.py': [Errno 2] No such file or directory
