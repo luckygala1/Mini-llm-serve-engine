@@ -114,3 +114,9 @@ in one g128 W4 GEMV during single-token Decode of the Shared-W4 model.
 The three Prefill projections retain their existing GEMM routes and read
 views of the same packed allocation. See [the RTX 5090 paired and node-level
 results](../../results/shared_w4/20261128_decode_attention_qkv/SUMMARY.md).
+
+`--fuse-gdn-ab-gates` requires `--stack-gdn-ab`. It precomputes the
+read-only GDN decay coefficient and combines the decode casts, sigmoid,
+softplus and scaling in one Triton launch per GDN layer. The original BF16
+rounding and multi-row Prefill route remain in place. See [the RTX 5090
+verification](../../results/shared_w4/20261128_decode_gdn_ab_gates/SUMMARY.md).

@@ -75,6 +75,8 @@ class GatedDeltaNet(nn.Module):
         super().__init__()
         self.fuse_decode_conv = False
         self.stacked_ab = None
+        self.fuse_ab_gates = False
+        self.register_buffer("negative_exp_a", None, persistent=False)
         self.stacked_qkv_z = None
         self.fuse_qkv_z = False
         self.cfg, self.layer_idx, self.backend = cfg, layer_idx, backend
@@ -111,6 +113,13 @@ class GatedDeltaNet(nn.Module):
             setattr(self.in_proj_b, field, b)
             setattr(self.in_proj_a, field, a)
         self.stacked_ab = packed
+
+    def prepare_fused_ab_gates(self):
+        if (self.stacked_ab is None or self.A_log.shape != (48,) or self.dt_bias.shape != (48,)
+                or not self.A_log.is_cuda or self.A_log.device != self.dt_bias.device
+                or self.dt_bias.dtype != torch.bfloat16 or not self.dt_bias.is_contiguous()):
+            raise ValueError("Fused GDN gates require the prepared Shared-W4 stacked A/B path")
+        self.negative_exp_a = self.A_log.detach().float().exp().neg().contiguous()
 
     def prepare_stacked_qkv_z(self):
         """Give the two GDN lane-pair projections views of one row-packed allocation."""
@@ -163,13 +172,18 @@ class GatedDeltaNet(nn.Module):
         if self.stacked_ab is not None and t == 1:
             from mini_llm.ops.int4_linear import extension
             ab = extension("gemv_warp_reduce")(*self.stacked_ab, x.reshape(-1).contiguous(), 128)
-            b, a = ab.to(x.dtype).reshape(1, -1).chunk(2, dim=-1)
-            beta = b.sigmoid().unsqueeze(0)
+            if self.fuse_ab_gates:
+                from mini_llm.ops.gdn_ab_gates import fused_gdn_ab_gates
+                decay, beta = fused_gdn_ab_gates(ab, self.negative_exp_a, self.dt_bias)
+            else:
+                b, a = ab.to(x.dtype).reshape(1, -1).chunk(2, dim=-1)
+                beta = b.sigmoid().unsqueeze(0)
         else:
             beta = self.in_proj_b(x).sigmoid().unsqueeze(0)
             a = self.in_proj_a(x)
-        decay = (-self.A_log.float().exp() *
-                 F.softplus(a.float() + self.dt_bias)).unsqueeze(0)
+        if not (self.fuse_ab_gates and self.stacked_ab is not None and t == 1):
+            decay = (-self.A_log.float().exp() *
+                     F.softplus(a.float() + self.dt_bias)).unsqueeze(0)
         output, last_state = delta_forward(q, k, v, decay, beta, state, self.backend)
         if last_state is None or last_state.shape != state.recurrent.shape:
             raise RuntimeError("GDN primitive returned an invalid final state")

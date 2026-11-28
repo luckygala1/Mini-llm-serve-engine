@@ -17,3 +17,10 @@
 两档各 39 份整机诊断 logits 有限且逐位一致。16 次正式请求各 256 个输出，与同权重历史 Mini/vLLM 匹配。每次 255 Replay、1 Reuse、0 Capture，KV/GDN/活跃 Graph 回收，INT4 Reference 调用为零。外部引擎是同权重、同输入、同窗口的历史对照；SGLang 长档在第 21 个输出分叉。CPU 回归 15 项通过。
 
 CUDA 参考公式见 [ATen sigmoid](https://github.com/pytorch/pytorch/blob/cf30153c4c131c8164ee7798e5022d810682e2cb/aten/src/ATen/native/cuda/UnarySpecialOpsKernel.cu#L147-L152) 与 [ATen softplus](https://github.com/pytorch/pytorch/blob/cf30153c4c131c8164ee7798e5022d810682e2cb/aten/src/ATen/native/cuda/ActivationSoftplusKernel.cu#L29-L36)。复现实验使用本目录的 `candidate.patch` 与 `gdn_ab_gates.py`，将后者放入 `src/mini_llm/ops`，从同权重历史 `mini.json` 传入 Prompt 和基线。依赖仓库 `src`、`benchmark/external_engines` 及 `results/shared_w4/20261128_raw_decode_baseline`。
+
+## 常规入口与节点验证
+
+`--fuse-gdn-ab-gates` 依赖 `--stack-gdn-ab`。常规入口在 RTX 5090 上启用 48 个融合层，六次短档 20-token 请求全部匹配原前缀，每次 19 Replay，后五次复用 Graph。提交源码与真机文件逐字一致。
+
+2048-token 输入，两臂各采 32 次连续 Replay。每步 CUDA kernel 节点 2201 → 1817，减少 384。融合 kernel 每步 48 次，GPU 累计 0.0385 ms。
+Profiler 的 GPU kernel 首尾跨度中位 16.0441 → 15.5805 ms。两份采样的完整输出与正式配对相同，Profiler 时延独立于正式配对。原始 Nsight 仍留在开发机，归档存放哈希和派生节点记录。
