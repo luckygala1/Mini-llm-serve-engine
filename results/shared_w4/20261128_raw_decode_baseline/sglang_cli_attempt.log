@@ -1,0 +1,3 @@
+usage: run_sglang.py [-h] --model MODEL --prompt-artifact PROMPT_ARTIFACT
+                     --mini MINI --output OUTPUT
+run_sglang.py: error: unrecognized arguments: --corpus /workspace/reference/token-rush/data/quality/chunks.npz

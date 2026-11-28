@@ -1,0 +1,16 @@
+--- raw_decode.py
++++ raw_decode.py
+@@ -45,0 +46,5 @@
++    if args.split_paged:
++        from paged_split import SplitPagedAttention
++        attention = SplitPagedAttention()
++    else:
++        attention = GraphPagedAttentionBackend()
+@@ -48 +53 @@
+-        model = Qwen35ForCausalLM(config, GraphPagedAttentionBackend())
++        model = Qwen35ForCausalLM(config, attention)
+@@ -64 +69 @@
+-    report.update(loaded=loaded, gemv_routes=routes, fused_conv=True, graph_window=args.window,
++    report.update(loaded=loaded, gemv_routes=routes, fused_conv=True, graph_window=args.window, attention=type(attention).__name__,
+@@ -203,0 +209 @@
++    parser.add_argument("--split-paged", action="store_true")

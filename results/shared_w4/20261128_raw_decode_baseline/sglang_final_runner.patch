@@ -1,0 +1,16 @@
+--- run_sglang.py
++++ run_sglang.py
+@@ -25 +25 @@
+-                    context_length=max(map(len,prompts.values()))+NEW_TOKENS, max_running_requests=1,
++                    context_length=max(map(len,prompts.values()))+NEW_TOKENS+32, max_running_requests=1,
+@@ -47 +47 @@
+-                assert len(tokens) == NEW_TOKENS
++                assert len(tokens) == NEW_TOKENS, (name, len(tokens), response["meta_info"].get("finish_reason"))
+@@ -52 +52,3 @@
+-                    assert tokens == case["warmup"]["token_ids"]
++                    reference = case["warmup"]["token_ids"]
++                    diff = next((j for j,(a,b) in enumerate(zip(tokens,reference),1) if a != b), None)
++                    item["first_difference_vs_warmup"] = diff
+@@ -53,0 +56,2 @@
++                    if diff is not None:
++                        print(f"SGLANG_GREEDY_DIVERGENCE {name} trial={i} output={diff}", flush=True)

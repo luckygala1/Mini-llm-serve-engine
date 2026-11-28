@@ -1,0 +1,7 @@
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+MINI_TRIAL repeat128 repetition=1 tpot=16.5820
+MINI_TRIAL repeat128 repetition=2 tpot=16.3035
+MINI_TRIAL repeat128 repetition=3 tpot=16.0662
+MINI_TRIAL wiki2048 repetition=1 tpot=19.2340
+MINI_TRIAL wiki2048 repetition=2 tpot=19.4913
+MINI_TRIAL wiki2048 repetition=3 tpot=19.4876

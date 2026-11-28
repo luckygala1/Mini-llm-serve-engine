@@ -1,0 +1,10 @@
+input.tgz: OK
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+name, memory.free [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 5090, 32149 MiB, 0 %
+MINI_COMPLETE
+PROFILE_COMPLETE
+SGLANG_FAILED:2
+QUEUE_COMPLETE
