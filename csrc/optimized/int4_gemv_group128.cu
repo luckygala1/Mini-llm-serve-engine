@@ -115,7 +115,71 @@ __global__ void int4_gemv_group128_kernel(
     }
 }
 
-template<int Warps, bool WarpPerRow = false, bool VectorLoad = false, bool Symmetric = false>
+template<int Warps>
+__global__ void int4_gemv_symmetric_rowpair_kernel(
+    const uint8_t* __restrict__ Wq,
+    const __nv_bfloat16* __restrict__ scales,
+    const __nv_bfloat16* __restrict__ mins,
+    const __nv_bfloat16* __restrict__ x,
+    float* __restrict__ y,
+    int M,
+    int K,
+    int group_size
+) {
+    const int tid = threadIdx.x;
+    const int lane = tid % 32;
+    const int warp_id = tid / 32;
+    const int64_t row = static_cast<int64_t>(blockIdx.x) * 2;
+
+    const int row_bytes = K / 2;
+    const int groups = K / group_size;
+    const int group_bytes = group_size / 2;
+
+    float accum[2] = {0.0f, 0.0f};
+    extern __shared__ float warp_sums[];
+    for (int group_idx = warp_id; group_idx < groups; group_idx += Warps) {
+        const int byte_idx = group_idx * group_bytes + 2 * lane;
+        const ushort4 bits = *reinterpret_cast<const ushort4*>(x + 2 * byte_idx);
+        const float a = __bfloat162float(__ushort_as_bfloat16(bits.x));
+        const float b = __bfloat162float(__ushort_as_bfloat16(bits.y));
+        const float c = __bfloat162float(__ushort_as_bfloat16(bits.z));
+        const float d = __bfloat162float(__ushort_as_bfloat16(bits.w));
+        const float sum_x = (a + b) + (c + d);
+        #pragma unroll
+        for (int r = 0; r < 2; ++r) {
+            const uint16_t packed = *reinterpret_cast<const uint16_t*>(
+                Wq + (row + r) * row_bytes + byte_idx);
+            const float sum_qx = ((packed & 15) * a + ((packed >> 4) & 15) * b)
+                               + (((packed >> 8) & 15) * c + (packed >> 12) * d);
+            const float scale = __bfloat162float(scales[(row + r) * groups + group_idx]);
+            const float min_val = -8.0f * scale;
+            accum[r] += sum_qx * scale + min_val * sum_x;
+        }
+    }
+    #pragma unroll
+    for (int r = 0; r < 2; ++r) {
+        for (int offset = 16; offset > 0; offset /= 2) {
+            accum[r] += __shfl_down_sync(0xffffffffu, accum[r], offset);
+        }
+        if (lane == 0) {
+            warp_sums[r * Warps + warp_id] = accum[r];
+        }
+    }
+    __syncthreads();
+    if (warp_id == 0) {
+        #pragma unroll
+        for (int r = 0; r < 2; ++r) {
+            float sum = lane < Warps ? warp_sums[r * Warps + lane] : 0.0f;
+            for (int offset = 16; offset > 0; offset /= 2) {
+                sum += __shfl_down_sync(0xffffffffu, sum, offset);
+            }
+            if (lane == 0) y[row + r] = sum;
+        }
+    }
+}
+
+
+template<int Warps, bool WarpPerRow = false, bool VectorLoad = false, bool Symmetric = false, bool RowPair = false>
 torch::Tensor int4_gemv_group128(
     torch::Tensor Wq,
     torch::Tensor scales,
@@ -173,13 +237,25 @@ torch::Tensor int4_gemv_group128(
 
     static_assert(Warps == 4 || Warps == 8 || Warps == 16);
     const int blocks = WarpPerRow ? (rows + Warps - 1) / Warps : M;
-    int4_gemv_group128_kernel<Warps, WarpPerRow, VectorLoad, Symmetric><<<blocks, Warps * 32, WarpPerRow ? 0 : Warps * sizeof(float), stream>>>(
-        Wq.data_ptr<uint8_t>(),
-        reinterpret_cast<const __nv_bfloat16*>(scales.data_ptr<at::BFloat16>()),
-        reinterpret_cast<const __nv_bfloat16*>(mins.data_ptr<at::BFloat16>()),
-        reinterpret_cast<const __nv_bfloat16*>(x.data_ptr<at::BFloat16>()),
-        y.data_ptr<float>(), M, K, static_cast<int>(group_size)
-    );
+    if constexpr (RowPair) {
+        static_assert(!WarpPerRow && VectorLoad && Symmetric);
+        TORCH_CHECK(M % 2 == 0, "Paired-row GEMV requires an even number of rows");
+        int4_gemv_symmetric_rowpair_kernel<Warps><<<M / 2, Warps * 32, 2 * Warps * sizeof(float), stream>>>(
+            Wq.data_ptr<uint8_t>(),
+            reinterpret_cast<const __nv_bfloat16*>(scales.data_ptr<at::BFloat16>()),
+            reinterpret_cast<const __nv_bfloat16*>(mins.data_ptr<at::BFloat16>()),
+            reinterpret_cast<const __nv_bfloat16*>(x.data_ptr<at::BFloat16>()),
+            y.data_ptr<float>(), M, K, static_cast<int>(group_size)
+        );
+    } else {
+        int4_gemv_group128_kernel<Warps, WarpPerRow, VectorLoad, Symmetric><<<blocks, Warps * 32, WarpPerRow ? 0 : Warps * sizeof(float), stream>>>(
+            Wq.data_ptr<uint8_t>(),
+            reinterpret_cast<const __nv_bfloat16*>(scales.data_ptr<at::BFloat16>()),
+            reinterpret_cast<const __nv_bfloat16*>(mins.data_ptr<at::BFloat16>()),
+            reinterpret_cast<const __nv_bfloat16*>(x.data_ptr<at::BFloat16>()),
+            y.data_ptr<float>(), M, K, static_cast<int>(group_size)
+        );
+    }
     C10_CUDA_KERNEL_LAUNCH_CHECK();
     return y;
 }
@@ -189,6 +265,7 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
           "UINT4 g128 GEMV with thread-local four-value FP32 accumulation");
     m.def("int4_gemv_group128_vec4", &int4_gemv_group128<4, false, true>);
     m.def("int4_gemv_group128_vec4_symmetric", &int4_gemv_group128<4, false, true, true>);
+    m.def("int4_gemv_symmetric_rowpair", &int4_gemv_group128<4, false, true, true, true>);
     m.def("int4_gemv_group128_warp_row", &int4_gemv_group128<4, true>);
     m.def("int4_gemv_group128_w4", &int4_gemv_group128<4>);
     m.def("int4_gemv_group128_w8", &int4_gemv_group128<8>);

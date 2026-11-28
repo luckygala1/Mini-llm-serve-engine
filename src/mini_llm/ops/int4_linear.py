@@ -118,6 +118,8 @@ def extension(kind: str):
         "gemv_group128_vec4": ("mini_llm.ops._int4_gemv_group128", "int4_gemv_group128_vec4"),
         "gemv_group128_vec4_symmetric": (
             "mini_llm.ops._int4_gemv_group128", "int4_gemv_group128_vec4_symmetric"),
+        "gemv_group128_vec4_symmetric_rowpair": (
+            "mini_llm.ops._int4_gemv_group128", "int4_gemv_symmetric_rowpair"),
         "gemv_group128_warp_row": ("mini_llm.ops._int4_gemv_group128", "int4_gemv_group128_warp_row"),
         "gemv_group128": ("mini_llm.ops._int4_gemv_group128", "int4_gemv_group128"),
         **{f"gemv_group128_w{warps}": ("mini_llm.ops._int4_gemv_group128", f"int4_gemv_group128_w{warps}")

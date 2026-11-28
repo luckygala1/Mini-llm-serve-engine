@@ -56,3 +56,9 @@ Both original submodules remain read-only views of the same backing weights.
 mask before the existing masked SDPA on the verified SM120 shape.
 Use it with the Shared-W4 checkpoint's 24 query heads, 4 KV heads,
 head dimension 256 and block size 16. The option requires Triton.
+
+`--rowpair-gate-up` requires `--symmetric-vec4` and the rebuilt
+group128 extension. It assigns two independent output rows to a
+single CTA for each of the 64 stacked gate/up projections. A separate
+experiment found a regression on the down projection, which retains
+the existing symmetric kernel.

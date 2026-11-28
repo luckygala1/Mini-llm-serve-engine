@@ -127,7 +127,7 @@ class MLP(nn.Module):
         self.up_proj = nn.Linear(cfg.hidden_size, cfg.intermediate_size, bias=False)
         self.down_proj = nn.Linear(cfg.intermediate_size, cfg.hidden_size, bias=False)
 
-    def prepare_stacked_gate_up(self):
+    def prepare_stacked_gate_up(self, *, rowpair=False):
         """Prepare read-only decode weights after model loading and device placement."""
         from mini_llm.ops.int4_linear import Int4Linear, extension
         if self.stacked_gate_up is not None:
@@ -143,6 +143,10 @@ class MLP(nn.Module):
             "gemv_group128_vec4", "gemv_group128_vec4_symmetric"
         }:
             raise ValueError("Stacked gate/up requires matching Vec4 MLP routes")
+        if rowpair:
+            if gate_kind != "gemv_group128_vec4_symmetric":
+                raise ValueError("Row-paired gate/up requires symmetric Vec4")
+            gate_kind = "gemv_group128_vec4_symmetric_rowpair"
         extension(gate_kind)
         fields = ("qweight", "scale", "minimum")
         packed = [torch.cat([getattr(proj, name) for proj in projections]) for name in fields]
