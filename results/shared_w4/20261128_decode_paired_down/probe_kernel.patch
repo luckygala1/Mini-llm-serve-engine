@@ -1,0 +1,36 @@
+--- int4_gemv_group128.cu
++++ int4_gemv_group128.cu
+@@ -22 +22 @@
+-template<int Warps, bool WarpPerRow = false, bool VectorLoad = false, bool Symmetric = false>
++template<int Warps, bool WarpPerRow = false, bool VectorLoad = false, bool Symmetric = false, bool PairLoads = false>
+@@ -46,0 +47 @@
++    uint32_t pair_bits = 0;
+@@ -54 +55,11 @@
+-            const uint16_t packed = *reinterpret_cast<const uint16_t*>(Wq + row * row_bytes + byte_idx);
++            uint16_t packed;
++            if constexpr (PairLoads) {
++                const auto* words = reinterpret_cast<const uint32_t*>(Wq + row * row_bytes);
++                const int round = group_idx / Warps;
++                if ((round & 1) == 0) {
++                    pair_bits = words[((round / 2) * Warps + warp_id) * 32 + lane];
++                }
++                packed = (round & 1) ? pair_bits >> 16 : pair_bits;
++            } else {
++                packed = *reinterpret_cast<const uint16_t*>(Wq + row * row_bytes + byte_idx);
++            }
+@@ -182 +193 @@
+-template<int Warps, bool WarpPerRow = false, bool VectorLoad = false, bool Symmetric = false, bool RowPair = false>
++template<int Warps, bool WarpPerRow = false, bool VectorLoad = false, bool Symmetric = false, bool RowPair = false, bool PairLoads = false>
+@@ -233,0 +245,6 @@
++    if constexpr (PairLoads) {
++        static_assert(!WarpPerRow && !RowPair && VectorLoad && Symmetric);
++        TORCH_CHECK(K % (2 * Warps * 128) == 0, "Paired loads require complete pairs of group rounds");
++        TORCH_CHECK(reinterpret_cast<uintptr_t>(Wq.data_ptr()) % alignof(uint32_t) == 0,
++                    "Paired loads require four-byte alignment");
++    }
+@@ -251 +268 @@
+-        int4_gemv_group128_kernel<Warps, WarpPerRow, VectorLoad, Symmetric><<<blocks, Warps * 32, WarpPerRow ? 0 : Warps * sizeof(float), stream>>>(
++        int4_gemv_group128_kernel<Warps, WarpPerRow, VectorLoad, Symmetric, PairLoads><<<blocks, Warps * 32, WarpPerRow ? 0 : Warps * sizeof(float), stream>>>(
+@@ -268,0 +286,2 @@
++    m.def("int4_gemv_symmetric_vec4_w8", &int4_gemv_group128<8, false, true, true>);
++    m.def("int4_gemv_symmetric_vec4_pairloads", &int4_gemv_group128<4, false, true, true, false, true>);

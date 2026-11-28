@@ -19,7 +19,7 @@
 // Wq: UINT8 [M,K/2], low nibble = even input position.
 // scales/mins: BF16 [M,K/128]; x: BF16 [K]; y: FP32 [M].
 // Host wrapper enforces group_size=128 and K divisible by 128.
-template<int Warps, bool WarpPerRow = false, bool VectorLoad = false, bool Symmetric = false>
+template<int Warps, bool WarpPerRow = false, bool VectorLoad = false, bool Symmetric = false, bool PairLoads = false>
 __global__ void int4_gemv_group128_kernel(
     const uint8_t* __restrict__ Wq,
     const __nv_bfloat16* __restrict__ scales,
@@ -44,6 +44,7 @@ __global__ void int4_gemv_group128_kernel(
     float acc = 0.0f;
     extern __shared__ float warp_sums[];
 
+    uint32_t pair_bits = 0;
     for (int group_idx = WarpPerRow ? 0 : warp_id; group_idx < groups; group_idx += (WarpPerRow ? 1 : Warps)) {
         // Reset for each group; scale/min differ between groups and rows.
         float sum_qx = 0.0f;
@@ -51,7 +52,17 @@ __global__ void int4_gemv_group128_kernel(
 
         if constexpr (VectorLoad) {
             const int byte_idx = group_idx * group_bytes + 2 * lane;
-            const uint16_t packed = *reinterpret_cast<const uint16_t*>(Wq + row * row_bytes + byte_idx);
+            uint16_t packed;
+            if constexpr (PairLoads) {
+                const auto* words = reinterpret_cast<const uint32_t*>(Wq + row * row_bytes);
+                const int round = group_idx / Warps;
+                if ((round & 1) == 0) {
+                    pair_bits = words[((round / 2) * Warps + warp_id) * 32 + lane];
+                }
+                packed = (round & 1) ? pair_bits >> 16 : pair_bits;
+            } else {
+                packed = *reinterpret_cast<const uint16_t*>(Wq + row * row_bytes + byte_idx);
+            }
             const ushort4 bits = *reinterpret_cast<const ushort4*>(x + 2 * byte_idx);
             const float a = __bfloat162float(__ushort_as_bfloat16(bits.x));
             const float b = __bfloat162float(__ushort_as_bfloat16(bits.y));
@@ -179,7 +190,7 @@ __global__ void int4_gemv_symmetric_rowpair_kernel(
 }
 
 
-template<int Warps, bool WarpPerRow = false, bool VectorLoad = false, bool Symmetric = false, bool RowPair = false>
+template<int Warps, bool WarpPerRow = false, bool VectorLoad = false, bool Symmetric = false, bool RowPair = false, bool PairLoads = false>
 torch::Tensor int4_gemv_group128(
     torch::Tensor Wq,
     torch::Tensor scales,
@@ -231,6 +242,12 @@ torch::Tensor int4_gemv_group128(
                     reinterpret_cast<uintptr_t>(x.data_ptr()) % alignof(ushort4) == 0,
                     "vector GEMV requires aligned weight and activation addresses");
     }
+    if constexpr (PairLoads) {
+        static_assert(!WarpPerRow && !RowPair && VectorLoad && Symmetric);
+        TORCH_CHECK(K % (2 * Warps * 128) == 0, "Paired loads require complete pairs of group rounds");
+        TORCH_CHECK(reinterpret_cast<uintptr_t>(Wq.data_ptr()) % alignof(uint32_t) == 0,
+                    "Paired loads require four-byte alignment");
+    }
     c10::cuda::CUDAGuard device_guard(Wq.device());
     auto y = torch::empty({M}, x.options().dtype(torch::kFloat32));
     const cudaStream_t stream = at::cuda::getCurrentCUDAStream();
@@ -248,7 +265,7 @@ torch::Tensor int4_gemv_group128(
             y.data_ptr<float>(), M, K, static_cast<int>(group_size)
         );
     } else {
-        int4_gemv_group128_kernel<Warps, WarpPerRow, VectorLoad, Symmetric><<<blocks, Warps * 32, WarpPerRow ? 0 : Warps * sizeof(float), stream>>>(
+        int4_gemv_group128_kernel<Warps, WarpPerRow, VectorLoad, Symmetric, PairLoads><<<blocks, Warps * 32, WarpPerRow ? 0 : Warps * sizeof(float), stream>>>(
             Wq.data_ptr<uint8_t>(),
             reinterpret_cast<const __nv_bfloat16*>(scales.data_ptr<at::BFloat16>()),
             reinterpret_cast<const __nv_bfloat16*>(mins.data_ptr<at::BFloat16>()),
@@ -266,6 +283,7 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
     m.def("int4_gemv_group128_vec4", &int4_gemv_group128<4, false, true>);
     m.def("int4_gemv_group128_vec4_symmetric", &int4_gemv_group128<4, false, true, true>);
     m.def("int4_gemv_symmetric_rowpair", &int4_gemv_group128<4, false, true, true, true>);
+    m.def("int4_gemv_symmetric_vec4_pairloads", &int4_gemv_group128<4, false, true, true, false, true>);
     m.def("int4_gemv_group128_warp_row", &int4_gemv_group128<4, true>);
     m.def("int4_gemv_group128_w4", &int4_gemv_group128<4>);
     m.def("int4_gemv_group128_w8", &int4_gemv_group128<8>);

@@ -60,5 +60,14 @@ head dimension 256 and block size 16. The option requires Triton.
 `--rowpair-gate-up` requires `--symmetric-vec4` and the rebuilt
 group128 extension. It assigns two independent output rows to a
 single CTA for each of the 64 stacked gate/up projections. A separate
-experiment found a regression on the down projection, which retains
-the existing symmetric kernel.
+experiment found a regression when applying two rows per CTA to the
+down projection.
+
+`--paired-down` uses a separate layout for the 64 Shared-W4 MLP down
+projections (N=5120, K=17408). It requires `--symmetric-vec4`,
+`--gemm-backend ordered_prefill_gdn_ab` and both rebuilt extensions
+(`--group128-only` and `--ordered-bn32-only`). Decode reads two warp
+rounds of packed weights with one 32-bit load per lane. The matching
+Prefill GEMM indexes the same packed buffer in logical K order. The
+layout is an opt-in runtime conversion from the original checkpoint.
+See [the RTX 5090 results](../../results/shared_w4/20261128_decode_paired_down/SUMMARY.md).

@@ -120,6 +120,8 @@ def extension(kind: str):
             "mini_llm.ops._int4_gemv_group128", "int4_gemv_group128_vec4_symmetric"),
         "gemv_group128_vec4_symmetric_rowpair": (
             "mini_llm.ops._int4_gemv_group128", "int4_gemv_symmetric_rowpair"),
+        "gemv_group128_vec4_paired_down": (
+            "mini_llm.ops._int4_gemv_group128", "int4_gemv_symmetric_vec4_pairloads"),
         "gemv_group128_warp_row": ("mini_llm.ops._int4_gemv_group128", "int4_gemv_group128_warp_row"),
         "gemv_group128": ("mini_llm.ops._int4_gemv_group128", "int4_gemv_group128"),
         **{f"gemv_group128_w{warps}": ("mini_llm.ops._int4_gemv_group128", f"int4_gemv_group128_w{warps}")
@@ -129,6 +131,8 @@ def extension(kind: str):
         "ordered_bm64_bn32": ("mini_llm.ops._int4_ordered_bn32", "ordered_bm64_bn32"),
         "ordered_bm32_bn32": ("mini_llm.ops._int4_ordered_bn32", "ordered_bm32_bn32"),
         "ordered_bn32": ("mini_llm.ops._int4_ordered_bn32", "ordered_bn32"),
+        **{f"{kind}_paired_down": ("mini_llm.ops._int4_ordered_bn32", f"{kind}_paired_down")
+           for kind in ("ordered_bn32", "ordered_bm32_bn32", "ordered_bm64_bn32")},
         "bn32": ("mini_llm.ops._int4_bn_tile", "int4_gemm_bn32"),
     }
     if kind not in names:
@@ -158,7 +162,7 @@ class Int4Linear(nn.Module):
                  minimum: torch.Tensor, shape: tuple[int, int], group_size: int = 128,
                  bias: torch.Tensor | None = None, *, backend: str = "cuda",
                  gemm_backend: str = "bn32", gemv_backend: str = "baseline",
-                 symmetric_vec4: bool = False):
+                 symmetric_vec4: bool = False, paired_down: bool = False):
         super().__init__()
         self.out_features, self.in_features = map(int, shape)
         self.group_size = int(group_size)
@@ -191,6 +195,17 @@ class Int4Linear(nn.Module):
             if not torch.isfinite(exact_min).all() or not torch.equal(minimum.float(), exact_min):
                 raise ValueError("Symmetric Vec4 requires minimum == -8 * scale exactly")
             extension("gemv_group128_vec4_symmetric")
+        if paired_down:
+            if not symmetric_vec4 or (n, k) != (5120, 17408) or self.gemm_backend != "ordered_down_tiled":
+                raise ValueError("Paired down requires symmetric Vec4 and ordered down GEMM")
+            extension("gemv_group128_vec4_paired_down")
+            for rows in (2, 49, 97):
+                extension(gemm_kernel_for_rows(self.gemm_backend, rows) + "_paired_down")
+            # Match one uint32 read per lane across each pair of warp rounds.
+            rounds = k // 1024
+            qweight = qweight.reshape(n, rounds, 2, 4, 32, 2).permute(0, 1, 3, 4, 2, 5)
+            qweight = qweight.contiguous().view(n, k // 2)
+        self.paired_down = paired_down
         self.symmetric_vec4 = symmetric_vec4
         self.register_buffer("qweight", qweight.detach().contiguous())
         self.register_buffer("scale", scale.detach().contiguous())
@@ -200,6 +215,8 @@ class Int4Linear(nn.Module):
         self.gemv_calls = self.gemm_calls = self.reference_calls = 0
 
     def decode_gemv_kind(self):
+        if self.paired_down:
+            return "gemv_group128_vec4_paired_down"
         if self.symmetric_vec4:
             return "gemv_group128_vec4_symmetric"
         return gemv_kind(self.gemv_backend, self.out_features, self.in_features, self.group_size)
@@ -207,8 +224,13 @@ class Int4Linear(nn.Module):
     def dequantize(self) -> torch.Tensor:
         q = torch.empty((self.out_features, self.in_features),
                         dtype=torch.uint8, device=self.qweight.device)
-        q[:, 0::2] = self.qweight & 15
-        q[:, 1::2] = self.qweight >> 4
+        packed = self.qweight
+        if self.paired_down:
+            n, k = self.out_features, self.in_features
+            packed = packed.reshape(n, k // 1024, 4, 32, 2, 2).permute(0, 1, 4, 2, 3, 5)
+            packed = packed.contiguous().view(n, k // 2)
+        q[:, 0::2] = packed & 15
+        q[:, 1::2] = packed >> 4
         q = q.reshape(self.out_features, -1, self.group_size).float()
         return (q * self.scale.float().unsqueeze(-1)
                 + self.minimum.float().unsqueeze(-1)).reshape(self.out_features, self.in_features)
@@ -240,6 +262,8 @@ class Int4Linear(nn.Module):
                 raise ValueError("CUDA backend requires CUDA tensors; use reference explicitly for CPU tests")
             kind = (self.decode_gemv_kind()
                     if single else gemm_kernel_for_rows(self.gemm_backend, flat.shape[0]))
+            if self.paired_down and not single:
+                kind += "_paired_down"
             fn = extension(kind)
             y = fn(self.qweight, self.scale, self.minimum,
                    flat.reshape(-1) if single else flat, self.group_size)

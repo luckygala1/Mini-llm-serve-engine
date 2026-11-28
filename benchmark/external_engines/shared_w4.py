@@ -10,7 +10,7 @@ from mini_llm.models.qwen3_5.ops import TextRotary
 from mini_llm.ops.int4_linear import Int4Linear, gemm_kind
 
 
-def load_linears_and_dense(model, filename, device, *, expected_linears, linear_backend, gemm_backend="bn32", symmetric_vec4=False):
+def load_linears_and_dense(model, filename, device, *, expected_linears, linear_backend, gemm_backend="bn32", symmetric_vec4=False, paired_down=False):
     """Populate a meta-model, retaining only the INT4 codes and BF16 group parameters."""
     if sys.byteorder != "little":
         raise ValueError("W4 int32 byte views require a little-endian host")
@@ -53,6 +53,7 @@ def load_linears_and_dense(model, filename, device, *, expected_linears, linear_
                 gemm_backend=gemm_kind(gemm_backend, name, (n, k), 128), gemv_backend="decoder_mlp_head_vec4",
                 symmetric_vec4=symmetric_vec4 and name.endswith(
                     (".mlp.gate_proj", ".mlp.up_proj", ".mlp.down_proj")),
+                paired_down=paired_down and name.endswith(".mlp.down_proj"),
             ))
             count += 1
         if count != expected_linears:
