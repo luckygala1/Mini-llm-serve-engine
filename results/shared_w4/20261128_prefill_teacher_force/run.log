@@ -1,0 +1,46 @@
+input.tgz: OK
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+name, memory.free [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 5090, 32149 MiB, 0 %
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+COMPLETED 1/38 corpus wikitext2 0
+COMPLETED 2/38 corpus wikitext2 40
+COMPLETED 3/38 corpus wikitext2 80
+COMPLETED 4/38 corpus wikitext2 120
+COMPLETED 5/38 corpus wikitext2 160
+COMPLETED 6/38 corpus wikitext2 200
+COMPLETED 7/38 corpus wikitext2 240
+COMPLETED 8/38 corpus wikitext2 280
+COMPLETED 9/38 corpus wikitext2 320
+COMPLETED 10/38 corpus wikitext2 360
+COMPLETED 11/38 corpus wikitext2 400
+COMPLETED 12/38 corpus wikitext2 441
+COMPLETED 13/38 old_cuda_continuation wikitext2 340
+COMPLETED 14/38 old_cuda_continuation wikitext2 511
+COMPLETED 15/38 corpus code 0
+COMPLETED 16/38 corpus code 4
+COMPLETED 17/38 corpus code 9
+COMPLETED 18/38 corpus code 14
+COMPLETED 19/38 corpus code 19
+COMPLETED 20/38 corpus code 24
+COMPLETED 21/38 corpus code 29
+COMPLETED 22/38 corpus code 34
+COMPLETED 23/38 corpus code 39
+COMPLETED 24/38 corpus code 44
+COMPLETED 25/38 corpus code 49
+COMPLETED 26/38 corpus code 54
+COMPLETED 27/38 corpus math 0
+COMPLETED 28/38 corpus math 4
+COMPLETED 29/38 corpus math 9
+COMPLETED 30/38 corpus math 14
+COMPLETED 31/38 corpus math 19
+COMPLETED 32/38 corpus math 24
+COMPLETED 33/38 corpus math 29
+COMPLETED 34/38 corpus math 34
+COMPLETED 35/38 corpus math 39
+COMPLETED 36/38 corpus math 44
+COMPLETED 37/38 corpus math 49
+COMPLETED 38/38 corpus math 54
+MODEL_AB_COMPLETE
