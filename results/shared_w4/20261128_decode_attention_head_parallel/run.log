@@ -1,0 +1,9 @@
+input.tgz: OK
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+aten::_efficient_attention_forward(Tensor query, Tensor key, Tensor value, Tensor? bias, Tensor? cu_seqlens_q, Tensor? cu_seqlens_k, SymInt? max_seqlen_q, SymInt? max_seqlen_k, float dropout_p, int custom_mask_type, bool compute_log_sumexp=False, *, float? scale=None, Tensor? seqlen_k=None, int? window_size=None) -> (Tensor output, Tensor logsumexp, Tensor philox_seed, Tensor philox_offset, SymInt max_seqlen_batch_q, SymInt max_seqlen_batch_k)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+MICRO_TIMED 25 {'compact': 178.1385612487793, 'broadcast_h1': 174.037446975708, 'broadcast_h2': 175.82223892211914, 'broadcast_h3': 174.60000038146973, 'broadcast_h6': 173.89984130859375}
+MICRO_TIMED 175 {'compact': 178.28783988952637, 'broadcast_h1': 174.04623985290527, 'broadcast_h2': 176.11408233642578, 'broadcast_h3': 174.54143524169922, 'broadcast_h6': 174.0340805053711}
+LOCAL_COMPLETE wiki2048
+ATTENTION_HEAD_PARALLEL_COMPLETE

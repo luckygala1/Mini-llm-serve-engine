@@ -1,0 +1,9 @@
+input.tgz: OK
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+aten::_flash_attention_forward(Tensor query, Tensor key, Tensor value, Tensor? cum_seq_q, Tensor? cum_seq_k, SymInt max_q, SymInt max_k, float dropout_p, bool is_causal, bool return_debug_mask, *, float? scale=None, SymInt? window_size_left=None, SymInt? window_size_right=None, Tensor? seqused_k=None, Tensor? alibi_slopes=None, Tensor? block_table=None, int? num_splits=None) -> (Tensor output, Tensor softmax_logsumexp, Tensor rng_state, Tensor unused, Tensor debug_attn_mask)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+MICRO_TIMED 25 {'compact': 178.1435203552246, 'flash_split1': 120.83360195159912, 'flash_split2': 75.7811188697815, 'flash_split4': 45.112478733062744, 'flash_split8': 32.80608057975769}
+MICRO_TIMED 175 {'compact': 178.1491184234619, 'flash_split1': 127.07136154174805, 'flash_split2': 75.77759981155396, 'flash_split4': 45.51120042800903, 'flash_split8': 32.80319929122925}
+LOCAL_COMPLETE wiki2048
+ATTENTION_FLASH_SPLIT_COMPLETE

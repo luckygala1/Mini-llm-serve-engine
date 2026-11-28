@@ -1,0 +1,8 @@
+flash_model_ab.py: OK
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+ATTENTION_FLASH_MODEL_DIAGNOSTIC_COMPLETE
+PAIR_COMPLETE wiki2048 1
+PAIR_COMPLETE wiki2048 2
+PAIR_COMPLETE wiki2048 3
+PAIR_COMPLETE wiki2048 4
+ATTENTION_FLASH_MODEL_COMPLETE
