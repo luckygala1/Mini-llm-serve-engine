@@ -51,3 +51,8 @@ stored scales and minima. Reports record the 192 eligible projections and
 GDN a/b projections on the validated 48×5120 g128 shape. Prepare the
 stacked weights after loading and before the first Decode Graph capture.
 Both original submodules remain read-only views of the same backing weights.
+
+`--fused-kv-gather` enables fused packing of the paged K/V and Boolean
+mask before the existing masked SDPA on the verified SM120 shape.
+Use it with the Shared-W4 checkpoint's 24 query heads, 4 KV heads,
+head dimension 256 and block size 16. The option requires Triton.
