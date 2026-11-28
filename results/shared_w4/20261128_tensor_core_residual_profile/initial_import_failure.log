@@ -1,0 +1,55 @@
+NVIDIA Nsight Systems version 2025.6.3.343-256337165561v0
+name, memory.free [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 5090, 32149 MiB, 0 %
+Traceback (most recent call last):
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/tensor-core-residual-profile/profile.py", line 192, in <module>
+    run(args.model,args.prompt_artifact,args.output,args.gemm_backend)
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/tensor-core-residual-profile/profile.py", line 29, in run
+    model = Qwen35ForCausalLM(cfg, GraphPagedAttentionBackend())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/prefill10job-XYUF/corrected/official/prefill40/src/mini_llm/models/qwen3_5/model.py", line 173, in __init__
+    self.embed_tokens = nn.Embedding(config.vocab_size, config.hidden_size)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/nn/modules/sparse.py", line 169, in __init__
+    self.reset_parameters()
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/nn/modules/sparse.py", line 180, in reset_parameters
+    init.normal_(self.weight)
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/nn/init.py", line 295, in normal_
+    return torch.overrides.handle_torch_function(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/overrides.py", line 1771, in handle_torch_function
+    result = mode.__torch_function__(public_api, types, args, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/utils/_device.py", line 122, in __torch_function__
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/nn/init.py", line 298, in normal_
+    return _no_grad_normal_(tensor, mean, std, generator)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/nn/init.py", line 83, in _no_grad_normal_
+    return tensor.normal_(mean, std, generator=generator)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/_refs/__init__.py", line 6564, in normal_
+    return normal(mean, std, self.shape, out=self, generator=generator)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/_prims_common/wrappers.py", line 313, in _fn
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/_compile.py", line 47, in inner
+    import torch._dynamo
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/_dynamo/__init__.py", line 13, in <module>
+    from . import (
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/_dynamo/aot_compile.py", line 17, in <module>
+    from torch._dynamo.convert_frame import GraphRuntimeEnv
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 28, in <module>
+    import cProfile
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/cProfile.py", line 25, in <module>
+    runctx.__doc__ = _pyprofile.runctx.__doc__
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'profile' has no attribute 'runctx'
+Processing events...
+Generated:
+	No reports were generated

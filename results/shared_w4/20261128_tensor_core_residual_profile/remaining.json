@@ -1,0 +1,82 @@
+{
+  "self_attn.q_proj/bn32": {
+    "projections": 16,
+    "calls": 16,
+    "ms": 44.303976
+  },
+  "linear_attn.in_proj_qkv/ordered_qkv_tiled": {
+    "projections": 24,
+    "calls": 24,
+    "ms": 35.464850999999996
+  },
+  "linear_attn.in_proj_z/ordered_bn32": {
+    "projections": 24,
+    "calls": 24,
+    "ms": 29.609989
+  },
+  "self_attn.o_proj/bn32": {
+    "projections": 16,
+    "calls": 16,
+    "ms": 27.028444999999998
+  },
+  "linear_attn.in_proj_b/bn32": {
+    "projections": 48,
+    "calls": 48,
+    "ms": 24.071288000000003
+  },
+  "linear_attn.in_proj_a/bn32": {
+    "projections": 48,
+    "calls": 48,
+    "ms": 24.056371000000006
+  },
+  "linear_attn.out_proj/ordered_out_tiled": {
+    "projections": 24,
+    "calls": 24,
+    "ms": 23.244377000000004
+  },
+  "mlp.gate_proj/unpack_bf16": {
+    "projections": 64,
+    "calls": 128,
+    "ms": 18.869315999999994
+  },
+  "mlp.up_proj/unpack_bf16": {
+    "projections": 64,
+    "calls": 128,
+    "ms": 18.792286000000004
+  },
+  "mlp.down_proj/unpack_bf16": {
+    "projections": 64,
+    "calls": 192,
+    "ms": 18.10788
+  },
+  "self_attn.v_proj/bn32": {
+    "projections": 16,
+    "calls": 16,
+    "ms": 8.189402
+  },
+  "self_attn.k_proj/bn32": {
+    "projections": 16,
+    "calls": 16,
+    "ms": 8.169467
+  },
+  "linear_attn.in_proj_qkv/unpack_bf16": {
+    "projections": 24,
+    "calls": 48,
+    "ms": 3.428897
+  },
+  "linear_attn.in_proj_z/unpack_bf16": {
+    "projections": 24,
+    "calls": 48,
+    "ms": 2.3735470000000003
+  },
+  "linear_attn.out_proj/unpack_bf16": {
+    "projections": 24,
+    "calls": 72,
+    "ms": 2.0961450000000004
+  },
+  "lm_head/dense": {
+    "projections": 1,
+    "calls": 1,
+    "ms": 1.739858
+  }
+}
