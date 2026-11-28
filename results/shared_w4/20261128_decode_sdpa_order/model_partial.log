@@ -1,0 +1,7 @@
+sentinel_model.py: OK
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+PAIR_COMPLETE repeat128 1
+PAIR_COMPLETE repeat128 2
+PAIR_COMPLETE repeat128 3
+PAIR_COMPLETE repeat128 4
+PAIR_COMPLETE wiki2048 1

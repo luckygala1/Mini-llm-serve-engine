@@ -1,0 +1,26 @@
+input.tgz: OK
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+name, driver_version, memory.free [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 5090, 610.57.04, 32149 MiB, 0 %
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+Traceback (most recent call last):
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-sdpa-sentinel/sentinel_probe.py", line 158, in main
+    variants={key: dict(vs_fused=error(replay,out), vs_fp64_rounded=error(oround,out))
+                                 ^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-sdpa-sentinel/sentinel_probe.py", line 53, in error
+    assert torch.isfinite(a).all() and torch.isfinite(b).all()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-sdpa-sentinel/sentinel_probe.py", line 186, in <module>
+    main(options)
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-sdpa-sentinel/sentinel_probe.py", line 170, in main
+    runner.clear_decode_graph_cache()
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-compact-final/src/mini_llm/engine/hybrid_model_runner.py", line 61, in clear_decode_graph_cache
+    raise RuntimeError("Finish active Graph work before clearing the Graph cache")
+RuntimeError: Finish active Graph work before clearing the Graph cache
