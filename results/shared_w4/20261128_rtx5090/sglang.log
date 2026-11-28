@@ -1,0 +1,49 @@
+Multi-thread loading shards:   0% Completed | 0/1 [00:00<?, ?it/s]Multi-thread loading shards: 100% Completed | 1/1 [00:02<00:00,  2.20s/it]Multi-thread loading shards: 100% Completed | 1/1 [00:02<00:00,  2.20s/it]
+[2026-11-28 06:15:05] Scheduler hit an exception: Traceback (most recent call last):
+  File "/workspace/venvs/ext-compare-lIMQ9Z/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py", line 6362, in run_scheduler_process
+    scheduler = Scheduler(server_args, port_args)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venvs/ext-compare-lIMQ9Z/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py", line 568, in __init__
+    self.init_model_worker()
+  File "/workspace/venvs/ext-compare-lIMQ9Z/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py", line 1130, in init_model_worker
+    self.init_tp_model_worker()
+  File "/workspace/venvs/ext-compare-lIMQ9Z/sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py", line 1033, in init_tp_model_worker
+    self.tp_worker = TpModelWorker(**worker_kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venvs/ext-compare-lIMQ9Z/sglang/lib/python3.12/site-packages/sglang/srt/managers/tp_worker.py", line 319, in __init__
+    self._init_model_runner()
+  File "/workspace/venvs/ext-compare-lIMQ9Z/sglang/lib/python3.12/site-packages/sglang/srt/managers/tp_worker.py", line 487, in _init_model_runner
+    self._model_runner = ModelRunner(
+                         ^^^^^^^^^^^^
+  File "/workspace/venvs/ext-compare-lIMQ9Z/sglang/lib/python3.12/site-packages/sglang/srt/model_executor/model_runner.py", line 499, in __init__
+    self.initialize()
+  File "/workspace/venvs/ext-compare-lIMQ9Z/sglang/lib/python3.12/site-packages/sglang/srt/model_executor/model_runner.py", line 715, in initialize
+    self.load_model()
+  File "/workspace/venvs/ext-compare-lIMQ9Z/sglang/lib/python3.12/site-packages/sglang/srt/model_executor/model_runner.py", line 1312, in load_model
+    loaded = load_model_with_memory_saver(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venvs/ext-compare-lIMQ9Z/sglang/lib/python3.12/site-packages/sglang/srt/model_executor/model_runner_components/load_model_utils.py", line 346, in load_model_with_memory_saver
+    model = loader.load_model(
+            ^^^^^^^^^^^^^^^^^^
+  File "/workspace/venvs/ext-compare-lIMQ9Z/sglang/lib/python3.12/site-packages/sglang/srt/model_loader/loader.py", line 1020, in load_model
+    self.load_weights_and_postprocess(
+  File "/workspace/venvs/ext-compare-lIMQ9Z/sglang/lib/python3.12/site-packages/sglang/srt/model_loader/loader.py", line 1030, in load_weights_and_postprocess
+    DefaultModelLoader.postprocess_weights(model, target_device)
+  File "/workspace/venvs/ext-compare-lIMQ9Z/sglang/lib/python3.12/site-packages/sglang/srt/model_loader/loader.py", line 1089, in postprocess_weights
+    quant_method.process_weights_after_loading(module)
+  File "/workspace/venvs/ext-compare-lIMQ9Z/sglang/lib/python3.12/site-packages/sglang/srt/layers/quantization/compressed_tensors/compressed_tensors.py", line 1294, in process_weights_after_loading
+    layer.scheme.process_weights_after_loading(layer)
+  File "/workspace/venvs/ext-compare-lIMQ9Z/sglang/lib/python3.12/site-packages/sglang/srt/layers/quantization/compressed_tensors/schemes/compressed_tensors_wNa16.py", line 301, in process_weights_after_loading
+    _transform_param(layer, self.w_q_name, transform_w_q)
+  File "/workspace/venvs/ext-compare-lIMQ9Z/sglang/lib/python3.12/site-packages/sglang/srt/layers/quantization/compressed_tensors/schemes/compressed_tensors_wNa16.py", line 240, in _transform_param
+    new_param = fn(old_param)
+                ^^^^^^^^^^^^^
+  File "/workspace/venvs/ext-compare-lIMQ9Z/sglang/lib/python3.12/site-packages/sglang/srt/layers/quantization/compressed_tensors/schemes/compressed_tensors_wNa16.py", line 250, in transform_w_q
+    x.data = gptq_marlin_repack(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venvs/ext-compare-lIMQ9Z/sglang/lib/python3.12/site-packages/sglang/kernels/ops/quantization/gptq_marlin_repack.py", line 44, in gptq_marlin_repack
+    module.gptq_marlin_repack(b_q_weight, perm, out, size_k, size_n, num_bits)
+  File "python/tvm_ffi/cython/function.pxi", line 968, in tvm_ffi.core.Function.__call__
+RuntimeError: Failed at /workspace/venvs/ext-compare-lIMQ9Z/sglang/lib/python3.12/site-packages/sglang/kernels/jit/csrc/gemm/marlin/gptq_marlin_repack.cuh:311: size_n = 96 is not divisible by tile_n_size = 64
+
+[2026-11-28 06:15:05] Received sigquit from a child process. It usually means the child failed.

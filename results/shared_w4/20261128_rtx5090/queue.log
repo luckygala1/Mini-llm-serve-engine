@@ -1,0 +1,19 @@
+BEGIN mini
+END mini status=0
+BEGIN vllm
+END vllm status=0
+BEGIN sglang
+run.sh: line 7:  2986 Killed                  "$base/$engine/bin/python" -u "$root/compare_b7a995e/benchmark/external_engines/run_external.py" --engine "$engine" --model "$model" --prompt-artifact "$prompt" --output "$engine.json" > "$engine.log" 2>&1
+END sglang status=137
+Traceback (most recent call last):
+  File "/tmp/prefill10job-XYUF/corrected/official/shared_gate40/benchmark/external_engines/compare_requests.py", line 95, in <module>
+    if args.diagnostic_dir else compare(args.directory, args.mini_report))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/prefill10job-XYUF/corrected/official/shared_gate40/benchmark/external_engines/compare_requests.py", line 15, in compare
+    with path.open() as source:
+         ^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'sglang.json'
+BENCH_FINISHED status=1
