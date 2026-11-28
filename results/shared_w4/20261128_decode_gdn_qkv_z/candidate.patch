@@ -1,0 +1,60 @@
+--- a/src/mini_llm/models/qwen3_5/model.py
++++ b/src/mini_llm/models/qwen3_5/model.py
+@@ -43,6 +43,8 @@
+         super().__init__()
+         self.fuse_decode_conv = False
+         self.stacked_ab = None
++        self.stacked_qkv_z = None
++        self.fuse_qkv_z = False
+         self.cfg, self.layer_idx, self.backend = cfg, layer_idx, backend
+         h, hv, dk, dv = cfg.hidden_size, cfg.linear_num_value_heads, cfg.linear_key_head_dim, cfg.linear_value_head_dim
+         vd = hv * dv
+@@ -78,9 +80,36 @@
+             setattr(self.in_proj_a, field, a)
+         self.stacked_ab = packed
+
++    def prepare_stacked_qkv_z(self):
++        """Give the two GDN lane-pair projections views of one row-packed allocation."""
++        from mini_llm.ops.int4_linear import Int4Linear, extension
++        if self.stacked_qkv_z is not None:
++            return
++        projections = (self.in_proj_qkv, self.in_proj_z)
++        for proj, width in zip(projections, (10240, 6144), strict=True):
++            if (not isinstance(proj, Int4Linear) or proj.backend != "cuda" or proj.bias is not None
++                    or (proj.out_features, proj.in_features, proj.group_size) != (width, 5120, 128)
++                    or proj.decode_gemv_kind() != "gemv_group128_gdn_lane_pair"):
++                raise ValueError("Stacked QKV/Z requires the Shared-W4 GDN lane-pair projections")
++        extension("gemv_group128_gdn_lane_pair")
++        fields = ("qweight", "scale", "minimum")
++        packed = tuple(torch.cat([getattr(proj, field) for proj in projections]) for field in fields)
++        for field, tensor in zip(fields, packed, strict=True):
++            qkv, z = tensor.split((10240, 6144), dim=0)
++            setattr(self.in_proj_qkv, field, qkv)
++            setattr(self.in_proj_z, field, z)
++        self.stacked_qkv_z = packed
++
+     def forward(self, x, state):
+         c, t = self.cfg, x.shape[0]
+-        qkv = self.in_proj_qkv(x).T.unsqueeze(0)
++        z = None
++        if self.fuse_qkv_z and t == 1 and self.stacked_qkv_z is not None:
++            from mini_llm.ops.int4_linear import extension
++            y = extension("gemv_group128_gdn_lane_pair")(*self.stacked_qkv_z, x.reshape(-1).contiguous(), 128)
++            qkv, z = y.to(x.dtype).reshape(1, -1).split((10240, 6144), dim=-1)
++        else:
++            qkv = self.in_proj_qkv(x)
++        qkv = qkv.T.unsqueeze(0)
+         if self.fuse_decode_conv and state.initialized and t == 1:
+             from mini_llm.ops.gdn_conv_update import fused_conv_update
+             qkv = fused_conv_update(qkv, state.conv, self.conv1d.weight)
+@@ -96,7 +125,9 @@
+         ratio = c.linear_num_value_heads // c.linear_num_key_heads
+         if ratio > 1:
+             q, k = q.repeat_interleave(ratio, 2), k.repeat_interleave(ratio, 2)
+-        z = self.in_proj_z(x).reshape(t * c.linear_num_value_heads, c.linear_value_head_dim)
++        if z is None:
++            z = self.in_proj_z(x)
++        z = z.reshape(t * c.linear_num_value_heads, c.linear_value_head_dim)
+         if self.stacked_ab is not None and t == 1:
+             from mini_llm.ops.int4_linear import extension
+             ab = extension("gemv_warp_reduce")(*self.stacked_ab, x.reshape(-1).contiguous(), 128)
