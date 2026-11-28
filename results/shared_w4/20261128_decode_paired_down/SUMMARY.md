@@ -39,3 +39,18 @@
 | 2048 | 17.3380 / 17.3050 / 17.3302 ms | 57.70 | 77.56 | 89.22，续文有分叉 |
 
 短、长输入的 Mini TPOT 分别为 vLLM 的 1.14× 和 1.34×。两档 Mini 与 vLLM 的全部 256 个输出一致。SGLang 的 2048 输入测量使用同一权重和 prompt，续文分叉降低了长档数值对照的可比性。
+
+## 集成后重新定位瓶颈
+
+在 2048 输入档，第 33 个输出后仅采集 32 次连续 CUDA Graph Replay。所有 Replay 有相同的 2345 个 CUDA kernel 节点，GPU 首尾跨度中位为 17.201 ms，忙时间并集为 16.638 ms，内部间隙 0.564 ms。该独立请求的 256 个输出全部与单份权重复测一致。Nsight 运行保留在开发机 `/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-down-profile`，由上一轮 `analyze_nodes.py` 处理。原始文件哈希见 `trace_sha256.txt`。性能对照使用上节无 Profiler 数据。
+
+| Kernel 组 | 每步调用 | 每步平均 GPU 累计 |
+|---|---:|---:|
+| Gate/up 双行 GEMV | 64 | 4.228 ms |
+| Attention SDPA | 16 | 2.656 ms |
+| Down 成对 GEMV | 64 | 2.270 ms |
+| BF16 LM Head GEMV | 1 | 1.627 ms |
+| GDN QKV GEMV | 48 | 1.148 ms |
+| KV gather | 16 | 0.350 ms |
+
+SDPA 和 KV gather 合计 3.006 ms，是当前长上下文可单独验证的热点。此前直接读分页 KV 的候选在 2048 输入的第 21 个输出分叉。下一轮先用完全相同的续文确认误差和 greedy 翻转，再评估是否保留候选。
