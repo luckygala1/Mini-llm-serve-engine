@@ -47,3 +47,15 @@ Split-8 相对 Compact KV 降约 145 µs/层，按 16 层简单外推约 2.32 ms
 诊断和 8 次正式请求的 256 个输出全部与历史 Mini/vLLM 一致。每次正式请求有 255 Replay、1 Reuse，16 次 Eager 来自 Prefill。验证了 KV/GDN/活跃 Graph 释放及 INT4 Reference 调用为零。最大误差出现在第 25 个输出，Argmax 仍为 token 15。当前结论仅覆盖这个长档续文，需核查误差突增并扩充输入再考虑接入正式后端。
 
 复现可先运行 `probe_flash.py`，再以结果和历史长档 `mini.json` 运行 `flash_model_ab.py`。将已归档的 `20261128_raw_decode_baseline` 和 `benchmark/external_engines` 加入 `PYTHONPATH`。
+
+## 第 25 个输出的误差隔离
+
+四臂强制使用基线的同一段 25-token 续文。仅当前步使用 Flash 的臂在目标之前与基线 logits 逐位相同。仅历史步使用 Flash 的臂在目标位置改回 Compact KV，保留前 23 步更新后的 KV 和 GDN 状态。
+
+| Flash 使用范围 | Max absolute | Relative L2 | Argmax |
+|---|---:|---:|---:|
+| 仅当前步 | 14.5625 | 33.9150% | 15 |
+| 仅历史步 | 14.0156 | 31.5067% | 15 |
+| 全部步 | 14.4375 | 31.7097% | 15 |
+
+仅替换当前步也可复现峰值，说明无需跨步误差积累即可放大。仅历史步的对照也有明显偏差，当前数据尚未拆分历史 KV 和 GDN 的贡献。三种路径在目标前后均与基线 Argmax 匹配。下一轮先定位当前步首个放大层，再扩充真实输入验证。
