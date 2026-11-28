@@ -119,15 +119,20 @@ def build_hybrid_engine(model_path, checkpoint_path, *, device="cuda", block_siz
         extension("gemv_group128_w4")
     if gemv_backend in {"decoder_down_vec4", "decoder_mlp_vec4", "decoder_mlp_head_vec4"}:
         extension("gemv_group128_vec4")
-    if gemm_backend in {"ordered_prefill_down64", "ordered_prefill_qkv_tiled", "ordered_prefill_gdn_out", "ordered_prefill_gate_up64", "ordered_prefill_attention_qo"}:
+    if gemm_backend == "ordered_prefill_gdn_ab":
+        extension("ordered_gdn_ab")
+        gemm_preflight_backend = "ordered_prefill_attention_qo"
+    else:
+        gemm_preflight_backend = gemm_backend
+    if gemm_preflight_backend in {"ordered_prefill_down64", "ordered_prefill_qkv_tiled", "ordered_prefill_gdn_out", "ordered_prefill_gate_up64", "ordered_prefill_attention_qo"}:
         extension("ordered_bm64_bn32")
-    if gemm_backend in {"ordered_prefill_tiled", "ordered_prefill_down64", "ordered_prefill_qkv_tiled", "ordered_prefill_gdn_out", "ordered_prefill_gate_up64", "ordered_prefill_attention_qo"}:
+    if gemm_preflight_backend in {"ordered_prefill_tiled", "ordered_prefill_down64", "ordered_prefill_qkv_tiled", "ordered_prefill_gdn_out", "ordered_prefill_gate_up64", "ordered_prefill_attention_qo"}:
         extension("ordered_bm32_bn32")
-    if gemm_backend in {"ordered_prefill", "ordered_prefill_tiled", "ordered_prefill_down64", "ordered_prefill_qkv_tiled", "ordered_prefill_gdn_out", "ordered_prefill_gate_up64", "ordered_prefill_attention_qo"}:
+    if gemm_preflight_backend in {"ordered_prefill", "ordered_prefill_tiled", "ordered_prefill_down64", "ordered_prefill_qkv_tiled", "ordered_prefill_gdn_out", "ordered_prefill_gate_up64", "ordered_prefill_attention_qo"}:
         extension("ordered_bn32")
         extension("bn32")
     else:
-        extension(gemm_backend)
+        extension(gemm_preflight_backend)
     hf_gdn_ops()
     if attention_backend not in {"naive", "graph_paged"}:
         raise ValueError("Unknown attention backend")

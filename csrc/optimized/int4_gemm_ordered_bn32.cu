@@ -11,12 +11,11 @@
 #include <c10/cuda/CUDAGuard.h>
 #include <c10/cuda/CUDAException.h>
 
-// Both token tile heights retain the same 32-channel weight tile and K order.
+// Every tile retains the same ordered K accumulation.
 constexpr int BK = 128;
-constexpr int THREADS = 256;
 constexpr int WDATA_K_STRIDE = BK + 2;
 
-template <int BM, int BN>
+template <int BM, int BN, int THREADS = 256, int UNROLL = 1>
 __global__ void ordered_gemm_bn_kernel(
     const uint8_t* __restrict__ Wq,
     const __nv_bfloat16* __restrict__ scales,
@@ -28,7 +27,7 @@ __global__ void ordered_gemm_bn_kernel(
     int K,
     int group_size
 ) {
-    static_assert(BN == 32 || BN == 64, "This experiment supports BN=32 or BN=64");
+    static_assert(BN == 16 || BN == 32 || BN == 64, "Unsupported column tile");
     static_assert((BM * BN) % THREADS == 0, "Tile output count must divide THREADS");
 
     constexpr int OUTPUTS_PER_THREAD = BM * BN / THREADS;
@@ -127,7 +126,7 @@ __global__ void ordered_gemm_bn_kernel(
         // ----------------------------------------------------
         // All results owned by this thread use the same output channel.
         const int local_m = tid % BN;
-        #pragma unroll 1
+        #pragma unroll UNROLL
         for (int kk = 0; kk < BK; ++kk) {
             const float w = __bfloat162float(wdata[local_m][kk]);
             #pragma unroll
@@ -161,7 +160,7 @@ __global__ void ordered_gemm_bn_kernel(
     }
 }
 
-template <int BM, int BN>
+template <int BM, int BN, int THREADS = 256, int UNROLL = 1>
 torch::Tensor ordered_gemm_impl(
     torch::Tensor qweight,
     torch::Tensor scales,
@@ -269,7 +268,7 @@ torch::Tensor ordered_gemm_impl(
             output.data_ptr<at::BFloat16>()
         );
 
-    ordered_gemm_bn_kernel<BM, BN><<<grid, block, 0, stream>>>(
+    ordered_gemm_bn_kernel<BM, BN, THREADS, UNROLL><<<grid, block, 0, stream>>>(
         q_ptr,
         s_ptr,
         mn_ptr,
@@ -286,6 +285,7 @@ torch::Tensor ordered_gemm_impl(
 }
 
 PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
+    m.def("ordered_gdn_ab", &ordered_gemm_impl<8, 16, 128, 32>);
     m.def("ordered_bn32", &ordered_gemm_impl<16, 32>);
     m.def("ordered_bm64_bn32", &ordered_gemm_impl<64, 32>);
     m.def("ordered_bm32_bn32", &ordered_gemm_impl<32, 32>);

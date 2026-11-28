@@ -112,3 +112,18 @@ def test_attention_qo_tiled_route():
             assert gemm_kernel_for_rows(backend, rows) == expected
     assert gemm_kind(mode, "self_attn.k_proj", (12288, 5120), 128) == "bn32"
     assert gemm_kind(mode, "mlp.gate_proj", (17408, 5120), 128) == "ordered_gate_up_tiled"
+
+
+def test_gdn_ab_tiled_route():
+    from mini_llm.ops.int4_linear import gemm_kind, gemm_kernel_for_rows
+
+    mode = "ordered_prefill_gdn_ab"
+    for role in ("linear_attn.in_proj_a", "linear_attn.in_proj_b"):
+        route = gemm_kind(mode, f"layers.0.{role}", (48, 5120), 128)
+        assert route == "ordered_gdn_ab_tiled"
+        assert gemm_kind(mode, role, (96, 5120), 128) == "bn32"
+        assert gemm_kind(mode, role, (48, 5120), 64) == "bn32"
+        assert gemm_kind("ordered_prefill_attention_qo", role, (48, 5120), 128) == "bn32"
+        for rows in range(1, 193):
+            assert gemm_kernel_for_rows(route, rows) == ("ordered_gdn_ab" if 2 <= rows <= 128 else "bn32")
+    assert gemm_kind(mode, "self_attn.q_proj", (12288, 5120), 128) == "ordered_qo_tiled"

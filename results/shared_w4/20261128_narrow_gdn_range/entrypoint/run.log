@@ -1,0 +1,4 @@
+1f9aeaa7c00a29c15b1ef5d5a7d9afac9e7c1d07b3de458e7a3279c8a207581b  src/mini_llm/ops/_int4_ordered_bn32.cpython-312-x86_64-linux-gnu.so
+d3e8bb121450e1283a422882740e7f2d79ba199288989c6d860434d4fc0cbe46  /tmp/prefill10job-XYUF/corrected/official/prefill40/src/mini_llm/ops/_int4_ordered_bn32.cpython-312-x86_64-linux-gnu.so
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+ENTRYPOINT_COMPLETE

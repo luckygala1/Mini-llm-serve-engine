@@ -28,14 +28,18 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32"):
     loaded = load_linears_and_dense(model,file,"cuda",expected_linears=496,linear_backend="cuda",gemm_backend=gemm_backend)
     if loaded != {"packed_linears":496,"dense_parameters":355,"consumed_tensor_keys":1843}:
         raise RuntimeError(f"Incomplete public checkpoint mapping: {loaded}")
-    attention_qo = gemm_backend == "ordered_prefill_attention_qo"
+    attention_qo = gemm_backend in {"ordered_prefill_attention_qo", "ordered_prefill_gdn_ab"}
+    gdn_ab_count = sum(isinstance(m, Int4Linear) and m.gemm_backend == "ordered_gdn_ab_tiled" for m in model.modules())
+    expected_gdn_ab = 96 if gemm_backend == "ordered_prefill_gdn_ab" and torch.cuda.get_device_capability() == (12, 0) else 0
+    if gdn_ab_count != expected_gdn_ab:
+        raise RuntimeError(f"Unexpected tiled GDN a/b modules: {gdn_ab_count}")
     inherited_backend = "ordered_prefill_gate_up64" if attention_qo else gemm_backend
     qo_count = sum(isinstance(m, Int4Linear) and m.gemm_backend == "ordered_qo_tiled" for m in model.modules())
     expected_qo = 32 if attention_qo and torch.cuda.get_device_capability() == (12, 0) else 0
     if qo_count != expected_qo:
         raise RuntimeError(f"Unexpected tiled Attention Q/O modules: {qo_count}")
-    ordered_count = sum(isinstance(m, Int4Linear) and m.gemm_backend in {"ordered_bn32", "ordered_mlp_tiled", "ordered_down_tiled", "ordered_qkv_tiled", "ordered_out_tiled", "ordered_gate_up_tiled", "ordered_qo_tiled"} for m in model.modules())
-    if ordered_count != expected_qo + (336 if inherited_backend in {"ordered_prefill","ordered_prefill_tiled","ordered_prefill_down64", "ordered_prefill_qkv_tiled", "ordered_prefill_gdn_out", "ordered_prefill_gate_up64"} else 0):
+    ordered_count = sum(isinstance(m, Int4Linear) and m.gemm_backend in {"ordered_bn32", "ordered_mlp_tiled", "ordered_down_tiled", "ordered_qkv_tiled", "ordered_out_tiled", "ordered_gate_up_tiled", "ordered_qo_tiled", "ordered_gdn_ab_tiled"} for m in model.modules())
+    if ordered_count != expected_qo + expected_gdn_ab + (336 if inherited_backend in {"ordered_prefill","ordered_prefill_tiled","ordered_prefill_down64", "ordered_prefill_qkv_tiled", "ordered_prefill_gdn_out", "ordered_prefill_gate_up64"} else 0):
         raise RuntimeError(f"Unexpected ordered Prefill module count: {ordered_count}")
     tiled_count = sum(isinstance(m, Int4Linear) and m.gemm_backend in {"ordered_mlp_tiled", "ordered_down_tiled", "ordered_gate_up_tiled"} for m in model.modules())
     if inherited_backend in {"ordered_prefill_tiled", "ordered_prefill_down64", "ordered_prefill_qkv_tiled", "ordered_prefill_gdn_out", "ordered_prefill_gate_up64"} and torch.cuda.get_device_capability() == (12, 0) and tiled_count != 192:
@@ -65,7 +69,7 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32"):
     runner.enable_decode_graph(max_blocks=10,warmup_steps=1)
     sample = SamplingParams(temperature=0)
     result = dict(model_sha256=MODEL_SHA,config_sha256=CONFIG_SHA,prompt_ids=prompt,
-                  torch=str(torch.__version__),gpu=torch.cuda.get_device_name(),loaded=loaded,gemm_backend=gemm_backend,ordered_linears=ordered_count,tiled_linears=tiled_count,down64_linears=down64_count,qkv_tiled_linears=qkv_count,out_tiled_linears=out_count,gate_up64_linears=gate_up_count,attention_qo_linears=qo_count,trials=[])
+                  torch=str(torch.__version__),gpu=torch.cuda.get_device_name(),loaded=loaded,gemm_backend=gemm_backend,ordered_linears=ordered_count,tiled_linears=tiled_count,down64_linears=down64_count,qkv_tiled_linears=qkv_count,out_tiled_linears=out_count,gate_up64_linears=gate_up_count,attention_qo_linears=qo_count,gdn_ab_linears=gdn_ab_count,trials=[])
     for index in range(6):
         seq = Sequence(index,"shared W4 fixed input",prompt.copy(),max_new_tokens=20)
         runner.check_finite = index==0
@@ -103,7 +107,7 @@ if __name__ == "__main__":
     parser=argparse.ArgumentParser()
     for name in ("model","prompt-artifact","output"):
         parser.add_argument("--"+name,type=Path,required=True)
-    parser.add_argument("--gemm-backend", choices=["bn32", "ordered_prefill", "ordered_prefill_tiled", "ordered_prefill_down64", "ordered_prefill_qkv_tiled", "ordered_prefill_gdn_out", "ordered_prefill_gate_up64", "ordered_prefill_attention_qo"], default="bn32")
+    parser.add_argument("--gemm-backend", choices=["bn32", "ordered_prefill", "ordered_prefill_tiled", "ordered_prefill_down64", "ordered_prefill_qkv_tiled", "ordered_prefill_gdn_out", "ordered_prefill_gate_up64", "ordered_prefill_attention_qo", "ordered_prefill_gdn_ab"], default="bn32")
     args=parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new result path")
