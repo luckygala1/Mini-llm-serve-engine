@@ -1,0 +1,5 @@
+corpus_check.py: OK
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+FLASH_CORPUS_CASE_COMPLETE wiki_row0_0 None
+FLASH_CORPUS_CASE_COMPLETE wiki_row2_1024 26
+FLASH_CORPUS_COMPLETE

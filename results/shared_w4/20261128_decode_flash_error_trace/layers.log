@@ -1,0 +1,5 @@
+layers.py: OK
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+TRACE_COMPLETE reference
+TRACE_COMPLETE current
+FLASH_LAYERS_COMPLETE
