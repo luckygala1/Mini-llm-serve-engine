@@ -20,7 +20,7 @@ from workload import CONFIG_SHA, MODEL_SHA, verified_inputs
 
 
 @torch.inference_mode()
-def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=False, symmetric_vec4=False):
+def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=False, symmetric_vec4=False, stack_gdn_ab=False):
     file, prompt = verified_inputs(model_dir, prompt_artifact)
     cfg = Qwen35Config.from_path(model_dir)
     with torch.device("meta"):
@@ -66,18 +66,24 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=
             m.fuse_gate_up = True
         if isinstance(m, GatedDeltaNet):
             m.fuse_decode_conv = True
+            if stack_gdn_ab:
+                m.prepare_stacked_ab()
         if isinstance(m, RMSNorm):
             m.fuse_decode_norm = m.fuse_gdn_norm = True
     symmetric_stacks = sum(isinstance(m, MLP) and m.stacked_gemv_kernel == "gemv_group128_vec4_symmetric"
                            for m in model.modules())
     if symmetric_stacks != (64 if symmetric_vec4 else 0):
         raise RuntimeError(f"Unexpected symmetric Vec4 gate/up stack count: {symmetric_stacks}")
+    stacked_ab_count = sum(isinstance(m, GatedDeltaNet) and m.stacked_ab is not None
+                           for m in model.modules())
+    if stacked_ab_count != (48 if stack_gdn_ab else 0):
+        raise RuntimeError(f"Unexpected stacked GDN a/b count: {stacked_ab_count}")
     engine = assemble_hybrid_engine(model,cfg,max_num_batched_tokens=128)
     runner = engine.model_runner
     runner.enable_decode_graph(max_blocks=10,warmup_steps=1,reuse=graph_reuse)
     sample = SamplingParams(temperature=0)
     result = dict(model_sha256=MODEL_SHA,config_sha256=CONFIG_SHA,prompt_ids=prompt,
-                  torch=str(torch.__version__),gpu=torch.cuda.get_device_name(),loaded=loaded,gemm_backend=gemm_backend,ordered_linears=ordered_count,tiled_linears=tiled_count,down64_linears=down64_count,qkv_tiled_linears=qkv_count,out_tiled_linears=out_count,gate_up64_linears=gate_up_count,attention_qo_linears=qo_count,gdn_ab_linears=gdn_ab_count,graph_reuse=graph_reuse,symmetric_vec4_linears=symmetric_count,symmetric_vec4_stacks=symmetric_stacks,trials=[])
+                  torch=str(torch.__version__),gpu=torch.cuda.get_device_name(),loaded=loaded,gemm_backend=gemm_backend,ordered_linears=ordered_count,tiled_linears=tiled_count,down64_linears=down64_count,qkv_tiled_linears=qkv_count,out_tiled_linears=out_count,gate_up64_linears=gate_up_count,attention_qo_linears=qo_count,gdn_ab_linears=gdn_ab_count,graph_reuse=graph_reuse,symmetric_vec4_linears=symmetric_count,symmetric_vec4_stacks=symmetric_stacks,stacked_gdn_ab=stacked_ab_count,trials=[])
     for index in range(7 if graph_reuse else 6):
         seed = graph_reuse and index == 1
         seq = Sequence(index,"shared W4 fixed input",prompt.copy(),max_new_tokens=20)
@@ -125,7 +131,8 @@ if __name__ == "__main__":
     parser.add_argument("--gemm-backend", choices=["bn32", "ordered_prefill", "ordered_prefill_tiled", "ordered_prefill_down64", "ordered_prefill_qkv_tiled", "ordered_prefill_gdn_out", "ordered_prefill_gate_up64", "ordered_prefill_attention_qo", "ordered_prefill_gdn_ab"], default="bn32")
     parser.add_argument("--reuse-decode-graph", action="store_true")
     parser.add_argument("--symmetric-vec4", action="store_true")
+    parser.add_argument("--stack-gdn-ab", action="store_true")
     args=parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new result path")
-    run(args.model,args.prompt_artifact,args.output,args.gemm_backend,graph_reuse=args.reuse_decode_graph, symmetric_vec4=args.symmetric_vec4)
+    run(args.model,args.prompt_artifact,args.output,args.gemm_backend,graph_reuse=args.reuse_decode_graph, symmetric_vec4=args.symmetric_vec4, stack_gdn_ab=args.stack_gdn_ab)

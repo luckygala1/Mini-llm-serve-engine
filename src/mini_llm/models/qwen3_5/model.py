@@ -42,6 +42,7 @@ class GatedDeltaNet(nn.Module):
     def __init__(self, cfg, layer_idx, backend):
         super().__init__()
         self.fuse_decode_conv = False
+        self.stacked_ab = None
         self.cfg, self.layer_idx, self.backend = cfg, layer_idx, backend
         h, hv, dk, dv = cfg.hidden_size, cfg.linear_num_value_heads, cfg.linear_key_head_dim, cfg.linear_value_head_dim
         vd = hv * dv
@@ -55,6 +56,27 @@ class GatedDeltaNet(nn.Module):
         self.dt_bias = nn.Parameter(torch.ones(hv))
         self.norm = RMSNorm(dv, cfg.rms_norm_eps, gated=True)
         self.out_proj = nn.Linear(vd, h, bias=False)
+
+    def prepare_stacked_ab(self):
+        """Share read-only projection storage and combine the two Decode launches."""
+        from mini_llm.ops.int4_linear import Int4Linear, extension
+        if self.stacked_ab is not None:
+            return
+        projections = (self.in_proj_b, self.in_proj_a)
+        for proj in projections:
+            if not isinstance(proj, Int4Linear) or proj.backend != "cuda" or proj.bias is not None:
+                raise ValueError("Stacked GDN a/b requires two bias-free CUDA INT4 projections")
+            if ((proj.out_features, proj.in_features, proj.group_size) != (48, 5120, 128)
+                    or proj.decode_gemv_kind() != "gemv_warp_reduce"):
+                raise ValueError("Stacked GDN a/b requires the validated g128 Warp Reduce shape")
+        extension("gemv_warp_reduce")
+        fields = ("qweight", "scale", "minimum")
+        packed = tuple(torch.cat([getattr(proj, field) for proj in projections]) for field in fields)
+        for field, tensor in zip(fields, packed):
+            b, a = tensor.chunk(2)
+            setattr(self.in_proj_b, field, b)
+            setattr(self.in_proj_a, field, a)
+        self.stacked_ab = packed
 
     def forward(self, x, state):
         c, t = self.cfg, x.shape[0]
@@ -75,9 +97,16 @@ class GatedDeltaNet(nn.Module):
         if ratio > 1:
             q, k = q.repeat_interleave(ratio, 2), k.repeat_interleave(ratio, 2)
         z = self.in_proj_z(x).reshape(t * c.linear_num_value_heads, c.linear_value_head_dim)
-        beta = self.in_proj_b(x).sigmoid().unsqueeze(0)
+        if self.stacked_ab is not None and t == 1:
+            from mini_llm.ops.int4_linear import extension
+            ab = extension("gemv_warp_reduce")(*self.stacked_ab, x.reshape(-1).contiguous(), 128)
+            b, a = ab.to(x.dtype).reshape(1, -1).chunk(2, dim=-1)
+            beta = b.sigmoid().unsqueeze(0)
+        else:
+            beta = self.in_proj_b(x).sigmoid().unsqueeze(0)
+            a = self.in_proj_a(x)
         decay = (-self.A_log.float().exp() *
-                 F.softplus(self.in_proj_a(x).float() + self.dt_bias)).unsqueeze(0)
+                 F.softplus(a.float() + self.dt_bias)).unsqueeze(0)
         output, last_state = delta_forward(q, k, v, decay, beta, state, self.backend)
         if last_state is None or last_state.shape != state.recurrent.shape:
             raise RuntimeError("GDN primitive returned an invalid final state")

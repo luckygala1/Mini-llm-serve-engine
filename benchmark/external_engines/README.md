@@ -46,3 +46,8 @@ projection before capture. Keep the model weights read-only after loading,
 as with the existing stacked gate/up path. Prefill continues to use the
 stored scales and minima. Reports record the 192 eligible projections and
 64 stacked gate/up groups when enabled.
+
+`--stack-gdn-ab` enables one Warp Reduce launch for the two bias-free
+GDN a/b projections on the validated 48×5120 g128 shape. Prepare the
+stacked weights after loading and before the first Decode Graph capture.
+Both original submodules remain read-only views of the same backing weights.
