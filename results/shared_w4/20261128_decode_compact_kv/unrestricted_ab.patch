@@ -1,0 +1,16 @@
+--- fused_gather.py
++++ fused_gather.py
+@@ -31,3 +30,0 @@
+-COMPACT_KV_MIN_BUCKET_TOKENS = 2048
+-
+-
+@@ -57,2 +54 @@
+-        use_compact = self.compact_kv and tokens >= COMPACT_KV_MIN_BUCKET_TOKENS
+-        groups = kv_heads if use_compact else heads
++        groups = kv_heads if self.compact_kv else heads
+@@ -68 +64 @@
+-        query = (q.reshape(1, groups, heads // groups, dim) if use_compact
++        query = (q.reshape(1, groups, heads // groups, dim) if self.compact_kv
+@@ -74 +70 @@
+-        if use_compact:
++        if self.compact_kv:

@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-compact-cli/run_shared_mini.py", line 20, in <module>
+    from workload import CONFIG_SHA, MODEL_SHA, sha256, verified_inputs
+ModuleNotFoundError: No module named 'workload'

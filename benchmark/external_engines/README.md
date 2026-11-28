@@ -77,3 +77,10 @@ Shared-W4 gate and up projections before stacking them. It requires
 `--rowpair-gate-up`, `--gemm-backend ordered_prefill_gdn_ab`, and rebuilt
 group128 and ordered BN32 extensions. Prefill and Decode address the same
 packed weights. See [the RTX 5090 results](../../results/shared_w4/20261128_decode_gateup_read/SUMMARY.md).
+
+`--compact-kv` requires `--fused-kv-gather`. For single-token Decode
+with a Graph context bucket of at least 2048 tokens, gather one K/V
+copy per KV head and pass its six associated query heads as six
+independent rows to masked SDPA. Use `--corpus /workspace/reference/token-rush/data/quality/chunks.npz`
+with `run_shared_mini.py` to exercise the fixed 2048-token WikiText slice.
+The steady runner was verified with a 144-block bucket on RTX 5090. See [the measured results](../../results/shared_w4/20261128_decode_compact_kv/SUMMARY.md).

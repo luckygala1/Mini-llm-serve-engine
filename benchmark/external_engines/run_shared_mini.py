@@ -1,6 +1,7 @@
 """Single-request smoke and timings on the fixed public W4 artifact."""
 import argparse
 import json
+from math import ceil
 from pathlib import Path
 import time
 
@@ -16,25 +17,37 @@ from mini_llm.ops.int4_linear import Int4Linear
 from mini_llm.sampling_params import SamplingParams
 from shared_w4 import load_linears_and_dense
 
-from workload import CONFIG_SHA, MODEL_SHA, verified_inputs
+from workload import CONFIG_SHA, MODEL_SHA, sha256, verified_inputs
 
 
 @torch.inference_mode()
-def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=False, symmetric_vec4=False, stack_gdn_ab=False, fused_kv_gather=False, rowpair_gate_up=False, paired_down=False, paired_gate_up=False):
+def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=False, symmetric_vec4=False, stack_gdn_ab=False, fused_kv_gather=False, rowpair_gate_up=False, paired_down=False, paired_gate_up=False, compact_kv=False, corpus=None):
     if rowpair_gate_up and not symmetric_vec4:
         raise ValueError("Row-paired gate/up requires --symmetric-vec4")
     if paired_down and (not symmetric_vec4 or gemm_backend != "ordered_prefill_gdn_ab"):
         raise ValueError("Paired down requires --symmetric-vec4 and --gemm-backend ordered_prefill_gdn_ab")
     if paired_gate_up and (not rowpair_gate_up or gemm_backend != "ordered_prefill_gdn_ab"):
         raise ValueError("Packed gate/up requires --rowpair-gate-up and --gemm-backend ordered_prefill_gdn_ab")
+    if compact_kv and not fused_kv_gather:
+        raise ValueError("Compact KV requires --fused-kv-gather")
     file, prompt = verified_inputs(model_dir, prompt_artifact)
+    if corpus is not None:
+        import numpy as np
+        with np.load(corpus, allow_pickle=False) as data:
+            token_ids = data["wikitext2"][1, 1024:3072]
+            if token_ids.shape != (2048,) or not np.issubdtype(token_ids.dtype, np.integer):
+                raise ValueError("Expected the 2048-token WikiText benchmark slice")
+            prompt = token_ids.tolist()
+        corpus_sha256 = sha256(corpus)
+    else:
+        corpus_sha256 = None
     cfg = Qwen35Config.from_path(model_dir)
     if fused_kv_gather:
         from mini_llm.attention.fused_gather import FusedGatherAttention
         if (torch.cuda.get_device_capability() != (12, 0)
                 or (cfg.num_attention_heads, cfg.num_key_value_heads, cfg.head_dim) != (24, 4, 256)):
             raise ValueError("Fused KV gather requires the validated Shared-W4 SM120 attention shape")
-        attention = FusedGatherAttention()
+        attention = FusedGatherAttention(compact_kv=compact_kv)
     else:
         attention = GraphPagedAttentionBackend()
     with torch.device("meta"):
@@ -103,15 +116,19 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=
                            for m in model.modules())
     if stacked_ab_count != (48 if stack_gdn_ab else 0):
         raise RuntimeError(f"Unexpected stacked GDN a/b count: {stacked_ab_count}")
-    engine = assemble_hybrid_engine(model,cfg,max_num_batched_tokens=128)
+    block_size, prefill_chunk, output_tokens = 16, 128, 20
+    graph_blocks = max(10, ceil((len(prompt) + output_tokens - 1) / block_size))
+    engine = assemble_hybrid_engine(model, cfg, block_size=block_size, num_blocks=max(64, graph_blocks),
+                                    max_num_batched_tokens=prefill_chunk)
     runner = engine.model_runner
-    runner.enable_decode_graph(max_blocks=10,warmup_steps=1,reuse=graph_reuse)
+    runner.enable_decode_graph(max_blocks=graph_blocks, warmup_steps=1, reuse=graph_reuse)
     sample = SamplingParams(temperature=0)
     result = dict(model_sha256=MODEL_SHA,config_sha256=CONFIG_SHA,prompt_ids=prompt,
-                  torch=str(torch.__version__),gpu=torch.cuda.get_device_name(),loaded=loaded,gemm_backend=gemm_backend,ordered_linears=ordered_count,tiled_linears=tiled_count,down64_linears=down64_count,qkv_tiled_linears=qkv_count,out_tiled_linears=out_count,gate_up64_linears=gate_up_count,attention_qo_linears=qo_count,gdn_ab_linears=gdn_ab_count,graph_reuse=graph_reuse,symmetric_vec4_linears=symmetric_count,symmetric_vec4_stacks=symmetric_stacks,stacked_gdn_ab=stacked_ab_count,fused_kv_gather=fused_kv_gather,rowpair_gate_up=rowpair_gate_up,paired_down_linears=paired_down_count,paired_gate_up_linears=paired_gate_up_count,trials=[])
+                  corpus_sha256=corpus_sha256,graph_blocks=graph_blocks,
+                  torch=str(torch.__version__),gpu=torch.cuda.get_device_name(),loaded=loaded,gemm_backend=gemm_backend,ordered_linears=ordered_count,tiled_linears=tiled_count,down64_linears=down64_count,qkv_tiled_linears=qkv_count,out_tiled_linears=out_count,gate_up64_linears=gate_up_count,attention_qo_linears=qo_count,gdn_ab_linears=gdn_ab_count,graph_reuse=graph_reuse,symmetric_vec4_linears=symmetric_count,symmetric_vec4_stacks=symmetric_stacks,stacked_gdn_ab=stacked_ab_count,fused_kv_gather=fused_kv_gather,compact_kv=compact_kv,rowpair_gate_up=rowpair_gate_up,paired_down_linears=paired_down_count,paired_gate_up_linears=paired_gate_up_count,trials=[])
     for index in range(7 if graph_reuse else 6):
         seed = graph_reuse and index == 1
-        seq = Sequence(index,"shared W4 fixed input",prompt.copy(),max_new_tokens=20)
+        seq = Sequence(index,"shared W4 fixed input",prompt.copy(),max_new_tokens=output_tokens)
         runner.check_finite = index==0
         before = runner.decode_graph_stats.copy()
         torch.cuda.synchronize()
@@ -119,15 +136,15 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=
         start = time.perf_counter()
         engine.add_request(seq)
         marks=[]
-        for _ in range(20):
-            engine.step(sample)
-            marks.append(time.perf_counter())
+        while not seq.is_finished:
+            if engine.step(sample)["sampled_tokens"]:
+                marks.append(time.perf_counter())
         torch.cuda.synchronize()
         end=time.perf_counter()
         delta={k:v-before[k] for k,v in runner.decode_graph_stats.items()}
-        assert seq.is_finished and len(seq.output_token_ids)==20
+        assert len(seq.output_token_ids) == len(marks) == output_tokens
         reused = int(graph_reuse and index > 1)
-        assert tuple(delta[k] for k in ("captures","replays","eager_fallbacks","reuses"))==(1-reused,19,1,reused)
+        assert tuple(delta[k] for k in ("captures","replays","eager_fallbacks","reuses"))==(1-reused,output_tokens-1,ceil(len(prompt)/prefill_chunk),reused)
         assert not (seq.block_table or runner._graph_sessions or runner.gdn_states.seq_to_slot or
                     engine.scheduler.block_manager.used_block_ids)
         assert all(m.reference_calls==0 for m in model.modules() if isinstance(m,Int4Linear))
@@ -161,7 +178,9 @@ if __name__ == "__main__":
     parser.add_argument("--rowpair-gate-up", action="store_true")
     parser.add_argument("--paired-down", action="store_true")
     parser.add_argument("--paired-gate-up", action="store_true")
+    parser.add_argument("--compact-kv", action="store_true")
+    parser.add_argument("--corpus", type=Path, help="Use the 2048-token WikiText benchmark slice")
     args=parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new result path")
-    run(args.model,args.prompt_artifact,args.output,args.gemm_backend,graph_reuse=args.reuse_decode_graph, symmetric_vec4=args.symmetric_vec4, stack_gdn_ab=args.stack_gdn_ab, fused_kv_gather=args.fused_kv_gather, rowpair_gate_up=args.rowpair_gate_up, paired_down=args.paired_down, paired_gate_up=args.paired_gate_up)
+    run(args.model,args.prompt_artifact,args.output,args.gemm_backend,graph_reuse=args.reuse_decode_graph, symmetric_vec4=args.symmetric_vec4, stack_gdn_ab=args.stack_gdn_ab, fused_kv_gather=args.fused_kv_gather, rowpair_gate_up=args.rowpair_gate_up, paired_down=args.paired_down, paired_gate_up=args.paired_gate_up, compact_kv=args.compact_kv, corpus=args.corpus)
