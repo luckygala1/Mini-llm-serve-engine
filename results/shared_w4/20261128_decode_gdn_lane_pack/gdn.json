@@ -1,0 +1,1219 @@
+{
+  "complete": true,
+  "model_sha256": "c99b7605df7431d56d1917c4e8487e62d2dad4e00d839fac2dc01beb7dcbbe91",
+  "source_sha256": "aa6287c4f4852c4701969b0095777838be714f3dee086af6474a1c07f661d43c",
+  "extension_sha256": "f69e56630be7e2f69ccc5a4755ed95bd3ca41f5763b61ecd996d78b3649a30b1",
+  "torch": "2.13.0+cu132",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "cases": {
+    "in_proj_qkv": {
+      "shape": [
+        10240,
+        5120
+      ],
+      "matrices": [
+        "model.layers.0.linear_attn.in_proj_qkv.weight_packed",
+        "model.layers.14.linear_attn.in_proj_qkv.weight_packed",
+        "model.layers.21.linear_attn.in_proj_qkv.weight_packed",
+        "model.layers.29.linear_attn.in_proj_qkv.weight_packed",
+        "model.layers.37.linear_attn.in_proj_qkv.weight_packed",
+        "model.layers.44.linear_attn.in_proj_qkv.weight_packed",
+        "model.layers.50.linear_attn.in_proj_qkv.weight_packed",
+        "model.layers.58.linear_attn.in_proj_qkv.weight_packed",
+        "model.layers.9.linear_attn.in_proj_qkv.weight_packed"
+      ],
+      "correctness": {
+        "w4": [
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          }
+        ],
+        "lane_pack": [
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          }
+        ],
+        "lane_symmetric": [
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          }
+        ],
+        "lane_pair": [
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          }
+        ]
+      },
+      "changed_input": {
+        "w4": {
+          "fp32_bitwise_equal": true,
+          "bf16_mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "lane_pack": {
+          "fp32_bitwise_equal": true,
+          "bf16_mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "lane_symmetric": {
+          "fp32_bitwise_equal": true,
+          "bf16_mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "lane_pair": {
+          "fp32_bitwise_equal": true,
+          "bf16_mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        }
+      },
+      "samples_us": {
+        "w4": [
+          21.7884447839525,
+          21.945926878187393,
+          21.97451944704409,
+          22.00103689123083,
+          21.978073649936253,
+          23.52651843318233,
+          24.133925084714537,
+          24.539258744981552,
+          24.736739971019603,
+          25.13911105968334,
+          25.077925788031685,
+          25.244889435944735
+        ],
+        "lane_pack": [
+          22.61229576887908,
+          22.647703135455096,
+          22.58355529220016,
+          22.606222717850297,
+          22.59881408126266,
+          22.824444152690745,
+          23.040592670440674,
+          23.298369513617622,
+          23.54592526400531,
+          23.657926806697137,
+          23.67644398300736,
+          23.80770444869995
+        ],
+        "lane_symmetric": [
+          19.38355631298489,
+          19.37940827122441,
+          19.388443893856472,
+          19.423111721321387,
+          19.369184970855713,
+          20.21199906313861,
+          20.610222110041864,
+          20.957776793727167,
+          21.172444025675457,
+          21.4294813297413,
+          21.41940814477426,
+          21.46014902326796
+        ],
+        "lane_pair": [
+          19.116889547418666,
+          19.138963134200484,
+          19.133777530105025,
+          19.138815226378263,
+          19.141334074514884,
+          19.131406589790625,
+          19.121777128290248,
+          19.148148872234202,
+          19.140888143468786,
+          19.207702742682564,
+          19.176443417867024,
+          19.187704280570703
+        ]
+      },
+      "median_us": {
+        "w4": 23.830221758948433,
+        "lane_pack": 22.93251841156571,
+        "lane_symmetric": 20.411110586590237,
+        "lane_pair": 19.139925638834633
+      },
+      "paired_drops_pct": {
+        "w4": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lane_pack": [
+          -3.781137171999349,
+          -3.197751733900178,
+          -2.7715547847304345,
+          -2.7507150213483156,
+          -2.8243623222556913,
+          2.984182646852507,
+          4.53027184942385,
+          5.056751078993782,
+          4.813951670306582,
+          5.891951586791155,
+          5.588507665546949,
+          5.692973981492111
+        ],
+        "lane_symmetric": [
+          11.037448954313822,
+          11.694737803550737,
+          11.76851925895238,
+          11.717289428922106,
+          11.87041558161357,
+          14.088439730074331,
+          14.60062116835047,
+          14.594906832655752,
+          14.408915441242087,
+          14.756407739060162,
+          14.588597454911667,
+          14.992105322069282
+        ],
+        "lane_pair": [
+          12.261339728577013,
+          12.790363148328998,
+          12.927435904957596,
+          13.00948532109134,
+          12.907134722562896,
+          18.681522537532537,
+          20.768059645626323,
+          21.969326493408726,
+          22.62162206542435,
+          23.59434390070072,
+          23.532577694209124,
+          23.993708392913604
+        ]
+      },
+      "median_paired_drop_pct": {
+        "w4": 0.0,
+        "lane_pack": 3.7572272481381788,
+        "lane_symmetric": 14.248677585658209,
+        "lane_pair": 19.72479109157943
+      },
+      "wins": {
+        "w4": 0,
+        "lane_pack": 7,
+        "lane_symmetric": 12,
+        "lane_pair": 12
+      }
+    },
+    "in_proj_z": {
+      "shape": [
+        6144,
+        5120
+      ],
+      "matrices": [
+        "model.layers.0.linear_attn.in_proj_z.weight_packed",
+        "model.layers.14.linear_attn.in_proj_z.weight_packed",
+        "model.layers.21.linear_attn.in_proj_z.weight_packed",
+        "model.layers.29.linear_attn.in_proj_z.weight_packed",
+        "model.layers.37.linear_attn.in_proj_z.weight_packed",
+        "model.layers.44.linear_attn.in_proj_z.weight_packed",
+        "model.layers.50.linear_attn.in_proj_z.weight_packed",
+        "model.layers.58.linear_attn.in_proj_z.weight_packed",
+        "model.layers.9.linear_attn.in_proj_z.weight_packed"
+      ],
+      "correctness": {
+        "w4": [
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          }
+        ],
+        "lane_pack": [
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          }
+        ],
+        "lane_symmetric": [
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          }
+        ],
+        "lane_pair": [
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          }
+        ]
+      },
+      "changed_input": {
+        "w4": {
+          "fp32_bitwise_equal": true,
+          "bf16_mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "lane_pack": {
+          "fp32_bitwise_equal": true,
+          "bf16_mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "lane_symmetric": {
+          "fp32_bitwise_equal": true,
+          "bf16_mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "lane_pair": {
+          "fp32_bitwise_equal": true,
+          "bf16_mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        }
+      },
+      "samples_us": {
+        "w4": [
+          14.023110822395042,
+          14.076740653426558,
+          14.126518258342037,
+          14.109333356221518,
+          14.079407409385398,
+          14.07481454036854,
+          14.134222710574115,
+          14.106221773006299,
+          14.307111501693726,
+          14.510814790372494,
+          14.527259049592194,
+          14.656296482792607
+        ],
+        "lane_pack": [
+          15.143851439158121,
+          15.15170379921242,
+          15.16148116853502,
+          15.140740959732621,
+          15.1400003168318,
+          15.158073769675362,
+          15.14903704325358,
+          15.111110828540943,
+          15.136592917972141,
+          15.16888870133294,
+          15.120296566574662,
+          15.105036673722443
+        ],
+        "lane_symmetric": [
+          12.713185063114873,
+          12.721333238813612,
+          12.702667050891453,
+          12.707407827730533,
+          12.760295912071511,
+          12.753333206529971,
+          12.738518140934131,
+          12.76962955792745,
+          12.777332906369809,
+          12.74148181632713,
+          12.745332938653451,
+          12.844889252274125
+        ],
+        "lane_pair": [
+          12.711111042234633,
+          12.718963402288932,
+          12.682963300634313,
+          12.729185598867911,
+          12.674815124935574,
+          12.700593030011213,
+          12.713481982549032,
+          12.701777396378693,
+          12.702814958713672,
+          12.715406991817334,
+          12.732443986115632,
+          12.73466701860781
+        ]
+      },
+      "median_us": {
+        "w4": 14.117925807281777,
+        "lane_pack": 15.142296199445372,
+        "lane_symmetric": 12.743407377490291,
+        "lane_pair": 12.712296512391832
+      },
+      "paired_drops_pct": {
+        "w4": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lane_pack": [
+          -7.99209698160015,
+          -7.636449177062832,
+          -7.326383552308191,
+          -7.310108688135175,
+          -7.532937123045436,
+          -7.696436966894904,
+          -7.179838279470863,
+          -7.123729313951399,
+          -5.797686110017519,
+          -4.5350583028394675,
+          -4.082239567409074,
+          -3.061757050675684
+        ],
+        "lane_symmetric": [
+          9.341192377858166,
+          9.628702041072367,
+          10.07927913595954,
+          9.936157103218523,
+          9.36908393200243,
+          9.388978661483415,
+          9.8746467932462,
+          9.475196382042961,
+          10.692434983419375,
+          12.193202102057466,
+          12.266086154695266,
+          12.359242545653915
+        ],
+        "lane_pair": [
+          9.355982397751095,
+          9.645537163513184,
+          10.21875972060753,
+          9.78180699618263,
+          9.976217347851701,
+          9.763691780206884,
+          10.051778276864109,
+          9.956205135773166,
+          11.213280491943689,
+          12.372894454874872,
+          12.354808689991293,
+          13.111289516017276
+        ]
+      },
+      "median_paired_drop_pct": {
+        "w4": 0.0,
+        "lane_pack": -7.244973483803019,
+        "lane_symmetric": 9.905401948232361,
+        "lane_pair": 10.013997812357905
+      },
+      "wins": {
+        "w4": 0,
+        "lane_pack": 0,
+        "lane_symmetric": 12,
+        "lane_pair": 12
+      }
+    },
+    "out_proj": {
+      "shape": [
+        5120,
+        6144
+      ],
+      "matrices": [
+        "model.layers.0.linear_attn.out_proj.weight_packed",
+        "model.layers.14.linear_attn.out_proj.weight_packed",
+        "model.layers.21.linear_attn.out_proj.weight_packed",
+        "model.layers.29.linear_attn.out_proj.weight_packed",
+        "model.layers.37.linear_attn.out_proj.weight_packed",
+        "model.layers.44.linear_attn.out_proj.weight_packed",
+        "model.layers.50.linear_attn.out_proj.weight_packed",
+        "model.layers.58.linear_attn.out_proj.weight_packed",
+        "model.layers.9.linear_attn.out_proj.weight_packed"
+      ],
+      "correctness": {
+        "w4": [
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          }
+        ],
+        "lane_pack": [
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          }
+        ],
+        "lane_symmetric": [
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          }
+        ],
+        "lane_pair": [
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          {
+            "fp32_bitwise_equal": true,
+            "bf16_mismatches": 0,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          }
+        ]
+      },
+      "changed_input": {
+        "w4": {
+          "fp32_bitwise_equal": true,
+          "bf16_mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "lane_pack": {
+          "fp32_bitwise_equal": true,
+          "bf16_mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "lane_symmetric": {
+          "fp32_bitwise_equal": true,
+          "bf16_mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "lane_pair": {
+          "fp32_bitwise_equal": true,
+          "bf16_mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        }
+      },
+      "samples_us": {
+        "w4": [
+          14.06577781394676,
+          14.183110660976833,
+          14.125332788184837,
+          14.132740320982757,
+          14.05155548342952,
+          14.131999678081936,
+          14.115555418862236,
+          14.130963219536675,
+          14.04859291182624,
+          14.341185490290323,
+          14.379555428469622,
+          14.379703336291843
+        ],
+        "lane_pack": [
+          14.507852218769214,
+          14.495406989698056,
+          14.475111608152035,
+          14.512740903430515,
+          14.499999858714917,
+          14.523851650732535,
+          14.493777796074196,
+          14.505926105711195,
+          14.475111608152035,
+          14.504147900475395,
+          14.504295808297616,
+          14.490815224470916
+        ],
+        "lane_symmetric": [
+          12.77259212953073,
+          12.762074117307309,
+          12.77170357880769,
+          12.767407629224989,
+          12.76014800424929,
+          12.76014800424929,
+          12.728148036532932,
+          12.769481650105229,
+          12.804444189424869,
+          12.79362925776729,
+          12.77659226346899,
+          12.829629359421906
+        ],
+        "lane_pair": [
+          13.794370271541455,
+          13.791555607760394,
+          13.792888985739815,
+          13.794963006620053,
+          13.781185503359195,
+          13.784295982784695,
+          13.781778238437793,
+          13.786222095842716,
+          13.776592634342334,
+          13.791851423404834,
+          13.793333812996194,
+          13.780888583925035
+        ]
+      },
+      "median_us": {
+        "w4": 14.131481448809305,
+        "lane_pack": 14.502073879595155,
+        "lane_symmetric": 12.77059261445646,
+        "lane_pair": 13.788888851801556
+      },
+      "paired_drops_pct": {
+        "w4": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lane_pack": [
+          -3.1429076348989504,
+          -2.20188882528054,
+          -2.476251888803449,
+          -2.6887961840180052,
+          -3.1914215889780273,
+          -2.7727991903250926,
+          -2.6794721566999247,
+          -2.653484269608164,
+          -3.03602431220531,
+          -1.1363245409203193,
+          -0.8674842588041631,
+          -0.7726994471342508
+        ],
+        "lane_symmetric": [
+          9.193844105327653,
+          10.019216359774585,
+          9.582989864206192,
+          9.660778170038764,
+          9.19049482246389,
+          9.707413707065982,
+          9.828925190399163,
+          9.634740026420408,
+          8.856037969140917,
+          10.790992373474317,
+          11.14751546370465,
+          10.779596356190623
+        ],
+        "lane_pair": [
+          1.929559431375305,
+          2.7607135174779196,
+          2.3535289924149327,
+          2.3900341100954736,
+          1.9241284738131914,
+          2.460399824637083,
+          2.364605362807226,
+          2.4396151793625753,
+          1.9361389371239768,
+          3.8304648333111313,
+          4.076771485666287,
+          4.164305329272722
+        ]
+      },
+      "median_paired_drop_pct": {
+        "w4": 0.0,
+        "lane_pack": -2.6664782131540443,
+        "lane_symmetric": 9.684095938552373,
+        "lane_pair": 2.4148246447290243
+      },
+      "wins": {
+        "w4": 0,
+        "lane_pack": 0,
+        "lane_symmetric": 12,
+        "lane_pair": 12
+      }
+    }
+  }
+}
