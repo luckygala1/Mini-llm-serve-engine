@@ -140,10 +140,10 @@ class MLP(nn.Module):
                 raise ValueError("Stacked gate/up requires the validated 17408 x 5120 g128 shape")
         gate_kind, up_kind = (proj.decode_gemv_kind() for proj in projections)
         if gate_kind != up_kind or gate_kind not in {
-            "gemv_group128_vec4", "gemv_group128_vec4_symmetric"
+            "gemv_group128_vec4", "gemv_group128_vec4_symmetric", "gemv_group128_vec4_paired_gate_up"
         }:
             raise ValueError("Stacked gate/up requires matching Vec4 MLP routes")
-        if rowpair:
+        if rowpair and gate_kind != "gemv_group128_vec4_paired_gate_up":
             if gate_kind != "gemv_group128_vec4_symmetric":
                 raise ValueError("Row-paired gate/up requires symmetric Vec4")
             gate_kind = "gemv_group128_vec4_symmetric_rowpair"

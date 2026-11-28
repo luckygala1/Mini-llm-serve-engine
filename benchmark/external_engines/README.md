@@ -71,3 +71,9 @@ rounds of packed weights with one 32-bit load per lane. The matching
 Prefill GEMM indexes the same packed buffer in logical K order. The
 layout is an opt-in runtime conversion from the original checkpoint.
 See [the RTX 5090 results](../../results/shared_w4/20261128_decode_paired_down/SUMMARY.md).
+
+`--paired-gate-up` interleaves adjacent rows within each of the 128
+Shared-W4 gate and up projections before stacking them. It requires
+`--rowpair-gate-up`, `--gemm-backend ordered_prefill_gdn_ab`, and rebuilt
+group128 and ordered BN32 extensions. Prefill and Decode address the same
+packed weights. See [the RTX 5090 results](../../results/shared_w4/20261128_decode_gateup_read/SUMMARY.md).

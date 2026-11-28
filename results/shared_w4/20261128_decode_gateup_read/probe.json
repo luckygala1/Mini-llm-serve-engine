@@ -1,0 +1,305 @@
+{
+  "complete": true,
+  "model_sha256": "c99b7605df7431d56d1917c4e8487e62d2dad4e00d839fac2dc01beb7dcbbe91",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.13.0+cu132",
+  "shape": [
+    34816,
+    5120
+  ],
+  "source_sha256": "c0a1315f9f559835f0a3f492157536f8947267ada78c8e774903cf337a31b9e5",
+  "extension_sha256": "4a9c3325e073cbe9d1bb1e973714c5eb7838e6d915b9caefdc9e1fb78b83cae6",
+  "correctness": {
+    "rowpair": [
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      }
+    ],
+    "adjacent32": [
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      }
+    ],
+    "gate_up32": [
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      },
+      {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "bf16_mismatches": 0
+      }
+    ]
+  },
+  "changed_input": {
+    "rowpair": {
+      "bitwise_equal": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "bf16_mismatches": 0
+    },
+    "adjacent32": {
+      "bitwise_equal": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "bf16_mismatches": 0
+    },
+    "gate_up32": {
+      "bitwise_equal": true,
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "bf16_mismatches": 0
+    }
+  },
+  "samples_us": {
+    "rowpair": [
+      58.40071042378744,
+      58.653153313530815,
+      58.60764185587565,
+      58.611557218763565,
+      58.629157808091904,
+      58.63751305474175,
+      58.697779973347984,
+      58.67413414849175,
+      58.73866611056857,
+      59.01333491007487,
+      59.22009150187174,
+      59.697601530287
+    ],
+    "adjacent32": [
+      56.36426607767741,
+      56.384176678127716,
+      56.42666816711426,
+      56.41866789923774,
+      56.427197986178925,
+      56.41688770718045,
+      56.42417801751031,
+      56.43999841478136,
+      56.42613304985894,
+      56.383111741807724,
+      56.54151174757216,
+      56.65529039171007
+    ],
+    "gate_up32": [
+      58.48462316724989,
+      58.66186883714464,
+      58.663108613755966,
+      58.66453382703993,
+      58.63751305474175,
+      58.64053302341037,
+      58.67377916971842,
+      58.686224619547524,
+      58.53884485032823,
+      58.53724479675293,
+      58.51466920640733,
+      58.61564212375217
+    ]
+  },
+  "median_us": {
+    "rowpair": 58.663643731011284,
+    "adjacent32": 56.425155533684624,
+    "gate_up32": 58.639023039076065
+  },
+  "paired_drops_pct": {
+    "rowpair": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "adjacent32": [
+      3.487019817622905,
+      3.868464877368605,
+      3.7213128180872856,
+      3.7413940587536665,
+      3.755741859913031,
+      3.7870387604743927,
+      3.873403656611918,
+      3.8077012403050947,
+      3.936985998893072,
+      4.456998019642688,
+      4.523092900346026,
+      5.096203298944014
+    ],
+    "gate_up32": [
+      -0.14368445666763652,
+      -0.014859428899294258,
+      -0.09464082860852763,
+      -0.09038594227863683,
+      -0.014251009160326511,
+      -0.0051502332061748035,
+      0.04088877576027272,
+      -0.020606134596157233,
+      0.3401869219573417,
+      0.8067500575038022,
+      1.1911874459736627,
+      1.8124001279781976
+    ]
+  },
+  "median_paired_drop_pct": {
+    "rowpair": 0.0,
+    "adjacent32": 3.8380830588368497,
+    "gate_up32": -0.009700621183250657
+  },
+  "wins": {
+    "rowpair": 0,
+    "adjacent32": 12,
+    "gate_up32": 5
+  }
+}

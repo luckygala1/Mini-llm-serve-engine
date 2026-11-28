@@ -15,7 +15,7 @@
 constexpr int BK = 128;
 constexpr int WDATA_K_STRIDE = BK + 2;
 
-template <int BM, int BN, int THREADS = 256, int UNROLL = 1, bool PairLoads = false>
+template <int BM, int BN, int THREADS = 256, int UNROLL = 1, bool PairLoads = false, bool AdjacentRows = false>
 __global__ void ordered_gemm_bn_kernel(
     const uint8_t* __restrict__ Wq,
     const __nv_bfloat16* __restrict__ scales,
@@ -97,7 +97,11 @@ __global__ void ordered_gemm_bn_kernel(
                     byte = (byte & ~511) + ((within & 254) << 1)
                            + ((within >> 8) << 1) + (within & 1);
                 }
-                const uint8_t packed = Wq[m * packed_stride + byte];
+                const int64_t offset = AdjacentRows
+                    ? 2LL * ((m >> 1) * static_cast<int64_t>(packed_stride) + (byte & ~1))
+                        + ((m & 1) << 1) + (byte & 1)
+                    : m * packed_stride + byte;
+                const uint8_t packed = Wq[offset];
 
                 const int q = (k & 1)
                     ? ((packed >> 4) & 0x0F)
@@ -166,7 +170,7 @@ __global__ void ordered_gemm_bn_kernel(
     }
 }
 
-template <int BM, int BN, int THREADS = 256, int UNROLL = 1, bool PairLoads = false>
+template <int BM, int BN, int THREADS = 256, int UNROLL = 1, bool PairLoads = false, bool AdjacentRows = false>
 torch::Tensor ordered_gemm_impl(
     torch::Tensor qweight,
     torch::Tensor scales,
@@ -219,6 +223,10 @@ torch::Tensor ordered_gemm_impl(
     const int M = static_cast<int>(M64);
     const int gs = static_cast<int>(group_size);
 
+    static_assert(!PairLoads || !AdjacentRows);
+    if constexpr (AdjacentRows) {
+        TORCH_CHECK(M % 2 == 0 && K % 4 == 0 && gs == 128, "Adjacent rows require even M, K divisible by four and g128");
+    }
     if constexpr (PairLoads) {
         TORCH_CHECK(K % 1024 == 0 && gs == 128, "Paired GEMM requires complete g128 round pairs");
     }
@@ -277,7 +285,7 @@ torch::Tensor ordered_gemm_impl(
             output.data_ptr<at::BFloat16>()
         );
 
-    ordered_gemm_bn_kernel<BM, BN, THREADS, UNROLL, PairLoads><<<grid, block, 0, stream>>>(
+    ordered_gemm_bn_kernel<BM, BN, THREADS, UNROLL, PairLoads, AdjacentRows><<<grid, block, 0, stream>>>(
         q_ptr,
         s_ptr,
         mn_ptr,
@@ -301,4 +309,7 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
     m.def("ordered_bn32_paired_down", &ordered_gemm_impl<16, 32, 256, 1, true>);
     m.def("ordered_bm32_bn32_paired_down", &ordered_gemm_impl<32, 32, 256, 1, true>);
     m.def("ordered_bm64_bn32_paired_down", &ordered_gemm_impl<64, 32, 256, 1, true>);
+    m.def("ordered_bn32_paired_gate_up", &ordered_gemm_impl<16, 32, 256, 1, false, true>);
+    m.def("ordered_bm32_bn32_paired_gate_up", &ordered_gemm_impl<32, 32, 256, 1, false, true>);
+    m.def("ordered_bm64_bn32_paired_gate_up", &ordered_gemm_impl<64, 32, 256, 1, false, true>);
 }

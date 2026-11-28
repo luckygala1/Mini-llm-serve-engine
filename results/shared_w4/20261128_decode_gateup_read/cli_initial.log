@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-gateup-formal/benchmark/external_engines/run_shared_mini.py", line 164, in <module>
+    run(args.model,args.prompt_artifact,args.output,args.gemm_backend,graph_reuse=args.reuse_decode_graph, symmetric_vec4=args.symmetric_vec4, stack_gdn_ab=args.stack_gdn_ab, fused_kv_gather=args.fused_kv_gather, rowpair_gate_up=args.rowpair_gate_up, paired_down=args.paired_down, paired_gate_up=args.paired_gate_up)
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-gateup-formal/benchmark/external_engines/run_shared_mini.py", line 98, in run
+    raise RuntimeError(f"Unexpected symmetric Vec4 gate/up stack count: {symmetric_stacks}")
+RuntimeError: Unexpected symmetric Vec4 gate/up stack count: 0

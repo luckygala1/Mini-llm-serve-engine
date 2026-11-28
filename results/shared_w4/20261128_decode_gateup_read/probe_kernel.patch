@@ -1,0 +1,44 @@
+--- int4_gemv_group128.cu
++++ int4_gemv_group128.cu
+@@ -129 +129 @@
+-template<int Warps>
++template<int Warps, int RowLayout>
+@@ -143 +143,3 @@
+-    const int64_t row = static_cast<int64_t>(blockIdx.x) * 2;
++    const int64_t pair = blockIdx.x;
++    const int64_t first = RowLayout == 2 ? pair : 2 * pair;
++    const int64_t second = RowLayout == 2 ? pair + M / 2 : first + 1;
+@@ -158,0 +161,4 @@
++        uint32_t both = 0;
++        if constexpr (RowLayout != 0) {
++            both = *reinterpret_cast<const uint32_t*>(Wq + 2 * (pair * row_bytes + byte_idx));
++        }
+@@ -161,2 +167,7 @@
+-            const uint16_t packed = *reinterpret_cast<const uint16_t*>(
+-                Wq + (row + r) * row_bytes + byte_idx);
++            const int64_t row = r ? second : first;
++            uint16_t packed;
++            if constexpr (RowLayout == 0) {
++                packed = *reinterpret_cast<const uint16_t*>(Wq + row * row_bytes + byte_idx);
++            } else {
++                packed = static_cast<uint16_t>(both >> (16 * r));
++            }
+@@ -165 +176 @@
+-            const float scale = __bfloat162float(scales[(row + r) * groups + group_idx]);
++            const float scale = __bfloat162float(scales[row * groups + group_idx]);
+@@ -187 +198 @@
+-            if (lane == 0) y[row + r] = sum;
++            if (lane == 0) y[r ? second : first] = sum;
+@@ -193 +204 @@
+-template<int Warps, bool WarpPerRow = false, bool VectorLoad = false, bool Symmetric = false, bool RowPair = false, bool PairLoads = false>
++template<int Warps, bool WarpPerRow = false, bool VectorLoad = false, bool Symmetric = false, bool RowPair = false, bool PairLoads = false, int RowLayout = 0>
+@@ -260 +271,5 @@
+-        int4_gemv_symmetric_rowpair_kernel<Warps><<<M / 2, Warps * 32, 2 * Warps * sizeof(float), stream>>>(
++        if constexpr (RowLayout != 0) {
++            TORCH_CHECK(reinterpret_cast<uintptr_t>(Wq.data_ptr()) % alignof(uint32_t) == 0,
++                        "Packed row layouts require four-byte alignment");
++        }
++        int4_gemv_symmetric_rowpair_kernel<Warps, RowLayout><<<M / 2, Warps * 32, 2 * Warps * sizeof(float), stream>>>(
+@@ -285,0 +301,2 @@
++    m.def("int4_gemv_adjacent32", &int4_gemv_group128<4, false, true, true, true, false, 1>);
++    m.def("int4_gemv_gate_up32", &int4_gemv_group128<4, false, true, true, true, false, 2>);
