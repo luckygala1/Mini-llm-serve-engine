@@ -1,0 +1,45 @@
+input.tgz: OK
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF lmhead12.cuda.o.d -DTORCH_EXTENSION_NAME=shared_lmhead12 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/include -isystem /usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/local/miniconda3/envs/py312/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -O3 -lineinfo --ptxas-options=-v -std=c++20 -c /workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-lmhead-pack12-1/lmhead12.cu -o lmhead12.cuda.o
+ptxas info    : 46 bytes gmem
+ptxas info    : Compiling entry function '_ZN50_GLOBAL__N__58a3bdba_11_lmhead12_cu_ffaa09f2_4456914lm_head_kernelILi8ELb1EEEvPKtPKjS2_PKiPKhPK5uint2P13__nv_bfloat16' for 'sm_120'
+ptxas info    : Function properties for _ZN50_GLOBAL__N__58a3bdba_11_lmhead12_cu_ffaa09f2_4456914lm_head_kernelILi8ELb1EEEvPKtPKjS2_PKiPKhPK5uint2P13__nv_bfloat16
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers
+ptxas info    : Compile time = 18.968 ms
+ptxas info    : Compiling entry function '_ZN50_GLOBAL__N__58a3bdba_11_lmhead12_cu_ffaa09f2_4456914lm_head_kernelILi8ELb0EEEvPKtPKjS2_PKiPKhPK5uint2P13__nv_bfloat16' for 'sm_120'
+ptxas info    : Function properties for _ZN50_GLOBAL__N__58a3bdba_11_lmhead12_cu_ffaa09f2_4456914lm_head_kernelILi8ELb0EEEvPKtPKjS2_PKiPKhPK5uint2P13__nv_bfloat16
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers
+ptxas info    : Compile time = 5.605 ms
+ptxas info    : Compiling entry function '_ZN50_GLOBAL__N__58a3bdba_11_lmhead12_cu_ffaa09f2_4456914lm_head_kernelILi4ELb1EEEvPKtPKjS2_PKiPKhPK5uint2P13__nv_bfloat16' for 'sm_120'
+ptxas info    : Function properties for _ZN50_GLOBAL__N__58a3bdba_11_lmhead12_cu_ffaa09f2_4456914lm_head_kernelILi4ELb1EEEvPKtPKjS2_PKiPKhPK5uint2P13__nv_bfloat16
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers
+ptxas info    : Compile time = 17.620 ms
+ptxas info    : Compiling entry function '_ZN50_GLOBAL__N__58a3bdba_11_lmhead12_cu_ffaa09f2_4456914lm_head_kernelILi4ELb0EEEvPKtPKjS2_PKiPKhPK5uint2P13__nv_bfloat16' for 'sm_120'
+ptxas info    : Function properties for _ZN50_GLOBAL__N__58a3bdba_11_lmhead12_cu_ffaa09f2_4456914lm_head_kernelILi4ELb0EEEvPKtPKjS2_PKiPKhPK5uint2P13__nv_bfloat16
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers
+ptxas info    : Compile time = 5.225 ms
+ptxas info    : Compiling entry function '_ZN3cub17_V_300200_SM_12006detail11EmptyKernelIvEEvv' for 'sm_120'
+ptxas info    : Function properties for _ZN3cub17_V_300200_SM_12006detail11EmptyKernelIvEEvv
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 4 registers, used 0 barriers
+ptxas info    : Compile time = 0.578 ms
+[2/2] c++ lmhead12.cuda.o -shared -L/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o shared_lmhead12.so
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+ACTIVATIONS_COLLECTED ['repeat128:2', 'repeat128:3', 'wiki2048:2', 'wiki2048:3']
+BITWISE_WEIGHT_AND_MATCHED_ARITHMETIC_OK
+TIMING_ROUND 1 {'torch': 1.6282240152359009, 'raw4': 1.4973440170288086, 'packed4': 1.1967359781265259, 'raw8': 1.4973139762878418, 'packed8': 1.2002559900283813}
+TIMING_ROUND 2 {'raw4': 1.4974720478057861, 'packed4': 1.1970560550689697, 'raw8': 1.4977279901504517, 'packed8': 1.2002559900283813, 'torch': 1.6288000345230103}
+TIMING_ROUND 3 {'packed4': 1.1971839666366577, 'raw8': 1.498047947883606, 'packed8': 1.2002559900283813, 'torch': 1.6286720037460327, 'raw4': 1.4971519708633423}
+TIMING_ROUND 4 {'raw8': 1.4974720478057861, 'packed8': 1.2000000476837158, 'torch': 1.627519965171814, 'raw4': 1.4982680082321167, 'packed4': 1.1967999935150146}
+TIMING_ROUND 5 {'packed8': 1.2006399631500244, 'torch': 1.6277120113372803, 'raw4': 1.4975359439849854, 'packed4': 1.196671962738037, 'raw8': 1.4974080324172974}
+TIMING_ROUND 6 {'packed8': 1.2005120515823364, 'raw8': 1.497663974761963, 'packed4': 1.1969280242919922, 'raw4': 1.4982119798660278, 'torch': 1.6295679807662964}
+TIMING_ROUND 7 {'torch': 1.6293120384216309, 'packed8': 1.2003840208053589, 'raw8': 1.497663974761963, 'packed4': 1.196671962738037, 'raw4': 1.4974080324172974}
+TIMING_ROUND 8 {'raw4': 1.4975999593734741, 'torch': 1.629696011543274, 'packed8': 1.200767993927002, 'raw8': 1.4977920055389404, 'packed4': 1.1972479820251465}
+TIMING_ROUND 9 {'packed4': 1.1973119974136353, 'raw4': 1.4974080324172974, 'torch': 1.63046395778656, 'packed8': 1.2003200054168701, 'raw8': 1.497663974761963}
+TIMING_ROUND 10 {'raw8': 1.4977920055389404, 'packed4': 1.196671962738037, 'raw4': 1.498304009437561, 'torch': 1.630079984664917, 'packed8': 1.2002559900283813}
+LM_HEAD_PACK12_COMPLETE
