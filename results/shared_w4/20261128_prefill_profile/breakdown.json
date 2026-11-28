@@ -1,0 +1,80 @@
+{
+  "kernels": 4619,
+  "projections": 497,
+  "kernel_sum_ms": 768.829993,
+  "kernel_union_ms": 768.829993,
+  "kernel_span_ms": 796.739471,
+  "gap_ms": 27.909478,
+  "groups": {
+    "mlp.down_proj": {
+      "count": 64,
+      "sum_ms": 150.540226,
+      "pct": 19.580430962713496
+    },
+    "mlp.up_proj": {
+      "count": 64,
+      "sum_ms": 146.142688,
+      "pct": 19.00845301699878
+    },
+    "mlp.gate_proj": {
+      "count": 64,
+      "sum_ms": 146.010203,
+      "pct": 18.991220988955355
+    },
+    "linear_attn.in_proj_qkv": {
+      "count": 48,
+      "sum_ms": 71.807067,
+      "pct": 9.339784822884765
+    },
+    "linear_attn.in_proj_z": {
+      "count": 48,
+      "sum_ms": 59.245304,
+      "pct": 7.705904366298571
+    },
+    "linear_attn.out_proj": {
+      "count": 48,
+      "sum_ms": 46.424571,
+      "pct": 6.038340260224473
+    },
+    "self_attn.q_proj": {
+      "count": 16,
+      "sum_ms": 44.535575,
+      "pct": 5.792642769596009
+    },
+    "self_attn.o_proj": {
+      "count": 16,
+      "sum_ms": 27.050188,
+      "pct": 3.5183575362934625
+    },
+    "linear_attn.in_proj_b": {
+      "count": 48,
+      "sum_ms": 24.065143,
+      "pct": 3.130099400271446
+    },
+    "linear_attn.in_proj_a": {
+      "count": 48,
+      "sum_ms": 24.058545,
+      "pct": 3.1292412131481453
+    },
+    "outside_projection_ranges": {
+      "count": 4122,
+      "sum_ms": 10.796789,
+      "pct": 1.4043142304933465
+    },
+    "self_attn.v_proj": {
+      "count": 16,
+      "sum_ms": 8.199418,
+      "pct": 1.066479985777558
+    },
+    "self_attn.k_proj": {
+      "count": 16,
+      "sum_ms": 8.184762,
+      "pct": 1.064573712591881
+    },
+    "lm_head": {
+      "count": 1,
+      "sum_ms": 1.769514,
+      "pct": 0.23015673375271145
+    }
+  }
+}
