@@ -102,3 +102,9 @@ The loader verifies the exact symmetric BF16 scale/minimum relation
 before dropping the original layout. The option is opt-in and the
 original checkpoint is unchanged.
 See [the RTX 5090 integration results](../../results/shared_w4/20261128_decode_gdn_shared_layout/SUMMARY.md).
+
+`--stack-gdn-qkv-z` requires `--gdn-lane-pack` and combines QKV
+and Z into one lane-pair GEMV and one BF16 cast at each of the 48 GDN
+layers during single-token Decode. Prefill still reads the individual
+views of the packed allocations. See [the RTX 5090 paired results and
+kernel counts](../../results/shared_w4/20261128_decode_gdn_qkv_z/SUMMARY.md).
