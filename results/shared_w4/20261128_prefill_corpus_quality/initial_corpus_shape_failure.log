@@ -1,0 +1,15 @@
+input.tgz: OK
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+name, memory.free [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 5090, 32149 MiB, 0 %
+Traceback (most recent call last):
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/prefill-corpus-quality/corpus.py", line 187, in <module>
+    run(args.model,args.prompt_artifact,args.output,args.gemm_backend)
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/prefill-corpus-quality/corpus.py", line 123, in run
+    assert len(rows) >= 4 and rows.shape[1] >= 128
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
