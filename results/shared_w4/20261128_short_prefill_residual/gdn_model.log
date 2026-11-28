@@ -1,0 +1,6 @@
+input.tgz: OK
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+name, memory.free [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 5090, 32149 MiB, 0 %
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+GDN_MODEL_COMPLETE
