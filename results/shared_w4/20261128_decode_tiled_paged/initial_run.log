@@ -1,0 +1,76 @@
+input.tgz: OK
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+name, driver_version, memory.free [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 5090, 610.57.04, 32149 MiB, 0 %
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+Traceback (most recent call last):
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-sdpa-rounding/rounding.py", line 132, in main
+    engine.step(SamplingParams(temperature=0))
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-compact-final/src/mini_llm/engine/llm_engine.py", line 19, in step
+    return self._execute_scheduled_step(scheduled, sampling_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-compact-final/src/mini_llm/engine/llm_engine.py", line 31, in _execute_scheduled_step
+    logits, next_tokens = runner.execute_graph_decode(batch, sampling_params)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-compact-final/src/mini_llm/engine/hybrid_model_runner.py", line 280, in execute_graph_decode
+    session = self._get_graph_session(batch)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-compact-final/src/mini_llm/engine/hybrid_model_runner.py", line 243, in _get_graph_session
+    session.capture(batch)
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-compact-final/src/mini_llm/engine/cuda_graph_runner.py", line 184, in capture
+    self._warmup_static()
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-compact-final/src/mini_llm/engine/cuda_graph_runner.py", line 160, in _warmup_static
+    logits = self._run_model_with_static_inputs()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-compact-final/src/mini_llm/engine/cuda_graph_runner.py", line 120, in _run_model_with_static_inputs
+    return self.model.forward_decode_token(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-compact-final/src/mini_llm/models/qwen3_5/model.py", line 234, in forward_decode_token
+    x = layer(x, cos, sin, metadata, kv_cache, request_id, gdn_states)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-compact-final/src/mini_llm/models/qwen3_5/model.py", line 195, in forward
+    h = self.self_attn(h, cos, sin, metadata, kv_cache)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-compact-final/src/mini_llm/models/qwen3_5/model.py", line 36, in forward
+    y = self.backend.forward(q, k, v, self.kv_layer_slot, metadata, kv_cache)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-compact-final/src/mini_llm/attention/graph_paged.py", line 31, in forward
+    return self._decode_attention(q, k, v, layer_idx, metadata, kv_cache)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-sdpa-rounding/rounding.py", line 65, in _decode_attention
+    out = super()._decode_attention(q, k, v, layer_idx, meta, cache)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-compact-final/src/mini_llm/attention/fused_gather.py", line 57, in _decode_attention
+    use_compact = self.compact_kv and tokens >= COMPACT_KV_MIN_BUCKET_TOKENS
+                  ^^^^^^^^^^^^^^^
+AttributeError: 'RecordedAttention' object has no attribute 'compact_kv'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-sdpa-rounding/rounding.py", line 186, in <module>
+    main(options)
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-sdpa-rounding/rounding.py", line 170, in main
+    runner.clear_decode_graph_cache()
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-compact-final/src/mini_llm/engine/hybrid_model_runner.py", line 61, in clear_decode_graph_cache
+    raise RuntimeError("Finish active Graph work before clearing the Graph cache")
+RuntimeError: Finish active Graph work before clearing the Graph cache

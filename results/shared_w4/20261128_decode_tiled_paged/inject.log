@@ -1,0 +1,7 @@
+tiled_inject.py: OK
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+INJECTION_COMPLETE reference
+INJECTION_COMPLETE current
+INJECTION_COMPLETE history
+INJECTION_COMPLETE always
+TILED_INJECT_COMPLETE
