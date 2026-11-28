@@ -1,0 +1,13 @@
+input.tgz: OK
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+MINI_TRIAL repeat128 repetition=1 tpot=14.1591
+MINI_TRIAL repeat128 repetition=2 tpot=14.2649
+MINI_TRIAL repeat128 repetition=3 tpot=14.2485
+MINI_TRIAL wiki2048 repetition=1 tpot=16.6289
+MINI_TRIAL wiki2048 repetition=2 tpot=16.8826
+MINI_TRIAL wiki2048 repetition=3 tpot=16.8120
+VARLEN_INTEGRATION_COMPLETE

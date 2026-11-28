@@ -84,3 +84,10 @@ copy per KV head and pass its six associated query heads as six
 independent rows to masked SDPA. Use `--corpus /workspace/reference/token-rush/data/quality/chunks.npz`
 with `run_shared_mini.py` to exercise the fixed 2048-token WikiText slice.
 The steady runner was verified with a 144-block bucket on RTX 5090. See [the measured results](../../results/shared_w4/20261128_decode_compact_kv/SUMMARY.md).
+
+`--varlen-kv` enables native variable-length masked SDPA for buckets
+up to 384 tokens and requires `--fused-kv-gather`. The GPU computes the
+valid length and retains an aligned masked tail where needed by the
+reference normalization. For longer graphs, `--compact-kv` still selects
+the compact layout. This path uses the ATen efficient-attention op
+verified on RTX 5090 with PyTorch 2.13.0+cu132. See [the measured results](../../results/shared_w4/20261128_decode_sdpa_order/SUMMARY.md).

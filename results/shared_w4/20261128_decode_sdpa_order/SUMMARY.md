@@ -51,3 +51,9 @@
 原型跨页回归 2 通过、0 跳过，验证 24/144 块容量、tile 边界、物理页重映射、NaN padding、固定输出地址、正确 K/V 写入及 BF16 位模式一致。VS Code 重连接后取回最终结果。`model_partial.json` 保留了断开前的数据快照。
 
 复现脚本依赖前次归档的 `paged_tiled.py`、`paged_split.py` 与 `raw_decode.py`，以及当前基线的 Shared-W4 loader。原始日志保留了各候选门槛与首次 bias 错误。
+
+## 短 bucket 正式集成
+
+`--varlen-kv` 仅在显式启用、Graph bucket 容量不超过 384 token 时选择变长路径。复用现有 KV gather kernel，由同一 launch 生成 GPU offsets 和有效长度。长档配对的收益不足以支持启用，因此 2048 输入对照使用 Compact KV。
+
+正式定向回归 **13 通过、0 跳过**，覆盖原 Graph Paged、Compact KV，以及新的 BF16 位模式、物理页重映射和 tile 边界对照。固定 128 输入的常规 CLI 完成六次 20-token 请求，全部匹配历史序列，每次 19 Replay，后五次复用 Graph。集成后独立发三次 256-token 请求的中位 TPOT 为短档 **14.2485 ms / 70.18 tok/s**，长档 **16.8120 ms / 59.48 tok/s**。六次请求的全部输出与历史 Mini/vLLM 一致。增量收益引用前节的 AB/BA 配对，外部引擎数据使用同一历史 207-step 窗口。
