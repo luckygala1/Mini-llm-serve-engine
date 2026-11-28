@@ -1,0 +1,90 @@
+{
+  "metrics": {
+    "ttft_ms": {
+      "base_median": 310.8186744939303,
+      "candidate_median": 278.6713989917189,
+      "median_paired_drop_pct": 10.122469120513038,
+      "paired_drop_pct": [
+        10.322945357848123,
+        10.190505631707547,
+        10.629287588750447,
+        7.276702530107859,
+        8.986805727284498,
+        10.054432609318532
+      ],
+      "wins": 6
+    },
+    "total_ms": {
+      "base_median": 744.5037934812717,
+      "candidate_median": 709.2470955103636,
+      "median_paired_drop_pct": 3.4958369914604654,
+      "paired_drop_pct": [
+        -3.1945666422020125,
+        5.173198556525993,
+        2.855446989735866,
+        2.5348693210041406,
+        6.6028916597846266,
+        4.1362269931850655
+      ],
+      "wins": 5
+    },
+    "tpot_steady_ms": {
+      "base_median": 16.268754722356483,
+      "candidate_median": 16.29094247295547,
+      "median_paired_drop_pct": -0.10300743951893176,
+      "paired_drop_pct": [
+        0.024738643800870097,
+        0.11708591483655661,
+        -0.05732608457795774,
+        -1.377616583179897,
+        -1.0001072760342788,
+        -0.1486887944599058
+      ],
+      "wins": 2
+    },
+    "peak_allocated_bytes": {
+      "base_median": 18686337024.0,
+      "candidate_median": 18686337024.0,
+      "median_paired_drop_pct": 0.0,
+      "paired_drop_pct": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    }
+  },
+  "prefill_logits": {
+    "shape": [
+      248320
+    ],
+    "finite": true,
+    "bitwise_equal": true,
+    "max_abs": 0.0,
+    "relative_l2": 0.0,
+    "argmax": [
+      283,
+      283
+    ]
+  },
+  "mismatch_indices_by_trial": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "historical_vllm_median_ms": 322.26742
+}
