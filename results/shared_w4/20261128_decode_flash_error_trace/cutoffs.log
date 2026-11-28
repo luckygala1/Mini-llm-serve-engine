@@ -1,0 +1,8 @@
+cutoffs.py: OK
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+FLASH_CUTOFF_CAPTURE_COMPLETE 16
+FLASH_CUTOFF_CAPTURE_COMPLETE 0
+FLASH_CUTOFF_CAPTURE_COMPLETE 4
+FLASH_CUTOFF_CAPTURE_COMPLETE 8
+FLASH_CUTOFF_CAPTURE_COMPLETE 12
+FLASH_CUTOFFS_COMPLETE
