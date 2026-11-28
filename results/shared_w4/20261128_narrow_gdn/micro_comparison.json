@@ -1,0 +1,51 @@
+{
+  "selected": "bm8_bn16_u32",
+  "micro": {
+    "a": {
+      "64": {
+        "baseline_ms": 0.3864919990301132,
+        "candidate_ms": 0.1889059990644455,
+        "median_drop_pct": 51.11879112690056,
+        "wins": 12,
+        "pairs": 12
+      },
+      "96": {
+        "baseline_ms": 0.3864720016717911,
+        "candidate_ms": 0.18868400156497955,
+        "median_drop_pct": 51.153794419971405,
+        "wins": 12,
+        "pairs": 12
+      },
+      "128": {
+        "baseline_ms": 0.3870459944009781,
+        "candidate_ms": 0.18863200396299362,
+        "median_drop_pct": 51.26063816624635,
+        "wins": 12,
+        "pairs": 12
+      }
+    },
+    "b": {
+      "64": {
+        "baseline_ms": 0.38602399826049805,
+        "candidate_ms": 0.18846199661493301,
+        "median_drop_pct": 51.18551569232223,
+        "wins": 12,
+        "pairs": 12
+      },
+      "96": {
+        "baseline_ms": 0.3859280049800873,
+        "candidate_ms": 0.18869800120592117,
+        "median_drop_pct": 51.0829651359928,
+        "wins": 12,
+        "pairs": 12
+      },
+      "128": {
+        "baseline_ms": 0.3868579864501953,
+        "candidate_ms": 0.18866799771785736,
+        "median_drop_pct": 51.23318182602368,
+        "wins": 12,
+        "pairs": 12
+      }
+    }
+  }
+}
