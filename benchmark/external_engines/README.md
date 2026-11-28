@@ -29,3 +29,5 @@ The optional `ordered_prefill_qkv_tiled` mode inherits the down64 route and disp
 Select `ordered_prefill_gdn_out` to retain the QKV route and also tile the SM120 GDN output projection (N=5120, K=6144, g128) at 49–128 rows. The public runner records the number of eligible output modules in `out_tiled_linears`. Its timing must be measured on the shared checkpoint.
 
 On SM120, `ordered_prefill_gate_up64` extends the GDN output route by using BM64 for the 128 MLP gate/up projections (N=17408, K=5120, g128) at 97–128 rows. The shared-weight report records their count in `gate_up64_linears`.
+
+On SM120, `ordered_prefill_attention_qo` extends `ordered_prefill_gate_up64` to the measured g128 Attention Q and O shapes (12288×5120 and 5120×6144). It uses BM32 for 49–96 rows and BM64 for 97–128 rows. The eligible module count is reported as `attention_qo_linears`.

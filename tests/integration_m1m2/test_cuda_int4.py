@@ -91,3 +91,24 @@ def test_gate_up64_tiled_route():
         assert gemm_kind(mode, role, (17408, 5120), 64) == "bn32"
         assert gemm_kind(mode, role, (5120, 17408), 128) == "bn32"
     assert gemm_kind(mode, "linear_attn.out_proj", (5120, 6144), 128) == "ordered_out_tiled"
+
+
+def test_attention_qo_tiled_route():
+    from mini_llm.ops.int4_linear import gemm_kind, gemm_kernel_for_rows
+
+    mode = "ordered_prefill_attention_qo"
+    for role, shape in (("self_attn.q_proj", (12288, 5120)), ("self_attn.o_proj", (5120, 6144))):
+        backend = gemm_kind(mode, f"layers.3.{role}", shape, 128)
+        assert backend == "ordered_qo_tiled"
+        assert gemm_kind(mode, role, shape, 64) == "bn32"
+        assert gemm_kind(mode, role, shape[::-1], 128) == "bn32"
+        assert gemm_kind("ordered_prefill_gate_up64", role, shape, 128) == "bn32"
+        for rows in range(1, 193):
+            expected = "bn32"
+            if 49 <= rows <= 96:
+                expected = "ordered_bm32_bn32"
+            elif 97 <= rows <= 128:
+                expected = "ordered_bm64_bn32"
+            assert gemm_kernel_for_rows(backend, rows) == expected
+    assert gemm_kind(mode, "self_attn.k_proj", (12288, 5120), 128) == "bn32"
+    assert gemm_kind(mode, "mlp.gate_proj", (17408, 5120), 128) == "ordered_gate_up_tiled"
