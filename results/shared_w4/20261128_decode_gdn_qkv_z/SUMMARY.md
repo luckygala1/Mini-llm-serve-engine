@@ -15,3 +15,9 @@
 ## 复现
 
 在独立 GPU 工作区应用 `candidate.patch`。使用已有 Shared-W4 CUDA 扩展和 PyTorch 环境，将该工作区的 `src`、`benchmark/external_engines` 及 `results/shared_w4/20261128_raw_decode_baseline` 放入 `PYTHONPATH`。用 `run.py --model MODEL --prompt-artifact PROMPT --baseline ORIGINAL_MINI_JSON --output NEW_JSON` 启动。验收记录包含原始微基准、两种 Capture、逐步数值及原始 TPOT 样本。
+
+## CPU 路由与存储验证
+
+用已有本机 PyTorch 2.14.0 在独立源码副本应用候选补丁。定向用例运行实际的 GDN buffer 准备和 forward 分流，使用替身实现 CUDA 投影、卷积与状态计算。合并后两条投影仍读取原字节，持有同一主存储的正确偏移。单行路径调用一次 16384 行投影，多行路径保持两次；测试输出和状态更新一致。定向用例 2 通过，现有 INT4 测试 11 通过。实机 CUDA 精度和 TPOT 待验证。
+
+应用补丁后可用 `PYTHONPATH=src python -m pytest -q results/shared_w4/20261128_decode_gdn_qkv_z/test_qkv_z_cpu.py tests/integration_m1m2/test_int4.py` 复现。
