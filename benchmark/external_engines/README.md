@@ -108,3 +108,9 @@ and Z into one lane-pair GEMV and one BF16 cast at each of the 48 GDN
 layers during single-token Decode. Prefill still reads the individual
 views of the packed allocations. See [the RTX 5090 paired results and
 kernel counts](../../results/shared_w4/20261128_decode_gdn_qkv_z/SUMMARY.md).
+
+`--stack-attention-qkv` combines Q (including its sigmoid gate), K and V
+in one g128 W4 GEMV during single-token Decode of the Shared-W4 model.
+The three Prefill projections retain their existing GEMM routes and read
+views of the same packed allocation. See [the RTX 5090 paired and node-level
+results](../../results/shared_w4/20261128_decode_attention_qkv/SUMMARY.md).

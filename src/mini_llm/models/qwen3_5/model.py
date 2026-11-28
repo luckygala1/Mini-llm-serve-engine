@@ -25,14 +25,46 @@ class PagedAttention(nn.Module):
         self.o_proj = nn.Linear(qh * d, h, bias=cfg.attention_bias)
         self.q_norm = RMSNorm(d, cfg.rms_norm_eps)
         self.k_norm = RMSNorm(d, cfg.rms_norm_eps)
+        self.stacked_qkv = None
+        self.fuse_qkv = False
+
+    def prepare_stacked_qkv(self):
+        """Give all three projections views of one read-only g128 allocation."""
+        from mini_llm.ops.int4_linear import Int4Linear, extension
+        if self.stacked_qkv is not None:
+            return
+        projections = (self.q_proj, self.k_proj, self.v_proj)
+        widths = (12288, 1024, 1024)
+        for proj, width in zip(projections, widths, strict=True):
+            if (not isinstance(proj, Int4Linear) or proj.backend != "cuda" or proj.bias is not None
+                    or (proj.out_features, proj.in_features, proj.group_size) != (width, 5120, 128)
+                    or proj.decode_gemv_kind() != "gemv_group128_w4"):
+                raise ValueError("Stacked Q/K/V requires the Shared-W4 g128 projections")
+        extension("gemv_group128_w4")
+        fields = ("qweight", "scale", "minimum")
+        packed = tuple(torch.cat([getattr(proj, field) for proj in projections]) for field in fields)
+        for field, tensor in zip(fields, packed, strict=True):
+            for proj, view in zip(projections, tensor.split(widths, dim=0), strict=True):
+                setattr(proj, field, view)
+        self.stacked_qkv = packed
 
     def forward(self, x, cos, sin, metadata, kv_cache):
         t, d = x.shape[0], self.cfg.head_dim
+        if self.fuse_qkv and t == 1 and self.stacked_qkv is not None:
+            from mini_llm.ops.int4_linear import extension
+            y = extension("gemv_group128_w4")(*self.stacked_qkv, x.reshape(-1).contiguous(), 128)
+            q_raw, k_raw, v_raw = y.to(x.dtype).reshape(1, -1).split((12288, 1024, 1024), dim=-1)
+        else:
+            q_raw, k_raw, v_raw = self.q_proj(x), None, None
         # q_proj interleaves query and sigmoid-gate within each head.
-        q, gate = self.q_proj(x).view(t, self.cfg.num_attention_heads, 2 * d).chunk(2, -1)
+        q, gate = q_raw.view(t, self.cfg.num_attention_heads, 2 * d).chunk(2, -1)
         q = apply_rotary(self.q_norm(q), cos, sin)
-        k = apply_rotary(self.k_norm(self.k_proj(x).view(t, self.cfg.num_key_value_heads, d)), cos, sin)
-        v = self.v_proj(x).view(t, self.cfg.num_key_value_heads, d)
+        if k_raw is None:
+            k_raw = self.k_proj(x)
+        k = apply_rotary(self.k_norm(k_raw.view(t, self.cfg.num_key_value_heads, d)), cos, sin)
+        if v_raw is None:
+            v_raw = self.v_proj(x)
+        v = v_raw.view(t, self.cfg.num_key_value_heads, d)
         y = self.backend.forward(q, k, v, self.kv_layer_slot, metadata, kv_cache)
         y = y.reshape(t, -1) * torch.sigmoid(gate.reshape(t, -1))
         return self.o_proj(y)

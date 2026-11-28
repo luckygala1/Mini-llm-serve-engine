@@ -17,3 +17,10 @@
 78 份诊断 logits 全部有限且逐位一致。16 次正式请求各 256 个输出，均与历史同权重 Mini/vLLM 匹配。每次 255 Replay、1 Reuse、0 Capture，KV/GDN/活跃 Graph 正常回收，INT4 Reference 调用为零。外部数据来自同权重、同 Prompt、同窗口的历史对照。SGLang 长档从第 21 个输出开始分叉。当前增量为独立实测，历史 LM Head 和 Flash 的收益未叠加。
 
 CPU 定向测试 2 项通过，现有 INT4 测试 11 项通过。定向用例使用算子替身验证实际存储视图和单行/多行分流。复现时在独立工作区应用 `candidate.patch`，使用已编译 INT4 扩展，以 `run.py --model MODEL --prompt-artifact PROMPT --baseline ORIGINAL_MINI_JSON --output NEW_JSON` 运行。依赖仓库 `src`、`benchmark/external_engines` 及 `results/shared_w4/20261128_raw_decode_baseline`。
+
+## 常规入口与 GPU 节点
+
+通过 `--stack-attention-qkv` 启用，共 16 组 Attention 投影。常规入口保持 48 组 GDN QKV/Z 合并，六次短档 20-token 请求全部匹配历史前缀，每次 19 Replay，后五次复用 Graph。已提交源码与真机使用文件逐字一致。
+
+长档两臂各捕获 32 次连续 Replay。每步 GPU kernel 节点由 2265 降到 2201，实测减少 32 次 GEMV 和 32 次 BF16 转换。原两类网格 12288 和 1024 各执行 16 和 32 次，合并后 14336 行网格执行 16 次，累计 GPU 时间由 0.5740 ms 降到 0.5133 ms。
+Profiler 核函数首尾跨度中位为 16.1557 → 16.0492 ms。两份 Profile 全部输出与正式配对相同。原始 Nsight 数据留在开发机，本文提供节点统计与时间线哈希。

@@ -11,7 +11,7 @@ from mini_llm.attention.graph_paged import GraphPagedAttentionBackend
 from mini_llm.engine.hybrid_factory import assemble_hybrid_engine
 from mini_llm.engine.sequence import Sequence
 from mini_llm.models.qwen3_5.config import Qwen35Config
-from mini_llm.models.qwen3_5.model import GatedDeltaNet, MLP, Qwen35ForCausalLM
+from mini_llm.models.qwen3_5.model import GatedDeltaNet, MLP, PagedAttention, Qwen35ForCausalLM
 from mini_llm.models.qwen3_5.ops import RMSNorm
 from mini_llm.ops.int4_linear import Int4Linear
 from mini_llm.sampling_params import SamplingParams
@@ -21,7 +21,7 @@ from workload import CONFIG_SHA, MODEL_SHA, sha256, verified_inputs
 
 
 @torch.inference_mode()
-def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=False, symmetric_vec4=False, stack_gdn_ab=False, fused_kv_gather=False, rowpair_gate_up=False, paired_down=False, paired_gate_up=False, compact_kv=False, corpus=None, varlen_kv=False, gdn_lane_pack=False, stack_gdn_qkv_z=False):
+def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=False, symmetric_vec4=False, stack_gdn_ab=False, fused_kv_gather=False, rowpair_gate_up=False, paired_down=False, paired_gate_up=False, compact_kv=False, corpus=None, varlen_kv=False, gdn_lane_pack=False, stack_gdn_qkv_z=False, stack_attention_qkv=False):
     if rowpair_gate_up and not symmetric_vec4:
         raise ValueError("Row-paired gate/up requires --symmetric-vec4")
     if paired_down and (not symmetric_vec4 or gemm_backend != "ordered_prefill_gdn_ab"):
@@ -105,6 +105,9 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=
         if isinstance(m, MLP):
             m.prepare_stacked_gate_up(rowpair=rowpair_gate_up)
             m.fuse_gate_up = True
+        if isinstance(m, PagedAttention) and stack_attention_qkv:
+            m.prepare_stacked_qkv()
+            m.fuse_qkv = True
         if isinstance(m, GatedDeltaNet):
             m.fuse_decode_conv = True
             if stack_gdn_ab:
@@ -131,6 +134,10 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=
                               for m in model.modules())
     if stacked_qkv_z_count != (48 if stack_gdn_qkv_z else 0):
         raise RuntimeError(f"Unexpected stacked GDN QKV/Z count: {stacked_qkv_z_count}")
+    stacked_attention_qkv_count = sum(isinstance(m, PagedAttention) and m.fuse_qkv
+                                    for m in model.modules())
+    if stacked_attention_qkv_count != (16 if stack_attention_qkv else 0):
+        raise RuntimeError(f"Unexpected stacked Attention Q/K/V count: {stacked_attention_qkv_count}")
     block_size, prefill_chunk, output_tokens = 16, 128, 20
     graph_blocks = max(10, ceil((len(prompt) + output_tokens - 1) / block_size))
     engine = assemble_hybrid_engine(model, cfg, block_size=block_size, num_blocks=max(64, graph_blocks),
@@ -139,7 +146,7 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=
     runner.enable_decode_graph(max_blocks=graph_blocks, warmup_steps=1, reuse=graph_reuse)
     sample = SamplingParams(temperature=0)
     result = dict(model_sha256=MODEL_SHA,config_sha256=CONFIG_SHA,prompt_ids=prompt,
-                  corpus_sha256=corpus_sha256,graph_blocks=graph_blocks,gdn_lane_linears=gdn_lane_count,stacked_gdn_qkv_z=stacked_qkv_z_count,
+                  corpus_sha256=corpus_sha256,graph_blocks=graph_blocks,gdn_lane_linears=gdn_lane_count,stacked_gdn_qkv_z=stacked_qkv_z_count,stacked_attention_qkv=stacked_attention_qkv_count,
                   torch=str(torch.__version__),gpu=torch.cuda.get_device_name(),loaded=loaded,gemm_backend=gemm_backend,ordered_linears=ordered_count,tiled_linears=tiled_count,down64_linears=down64_count,qkv_tiled_linears=qkv_count,out_tiled_linears=out_count,gate_up64_linears=gate_up_count,attention_qo_linears=qo_count,gdn_ab_linears=gdn_ab_count,graph_reuse=graph_reuse,symmetric_vec4_linears=symmetric_count,symmetric_vec4_stacks=symmetric_stacks,stacked_gdn_ab=stacked_ab_count,fused_kv_gather=fused_kv_gather,compact_kv=compact_kv,varlen_kv=varlen_kv,rowpair_gate_up=rowpair_gate_up,paired_down_linears=paired_down_count,paired_gate_up_linears=paired_gate_up_count,trials=[])
     for index in range(7 if graph_reuse else 6):
         seed = graph_reuse and index == 1
@@ -198,7 +205,8 @@ if __name__ == "__main__":
     parser.add_argument("--varlen-kv", action="store_true")
     parser.add_argument("--gdn-lane-pack", action="store_true")
     parser.add_argument("--stack-gdn-qkv-z", action="store_true")
+    parser.add_argument("--stack-attention-qkv", action="store_true")
     args=parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new result path")
-    run(args.model,args.prompt_artifact,args.output,args.gemm_backend,graph_reuse=args.reuse_decode_graph, symmetric_vec4=args.symmetric_vec4, stack_gdn_ab=args.stack_gdn_ab, fused_kv_gather=args.fused_kv_gather, rowpair_gate_up=args.rowpair_gate_up, paired_down=args.paired_down, paired_gate_up=args.paired_gate_up, compact_kv=args.compact_kv, corpus=args.corpus, varlen_kv=args.varlen_kv, gdn_lane_pack=args.gdn_lane_pack, stack_gdn_qkv_z=args.stack_gdn_qkv_z)
+    run(args.model,args.prompt_artifact,args.output,args.gemm_backend,graph_reuse=args.reuse_decode_graph, symmetric_vec4=args.symmetric_vec4, stack_gdn_ab=args.stack_gdn_ab, fused_kv_gather=args.fused_kv_gather, rowpair_gate_up=args.rowpair_gate_up, paired_down=args.paired_down, paired_gate_up=args.paired_gate_up, compact_kv=args.compact_kv, corpus=args.corpus, varlen_kv=args.varlen_kv, gdn_lane_pack=args.gdn_lane_pack, stack_gdn_qkv_z=args.stack_gdn_qkv_z, stack_attention_qkv=args.stack_attention_qkv)
