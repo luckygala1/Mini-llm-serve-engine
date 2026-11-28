@@ -51,3 +51,18 @@ CUDA 回归 11 通过、0 跳过。新增检查覆盖 24/144 块容量、非连�
 同 checkpoint、prompt、greedy 和 CPU 可见输出窗口。外部引擎为[历史独立实测](../20261128_raw_decode_baseline/SUMMARY.md)。对比历史 Mini 的 16.3035 / 19.4876 ms，当前累计 TPOT 降幅为 11.62% / 13.94%。当前 TPOT 分别是 vLLM 的 1.12× 和 1.30×。本轮增量用本报告同进程配对样本计算。
 
 正式 2048 输入 CLI 使用 130 块 bucket。六次 20-token 请求全部与历史前缀一致，各 19 Replay 与 16 个 Prefill chunk，五次复用 Graph。首次启动在隔离目录缺少共享 `workload` 模块的搜索路径，补充现有模块路径后通过，首次报错和复验原始日志均已保存。
+
+## 集成后的 GPU 节点
+
+另一个 2048 输入请求仅从第 33 个输出后采集 32 次连续 Replay，完整 256 个 ID 与正式性能请求一致。每次 2361 个 CUDA kernel 节点，GPU kernel 首尾跨度中位 16.656 ms，忙时间并集 16.087 ms，内部间隙 0.568 ms。原始 Nsight 文件保留在开发机 `/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-compact-profile-r2`，SHA256 和节点统计已归档。
+
+| Kernel 组 | 每步次数 | GPU 累计时间均值 |
+|---|---:|---:|
+| Gate/up 相邻行 GEMV | 64 | 3.753 ms |
+| Attention SDPA | 16 | 2.657 ms |
+| MLP Down GEMV | 64 | 2.341 ms |
+| BF16 LM Head | 1 | 1.626 ms |
+| GDN QKV GEMV | 48 | 1.198 ms |
+| Compact KV gather | 16 | 0.122 ms |
+
+在较早的 [down 版本时间线](../20261128_decode_paired_down/SUMMARY.md)里，同一个 SDPA 符号累计 2.656 ms，gather 累计 0.350 ms。新时间线的 gather 网格从 24 × 144 缩为 4 × 144。所有 32 次 Replay 均在每个 SDPA 节点后紧跟一个 direct copy，16 次合计 0.025 ms，符合 grouped SDPA 输出 reshape 的物化。两个时间线之间还有 gate/up 布局变化，紧贴指标参考各自的 kernel 数据，整机收益仍以同进程配对为准。下一轮可以从仍占 2.657 ms 的 SDPA 入手，用相同 Q/K/V 验证快速分页候选能否匹配既有 BF16 舍入。
