@@ -1,0 +1,18 @@
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-e4f6.qdstrm'
+
+[1/1] [0%                          ] integrated.nsys-repProcessing events...
+
+[1/1] [0%                          ] integrated.nsys-rep
+[1/1] [0%                          ] integrated.nsys-rep
+[1/1] [13%                         ] integrated.nsys-rep
+[1/1] [====26%                     ] integrated.nsys-rep
+[1/1] [========40%                 ] integrated.nsys-rep
+[1/1] [===========50%              ] integrated.nsys-rep
+[1/1] [========================100%] integrated.nsys-rep
+[1/1] [========================100%] integrated.nsys-rep
+GDN_AB_STREAM_MODEL_COMPLETE
+Generated:
+	/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-ab-stream-integration-20261129-e718894/gpu_run/integrated.nsys-rep

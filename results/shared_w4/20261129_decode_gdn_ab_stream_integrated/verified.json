@@ -1,0 +1,32 @@
+{
+  "cli_trials": 6,
+  "cases": {
+    "repeat128": {
+      "tpot_ms": [
+        12.25309950241546,
+        12.24612393236715,
+        12.23277836714976
+      ],
+      "median_tpot_ms": 12.24612393236715,
+      "tok_per_s": 81.65849092519368
+    },
+    "wiki2048": {
+      "tpot_ms": [
+        12.366233570048308,
+        12.378117178743961,
+        12.368015782608696
+      ],
+      "median_tpot_ms": 12.368015782608696,
+      "tok_per_s": 80.85371312398804
+    }
+  },
+  "stream_evidence": {
+    "gates_stream": 141,
+    "gate_calls": {
+      "int4_gemv_warp_reduce_kernel": 1536,
+      "_gdn_ab_gates": 1536
+    },
+    "qkvz_stream": 142,
+    "overlap_ms": 0.39725825000000003
+  }
+}

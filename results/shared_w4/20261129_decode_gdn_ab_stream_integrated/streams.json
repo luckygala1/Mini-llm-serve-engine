@@ -1,0 +1,194 @@
+{
+  "replays": 32,
+  "primary_stream": 141,
+  "gpu_busy_mean_ms": 11.70070178125,
+  "graph_span_median_ms": 12.1296425,
+  "graph_internal_gap_median_ms": 0.42918200000000084,
+  "stream_overlap_mean_ms": 0.39725825,
+  "stream_overlap_ms_by_replay": [
+    0.396443,
+    0.397242,
+    0.398139,
+    0.396956,
+    0.3984,
+    0.394944,
+    0.400125,
+    0.396383,
+    0.397338,
+    0.395199,
+    0.397693,
+    0.395771,
+    0.397118,
+    0.398172,
+    0.394493,
+    0.398815,
+    0.396253,
+    0.397468,
+    0.396288,
+    0.393726,
+    0.395517,
+    0.398879,
+    0.399359,
+    0.398013,
+    0.397214,
+    0.397629,
+    0.397981,
+    0.396636,
+    0.399577,
+    0.39888,
+    0.396895,
+    0.398718
+  ],
+  "intra_stream_timestamp_overlap_mean_ms": 0.0,
+  "streams": [
+    {
+      "id": 141,
+      "cumulative_ms_per_decode": 10.41777703125,
+      "kernels": [
+        {
+          "symbol": "int4_gemv_symmetric_rowpair_kernel",
+          "total_calls": 2048,
+          "ms_per_decode": 3.69285365625
+        },
+        {
+          "symbol": "int4_down_fixed_pairs",
+          "total_calls": 2048,
+          "ms_per_decode": 2.047254125
+        },
+        {
+          "symbol": "int4_gemv_group128_kernel",
+          "total_calls": 2560,
+          "ms_per_decode": 1.29243171875
+        },
+        {
+          "symbol": "packed_gemv_kernel",
+          "total_calls": 32,
+          "ms_per_decode": 1.1897035625
+        },
+        {
+          "symbol": "fmha_cutlassF_bf16_aligned_32x128_gmem_sm80",
+          "total_calls": 512,
+          "ms_per_decode": 0.43868090625
+        },
+        {
+          "symbol": "vectorized_elementwise_kernel",
+          "total_calls": 16320,
+          "ms_per_decode": 0.3645575
+        },
+        {
+          "symbol": "int4_gemv_warp_reduce_kernel",
+          "total_calls": 1536,
+          "ms_per_decode": 0.33411965625
+        },
+        {
+          "symbol": "elementwise_kernel",
+          "total_calls": 6176,
+          "ms_per_decode": 0.24007134375
+        },
+        {
+          "symbol": "fused_recurrent_gated_delta_rule_fwd_kernel",
+          "total_calls": 1536,
+          "ms_per_decode": 0.18034378125
+        },
+        {
+          "symbol": "_decode_rmsnorm",
+          "total_calls": 4128,
+          "ms_per_decode": 0.16823003125
+        },
+        {
+          "symbol": "CatArrayBatchedCopy",
+          "total_calls": 2048,
+          "ms_per_decode": 0.07905546875
+        },
+        {
+          "symbol": "unrolled_elementwise_kernel",
+          "total_calls": 1600,
+          "ms_per_decode": 0.078297375
+        },
+        {
+          "symbol": "_gdn_ab_gates",
+          "total_calls": 1536,
+          "ms_per_decode": 0.0701485625
+        },
+        {
+          "symbol": "index_elementwise_kernel",
+          "total_calls": 1056,
+          "ms_per_decode": 0.0553595625
+        },
+        {
+          "symbol": "reduce_kernel",
+          "total_calls": 1056,
+          "ms_per_decode": 0.05127178125
+        },
+        {
+          "symbol": "_gated_decode_norm",
+          "total_calls": 1536,
+          "ms_per_decode": 0.0510714375
+        },
+        {
+          "symbol": "_gate_up_epilogue",
+          "total_calls": 2048,
+          "ms_per_decode": 0.04957771875
+        },
+        {
+          "symbol": "gather_kv",
+          "total_calls": 512,
+          "ms_per_decode": 0.03041284375
+        },
+        {
+          "symbol": "indexSelectSmallIndex",
+          "total_calls": 32,
+          "ms_per_decode": 0.001574
+        },
+        {
+          "symbol": "CatArrayBatchedCopy_vectorized",
+          "total_calls": 64,
+          "ms_per_decode": 0.001439
+        },
+        {
+          "symbol": "_scatter_gather_elementwise_kernel",
+          "total_calls": 32,
+          "ms_per_decode": 0.001323
+        }
+      ]
+    },
+    {
+      "id": 142,
+      "cumulative_ms_per_decode": 1.680183,
+      "kernels": [
+        {
+          "symbol": "int4_gemv_symmetric_rowpair_kernel",
+          "total_calls": 1536,
+          "ms_per_decode": 1.45337884375
+        },
+        {
+          "symbol": "elementwise_kernel",
+          "total_calls": 3072,
+          "ms_per_decode": 0.11615990625
+        },
+        {
+          "symbol": "_update",
+          "total_calls": 1536,
+          "ms_per_decode": 0.06572953125
+        },
+        {
+          "symbol": "vectorized_elementwise_kernel",
+          "total_calls": 1536,
+          "ms_per_decode": 0.04491471875
+        }
+      ]
+    }
+  ],
+  "kernel_pair_overlap": [
+    {
+      "primary": "int4_gemv_warp_reduce_kernel",
+      "secondary": "int4_gemv_symmetric_rowpair_kernel",
+      "ms_per_decode": 0.3271096875
+    },
+    {
+      "primary": "_gdn_ab_gates",
+      "secondary": "int4_gemv_symmetric_rowpair_kernel",
+      "ms_per_decode": 0.0701485625
+    }
+  ]
+}
