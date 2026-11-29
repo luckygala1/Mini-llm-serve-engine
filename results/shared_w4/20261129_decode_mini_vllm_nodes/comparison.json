@@ -1,0 +1,315 @@
+{
+  "mini": {
+    "replays": 32,
+    "graph_kernels_total": 56096,
+    "outside_kernels_total": 32,
+    "graph_kernel_cumulative_ms_per_decode": 13.6585079375,
+    "outside_kernel_cumulative_ms_per_decode": 0.000619,
+    "all_kernel_cumulative_ms_per_decode": 13.6591269375,
+    "all_kernel_busy_union_ms_per_decode": 13.6591269375,
+    "graph_kernel_span_median_ms": 14.103916000000002,
+    "attention_core_gpu_ms_per_decode": 2.00413921875,
+    "selected_kv_gpu_ms_per_decode": 0.11710496875,
+    "attention_symbols": [
+      "fmha_cutlassF_bf16_aligned_32x128_gmem_sm80"
+    ],
+    "selected_kv_symbols": [
+      "gather_kv"
+    ],
+    "outside_graph": [
+      {
+        "kernel": "void at::native::vectorized_elementwise_kernel<(int)2, at::native::FillFunctor<long>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+        "symbol": "vectorized_elementwise_kernel",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.000619
+      }
+    ]
+  },
+  "vllm": {
+    "replays": 32,
+    "graph_kernels_total": 23136,
+    "outside_kernels_total": 544,
+    "graph_kernel_cumulative_ms_per_decode": 10.97887496875,
+    "outside_kernel_cumulative_ms_per_decode": 1.67542940625,
+    "all_kernel_cumulative_ms_per_decode": 12.654304375,
+    "all_kernel_busy_union_ms_per_decode": 12.654304375,
+    "graph_kernel_span_median_ms": 11.180019000000001,
+    "attention_core_gpu_ms_per_decode": 0.28522615625000003,
+    "selected_kv_gpu_ms_per_decode": 0.02342721875,
+    "attention_symbols": [
+      "flash_fwd_splitkv_kernel",
+      "flash_fwd_splitkv_combine_kernel"
+    ],
+    "selected_kv_symbols": [
+      "reshape_and_cache_flash_kernel"
+    ],
+    "outside_graph": [
+      {
+        "kernel": "std::enable_if<!T7, void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, (bool)0, (bool)1, (bool)1, (bool)0, (int)6, (bool)0, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<const __nv_bfloat16>, cublasGemvTensorStridedBatched<const __nv_bfloat16>, cublasGemvTensorStridedBatched<__nv_bfloat16>, float>>(T13)",
+        "symbol": "kernel",
+        "grid": [
+          62080,
+          1,
+          1
+        ],
+        "block": [
+          16,
+          4,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 1.62566975
+      },
+      {
+        "kernel": "_gumbel_sample_kernel",
+        "symbol": "_gumbel_sample_kernel",
+        "grid": [
+          1,
+          243,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.02453034375
+      },
+      {
+        "kernel": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)2>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &, bool)::[lambda(int) (instance 1)]>(long, T3)",
+        "symbol": "index_elementwise_kernel",
+        "grid": [
+          10,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.005402125
+      },
+      {
+        "kernel": "_gather_block_tables_kernel",
+        "symbol": "_gather_block_tables_kernel",
+        "grid": [
+          4,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.00245703125
+      },
+      {
+        "kernel": "_post_update_kernel",
+        "symbol": "_post_update_kernel",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.00240603125
+      },
+      {
+        "kernel": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)8>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &, bool)::[lambda(int) (instance 1)]>(long, T3)",
+        "symbol": "index_elementwise_kernel",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.002077
+      },
+      {
+        "kernel": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)4>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &, bool)::[lambda(int) (instance 1)]>(long, T3)",
+        "symbol": "index_elementwise_kernel",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.00205403125
+      },
+      {
+        "kernel": "_compute_slot_mappings_kernel",
+        "symbol": "_compute_slot_mappings_kernel",
+        "grid": [
+          4,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.001974
+      },
+      {
+        "kernel": "_combine_sampled_and_draft_tokens_kernel",
+        "symbol": "_combine_sampled_and_draft_tokens_kernel",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.001815
+      },
+      {
+        "kernel": "_get_num_sampled_and_rejected_kernel",
+        "symbol": "_get_num_sampled_and_rejected_kernel",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.00179003125
+      },
+      {
+        "kernel": "_gumbel_combine_kernel",
+        "symbol": "_gumbel_combine_kernel",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.001288
+      },
+      {
+        "kernel": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+        "symbol": "vectorized_elementwise_kernel",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 64,
+        "gpu_ms_per_decode": 0.001082
+      },
+      {
+        "kernel": "_prepare_pos_seq_lens_kernel",
+        "symbol": "_prepare_pos_seq_lens_kernel",
+        "grid": [
+          2,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.00087203125
+      },
+      {
+        "kernel": "_scatter_num_accepted_kernel",
+        "symbol": "_scatter_num_accepted_kernel",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.00081803125
+      },
+      {
+        "kernel": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<bool>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+        "symbol": "vectorized_elementwise_kernel",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.000672
+      },
+      {
+        "kernel": "void <unnamed>::elementwise_kernel_with_index<int, at::native::arange_cuda_out(const c10::Scalar &, const c10::Scalar &, const c10::Scalar &, at::Tensor &)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(long) (instance 1)]>(T1, T2, function_traits<T2>::result_type *)",
+        "symbol": "elementwise_kernel_with_index",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.000522
+      }
+    ]
+  }
+}
