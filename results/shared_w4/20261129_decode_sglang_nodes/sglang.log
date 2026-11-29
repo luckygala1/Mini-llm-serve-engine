@@ -1,0 +1,170 @@
+
+Multi-thread loading shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Multi-thread loading shards: 100% Completed | 1/1 [00:02<00:00,  2.63s/it]
+Multi-thread loading shards: 100% Completed | 1/1 [00:02<00:00,  2.63s/it]
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+SHARED_W4_PAD_N96 K=5120 N=128 original packed values and scales verified
+
+  0%|          | 0/43 [00:00<?, ?it/s]
+Capturing prefill shape (num_tokens=2304 avail_mem=6.34 GB):   0%|          | 0/43 [00:00<?, ?it/s]
+Capturing prefill shape (num_tokens=2304 avail_mem=6.34 GB):   2%|▏         | 1/43 [00:02<01:51,  2.67s/it]
+Capturing prefill shape (num_tokens=2048 avail_mem=5.21 GB):   2%|▏         | 1/43 [00:02<01:51,  2.67s/it]
+Capturing prefill shape (num_tokens=2048 avail_mem=5.21 GB):   5%|▍         | 2/43 [00:03<01:09,  1.69s/it]
+Capturing prefill shape (num_tokens=1792 avail_mem=5.21 GB):   5%|▍         | 2/43 [00:03<01:09,  1.69s/it]
+Capturing prefill shape (num_tokens=1792 avail_mem=5.21 GB):   7%|▋         | 3/43 [00:04<00:53,  1.33s/it]
+Capturing prefill shape (num_tokens=1536 avail_mem=5.20 GB):   7%|▋         | 3/43 [00:04<00:53,  1.33s/it]
+Capturing prefill shape (num_tokens=1536 avail_mem=5.20 GB):   9%|▉         | 4/43 [00:05<00:42,  1.10s/it]
+Capturing prefill shape (num_tokens=1280 avail_mem=5.19 GB):   9%|▉         | 4/43 [00:05<00:42,  1.10s/it]
+Capturing prefill shape (num_tokens=1280 avail_mem=5.19 GB):  12%|█▏        | 5/43 [00:05<00:35,  1.06it/s]
+Capturing prefill shape (num_tokens=1024 avail_mem=5.18 GB):  12%|█▏        | 5/43 [00:05<00:35,  1.06it/s]
+Capturing prefill shape (num_tokens=1024 avail_mem=5.18 GB):  14%|█▍        | 6/43 [00:06<00:29,  1.25it/s]
+Capturing prefill shape (num_tokens=960 avail_mem=5.17 GB):  14%|█▍        | 6/43 [00:06<00:29,  1.25it/s]
+Capturing prefill shape (num_tokens=960 avail_mem=5.17 GB):  16%|█▋        | 7/43 [00:07<00:25,  1.40it/s]
+Capturing prefill shape (num_tokens=896 avail_mem=5.14 GB):  16%|█▋        | 7/43 [00:07<00:25,  1.40it/s]
+Capturing prefill shape (num_tokens=896 avail_mem=5.14 GB):  19%|█▊        | 8/43 [00:07<00:22,  1.53it/s]
+Capturing prefill shape (num_tokens=832 avail_mem=5.12 GB):  19%|█▊        | 8/43 [00:07<00:22,  1.53it/s]
+Capturing prefill shape (num_tokens=832 avail_mem=5.12 GB):  21%|██        | 9/43 [00:08<00:20,  1.62it/s]
+Capturing prefill shape (num_tokens=768 avail_mem=5.11 GB):  21%|██        | 9/43 [00:08<00:20,  1.62it/s]
+Capturing prefill shape (num_tokens=768 avail_mem=5.11 GB):  23%|██▎       | 10/43 [00:08<00:18,  1.77it/s]
+Capturing prefill shape (num_tokens=704 avail_mem=5.10 GB):  23%|██▎       | 10/43 [00:08<00:18,  1.77it/s]
+Capturing prefill shape (num_tokens=704 avail_mem=5.10 GB):  26%|██▌       | 11/43 [00:08<00:16,  1.92it/s]
+Capturing prefill shape (num_tokens=640 avail_mem=5.08 GB):  26%|██▌       | 11/43 [00:08<00:16,  1.92it/s]
+Capturing prefill shape (num_tokens=640 avail_mem=5.08 GB):  28%|██▊       | 12/43 [00:09<00:14,  2.07it/s]
+Capturing prefill shape (num_tokens=576 avail_mem=5.07 GB):  28%|██▊       | 12/43 [00:09<00:14,  2.07it/s]
+Capturing prefill shape (num_tokens=576 avail_mem=5.07 GB):  30%|███       | 13/43 [00:09<00:13,  2.23it/s]
+Capturing prefill shape (num_tokens=512 avail_mem=5.06 GB):  30%|███       | 13/43 [00:09<00:13,  2.23it/s]
+Capturing prefill shape (num_tokens=512 avail_mem=5.06 GB):  33%|███▎      | 14/43 [00:10<00:12,  2.38it/s]
+Capturing prefill shape (num_tokens=480 avail_mem=5.04 GB):  33%|███▎      | 14/43 [00:10<00:12,  2.38it/s]
+Capturing prefill shape (num_tokens=480 avail_mem=5.04 GB):  35%|███▍      | 15/43 [00:10<00:10,  2.55it/s]
+Capturing prefill shape (num_tokens=448 avail_mem=5.03 GB):  35%|███▍      | 15/43 [00:10<00:10,  2.55it/s]
+Capturing prefill shape (num_tokens=448 avail_mem=5.03 GB):  37%|███▋      | 16/43 [00:10<00:09,  2.70it/s]
+Capturing prefill shape (num_tokens=416 avail_mem=5.02 GB):  37%|███▋      | 16/43 [00:10<00:09,  2.70it/s]
+Capturing prefill shape (num_tokens=416 avail_mem=5.02 GB):  40%|███▉      | 17/43 [00:11<00:09,  2.75it/s]
+Capturing prefill shape (num_tokens=384 avail_mem=5.01 GB):  40%|███▉      | 17/43 [00:11<00:09,  2.75it/s]
+Capturing prefill shape (num_tokens=384 avail_mem=5.01 GB):  42%|████▏     | 18/43 [00:11<00:08,  2.88it/s]
+Capturing prefill shape (num_tokens=352 avail_mem=4.99 GB):  42%|████▏     | 18/43 [00:11<00:08,  2.88it/s]
+Capturing prefill shape (num_tokens=352 avail_mem=4.99 GB):  44%|████▍     | 19/43 [00:11<00:08,  2.96it/s]
+Capturing prefill shape (num_tokens=320 avail_mem=4.98 GB):  44%|████▍     | 19/43 [00:11<00:08,  2.96it/s]
+Capturing prefill shape (num_tokens=320 avail_mem=4.98 GB):  47%|████▋     | 20/43 [00:12<00:07,  2.96it/s]
+Capturing prefill shape (num_tokens=288 avail_mem=4.97 GB):  47%|████▋     | 20/43 [00:12<00:07,  2.96it/s]
+Capturing prefill shape (num_tokens=288 avail_mem=4.97 GB):  49%|████▉     | 21/43 [00:12<00:07,  3.00it/s]
+Capturing prefill shape (num_tokens=256 avail_mem=4.95 GB):  49%|████▉     | 21/43 [00:12<00:07,  3.00it/s]
+Capturing prefill shape (num_tokens=256 avail_mem=4.95 GB):  51%|█████     | 22/43 [00:12<00:06,  3.07it/s]
+Capturing prefill shape (num_tokens=240 avail_mem=4.94 GB):  51%|█████     | 22/43 [00:12<00:06,  3.07it/s]
+Capturing prefill shape (num_tokens=240 avail_mem=4.94 GB):  53%|█████▎    | 23/43 [00:13<00:06,  2.95it/s]
+Capturing prefill shape (num_tokens=224 avail_mem=4.92 GB):  53%|█████▎    | 23/43 [00:13<00:06,  2.95it/s]
+Capturing prefill shape (num_tokens=224 avail_mem=4.92 GB):  56%|█████▌    | 24/43 [00:13<00:06,  3.00it/s]
+Capturing prefill shape (num_tokens=208 avail_mem=4.91 GB):  56%|█████▌    | 24/43 [00:13<00:06,  3.00it/s]
+Capturing prefill shape (num_tokens=208 avail_mem=4.91 GB):  58%|█████▊    | 25/43 [00:13<00:05,  3.04it/s]
+Capturing prefill shape (num_tokens=192 avail_mem=4.90 GB):  58%|█████▊    | 25/43 [00:13<00:05,  3.04it/s]
+Capturing prefill shape (num_tokens=192 avail_mem=4.90 GB):  60%|██████    | 26/43 [00:14<00:05,  2.99it/s]
+Capturing prefill shape (num_tokens=176 avail_mem=4.89 GB):  60%|██████    | 26/43 [00:14<00:05,  2.99it/s]
+Capturing prefill shape (num_tokens=176 avail_mem=4.89 GB):  63%|██████▎   | 27/43 [00:14<00:05,  3.03it/s]
+Capturing prefill shape (num_tokens=160 avail_mem=4.87 GB):  63%|██████▎   | 27/43 [00:14<00:05,  3.03it/s]
+Capturing prefill shape (num_tokens=160 avail_mem=4.87 GB):  65%|██████▌   | 28/43 [00:14<00:04,  3.07it/s]
+Capturing prefill shape (num_tokens=144 avail_mem=4.86 GB):  65%|██████▌   | 28/43 [00:14<00:04,  3.07it/s]
+Capturing prefill shape (num_tokens=144 avail_mem=4.86 GB):  67%|██████▋   | 29/43 [00:15<00:04,  3.03it/s]
+Capturing prefill shape (num_tokens=128 avail_mem=4.84 GB):  67%|██████▋   | 29/43 [00:15<00:04,  3.03it/s]
+Capturing prefill shape (num_tokens=128 avail_mem=4.84 GB):  70%|██████▉   | 30/43 [00:15<00:04,  3.09it/s]
+Capturing prefill shape (num_tokens=112 avail_mem=4.83 GB):  70%|██████▉   | 30/43 [00:15<00:04,  3.09it/s]
+Capturing prefill shape (num_tokens=112 avail_mem=4.83 GB):  72%|███████▏  | 31/43 [00:15<00:03,  3.11it/s]
+Capturing prefill shape (num_tokens=96 avail_mem=4.82 GB):  72%|███████▏  | 31/43 [00:15<00:03,  3.11it/s]
+Capturing prefill shape (num_tokens=96 avail_mem=4.82 GB):  74%|███████▍  | 32/43 [00:15<00:03,  3.07it/s]
+Capturing prefill shape (num_tokens=80 avail_mem=4.80 GB):  74%|███████▍  | 32/43 [00:15<00:03,  3.07it/s]
+Capturing prefill shape (num_tokens=80 avail_mem=4.80 GB):  77%|███████▋  | 33/43 [00:16<00:03,  3.08it/s]
+Capturing prefill shape (num_tokens=64 avail_mem=4.78 GB):  77%|███████▋  | 33/43 [00:16<00:03,  3.08it/s]
+Capturing prefill shape (num_tokens=64 avail_mem=4.78 GB):  79%|███████▉  | 34/43 [00:16<00:02,  3.09it/s]
+Capturing prefill shape (num_tokens=48 avail_mem=4.77 GB):  79%|███████▉  | 34/43 [00:16<00:02,  3.09it/s]
+Capturing prefill shape (num_tokens=48 avail_mem=4.77 GB):  81%|████████▏ | 35/43 [00:16<00:02,  3.09it/s]
+Capturing prefill shape (num_tokens=32 avail_mem=4.76 GB):  81%|████████▏ | 35/43 [00:16<00:02,  3.09it/s]
+Capturing prefill shape (num_tokens=32 avail_mem=4.76 GB):  84%|████████▎ | 36/43 [00:17<00:02,  3.13it/s]
+Capturing prefill shape (num_tokens=28 avail_mem=4.74 GB):  84%|████████▎ | 36/43 [00:17<00:02,  3.13it/s]
+Capturing prefill shape (num_tokens=28 avail_mem=4.74 GB):  86%|████████▌ | 37/43 [00:17<00:01,  3.15it/s]
+Capturing prefill shape (num_tokens=24 avail_mem=4.73 GB):  86%|████████▌ | 37/43 [00:17<00:01,  3.15it/s]
+Capturing prefill shape (num_tokens=24 avail_mem=4.73 GB):  88%|████████▊ | 38/43 [00:17<00:01,  3.14it/s]
+Capturing prefill shape (num_tokens=20 avail_mem=4.72 GB):  88%|████████▊ | 38/43 [00:17<00:01,  3.14it/s]
+Capturing prefill shape (num_tokens=20 avail_mem=4.72 GB):  91%|█████████ | 39/43 [00:18<00:01,  3.16it/s]
+Capturing prefill shape (num_tokens=16 avail_mem=4.71 GB):  91%|█████████ | 39/43 [00:18<00:01,  3.16it/s]
+Capturing prefill shape (num_tokens=16 avail_mem=4.71 GB):  93%|█████████▎| 40/43 [00:18<00:01,  2.85it/s]
+Capturing prefill shape (num_tokens=12 avail_mem=4.69 GB):  93%|█████████▎| 40/43 [00:18<00:01,  2.85it/s]
+Capturing prefill shape (num_tokens=12 avail_mem=4.69 GB):  95%|█████████▌| 41/43 [00:18<00:00,  2.88it/s]
+Capturing prefill shape (num_tokens=8 avail_mem=4.68 GB):  95%|█████████▌| 41/43 [00:18<00:00,  2.88it/s]
+Capturing prefill shape (num_tokens=8 avail_mem=4.68 GB):  98%|█████████▊| 42/43 [00:19<00:00,  2.75it/s]
+Capturing prefill shape (num_tokens=4 avail_mem=4.67 GB):  98%|█████████▊| 42/43 [00:19<00:00,  2.75it/s]
+Capturing prefill shape (num_tokens=4 avail_mem=4.67 GB): 100%|██████████| 43/43 [00:19<00:00,  2.89it/s]
+Capturing prefill shape (num_tokens=4 avail_mem=4.67 GB): 100%|██████████| 43/43 [00:19<00:00,  2.19it/s]
+
+  0%|          | 0/1 [00:00<?, ?it/s]
+Capturing batches (bs=1 avail_mem=5.32 GB):   0%|          | 0/1 [00:00<?, ?it/s]
+Capturing batches (bs=1 avail_mem=5.32 GB): 100%|██████████| 1/1 [00:00<00:00,  2.32it/s]
+Capturing batches (bs=1 avail_mem=5.32 GB): 100%|██████████| 1/1 [00:00<00:00,  2.32it/s]
+SGLANG_PROFILE_START forward=290 decode=33 batch=1
+SGLANG_PROFILE_STOP forward=322 decode=65 batch=1
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-0d42.qdstrm'
+
+[1/1] [0%                          ] sglang.nsys-repProcessing events...
+
+[1/1] [0%                          ] sglang.nsys-rep
+[1/1] [0%                          ] sglang.nsys-rep
+[1/1] [6%                          ] sglang.nsys-rep
+[1/1] [12%                         ] sglang.nsys-rep
+[1/1] [==18%                       ] sglang.nsys-rep
+[1/1] [===24%                      ] sglang.nsys-rep
+[1/1] [=====30%                    ] sglang.nsys-rep
+[1/1] [=======36%                  ] sglang.nsys-rep
+[1/1] [========42%                 ] sglang.nsys-rep
+[1/1] [==========48%               ] sglang.nsys-rep
+[1/1] [===========50%              ] sglang.nsys-rep
+[1/1] [========================100%] sglang.nsys-rep
+[1/1] [========================100%] sglang.nsys-rep
+SGLANG_NODE_PROFILE_INFERENCE_COMPLETE
+Generated:
+	/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/decode-sglang-nodes-20261129-256cf78/gpu_run/sglang.nsys-rep

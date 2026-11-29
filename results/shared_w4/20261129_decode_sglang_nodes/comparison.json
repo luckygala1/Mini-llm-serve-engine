@@ -1,0 +1,274 @@
+{
+  "mini": {
+    "replays": 32,
+    "graph_kernels_total": 56096,
+    "outside_kernels_total": 32,
+    "graph_kernel_cumulative_ms_per_decode": 11.77788015625,
+    "outside_kernel_cumulative_ms_per_decode": 0.000591,
+    "all_kernel_cumulative_ms_per_decode": 11.77847115625,
+    "all_kernel_busy_union_ms_per_decode": 11.77847115625,
+    "graph_kernel_span_median_ms": 12.2184475,
+    "attention_core_gpu_ms_per_decode": 0,
+    "selected_kv_gpu_ms_per_decode": 0,
+    "attention_symbols": [],
+    "selected_kv_symbols": [],
+    "outside_graph": [
+      {
+        "kernel": "void at::native::vectorized_elementwise_kernel<(int)2, at::native::FillFunctor<long>, std::array<char *, (unsigned long)1>>(int, T2, T3)",
+        "symbol": "vectorized_elementwise_kernel",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.000591
+      }
+    ]
+  },
+  "sglang": {
+    "replays": 32,
+    "graph_kernels_total": 23168,
+    "outside_kernels_total": 576,
+    "graph_kernel_cumulative_ms_per_decode": 12.30832809375,
+    "outside_kernel_cumulative_ms_per_decode": 0.02937828125,
+    "all_kernel_cumulative_ms_per_decode": 12.337706375,
+    "all_kernel_busy_union_ms_per_decode": 10.9997741875,
+    "graph_kernel_span_median_ms": 11.062104,
+    "attention_core_gpu_ms_per_decode": 0,
+    "selected_kv_gpu_ms_per_decode": 0,
+    "attention_symbols": [],
+    "selected_kv_symbols": [],
+    "outside_graph": [
+      {
+        "kernel": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, (int)4, (int)4>>(T3)",
+        "symbol": "reduce_kernel",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.0048560625
+      },
+      {
+        "kernel": "void at::native::vectorized_elementwise_kernel<(int)2, at::native::CUDAFunctorOnSelf_add<long>, std::array<char *, (unsigned long)2>, (bool)0>(int, T2, T3)",
+        "symbol": "vectorized_elementwise_kernel",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 96,
+        "gpu_ms_per_decode": 0.003936
+      },
+      {
+        "kernel": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_put_kernel_impl<at::native::OpaqueType<(int)8>>(at::TensorIterator &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &, bool)::[lambda(int) (instance 1)]>(long, T3)",
+        "symbol": "index_elementwise_kernel",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 64,
+        "gpu_ms_per_decode": 0.00329903125
+      },
+      {
+        "kernel": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_put_kernel_impl<at::native::OpaqueType<(int)4>>(at::TensorIterator &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &, bool)::[lambda(int) (instance 1)]>(long, T3)",
+        "symbol": "index_elementwise_kernel",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.003184
+      },
+      {
+        "kernel": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctorOnSelf_add<int>, std::array<char *, (unsigned long)2>, (bool)0>(int, T2, T3)",
+        "symbol": "vectorized_elementwise_kernel",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.0023900625
+      },
+      {
+        "kernel": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(int) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+        "symbol": "unrolled_elementwise_kernel",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 64,
+        "gpu_ms_per_decode": 0.00229903125
+      },
+      {
+        "kernel": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)8>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &, bool)::[lambda(int) (instance 1)]>(long, T3)",
+        "symbol": "index_elementwise_kernel",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.00205803125
+      },
+      {
+        "kernel": "create_flashinfer_kv_indices_triton",
+        "symbol": "create_flashinfer_kv_indices_triton",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.001561
+      },
+      {
+        "kernel": "void at_cuda_detail::cub::detail::scan::DeviceScanKernel<at_cuda_detail::cub::detail::scan::policy_hub<long, long, long, unsigned int, std::plus<long>>::Policy1000, const long *, long *, at_cuda_detail::cub::ScanTileState<long, (bool)1>, std::plus<long>, at_cuda_detail::cub::NullType, unsigned int, long, (bool)0, at_cuda_detail::cub::NullType>(T2, T3, T4, int, T5, T6, T7)",
+        "symbol": "DeviceScanKernel",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.001305
+      },
+      {
+        "kernel": "_small_copy_kernel",
+        "symbol": "_small_copy_kernel",
+        "grid": [
+          6,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.00102203125
+      },
+      {
+        "kernel": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(long) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+        "symbol": "elementwise_kernel",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.00102
+      },
+      {
+        "kernel": "_fused_replay_state_indices_kernel",
+        "symbol": "_fused_replay_state_indices_kernel",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.000945
+      },
+      {
+        "kernel": "void sglang::clamp_position_kernel<long>(T1 *, const T1 *, unsigned long)",
+        "symbol": "clamp_position_kernel",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          256,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.00091003125
+      },
+      {
+        "kernel": "void at_cuda_detail::cub::detail::scan::DeviceScanInitKernel<at_cuda_detail::cub::ScanTileState<long, (bool)1>>(T1, int)",
+        "symbol": "DeviceScanInitKernel",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ],
+        "count_total": 32,
+        "gpu_ms_per_decode": 0.000593
+      }
+    ]
+  }
+}

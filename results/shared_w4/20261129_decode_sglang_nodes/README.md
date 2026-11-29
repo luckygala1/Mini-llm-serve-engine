@@ -10,4 +10,4 @@ SGLang 驱动先完整预热同一个 Prompt，再通过原生 profiling API 从
 bash run_gpu.sh INTEGRATED_K8_DIRECTORY MODEL_DIRECTORY MINI_PYTHON SGLANG_PYTHON NEW_OUTPUT_DIR
 ```
 
-新路径输出两份原始 Nsight 报告、SQLite、哈希、执行日志、节点分组和 `comparison.json`。源码只涉及实验工具。当前完成离线验证，待 5090 实机采集。
+新路径输出两份原始 Nsight 报告、SQLite、哈希、执行日志、节点分组和 `comparison.json`。源码只涉及实验工具。实机数据和归因见 [采样报告](SUMMARY.md)。

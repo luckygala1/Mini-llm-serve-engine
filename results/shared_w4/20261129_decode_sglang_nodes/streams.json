@@ -1,0 +1,308 @@
+{
+  "mini": {
+    "replays": 32,
+    "primary_stream": 142,
+    "gpu_busy_mean_ms": 11.77788015625,
+    "graph_span_median_ms": 12.2184475,
+    "graph_internal_gap_median_ms": 0.44058749999999947,
+    "stream_overlap_mean_ms": 0.0,
+    "stream_overlap_ms_by_replay": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "intra_stream_timestamp_overlap_mean_ms": 0.0,
+    "streams": [
+      {
+        "id": 142,
+        "cumulative_ms_per_decode": 11.77788015625,
+        "kernels": [
+          {
+            "symbol": "int4_gemv_symmetric_rowpair_kernel",
+            "total_calls": 3584,
+            "ms_per_decode": 5.11132334375
+          },
+          {
+            "symbol": "int4_down_fixed_pairs",
+            "total_calls": 2048,
+            "ms_per_decode": 2.033229875
+          },
+          {
+            "symbol": "int4_gemv_group128_kernel",
+            "total_calls": 2560,
+            "ms_per_decode": 1.26603921875
+          },
+          {
+            "symbol": "packed_gemv_kernel",
+            "total_calls": 32,
+            "ms_per_decode": 1.18943271875
+          },
+          {
+            "symbol": "fmha_cutlassF_bf16_aligned_32x128_gmem_sm80",
+            "total_calls": 512,
+            "ms_per_decode": 0.43604690625
+          },
+          {
+            "symbol": "vectorized_elementwise_kernel",
+            "total_calls": 17856,
+            "ms_per_decode": 0.3759510625
+          },
+          {
+            "symbol": "elementwise_kernel",
+            "total_calls": 9248,
+            "ms_per_decode": 0.338160125
+          },
+          {
+            "symbol": "int4_gemv_warp_reduce_kernel",
+            "total_calls": 1536,
+            "ms_per_decode": 0.21584284375
+          },
+          {
+            "symbol": "fused_recurrent_gated_delta_rule_fwd_kernel",
+            "total_calls": 1536,
+            "ms_per_decode": 0.178009125
+          },
+          {
+            "symbol": "_decode_rmsnorm",
+            "total_calls": 4128,
+            "ms_per_decode": 0.16200634375
+          },
+          {
+            "symbol": "CatArrayBatchedCopy",
+            "total_calls": 2048,
+            "ms_per_decode": 0.07692353125
+          },
+          {
+            "symbol": "unrolled_elementwise_kernel",
+            "total_calls": 1600,
+            "ms_per_decode": 0.0763394375
+          },
+          {
+            "symbol": "_update",
+            "total_calls": 1536,
+            "ms_per_decode": 0.06346359375
+          },
+          {
+            "symbol": "index_elementwise_kernel",
+            "total_calls": 1056,
+            "ms_per_decode": 0.05333484375
+          },
+          {
+            "symbol": "reduce_kernel",
+            "total_calls": 1056,
+            "ms_per_decode": 0.04774384375
+          },
+          {
+            "symbol": "_gate_up_epilogue",
+            "total_calls": 2048,
+            "ms_per_decode": 0.04403078125
+          },
+          {
+            "symbol": "_gdn_ab_gates",
+            "total_calls": 1536,
+            "ms_per_decode": 0.03751484375
+          },
+          {
+            "symbol": "_gated_decode_norm",
+            "total_calls": 1536,
+            "ms_per_decode": 0.03582390625
+          },
+          {
+            "symbol": "gather_kv",
+            "total_calls": 512,
+            "ms_per_decode": 0.0304498125
+          },
+          {
+            "symbol": "CatArrayBatchedCopy_vectorized",
+            "total_calls": 64,
+            "ms_per_decode": 0.002391
+          },
+          {
+            "symbol": "indexSelectSmallIndex",
+            "total_calls": 32,
+            "ms_per_decode": 0.002057
+          },
+          {
+            "symbol": "_scatter_gather_elementwise_kernel",
+            "total_calls": 32,
+            "ms_per_decode": 0.001766
+          }
+        ]
+      }
+    ],
+    "kernel_pair_overlap": []
+  },
+  "sglang": {
+    "replays": 32,
+    "primary_stream": 4712,
+    "gpu_busy_mean_ms": 10.9792799375,
+    "graph_span_median_ms": 11.062104,
+    "graph_internal_gap_median_ms": 0.08337400000000006,
+    "stream_overlap_mean_ms": 1.32527615625,
+    "stream_overlap_ms_by_replay": [
+      1.324336,
+      1.323763,
+      1.326576,
+      1.323309,
+      1.325389,
+      1.325742,
+      1.324305,
+      1.324562,
+      1.32485,
+      1.32504,
+      1.327026,
+      1.325357,
+      1.326032,
+      1.325745,
+      1.326158,
+      1.323404,
+      1.32725,
+      1.324653,
+      1.325842,
+      1.325841,
+      1.323535,
+      1.324976,
+      1.325648,
+      1.323891,
+      1.323599,
+      1.32485,
+      1.326001,
+      1.325712,
+      1.326066,
+      1.32795,
+      1.324755,
+      1.326674
+    ],
+    "intra_stream_timestamp_overlap_mean_ms": 0.003772,
+    "streams": [
+      {
+        "id": 4712,
+        "cumulative_ms_per_decode": 10.9830319375,
+        "kernels": [
+          {
+            "symbol": "Marlin",
+            "total_calls": 8192,
+            "ms_per_decode": 8.503326625
+          },
+          {
+            "symbol": "kernel",
+            "total_calls": 32,
+            "ms_per_decode": 1.624738
+          },
+          {
+            "symbol": "kernel_cutlass_kernel_flashinfernormkernelsfused_add_rmsnormFusedAddRMSNormKernel_object_at__tensorptrbf16gmemalign128oi64512051201_tensorptrbf16gmemalign128oi64512051201_tensorptrbf16gme_0",
+            "total_calls": 4096,
+            "ms_per_decode": 0.2213039375
+          },
+          {
+            "symbol": "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+            "total_calls": 1536,
+            "ms_per_decode": 0.21392828125
+          },
+          {
+            "symbol": "BatchPrefillWithPagedKVCacheKernel",
+            "total_calls": 512,
+            "ms_per_decode": 0.12633621875
+          },
+          {
+            "symbol": "_fused_qkvzba_causal_conv1d_update_contiguous_kernel",
+            "total_calls": 1536,
+            "ms_per_decode": 0.07617925
+          },
+          {
+            "symbol": "act_and_mul_kernel",
+            "total_calls": 2048,
+            "ms_per_decode": 0.073291125
+          },
+          {
+            "symbol": "_layer_norm_fwd_1pass_kernel",
+            "total_calls": 1536,
+            "ms_per_decode": 0.05371671875
+          },
+          {
+            "symbol": "_fused_qk_rmsnorm_rope_gate_kernel",
+            "total_calls": 512,
+            "ms_per_decode": 0.03265815625
+          },
+          {
+            "symbol": "PersistentVariableLengthMergeStatesKernel",
+            "total_calls": 512,
+            "ms_per_decode": 0.0248091875
+          },
+          {
+            "symbol": "store_kvcache_kernel",
+            "total_calls": 512,
+            "ms_per_decode": 0.01620521875
+          },
+          {
+            "symbol": "_fused_sigmoid_mul_kernel",
+            "total_calls": 512,
+            "ms_per_decode": 0.01237515625
+          },
+          {
+            "symbol": "kernel_cutlass_kernel_flashinfernormkernelsrmsnormRMSNormKernel_object_at__tensorptrbf16gmemalign128oi64512051201_tensorptrbf16gmemalign16o51201_tensorptrbf16gmemalign128oi64512051201___T_0",
+            "total_calls": 32,
+            "ms_per_decode": 0.00181303125
+          },
+          {
+            "symbol": "indexSelectSmallIndex",
+            "total_calls": 32,
+            "ms_per_decode": 0.001534
+          },
+          {
+            "symbol": "softcap_inplace_logits_kernel",
+            "total_calls": 32,
+            "ms_per_decode": 0.00081703125
+          }
+        ]
+      },
+      {
+        "id": 4713,
+        "cumulative_ms_per_decode": 1.32529615625,
+        "kernels": [
+          {
+            "symbol": "Marlin",
+            "total_calls": 1536,
+            "ms_per_decode": 1.32529615625
+          }
+        ]
+      }
+    ],
+    "kernel_pair_overlap": [
+      {
+        "primary": "Marlin",
+        "secondary": "Marlin",
+        "ms_per_decode": 1.32527615625
+      }
+    ]
+  }
+}
