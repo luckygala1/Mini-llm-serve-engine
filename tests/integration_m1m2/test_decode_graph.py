@@ -73,6 +73,9 @@ def test_tiny_full_model_graph_matches_eager(tiny_config):
                                       max_num_batched_tokens=16)
 
     eager, graphed = make_engine(), make_engine()
+    with pytest.raises(ValueError, match="requires prepared fused B/A gates"):
+        graphed.model_runner.enable_decode_graph(gdn_ab_stream=True)
+    assert not graphed.model_runner.decode_graph_enabled
     graphed.model_runner.enable_decode_graph(max_blocks=4, warmup_steps=2)
     generated = []
     graph_sampler_calls = {"count": 0}

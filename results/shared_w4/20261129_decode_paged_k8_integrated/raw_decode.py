@@ -103,6 +103,7 @@ def run_mini(args, weights, prompts, report):
     assert routes.get("gemv_group128_gdn_lane_pair", 0) == (96 if args.gdn_lane_pack else 0)
     report.update(attention='paged_k8_sm120', head=head_report, packed_bytes=packed_bytes, resident_after_load=torch.cuda.memory_allocated(),
                   gdn_lane_pack=args.gdn_lane_pack, fuse_gdn_ab_gates=args.fuse_gdn_ab_gates, loaded=loaded, gemv_routes=routes, fused_conv=True, graph_window=args.window,
+                  gdn_ab_stream=args.gdn_ab_stream,
                   kv_dtype="bfloat16", fused_kv_gather=True, split_attention_v=False, paged_k8=True, varlen_kv_max_bucket_tokens=384, stacked_gdn_ab=48, symmetric_vec4=True, paired_down=64, paired_gate_up=128)
     block_size = 16
     params = SamplingParams(temperature=0)
@@ -114,7 +115,8 @@ def run_mini(args, weights, prompts, report):
         engine = assemble_hybrid_engine(model, config, block_size=block_size,
                                         num_blocks=blocks, max_num_batched_tokens=128)
         runner = engine.model_runner
-        runner.enable_decode_graph(max_blocks=blocks, warmup_steps=2, max_window_steps=args.window, reuse=True)
+        runner.enable_decode_graph(max_blocks=blocks, warmup_steps=2, max_window_steps=args.window, reuse=True,
+                                   gdn_ab_stream=args.gdn_ab_stream)
 
         def request(count, diagnostic, profile=False):
             nonlocal pos
@@ -278,6 +280,7 @@ if __name__ == "__main__":
     parser.add_argument("--diagnostic-output", type=Path)
     parser.add_argument("--gdn-lane-pack", action="store_true")
     parser.add_argument("--fuse-gdn-ab-gates", action="store_true")
+    parser.add_argument("--gdn-ab-stream", action="store_true")
     parser.add_argument("--history", type=Path)
     args = parser.parse_args()
     assert bool(args.corpus) != bool(args.history)

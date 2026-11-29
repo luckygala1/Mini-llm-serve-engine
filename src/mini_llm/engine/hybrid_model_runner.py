@@ -23,6 +23,7 @@ class HybridModelRunner(ModelRunner):
         self._idle_graph_session = None
         self._graph_release_fence = None
         self.decode_graph_reuse = False
+        self.decode_graph_gdn_ab_stream = False
         self.decode_graph_stats = {"captures": 0, "replays": 0, "eager_fallbacks": 0,
                                    "windows": 0, "readbacks": 0, "discarded_tokens": 0, "reuses": 0}
         self._token_readback_host = None
@@ -33,7 +34,8 @@ class HybridModelRunner(ModelRunner):
         self._window_readback_complete = False
         self._window_output_tokens = None
 
-    def enable_decode_graph(self, *, max_blocks=4, warmup_steps=3, max_window_steps=1, reuse=False):
+    def enable_decode_graph(self, *, max_blocks=4, warmup_steps=3, max_window_steps=1, reuse=False,
+                            gdn_ab_stream=False):
         from mini_llm.attention.graph_paged import GraphPagedAttentionBackend
         if not str(self.device).startswith("cuda") or not torch.cuda.is_available():
             raise RuntimeError("Decode Graph requires CUDA")
@@ -46,8 +48,16 @@ class HybridModelRunner(ModelRunner):
                 raise ValueError("Decode Graph requires graph_paged Attention")
         if reuse and self.gdn_states.capacity != 1:
             raise ValueError("Decode Graph reuse requires one GDN slot")
+        if gdn_ab_stream:
+            from mini_llm.models.qwen3_5.model import GatedDeltaNet
+
+            gdn_layers = [layer for layer in self.model.modules() if isinstance(layer, GatedDeltaNet)]
+            if not gdn_layers or any(layer.stacked_ab is None or not layer.fuse_ab_gates or
+                                     layer.negative_exp_a is None for layer in gdn_layers):
+                raise ValueError("GDN dual-stream Decode requires prepared fused B/A gates on every GDN layer")
         self.clear_decode_graph_cache()
         self.decode_graph_enabled = True
+        self.decode_graph_gdn_ab_stream = gdn_ab_stream
         self.decode_graph_reuse = reuse
         self.decode_graph_max_blocks = max_blocks
         self.decode_graph_warmup_steps = warmup_steps
@@ -238,7 +248,7 @@ class HybridModelRunner(ModelRunner):
                 max_blocks=self.decode_graph_max_blocks, device=self.device,
                 warmup_steps=self.decode_graph_warmup_steps,
                 max_window_steps=self.decode_graph_max_window_steps,
-                check_finite=self.check_finite,
+                check_finite=self.check_finite, gdn_ab_stream=self.decode_graph_gdn_ab_stream,
             )
             session.capture(batch)
             self._graph_sessions[batch.seq_id] = session

@@ -144,3 +144,12 @@ Shared-W4 single-token Decode buckets of at least 2048 tokens. It requires
 The option preserves shorter buckets and Prefill on their existing routes.
 The CLI emits `paged_k8_decode` for the selected graph bucket.
 [27B numerical and performance validation](../../results/shared_w4/20261129_decode_paged_k8_tail/SUMMARY.md).
+
+
+### GDN Decode Graph stream
+
+The Shared-W4 Mini runner accepts `--gdn-ab-stream` with
+`--fuse-gdn-ab-gates` and `--stack-gdn-ab`. Each Decode Graph Session
+owns its auxiliary stream and passes it to the model during warmup and
+capture. GDN submits the fused B/A path on that stream and joins before
+the recurrent update. [RTX 5090 pairing and node-level evidence](../../results/shared_w4/20261129_decode_gdn_ab_stream/SUMMARY.md)

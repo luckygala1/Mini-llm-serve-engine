@@ -21,7 +21,7 @@ from workload import CONFIG_SHA, MODEL_SHA, sha256, verified_inputs
 
 
 @torch.inference_mode()
-def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=False, symmetric_vec4=False, stack_gdn_ab=False, fused_kv_gather=False, rowpair_gate_up=False, paired_down=False, paired_gate_up=False, compact_kv=False, split_attention_v=False, corpus=None, varlen_kv=False, gdn_lane_pack=False, packed_lm_head=False, stack_gdn_qkv_z=False, stack_attention_qkv=False, fuse_gdn_ab_gates=False, paged_k8=False):
+def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=False, symmetric_vec4=False, stack_gdn_ab=False, fused_kv_gather=False, rowpair_gate_up=False, paired_down=False, paired_gate_up=False, compact_kv=False, split_attention_v=False, corpus=None, varlen_kv=False, gdn_lane_pack=False, packed_lm_head=False, stack_gdn_qkv_z=False, stack_attention_qkv=False, fuse_gdn_ab_gates=False, paged_k8=False, gdn_ab_stream=False):
     if rowpair_gate_up and not symmetric_vec4:
         raise ValueError("Row-paired gate/up requires --symmetric-vec4")
     if paired_down and (not symmetric_vec4 or gemm_backend != "ordered_prefill_gdn_ab"):
@@ -38,6 +38,8 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=
         raise ValueError("Stacked GDN QKV/Z requires --gdn-lane-pack")
     if fuse_gdn_ab_gates and not stack_gdn_ab:
         raise ValueError("Fused GDN gates require --stack-gdn-ab")
+    if gdn_ab_stream and not fuse_gdn_ab_gates:
+        raise ValueError("GDN dual-stream Decode requires --fuse-gdn-ab-gates")
     if varlen_kv and not fused_kv_gather:
         raise ValueError("Variable-length KV requires --fused-kv-gather")
     file, prompt = verified_inputs(model_dir, prompt_artifact)
@@ -161,10 +163,12 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=
     long_decode = compact_kv and graph_blocks * block_size >= COMPACT_KV_MIN_BUCKET_TOKENS
     split_value_decode = split_attention_v and long_decode and not paged_k8
     paged_k8_decode = paged_k8 and long_decode
-    runner.enable_decode_graph(max_blocks=graph_blocks, warmup_steps=1, reuse=graph_reuse)
+    runner.enable_decode_graph(max_blocks=graph_blocks, warmup_steps=1, reuse=graph_reuse,
+                               gdn_ab_stream=gdn_ab_stream)
     sample = SamplingParams(temperature=0)
     result = dict(model_sha256=MODEL_SHA,config_sha256=CONFIG_SHA,prompt_ids=prompt,
                   corpus_sha256=corpus_sha256,graph_blocks=graph_blocks,split_attention_v=split_attention_v,split_value_decode=split_value_decode,paged_k8=paged_k8,paged_k8_decode=paged_k8_decode,packed_lm_head=packed_lm_head,lm_head_weight_bytes=head_bytes,gdn_lane_linears=gdn_lane_count,stacked_gdn_qkv_z=stacked_qkv_z_count,stacked_attention_qkv=stacked_attention_qkv_count,fused_gdn_ab_gates=fused_gdn_gate_count,
+                  gdn_ab_stream=runner.decode_graph_gdn_ab_stream,
                   torch=str(torch.__version__),gpu=torch.cuda.get_device_name(),loaded=loaded,gemm_backend=gemm_backend,ordered_linears=ordered_count,tiled_linears=tiled_count,down64_linears=down64_count,qkv_tiled_linears=qkv_count,out_tiled_linears=out_count,gate_up64_linears=gate_up_count,attention_qo_linears=qo_count,gdn_ab_linears=gdn_ab_count,graph_reuse=graph_reuse,symmetric_vec4_linears=symmetric_count,symmetric_vec4_stacks=symmetric_stacks,stacked_gdn_ab=stacked_ab_count,fused_kv_gather=fused_kv_gather,compact_kv=compact_kv,varlen_kv=varlen_kv,rowpair_gate_up=rowpair_gate_up,paired_down_linears=paired_down_count,paired_gate_up_linears=paired_gate_up_count,trials=[])
     for index in range(7 if graph_reuse else 6):
         seed = graph_reuse and index == 1
@@ -228,7 +232,8 @@ if __name__ == "__main__":
     parser.add_argument("--stack-gdn-qkv-z", action="store_true")
     parser.add_argument("--stack-attention-qkv", action="store_true")
     parser.add_argument("--fuse-gdn-ab-gates", action="store_true")
+    parser.add_argument("--gdn-ab-stream", action="store_true")
     args=parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new result path")
-    run(args.model,args.prompt_artifact,args.output,args.gemm_backend,graph_reuse=args.reuse_decode_graph, symmetric_vec4=args.symmetric_vec4, stack_gdn_ab=args.stack_gdn_ab, fused_kv_gather=args.fused_kv_gather, rowpair_gate_up=args.rowpair_gate_up, paired_down=args.paired_down, paired_gate_up=args.paired_gate_up, compact_kv=args.compact_kv, split_attention_v=args.split_attention_v, corpus=args.corpus, varlen_kv=args.varlen_kv, gdn_lane_pack=args.gdn_lane_pack, packed_lm_head=args.packed_lm_head, stack_gdn_qkv_z=args.stack_gdn_qkv_z, stack_attention_qkv=args.stack_attention_qkv, fuse_gdn_ab_gates=args.fuse_gdn_ab_gates, paged_k8=args.paged_attention_k8)
+    run(args.model,args.prompt_artifact,args.output,args.gemm_backend,graph_reuse=args.reuse_decode_graph, symmetric_vec4=args.symmetric_vec4, stack_gdn_ab=args.stack_gdn_ab, fused_kv_gather=args.fused_kv_gather, rowpair_gate_up=args.rowpair_gate_up, paired_down=args.paired_down, paired_gate_up=args.paired_gate_up, compact_kv=args.compact_kv, split_attention_v=args.split_attention_v, corpus=args.corpus, varlen_kv=args.varlen_kv, gdn_lane_pack=args.gdn_lane_pack, packed_lm_head=args.packed_lm_head, stack_gdn_qkv_z=args.stack_gdn_qkv_z, stack_attention_qkv=args.stack_attention_qkv, fuse_gdn_ab_gates=args.fuse_gdn_ab_gates, paged_k8=args.paged_attention_k8, gdn_ab_stream=args.gdn_ab_stream)

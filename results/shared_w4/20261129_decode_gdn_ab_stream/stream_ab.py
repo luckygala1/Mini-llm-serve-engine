@@ -18,35 +18,34 @@ from workload import CONFIG_SHA, MODEL_SHA, verified_inputs
 
 
 @contextmanager
-def auxiliary_gates(model, stream):
+def observe_gates(model):
     layers = [layer for layer in model.modules() if isinstance(layer, GatedDeltaNet)]
     assert len(layers) == 48
-    assert all(layer._decode_ab_stream is None and layer.stacked_ab is not None and layer.fuse_ab_gates
-               for layer in layers)
+    assert all(layer.stacked_ab is not None and layer.fuse_ab_gates for layer in layers)
     originals = [(layer, layer._fused_decode_gates) for layer in layers]
     launches = dict(warmup=0, capture=0)
+    streams = set()
 
     def checked(x, original):
-        assert torch.cuda.current_stream(x.device) == stream
+        streams.add(torch.cuda.current_stream(x.device).cuda_stream)
         phase = "capture" if torch.cuda.is_current_stream_capturing() else "warmup"
         launches[phase] += 1
         return original(x)
 
     try:
         for layer, fn in originals:
-            layer._decode_ab_stream = stream
             layer._fused_decode_gates = lambda x, original=fn: checked(x, original)
         yield launches
+        assert len(streams) == 1
     finally:
         for layer, _ in originals:
-            layer._decode_ab_stream = None
             del layer._fused_decode_gates
 
 
-def make_engine(model, cfg, length):
+def make_engine(model, cfg, length, *, ab_stream=False):
     blocks = ceil((length + NEW_TOKENS - 1) / 16)
     engine = assemble_hybrid_engine(model, cfg, block_size=16, num_blocks=blocks, max_num_batched_tokens=128)
-    engine.model_runner.enable_decode_graph(max_blocks=blocks, warmup_steps=2, reuse=True)
+    engine.model_runner.enable_decode_graph(max_blocks=blocks, warmup_steps=2, reuse=True, gdn_ab_stream=ab_stream)
     return engine
 
 
@@ -78,11 +77,10 @@ def profile_request(engine, ids):
 
 def run_case(model, cfg, context, ids, expected, save_case):
     control = make_engine(model, cfg, len(ids))
-    candidate = make_engine(model, cfg, len(ids))
-    auxiliary = torch.cuda.Stream()
+    candidate = make_engine(model, cfg, len(ids), ab_stream=True)
     try:
         base_seed, base_logits = request(control, context, ids, True, diagnostic=True)
-        with auxiliary_gates(model, auxiliary) as launches:
+        with observe_gates(model) as launches:
             stream_seed, stream_logits = request(candidate, context, ids, True, diagnostic=True)
         assert launches == {"warmup": 96, "capture": 48}
         assert base_seed["token_ids"] == expected
@@ -145,10 +143,9 @@ def run(args):
     if args.profile:
         ids = baseline["prompts"]["repeat128"]
         expected = baseline["cases"]["repeat128"]["trials"][0]["token_ids"]
-        engine = make_engine(model, cfg, len(ids))
-        auxiliary = torch.cuda.Stream()
+        engine = make_engine(model, cfg, len(ids), ab_stream=True)
         try:
-            with auxiliary_gates(model, auxiliary) as launches:
+            with observe_gates(model) as launches:
                 seed, _ = request(engine, "repeat128", ids, True)
             assert launches == {"warmup": 96, "capture": 48} and seed["token_ids"] == expected
             trial = profile_request(engine, ids)

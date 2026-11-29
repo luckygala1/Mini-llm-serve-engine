@@ -78,7 +78,6 @@ class GatedDeltaNet(nn.Module):
         self.fuse_decode_conv = False
         self.stacked_ab = None
         self.fuse_ab_gates = False
-        self._decode_ab_stream = None
         self.register_buffer("negative_exp_a", None, persistent=False)
         self.stacked_qkv_z = None
         self.fuse_qkv_z = False
@@ -151,11 +150,11 @@ class GatedDeltaNet(nn.Module):
         ab = extension("gemv_warp_reduce")(*self.stacked_ab, x.reshape(-1).contiguous(), 128)
         return fused_gdn_ab_gates(ab, self.negative_exp_a, self.dt_bias)
 
-    def forward(self, x, state):
+    def forward(self, x, state, *, ab_stream=None):
         c, t = self.cfg, x.shape[0]
         stacked_ab = self.stacked_ab is not None and t == 1
         fused_ab = stacked_ab and self.fuse_ab_gates
-        ab_stream = self._decode_ab_stream if fused_ab else None
+        ab_stream = ab_stream if fused_ab else None
         if ab_stream is not None:
             primary = torch.cuda.current_stream(x.device)
             ab_stream.wait_stream(primary)
@@ -289,12 +288,14 @@ class DecoderLayer(nn.Module):
         else:
             self.linear_attn = GatedDeltaNet(cfg, index, gdn_backend)
 
-    def forward(self, x, cos, sin, metadata, kv_cache, request_id, gdn_states):
+    def forward(self, x, cos, sin, metadata, kv_cache, request_id, gdn_states, *, gdn_ab_stream=None):
         h = self.input_layernorm(x)
         if self.kind == "full_attention":
             h = self.self_attn(h, cos, sin, metadata, kv_cache)
         else:
-            h = self.linear_attn(h, gdn_states.get(request_id, self.index))
+            state = gdn_states.get(request_id, self.index)
+            h = (self.linear_attn(h, state) if gdn_ab_stream is None
+                 else self.linear_attn(h, state, ab_stream=gdn_ab_stream))
         x = x + h
         return x + self.mlp(self.post_attention_layernorm(x))
 
@@ -316,7 +317,7 @@ class Qwen35ForCausalLM(nn.Module):
         self.lm_head = nn.Linear(config.hidden_size, config.vocab_size, bias=False)
 
     def forward_decode_token(self, input_ids, positions, metadata, kv_cache,
-                             gdn_states, request_id) -> torch.Tensor:
+                             gdn_states, request_id, *, gdn_ab_stream=None) -> torch.Tensor:
         """Run the whole model: input_ids [1] -> logits [1, vocab_size].
 
         Includes every Attention/GDN layer, MLP, and in-place KV/GDN tensor update.
@@ -330,8 +331,9 @@ class Qwen35ForCausalLM(nn.Module):
             raise ValueError("forward_decode_token metadata does not match request")
         x = self.embed_tokens(input_ids)
         cos, sin = self.rotary_emb(positions, x.dtype)
+        stream = {"gdn_ab_stream": gdn_ab_stream} if gdn_ab_stream is not None else {}
         for layer in self.layers:
-            x = layer(x, cos, sin, metadata, kv_cache, request_id, gdn_states)
+            x = layer(x, cos, sin, metadata, kv_cache, request_id, gdn_states, **stream)
         x = self.norm(x)
         if isinstance(self.lm_head, PackedBF16Head):
             return self.lm_head.forward_decode(x)

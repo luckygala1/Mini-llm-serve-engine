@@ -54,7 +54,7 @@ class DecodeGraphSession:
     """One request-bound Graph; all model inputs and outputs reuse fixed storage."""
     def __init__(self, model: Qwen35ForCausalLM, kv_cache, gdn_states, request_id: int, *,
                  max_blocks: int, device="cuda", warmup_steps: int = 3,
-                 max_window_steps: int = 1, check_finite: bool = False):
+                 max_window_steps: int = 1, check_finite: bool = False, gdn_ab_stream: bool = False):
         self.device = torch.device(device)
         if self.device.type != "cuda" or not torch.cuda.is_available():
             raise RuntimeError("DecodeGraphSession requires CUDA")
@@ -86,6 +86,7 @@ class DecodeGraphSession:
         self.owner_stream_id: int | None = None
         self._captured_storage = None
         self.capture_stream = None
+        self.gdn_ab_stream = torch.cuda.Stream(device=self.device) if gdn_ab_stream else None
         self.closed = False
 
     def _check_live(self):
@@ -117,6 +118,7 @@ class DecodeGraphSession:
         return True
 
     def _run_model_with_static_inputs(self):
+        stream = {"gdn_ab_stream": self.gdn_ab_stream} if self.gdn_ab_stream is not None else {}
         return self.model.forward_decode_token(
             input_ids=self.static_inputs.input_ids,
             positions=self.static_inputs.positions,
@@ -124,6 +126,7 @@ class DecodeGraphSession:
             kv_cache=self.kv_cache,
             gdn_states=self.gdn_states,
             request_id=self.request_id,
+            **stream,
         )
 
     def _update_slot_mapping(self):
@@ -291,3 +294,4 @@ class DecodeGraphSession:
             self.feedback_ready = False
             self.expected_next_position = None
             self.capture_stream = None
+            self.gdn_ab_stream = None
