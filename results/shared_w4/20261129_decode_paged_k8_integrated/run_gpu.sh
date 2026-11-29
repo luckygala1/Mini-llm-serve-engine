@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [ "$#" -ne 2 ]; then
-    echo "Usage: bash run_gpu.sh BASELINE_GPU_DIRECTORY MODEL_DIRECTORY" >&2
+if [ "$#" -lt 2 ] || [ "$#" -gt 3 ] || { [ "$#" -eq 3 ] && [ "$3" != --resume-after-tests ]; }; then
+    echo "Usage: bash run_gpu.sh BASELINE_GPU_DIRECTORY MODEL_DIRECTORY [--resume-after-tests]" >&2
     exit 2
 fi
 
@@ -15,7 +15,10 @@ mini_python=/workspace/venvs/qwen38-quant/bin/python
 external_env=/workspace/venvs/ext-compare-lIMQ9Z
 corpus=/workspace/reference/token-rush/data/quality/chunks.npz
 run_dir="$repo/gpu_run"
-mkdir "$run_dir"
+resume=${3:-}
+if [ -z "$resume" ]; then
+    mkdir "$run_dir"
+fi
 cd "$repo"
 export PYTHONPATH="$repo/src:$repo/benchmark/external_engines:$run_dir:$same_batch"
 export TORCH_CUDA_ARCH_LIST=12.0
@@ -34,28 +37,34 @@ gpu_idle() {
 gpu_idle
 test -x "$mini_python"
 test -r "$baseline/mini.json"
-{
-    nvidia-smi
-    nvcc --version
-    "$mini_python" -c 'import sys, torch; assert torch.cuda.get_device_capability() == (12, 0); print(sys.executable, torch.__version__, torch.version.cuda, torch.cuda.get_device_name())'
-} | tee "$console_logs/environment.log"
-sha256sum csrc/optimized/paged_attention_k8.cu setup_int4.py \
-    src/mini_llm/attention/{paged_k8.py,fused_gather.py} \
-    benchmark/external_engines/run_shared_mini.py \
-    tests/integration_m1m2/test_fused_gather_varlen_kv.py > "$run_dir/source.sha256"
-for library in "$baseline"/src/mini_llm/ops/*.so; do
-    test -f "$library"
-    ln -s "$library" src/mini_llm/ops/
-done
-MAX_JOBS=2 "$mini_python" setup_int4.py --paged-k8-only build_ext --inplace 2>&1 | tee "$console_logs/build.log"
-"$mini_python" -c 'import torch; from mini_llm.ops import _paged_attention_k8 as op; assert callable(op.launch_qk) and callable(op.launch_pv); print(op.__file__)' \
-    | tee "$console_logs/extension.log"
-sha256sum src/mini_llm/ops/*.so > "$run_dir/binaries.sha256"
-"$mini_python" -m pytest -rv \
-    tests/integration_m1m2/test_fused_gather_compact_kv.py \
-    tests/integration_m1m2/test_fused_gather_varlen_kv.py \
-    tests/integration_m1m2/test_graph_paged_attention.py 2>&1 | tee "$console_logs/tests.log"
-rg -q '\b16 passed\b' "$console_logs/tests.log"
+if [ -z "$resume" ]; then
+    {
+        nvidia-smi
+        nvcc --version
+        "$mini_python" -c 'import sys, torch; assert torch.cuda.get_device_capability() == (12, 0); print(sys.executable, torch.__version__, torch.version.cuda, torch.cuda.get_device_name())'
+    } | tee "$console_logs/environment.log"
+    sha256sum csrc/optimized/paged_attention_k8.cu setup_int4.py \
+        src/mini_llm/attention/{paged_k8.py,fused_gather.py} \
+        benchmark/external_engines/run_shared_mini.py \
+        tests/integration_m1m2/test_fused_gather_varlen_kv.py > "$run_dir/source.sha256"
+    for library in "$baseline"/src/mini_llm/ops/*.so; do
+        test -f "$library"
+        ln -s "$library" src/mini_llm/ops/
+    done
+    MAX_JOBS=2 "$mini_python" setup_int4.py --paged-k8-only build_ext --inplace 2>&1 | tee "$console_logs/build.log"
+    "$mini_python" -c 'import torch; from mini_llm.ops import _paged_attention_k8 as op; assert callable(op.launch_qk) and callable(op.launch_pv); print(op.__file__)' \
+        | tee "$console_logs/extension.log"
+    sha256sum src/mini_llm/ops/*.so > "$run_dir/binaries.sha256"
+    "$mini_python" -m pytest -rv \
+        tests/integration_m1m2/test_fused_gather_compact_kv.py \
+        tests/integration_m1m2/test_fused_gather_varlen_kv.py \
+        tests/integration_m1m2/test_graph_paged_attention.py 2>&1 | tee "$console_logs/tests.log"
+else
+    test ! -e "$run_dir/cli.json"
+    sha256sum -c "$run_dir/source.sha256"
+    sha256sum -c "$run_dir/binaries.sha256"
+fi
+grep -Eq '^=+ 16 passed in ' "$console_logs/tests.log"
 printf 'PAGED_K8_EXTENSION_VALIDATED\n'
 
 test -r "$corpus"
@@ -108,6 +117,9 @@ text = text.replace(old, new)
 tag = "report.update(head=head_report,"
 assert text.count(tag) == 1
 text = text.replace(tag, "report.update(attention='paged_k8_sm120', head=head_report,")
+flag = "fused_kv_gather=True, split_attention_v=True"
+assert text.count(flag) == 1
+text = text.replace(flag, "fused_kv_gather=True, split_attention_v=False, paged_k8=True")
 out.write_text(text)
 PY
 sha256sum "$run_dir/raw_decode.py" >> "$run_dir/source.sha256"
