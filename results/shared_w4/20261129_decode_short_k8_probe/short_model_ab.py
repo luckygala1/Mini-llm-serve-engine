@@ -10,7 +10,7 @@ import torch
 from mini_llm.models.qwen3_5.model import PagedAttention
 from mini_llm.ops import _paged_attention_k8
 from mini_llm.ops.int4_linear import Int4Linear
-from stream_ab import compare_rows, make_engine, metrics, prepare_model, request
+from stream_ab import compare_rows, make_engine, metrics, prepare_model, profile_request, request
 from workload import CONFIG_SHA, MODEL_SHA, sha256, verified_inputs
 
 
@@ -76,7 +76,15 @@ def run(args):
                       bitwise_logits=exact, numeric_gate=exact == 255 and new["token_ids"] == expected)
         print("SHORT_K8_MODEL_DIAGNOSTIC", exact, report["numeric_gate"], flush=True)
         save()
-        if report["numeric_gate"]:
+        if report["numeric_gate"] and args.profile:
+            report["profile"] = {}
+            for arm, engine in arms.items():
+                trial = profile_request(engine, ids)
+                assert trial["token_ids"] == expected
+                report["profile"][arm] = trial
+                print("SHORT_K8_PROFILE_CAPTURE", arm, flush=True)
+                save()
+        elif report["numeric_gate"]:
             for engine in arms.values():
                 warm, _ = request(engine, case, ids, False)
                 assert warm["token_ids"] == expected
@@ -110,6 +118,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("model", "prompt-artifact", "probe", "baseline", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--profile", action="store_true")
     args = parser.parse_args()
     if args.output.exists() or args.output.with_suffix(".tmp").exists():
         parser.error(f"Output already exists: {args.output}")
