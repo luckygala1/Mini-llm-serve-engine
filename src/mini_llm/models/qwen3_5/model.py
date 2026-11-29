@@ -6,6 +6,7 @@ DecodeGraphSession captures that entry with fixed inputs and compatible backends
 """
 from __future__ import annotations
 from dataclasses import replace
+from functools import partial
 
 import torch
 from torch import nn
@@ -51,7 +52,7 @@ class PagedAttention(nn.Module):
                 setattr(proj, field, view)
         self.stacked_qkv = packed
 
-    def prepare_fused_decode_qkv(self):
+    def prepare_fused_decode_qkv(self, *, ordered_stats=False):
         cfg = self.cfg
         q_weight, k_weight = self.q_norm.weight, self.k_norm.weight
         if (self.stacked_qkv is None or not self.fuse_qkv or self.q_norm.eps != self.k_norm.eps
@@ -64,7 +65,7 @@ class PagedAttention(nn.Module):
             raise ValueError("Fused Attention preparation requires the Shared-W4 SM120 QKV stack")
         from mini_llm.ops.attention_decode_prepare import prepare
 
-        self.prepare_decode_qkv = prepare
+        self.prepare_decode_qkv = partial(prepare, ordered_stats=True) if ordered_stats else prepare
 
     def forward(self, x, cos, sin, metadata, kv_cache, *, raw_gemv=False):
         t, d = x.shape[0], self.cfg.head_dim

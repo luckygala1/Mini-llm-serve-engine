@@ -46,6 +46,9 @@ def run_mini(args, weights, prompts, report):
 
     fuse_gdn_conv_pack = getattr(args, "fuse_gdn_conv_pack", False)
     fuse_attention_decode_prepare = getattr(args, "fuse_attention_decode_prepare", False)
+    ordered_attention_stats = getattr(args, "ordered_attention_stats", False)
+    if ordered_attention_stats and not fuse_attention_decode_prepare:
+        raise ValueError("Ordered Q/K statistics require --fuse-attention-decode-prepare")
     fuse_decode_residual_norm = getattr(args, "fuse_decode_residual_norm", False)
     config = Qwen35Config.from_path(args.model)
     with torch.device("meta"):
@@ -99,7 +102,7 @@ def run_mini(args, weights, prompts, report):
             module.prepare_stacked_qkv()
             module.fuse_qkv = True
             if fuse_attention_decode_prepare:
-                module.prepare_fused_decode_qkv()
+                module.prepare_fused_decode_qkv(ordered_stats=ordered_attention_stats)
         if isinstance(module, RMSNorm):
             module.fuse_decode_norm = module.fuse_gdn_norm = True
         if isinstance(module, Int4Linear):
@@ -114,6 +117,7 @@ def run_mini(args, weights, prompts, report):
                   gdn_lane_pack=args.gdn_lane_pack, fuse_gdn_ab_gates=args.fuse_gdn_ab_gates, loaded=loaded, gemv_routes=routes, fused_conv=True, graph_window=args.window,
                   gdn_ab_stream=args.gdn_ab_stream, fused_gdn_conv_pack=fuse_gdn_conv_pack,
                   fused_attention_decode_prepare=fuse_attention_decode_prepare,
+                  ordered_attention_stats=ordered_attention_stats,
                   fused_decode_residual_norm=fuse_decode_residual_norm,
                   kv_dtype="bfloat16", fused_kv_gather=True, split_attention_v=False, paged_k8=True, varlen_kv_max_bucket_tokens=384, stacked_gdn_ab=48, symmetric_vec4=True, paired_down=64, paired_gate_up=128)
     block_size = 16
@@ -294,6 +298,7 @@ if __name__ == "__main__":
     parser.add_argument("--gdn-ab-stream", action="store_true")
     parser.add_argument("--fuse-gdn-conv-pack", action="store_true")
     parser.add_argument("--fuse-attention-decode-prepare", action="store_true")
+    parser.add_argument("--ordered-attention-stats", action="store_true")
     parser.add_argument("--fuse-decode-residual-norm", action="store_true")
     parser.add_argument("--history", type=Path)
     args = parser.parse_args()
@@ -301,6 +306,8 @@ if __name__ == "__main__":
     assert args.repetitions > 0 and args.window > 0 and not args.output.exists()
     if args.fuse_gdn_conv_pack and (args.engine != "mini" or not args.gdn_lane_pack):
         parser.error("--fuse-gdn-conv-pack requires Mini with --gdn-lane-pack")
+    if args.ordered_attention_stats and (args.engine != "mini" or not args.fuse_attention_decode_prepare):
+        parser.error("--ordered-attention-stats requires Mini with --fuse-attention-decode-prepare")
     if args.fuse_attention_decode_prepare and args.engine != "mini":
         parser.error("--fuse-attention-decode-prepare requires Mini")
     if args.fuse_decode_residual_norm and args.engine != "mini":
