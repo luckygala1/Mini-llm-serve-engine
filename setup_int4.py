@@ -27,12 +27,17 @@ sources = {name: manifest_path.parent / filename for name, filename in modules.i
 sources["_int4_gemv_warp_reduce"] = ROOT / "csrc/optimized/int4_gemv_warp_reduce.cu"
 sources["_int4_gemv_group128"] = ROOT / "csrc/optimized/int4_gemv_group128.cu"
 sources["_int4_ordered_bn32"] = ROOT / "csrc/optimized/int4_gemm_ordered_bn32.cu"
+sources["_bf16_lm_head_packed"] = ROOT / "csrc/optimized/bf16_lm_head_packed.cu"
+lmhead_only = "--lmhead-only" in sys.argv
 ordered_only = "--ordered-bn32-only" in sys.argv
 gemv_only = "--gemv-only" in sys.argv
 group128_only = "--group128-only" in sys.argv
-if sum((gemv_only, group128_only, ordered_only)) > 1:
+if sum((gemv_only, group128_only, ordered_only, lmhead_only)) > 1:
     raise SystemExit("Choose only one extension build scope")
-if ordered_only:
+if lmhead_only:
+    sys.argv.remove("--lmhead-only")
+    sources = {"_bf16_lm_head_packed": sources["_bf16_lm_head_packed"]}
+elif ordered_only:
     sys.argv.remove("--ordered-bn32-only")
     sources = {"_int4_ordered_bn32": sources["_int4_ordered_bn32"]}
 elif gemv_only:

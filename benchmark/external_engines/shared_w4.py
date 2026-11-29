@@ -10,7 +10,7 @@ from mini_llm.models.qwen3_5.ops import TextRotary
 from mini_llm.ops.int4_linear import Int4Linear, gemm_kind
 
 
-def load_linears_and_dense(model, filename, device, *, expected_linears, linear_backend, gemm_backend="bn32", symmetric_vec4=False, paired_down=False, paired_gate_up=False, gdn_lane_pack=False):
+def load_linears_and_dense(model, filename, device, *, expected_linears, linear_backend, gemm_backend="bn32", symmetric_vec4=False, paired_down=False, paired_gate_up=False, gdn_lane_pack=False, packed_lm_head=False):
     """Populate a meta-model, retaining only the INT4 codes and BF16 group parameters."""
     if gdn_lane_pack and gemm_backend != "ordered_prefill_gdn_ab":
         raise ValueError("GDN lane packing requires ordered_prefill_gdn_ab")
@@ -73,6 +73,12 @@ def load_linears_and_dense(model, filename, device, *, expected_linears, linear_
             value = read(disk_name)
             if value.dtype != torch.bfloat16 or old.shape != value.shape:
                 raise ValueError(f"Invalid dense parameter: {name}")
+            if packed_lm_head and name == "lm_head.weight":
+                from mini_llm.ops.bf16_lm_head import PackedBF16Head
+
+                model.lm_head = PackedBF16Head(value, device)
+                dense += 1
+                continue
             parent, _, leaf = name.rpartition(".")
             model.get_submodule(parent)._parameters[leaf] = nn.Parameter(value.to(device), requires_grad=False)
             dense += 1

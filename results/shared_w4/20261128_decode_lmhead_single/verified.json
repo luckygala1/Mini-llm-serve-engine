@@ -1,0 +1,122 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.13.0+cu132",
+  "model_sha256": "c99b7605df7431d56d1917c4e8487e62d2dad4e00d839fac2dc01beb7dcbbe91",
+  "head_storage_bytes": [
+    2542796800,
+    1984673536
+  ],
+  "resident_allocated_gib": [
+    16.93352746963501,
+    16.413506031036377
+  ],
+  "unpack_median_ms": 3.3752639293670654,
+  "cases": {
+    "repeat128": {
+      "context_tokens": 128,
+      "dense_tpot_ms": 13.145488004830916,
+      "packed_tpot_ms": 12.643237198067633,
+      "dense_trials_ms": [
+        13.1012252705314,
+        13.26231765700483,
+        13.145488004830916
+      ],
+      "packed_trials_ms": [
+        12.643237198067633,
+        12.606756618357489,
+        12.84458529468599
+      ],
+      "delta_median_pct": 3.820708722100763,
+      "delta_history_mini_pct": 22.4505983573402,
+      "packed_tokens_per_s": 79.0936675737475,
+      "ttft_median_ms": [
+        753.085587,
+        739.950426
+      ],
+      "peak_allocated_gib": [
+        17.28461790084839,
+        19.044747829437256
+      ],
+      "logits": {
+        "decode_samples": 39,
+        "prefill_samples": 1,
+        "decode_bitwise_equal": 0,
+        "max_abs": 0.03125,
+        "max_relative_l2": 3.5666372007676305e-05
+      },
+      "historical_external": {
+        "vllm": {
+          "tpot_ms": 12.821263241545894,
+          "tokens_per_s": 77.99543470565442,
+          "first_divergent_output": [
+            null,
+            null,
+            null
+          ]
+        },
+        "sglang": {
+          "tpot_ms": 11.141865555555555,
+          "tokens_per_s": 89.75157661109814,
+          "first_divergent_output": [
+            null,
+            null,
+            null
+          ]
+        }
+      }
+    },
+    "wiki2048": {
+      "context_tokens": 2048,
+      "dense_tpot_ms": 15.813517951690821,
+      "packed_tpot_ms": 15.263948077294685,
+      "dense_trials_ms": [
+        15.834160560386474,
+        15.804166772946859,
+        15.813517951690821
+      ],
+      "packed_trials_ms": [
+        15.258603855072465,
+        15.263948077294685,
+        15.269178565217391
+      ],
+      "delta_median_pct": 3.4753169792770544,
+      "delta_history_mini_pct": 21.673450510548886,
+      "packed_tokens_per_s": 65.51384968922376,
+      "ttft_median_ms": [
+        12189.091953,
+        11999.136768
+      ],
+      "peak_allocated_gib": [
+        17.569530487060547,
+        19.329660415649414
+      ],
+      "logits": {
+        "decode_samples": 39,
+        "prefill_samples": 16,
+        "decode_bitwise_equal": 0,
+        "max_abs": 0.0625,
+        "max_relative_l2": 3.658654164718183e-05
+      },
+      "historical_external": {
+        "vllm": {
+          "tpot_ms": 12.892652198067632,
+          "tokens_per_s": 77.56355981974612,
+          "first_divergent_output": [
+            null,
+            null,
+            null
+          ]
+        },
+        "sglang": {
+          "tpot_ms": 11.208347869565218,
+          "tokens_per_s": 89.21921514546915,
+          "first_divergent_output": [
+            21,
+            21,
+            47
+          ]
+        }
+      }
+    }
+  }
+}

@@ -11,6 +11,8 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+from mini_llm.ops.bf16_lm_head import PackedBF16Head
+
 from .ops import RMSNorm, TextRotary, apply_rotary, conv_forward, delta_forward
 
 
@@ -309,7 +311,10 @@ class Qwen35ForCausalLM(nn.Module):
         cos, sin = self.rotary_emb(positions, x.dtype)
         for layer in self.layers:
             x = layer(x, cos, sin, metadata, kv_cache, request_id, gdn_states)
-        return self.lm_head(self.norm(x))
+        x = self.norm(x)
+        if isinstance(self.lm_head, PackedBF16Head):
+            return self.lm_head.forward_decode(x)
+        return self.lm_head(x)
 
     def forward(self, input_ids, positions, attention_metadata, kv_cache, gdn_states, *, sample_seq_ids=None):
         """Eager entry for prefill and general batches; returns flattened logits."""

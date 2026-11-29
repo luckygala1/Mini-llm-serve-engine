@@ -1,0 +1,21 @@
+FULL_LM_HEAD_BITWISE_VERIFIED {'bytes': 1984673536, 'packed': True, 'unpack_ms': [3.491136074066162, 3.344896078109741, 3.35369610786438, 3.3407039642333984, 3.375744104385376], 'bitwise_weight_reconstruction': True}
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-b3a9.qdstrm'
+
+[1/1] [0%                          ] decode_nodes.nsys-repProcessing events...
+
+[1/1] [0%                          ] decode_nodes.nsys-rep
+[1/1] [0%                          ] decode_nodes.nsys-rep
+[1/1] [=16%                        ] decode_nodes.nsys-rep
+[1/1] [12%                         ] decode_nodes.nsys-rep
+[1/1] [===23%                      ] decode_nodes.nsys-rep
+[1/1] [======35%                   ] decode_nodes.nsys-rep
+[1/1] [==========47%               ] decode_nodes.nsys-rep
+[1/1] [===========50%              ] decode_nodes.nsys-rep
+[1/1] [========================100%] decode_nodes.nsys-rep
+[1/1] [========================100%] decode_nodes.nsys-rep
+MINI_TRIAL wiki2048 repetition=1 tpot=30.1268
+Generated:
+	/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-lmhead-single-4/decode_nodes.nsys-rep

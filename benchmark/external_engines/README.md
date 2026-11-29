@@ -120,3 +120,9 @@ read-only GDN decay coefficient and combines the decode casts, sigmoid,
 softplus and scaling in one Triton launch per GDN layer. The original BF16
 rounding and multi-row Prefill route remain in place. See [the RTX 5090
 verification](../../results/shared_w4/20261128_decode_gdn_ab_gates/SUMMARY.md).
+
+`--packed-lm-head` enables the single-copy BF16 LM Head on SM120 for the
+pinned Shared-W4 checkpoint. Build it using
+`TORCH_CUDA_ARCH_LIST=12.0 python setup_int4.py --lmhead-only build_ext --inplace`.
+Decode reads the packed weights and Prefill temporarily expands them before the
+original BF16 projection. See the [RTX 5090 retest and memory tradeoff](../../results/shared_w4/20261128_decode_lmhead_single/SUMMARY.md).
