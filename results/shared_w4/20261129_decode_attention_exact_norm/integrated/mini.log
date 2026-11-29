@@ -1,0 +1,8 @@
+FULL_LM_HEAD_BITWISE_VERIFIED {'bytes': 1984673536, 'packed': True, 'unpack_ms': [3.3865280151367188, 3.3924479484558105, 3.3753280639648438, 3.3176639080047607, 3.3508479595184326], 'bitwise_weight_reconstruction': True}
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+MINI_TRIAL repeat128 repetition=1 tpot=11.1170
+MINI_TRIAL repeat128 repetition=2 tpot=11.1261
+MINI_TRIAL repeat128 repetition=3 tpot=11.1300
+MINI_TRIAL wiki2048 repetition=1 tpot=11.2291
+MINI_TRIAL wiki2048 repetition=2 tpot=11.2306
+MINI_TRIAL wiki2048 repetition=3 tpot=11.4519

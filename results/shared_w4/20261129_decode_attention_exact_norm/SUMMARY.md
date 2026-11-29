@@ -56,3 +56,29 @@ Triton 3.7.1 解释执行原候选的平方和显式归约。参考用 PyTorch 2
 | Graph GPU 首尾跨度中位数 | 11.28026 ms | 11.66489 ms |
 
 本次 profiler 捕获中候选 Graph 首尾跨度更长。同期未改动的 Gate/Up、Down 与短档 SDPA 累计时间也分别由 3.690、2.021、0.439 ms 增至 3.880、2.107、0.509 ms。按实际观测报告节点归因，未测量这些波动的硬件原因。端到端稳态收益采用前述无 profiler 的交替配对。原始 Nsight 文件在远端 `/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/attention-exact-norm-20261129-0b0cf44/results/shared_w4/20261129_decode_attention_exact_norm`。[原始配对与日志](gpu_pilot/) · [节点与计时复算](gpu_pilot/verified.json)
+
+## 常规入口 RTX 5090 验收
+
+实测代码 `a6c260156ff19abe8cdd8ab823118baf550c4d3f`。在当前 Shared-W4 CLI 使用 `--ordered-attention-stats --fuse-attention-decode-prepare --stack-attention-qkv` 启用 16 层，入口核对 Q/K 布局、SM120、64 维 partial RoPE及对应的 PyTorch CUDA mean 版本。实机源码 SHA256 与该提交逐一复核。传输后首个启动在解包阶段遇到 GNU tar 拒绝移除非空目录。校验同一份压缩包后保留目录原地解包，随后单次运行 GPU 回归和整机测量。
+
+28 项 Engine、Graph 和 Paged Attention GPU 测试通过，0 跳过。生产入口的真实 Q/K/V/gate 再次通过 24 次换输入 Replay 的逐位检查。六次常规长档 CLI 请求均生成 20 个相同 token，每次 19 Replay。另一个无 profiler 的稳态批次，每档三次均生成与基线一致的 256 个 token，每次 255 Replay、1 次复用、0 次新 Capture。窗口仍为输出第 33 至 240 个之间，INT4 Reference 为零，KV、GDN 和活跃 Graph 生命周期检查通过。
+
+| 输入 | 三次正式 TPOT | 中位 TPOT | token/s |
+|---|---|---:|---:|
+| 128 token | 11.11696 / 11.12609 / 11.12995 ms | **11.12609 ms** | 89.88 |
+| 2048 token | 11.22913 / 11.23061 / 11.45185 ms | **11.23061 ms** | 89.04 |
+
+[生产入口原始数据](integrated/) · [TPOT 与输出复算](integrated/verified.json)
+
+## 同批次三引擎稳态 Decode
+
+同一张 RTX 5090 顺序运行 Mini、vLLM 0.34.0 和 SGLang 0.5.23。权重和配置 SHA256、两档 Prompt、BF16 KV、Greedy、256 输出和关闭前缀缓存的设置一致。每档各三次正式请求，统一第 33 至 240 个 CPU 可见输出区间。SGLang 继续使用经核对的 Marlin N96 补齐适配。
+
+| 输入 | Mini TPOT / token/s | vLLM TPOT / token/s | SGLang TPOT / token/s |
+|---|---:|---:|---:|
+| 128 token | **11.12609 ms / 89.88** | 12.85334 ms / 77.80 | 11.14198 ms / 89.75 |
+| 2048 token | **11.23061 ms / 89.04** | 12.90993 ms / 77.46 | 11.21811 ms / 89.14 |
+
+Mini TPOT 比本批 vLLM 低 13.438% / 13.008%。与本批 SGLang 的中位数相比，短档低 0.143%，长档高 0.111%，三次测量下两档接近。短档三引擎的所有 256 个输出 ID 匹配。长档 Mini 和 vLLM 完全匹配，SGLang 三次分别在第 21、21、47 个 token 与 Mini 分叉，长档比较采用同输入、同权重下的实际运行。
+
+常规入口和三引擎任务均退出 0。核对 Mini 与外部脚本六份 SHA256。逐 token 时间戳和生成 ID 在本机复算后与远端比较 JSON 逐字一致。独立的无 profiler 三引擎数据和前面的同进程增量配对分别报告。[三引擎逐次样本](external/comparison.json) · [外部脚本哈希](external/external-source.sha256)
