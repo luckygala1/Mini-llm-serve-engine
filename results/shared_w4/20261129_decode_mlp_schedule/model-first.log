@@ -1,0 +1,9 @@
+MLP_SCHEDULE_MODEL_INPUT_READY
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+Traceback (most recent call last):
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/mlp-schedule-1/model_ab_1/model_ab.py", line 238, in <module>
+    main(args)
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/mlp-schedule-1/model_ab_1/model_ab.py", line 54, in main
+    assert probe["candidate_so_sha256"] == sha256(args.extension)
+                                           ^^^^^^
+NameError: name 'sha256' is not defined

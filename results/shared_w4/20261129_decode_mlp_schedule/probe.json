@@ -1,0 +1,1163 @@
+{
+  "complete": true,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.13.0+cu132",
+  "model_sha256": "c99b7605df7431d56d1917c4e8487e62d2dad4e00d839fac2dc01beb7dcbbe91",
+  "source_sha256": "eaf11b0957c4d994aff05cf902dfc1610c2b1279232375bf0a4761299704042d",
+  "production_so_sha256": "895d7a7508b1f915f8af1b60559b10e61320a61ca140b9d7c24348feccb70264",
+  "candidate_so_sha256": "81bbd0654d9e00bcb4ac3942d99bda670adcc7cb8e919e403f970e3f108b6f7e",
+  "candidate_so_path": "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/mlp-schedule-1/build/mlp_schedule_probe/mlp_schedule_probe.so",
+  "layer_ids": [
+    0,
+    7,
+    15,
+    23,
+    31,
+    39,
+    47,
+    55,
+    63
+  ],
+  "cases": {
+    "gate_up": {
+      "shape": [
+        34816,
+        5120
+      ],
+      "physical_layout": "adjacent_rows",
+      "accuracy": {
+        "production": [
+          {
+            "input": 0,
+            "layer": 0,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 7,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 15,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 23,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 31,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 39,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 47,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 55,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 63,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 0,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 7,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 15,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 23,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 31,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 39,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 47,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 55,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 63,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          }
+        ],
+        "groups2": [
+          {
+            "input": 0,
+            "layer": 0,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 7,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 15,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 23,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 31,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 39,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 47,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 55,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 63,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 0,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 7,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 15,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 23,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 31,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 39,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 47,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 55,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 63,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          }
+        ],
+        "groups5": [
+          {
+            "input": 0,
+            "layer": 0,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 7,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 15,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 23,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 31,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 39,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 47,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 55,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 63,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 0,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 7,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 15,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 23,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 31,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 39,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 47,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 55,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 63,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          }
+        ]
+      },
+      "changed_input": {
+        "production": {
+          "fp32_bitwise_equal": true,
+          "fp32_mismatches": 0,
+          "fp32_max_abs": 0.0,
+          "bf16_mismatches": 0
+        },
+        "groups2": {
+          "fp32_bitwise_equal": true,
+          "fp32_mismatches": 0,
+          "fp32_max_abs": 0.0,
+          "bf16_mismatches": 0
+        },
+        "groups5": {
+          "fp32_bitwise_equal": true,
+          "fp32_mismatches": 0,
+          "fp32_max_abs": 0.0,
+          "bf16_mismatches": 0
+        }
+      },
+      "samples_us": {
+        "production": [
+          56.3027540842692,
+          56.32799996270074,
+          56.342220306396484,
+          56.35377566019694,
+          56.35413593716092,
+          56.35289086235894,
+          56.33315510219998,
+          56.35911093817817,
+          56.33333524068197,
+          56.47395451863607,
+          56.43573337131076,
+          56.44177860683865
+        ],
+        "groups2": [
+          56.16124471028646,
+          56.18435541788737,
+          56.18826548258463,
+          56.193245781792534,
+          56.19431071811252,
+          56.21920161777072,
+          56.24444219801161,
+          56.222046746148,
+          56.21795654296875,
+          56.17120001051161,
+          56.355200873480904,
+          56.2096012963189
+        ],
+        "groups5": [
+          58.080710305107964,
+          58.085335625542534,
+          58.104356129964195,
+          58.129776848687065,
+          58.11715655856662,
+          58.15359751383463,
+          58.207644356621635,
+          58.1674681769477,
+          58.14791255527072,
+          58.44800207349989,
+          58.19626914130317,
+          58.18399853176541
+        ]
+      },
+      "median_us": {
+        "production": 56.35333326127794,
+        "groups2": 56.20195600721571,
+        "groups5": 58.150755034552674
+      },
+      "paired_drops_pct": {
+        "production": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "groups2": [
+          0.2513365043758653,
+          0.2550144597864068,
+          0.2732494796524265,
+          0.2848609104248334,
+          0.2836086764361312,
+          0.23723582329565618,
+          0.15747902638761913,
+          0.24319793152968172,
+          0.20481424936099613,
+          0.5360958174525421,
+          0.14269770767397771,
+          0.4113571830134055
+        ],
+        "groups5": [
+          -3.157849468922369,
+          -3.1198261326613297,
+          -3.127558363843286,
+          -3.151521202765717,
+          -3.1284671339324666,
+          -3.195411315940988,
+          -3.327506245693046,
+          -3.2086333667562084,
+          -3.221143052929576,
+          -3.495500840502319,
+          -3.1195408738807773,
+          -3.086755888865045
+        ]
+      },
+      "paired_median_drop_pct": {
+        "production": 0.0,
+        "groups2": 0.25317548208113605,
+        "groups5": -3.154685335844043
+      },
+      "wins": {
+        "production": 0,
+        "groups2": 12,
+        "groups5": 0
+      }
+    },
+    "down": {
+      "shape": [
+        5120,
+        17408
+      ],
+      "physical_layout": "paired_round",
+      "accuracy": {
+        "production": [
+          {
+            "input": 0,
+            "layer": 0,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 7,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 15,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 23,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 31,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 39,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 47,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 55,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 63,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 0,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 7,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 15,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 23,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 31,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 39,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 47,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 55,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 63,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          }
+        ],
+        "pairs1": [
+          {
+            "input": 0,
+            "layer": 0,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 7,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 15,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 23,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 31,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 39,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 47,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 55,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 63,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 0,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 7,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 15,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 23,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 31,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 39,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 47,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 55,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 63,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          }
+        ],
+        "pairs2": [
+          {
+            "input": 0,
+            "layer": 0,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 7,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 15,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 23,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 31,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 39,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 47,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 55,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 0,
+            "layer": 63,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 0,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 7,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 15,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 23,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 31,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 39,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 47,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 55,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          },
+          {
+            "input": 1,
+            "layer": 63,
+            "fp32_bitwise_equal": true,
+            "fp32_mismatches": 0,
+            "fp32_max_abs": 0.0,
+            "bf16_mismatches": 0
+          }
+        ]
+      },
+      "changed_input": {
+        "production": {
+          "fp32_bitwise_equal": true,
+          "fp32_mismatches": 0,
+          "fp32_max_abs": 0.0,
+          "bf16_mismatches": 0
+        },
+        "pairs1": {
+          "fp32_bitwise_equal": true,
+          "fp32_mismatches": 0,
+          "fp32_max_abs": 0.0,
+          "bf16_mismatches": 0
+        },
+        "pairs2": {
+          "fp32_bitwise_equal": true,
+          "fp32_mismatches": 0,
+          "fp32_max_abs": 0.0,
+          "bf16_mismatches": 0
+        }
+      },
+      "samples_us": {
+        "production": [
+          32.29333294762505,
+          32.23342100779215,
+          32.36497773064507,
+          32.199109925164116,
+          32.25546677907308,
+          32.224178314208984,
+          32.2181330786811,
+          32.218310568067764,
+          32.25511180029975,
+          32.24639892578125,
+          32.29226536220975,
+          32.39057858784994
+        ],
+        "pairs1": [
+          30.558400683932835,
+          30.549510320027668,
+          30.61937756008572,
+          30.582221349080402,
+          30.563910802205402,
+          30.56302335527208,
+          30.522667037116157,
+          30.582933955722385,
+          30.54915534125434,
+          30.559110641479492,
+          30.539909998575848,
+          30.570488505893284
+        ],
+        "pairs2": [
+          30.788977940877277,
+          30.809601147969563,
+          30.786845419141983,
+          30.904356638590496,
+          30.834489398532444,
+          30.844444698757595,
+          30.866310331556534,
+          30.85635503133138,
+          30.85262245602078,
+          30.841422080993652,
+          30.808533562554253,
+          30.88960117763943
+        ]
+      },
+      "median_us": {
+        "production": 32.2507553630405,
+        "pairs1": 30.561066998375786,
+        "pairs2": 30.842933389875625
+      },
+      "paired_drops_pct": {
+        "production": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pairs1": [
+          5.3724162399279685,
+          5.224114087541043,
+          5.393484849849028,
+          5.021531898992304,
+          5.244245846614559,
+          5.154995552530295,
+          5.262458992966412,
+          5.075922925537368,
+          5.288949142720245,
+          5.232485922490893,
+          5.42654825847122,
+          5.619195955454126
+        ],
+        "pairs2": [
+          4.6584073845447165,
+          4.417216092199439,
+          4.87604942798654,
+          4.021084090780258,
+          4.405384644635024,
+          4.281671985544488,
+          4.195844445186281,
+          4.227271736855897,
+          4.348114968449557,
+          4.357003856527708,
+          4.594697160490457,
+          4.633993820578242
+        ]
+      },
+      "paired_median_drop_pct": {
+        "production": 0.0,
+        "pairs1": 5.2533524197904855,
+        "pairs2": 4.381194250581366
+      },
+      "wins": {
+        "production": 0,
+        "pairs1": 12,
+        "pairs2": 12
+      }
+    }
+  }
+}

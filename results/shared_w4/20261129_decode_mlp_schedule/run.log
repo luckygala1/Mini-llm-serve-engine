@@ -1,0 +1,102 @@
+MLP_SCHEDULE_INPUT_READY
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+build_candidate.py: OK
+probe.py: OK
+workload.py: OK
+mlp_schedule.cu: OK
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF mlp_schedule.cuda.o.d -DTORCH_EXTENSION_NAME=mlp_schedule_probe -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/include -isystem /usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/local/miniconda3/envs/py312/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -O3 -lineinfo --ptxas-options=-v -std=c++20 -c /workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/mlp-schedule-1/mlp_schedule.cu -o mlp_schedule.cuda.o
+ptxas info    : 46 bytes gmem
+ptxas info    : Compiling entry function '_ZN3cub17_V_300200_SM_12006detail11EmptyKernelIvEEvv' for 'sm_120'
+ptxas info    : Function properties for _ZN3cub17_V_300200_SM_12006detail11EmptyKernelIvEEvv
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 4 registers, used 0 barriers
+ptxas info    : Compile time = 174.241 ms
+ptxas info    : Compiling entry function '_Z34int4_gemv_symmetric_rowpair_kernelILi4ELb1ELb1ELi0ELi1EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z34int4_gemv_symmetric_rowpair_kernelILi4ELb1ELb1ELi0ELi1EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 1 barriers
+ptxas info    : Compile time = 40.242 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4ELb0ELb0ELb1ELb0ELb1EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4ELb0ELb0ELb1ELb0ELb1EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 11.576 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4ELb0ELb0ELb0ELb0ELb1EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4ELb0ELb0ELb0ELb0ELb1EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 11.859 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi16ELb0ELb0ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi16ELb0ELb0ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 11.734 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4ELb0ELb0ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4ELb0ELb0ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 11.713 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4ELb1ELb0ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4ELb1ELb0ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers
+ptxas info    : Compile time = 12.450 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4ELb0ELb1ELb1ELb1ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4ELb0ELb1ELb1ELb1ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 1 barriers
+ptxas info    : Compile time = 15.567 ms
+ptxas info    : Compiling entry function '_Z34int4_gemv_symmetric_rowpair_kernelILi4ELb1ELb0ELi0ELi1EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z34int4_gemv_symmetric_rowpair_kernelILi4ELb1ELb0ELi0ELi1EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 37 registers, used 1 barriers
+ptxas info    : Compile time = 9.851 ms
+ptxas info    : Compiling entry function '_Z34int4_gemv_symmetric_rowpair_kernelILi4ELb0ELb0ELi0ELi1EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z34int4_gemv_symmetric_rowpair_kernelILi4ELb0ELb0ELi0ELi1EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers
+ptxas info    : Compile time = 9.586 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4ELb0ELb1ELb1ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4ELb0ELb1ELb1ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 17.883 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4ELb0ELb1ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4ELb0ELb1ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 18.390 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi8ELb0ELb0ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi8ELb0ELb0ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 11.767 ms
+ptxas info    : Compiling entry function '_Z34int4_gemv_symmetric_rowpair_kernelILi4ELb1ELb0ELi5120ELi5EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z34int4_gemv_symmetric_rowpair_kernelILi4ELb1ELb0ELi5120ELi5EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 1 barriers
+ptxas info    : Compile time = 21.414 ms
+ptxas info    : Compiling entry function '_Z34int4_gemv_symmetric_rowpair_kernelILi4ELb1ELb0ELi5120ELi2EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z34int4_gemv_symmetric_rowpair_kernelILi4ELb1ELb0ELi5120ELi2EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 1 barriers
+ptxas info    : Compile time = 12.100 ms
+ptxas info    : Compiling entry function '_Z21int4_down_fixed_pairsILi2EEvPKhPK13__nv_bfloat16S4_Pf' for 'sm_120'
+ptxas info    : Function properties for _Z21int4_down_fixed_pairsILi2EEvPKhPK13__nv_bfloat16S4_Pf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 11.068 ms
+ptxas info    : Compiling entry function '_Z21int4_down_fixed_pairsILi1EEvPKhPK13__nv_bfloat16S4_Pf' for 'sm_120'
+ptxas info    : Function properties for _Z21int4_down_fixed_pairsILi1EEvPKhPK13__nv_bfloat16S4_Pf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 34 registers, used 1 barriers
+ptxas info    : Compile time = 6.820 ms
+[2/2] c++ mlp_schedule.cuda.o -shared -L/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o mlp_schedule_probe.so
+MLP_SCHEDULE_RESULT gate_up {'production': 56.35333326127794, 'groups2': 56.20195600721571, 'groups5': 58.150755034552674} {'production': 0.0, 'groups2': 0.25317548208113605, 'groups5': -3.154685335844043}
+MLP_SCHEDULE_RESULT down {'production': 32.2507553630405, 'pairs1': 30.561066998375786, 'pairs2': 30.842933389875625} {'production': 0.0, 'pairs1': 5.2533524197904855, 'pairs2': 4.381194250581366}
+MLP_SCHEDULE_PROBE_COMPLETE
+MLP_SCHEDULE_COMPLETE
