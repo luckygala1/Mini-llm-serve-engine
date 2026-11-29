@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [ "$#" -ne 5 ]; then
-    echo "Usage: bash run_gpu.sh INTEGRATED_K8_DIRECTORY MODEL_DIRECTORY MINI_PYTHON SGLANG_PYTHON NEW_OUTPUT_DIR" >&2
+if [[ "$#" -lt 5 || "$#" -gt 6 || ( "$#" -eq 6 && "$6" != --resume-after-mini ) ]]; then
+    echo "Usage: bash run_gpu.sh INTEGRATED_K8_DIRECTORY MODEL_DIRECTORY MINI_PYTHON SGLANG_PYTHON OUTPUT_DIR [--resume-after-mini]" >&2
     exit 2
 fi
 
@@ -20,13 +20,25 @@ if [[ ! -r "$baseline" || ! -r "$prompt" || ! -x "$mini_python" || ! -x "$sglang
     echo "Missing baseline, fixed prompt, or Python environment" >&2
     exit 2
 fi
-mkdir "$out"
+resume=${6:-}
+if [ -z "$resume" ]; then
+    mkdir "$out"
+else
+    test -s "$out/mini.nsys-rep"
+    test -s "$out/mini.json"
+    test ! -e "$out/sglang.nsys-rep"
+    test ! -e "$out/sglang.json"
+    test ! -e "$out/sglang-first.log"
+    if [ -f "$out/sglang.log" ]; then
+        mv "$out/sglang.log" "$out/sglang-first.log"
+    fi
+fi
 nsys --version > "$out/nsys-version.txt"
 grep -q 'NVIDIA Nsight Systems' "$out/nsys-version.txt"
 (cd "$base" && sha256sum -c "$base/gpu_run/binaries.sha256") > "$out/mini-binaries.log"
 sha256sum "$lab/"{run_gpu.sh,profile_sglang.py,verify_trace.py} \
     "$shared/20261129_decode_same_batch/"{run_sglang.py,sglang_pad.py} \
-    "$shared/20261129_decode_paged_k8_integrated/raw_decode.py" > "$out/source.sha256"
+    "$shared/20261129_decode_paged_k8_integrated/raw_decode.py" > "$out/source${resume:+.resume}.sha256"
 
 gpu_idle() {
     local processes
@@ -42,15 +54,17 @@ nsys_opts=(profile --trace=cuda,nvtx,osrt --cuda-graph-trace=node
            --capture-range=cudaProfilerApi --capture-range-end=stop --sample=none --cpuctxsw=none)
 shared_args=(--model "$model" --prompt-artifact "$prompt")
 
-gpu_idle
-PYTHONPATH="$base/src:$base/benchmark/external_engines:$shared/20261129_decode_same_batch" \
-    nsys "${nsys_opts[@]}" --output="$out/mini" "$mini_python" -u \
-    "$shared/20261129_decode_paged_k8_integrated/raw_decode.py" mini "${shared_args[@]}" \
-    --history "$baseline" --profile --profile-case repeat128 --packed-lm-head --gdn-lane-pack \
-    --fuse-gdn-ab-gates --output "$out/mini.json" 2>&1 | tee "$out/mini.log"
+if [ -z "$resume" ]; then
+    gpu_idle
+    PYTHONPATH="$base/src:$base/benchmark/external_engines:$shared/20261129_decode_same_batch" \
+        nsys "${nsys_opts[@]}" --output="$out/mini" "$mini_python" -u \
+        "$shared/20261129_decode_paged_k8_integrated/raw_decode.py" mini "${shared_args[@]}" \
+        --history "$baseline" --profile --profile-case repeat128 --packed-lm-head --gdn-lane-pack \
+        --fuse-gdn-ab-gates --output "$out/mini.json" 2>&1 | tee "$out/mini.log"
+fi
 
 gpu_idle
-SGLANG_PROFILE_V2=0 PYTHONPATH="$shared/20261129_decode_same_batch" \
+SGLANG_PROFILE_V2=0 PYTHONPATH="$shared/20261129_decode_paged_k8_integrated:$shared/20261129_decode_same_batch" \
     nsys "${nsys_opts[@]}" --trace-fork-before-exec=true --output="$out/sglang" "$sglang_python" -u \
     "$lab/profile_sglang.py" "${shared_args[@]}" --mini "$baseline" --output "$out/sglang.json" \
     2>&1 | tee "$out/sglang.log"
