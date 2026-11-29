@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.11, pytest-9.2.0, pluggy-1.7.0 -- /workspace/venvs/qwen38-quant/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-vsplit-final-1
+plugins: anyio-4.16.0
+collecting ... collected 15 items
+
+tests/integration_m1m2/test_fused_gather_compact_kv.py::test_compact_kv_matches_original_after_replacing_physical_pages[False-24] PASSED [  6%]
+tests/integration_m1m2/test_fused_gather_compact_kv.py::test_compact_kv_matches_original_after_replacing_physical_pages[False-144] PASSED [ 13%]
+tests/integration_m1m2/test_fused_gather_compact_kv.py::test_compact_kv_matches_original_after_replacing_physical_pages[True-24] PASSED [ 20%]
+tests/integration_m1m2/test_fused_gather_compact_kv.py::test_compact_kv_matches_original_after_replacing_physical_pages[True-144] PASSED [ 26%]
+tests/integration_m1m2/test_fused_gather_varlen_kv.py::test_sentinel_matches_fixed_bucket_after_replacing_physical_pages[24] PASSED [ 33%]
+tests/integration_m1m2/test_fused_gather_varlen_kv.py::test_sentinel_matches_fixed_bucket_after_replacing_physical_pages[144] PASSED [ 40%]
+tests/integration_m1m2/test_graph_paged_attention.py::test_graph_paged_matches_naive_cpu[1] PASSED [ 46%]
+tests/integration_m1m2/test_graph_paged_attention.py::test_graph_paged_matches_naive_cpu[3] PASSED [ 53%]
+tests/integration_m1m2/test_graph_paged_attention.py::test_graph_paged_matches_naive_cpu[4] PASSED [ 60%]
+tests/integration_m1m2/test_graph_paged_attention.py::test_graph_paged_matches_naive_cpu[5] PASSED [ 66%]
+tests/integration_m1m2/test_graph_paged_attention.py::test_graph_paged_matches_naive_cpu[8] PASSED [ 73%]
+tests/integration_m1m2/test_graph_paged_attention.py::test_prefill_falls_back_to_existing_reference PASSED [ 80%]
+tests/integration_m1m2/test_graph_paged_attention.py::test_static_input_load_keeps_metadata_addresses_and_rejects_overflow PASSED [ 86%]
+tests/integration_m1m2/test_graph_paged_attention.py::test_isolated_decode_attention_capture_replays_with_new_blocks_and_length PASSED [ 93%]
+tests/integration_m1m2/test_graph_paged_attention.py::test_static_input_load_can_preserve_graph_feedback_token PASSED [100%]
+
+============================== 15 passed in 5.03s ==============================

@@ -50,9 +50,12 @@ class FusedGatherAttention(GraphPagedAttentionBackend):
     compact_kv = False
     varlen_kv = False
 
-    def __init__(self, *, compact_kv=False, varlen_kv=False):
+    def __init__(self, *, compact_kv=False, varlen_kv=False, split_attention_v=False):
+        if split_attention_v and not compact_kv:
+            raise ValueError("Attention V splitting requires Compact KV")
         self.compact_kv = compact_kv
         self.varlen_kv = varlen_kv
+        self.split_attention_v = split_attention_v
 
     def _decode_attention(self, q, k, v, layer_idx, metadata, kv_cache):
         if (q.shape != (1, 24, 256) or k.shape != (1, 4, 256) or v.shape != k.shape
@@ -74,6 +77,8 @@ class FusedGatherAttention(GraphPagedAttentionBackend):
         if self.varlen_kv and tokens <= VARLEN_KV_MAX_BUCKET_TOKENS:
             return self._varlen_sdpa(q, keys, values, metadata, tokens)
         use_compact = self.compact_kv and tokens >= COMPACT_KV_MIN_BUCKET_TOKENS
+        if use_compact and self.split_attention_v:
+            return self._split_value_sdpa(q, keys, values, metadata, tokens)
         groups = kv_heads if use_compact else heads
         key = torch.empty((1, groups, tokens, dim), device=q.device, dtype=q.dtype)
         value = torch.empty_like(key)
@@ -93,6 +98,31 @@ class FusedGatherAttention(GraphPagedAttentionBackend):
         if use_compact:
             return output.reshape(1, heads, dim)
         return output.squeeze(0).transpose(0, 1)
+
+    @staticmethod
+    def _split_value_sdpa(q, keys, values, metadata, tokens):
+        # Six queries share each physical KV head. Four logical heads read
+        # disjoint V columns while broadcasting the original Q/K storage.
+        kv_heads, query_rows, head_dim, page, splits = 4, 6, 256, 16, 4
+        key = torch.empty((kv_heads, tokens, 1, head_dim), dtype=q.dtype, device=q.device)
+        value = torch.empty_like(key)
+        packed_bias = torch.empty((kv_heads, tokens), dtype=q.dtype, device=q.device)
+        q_offsets = torch.empty(kv_heads + 1, dtype=torch.int32, device=q.device)
+        kv_offsets = torch.empty_like(q_offsets)
+        lengths = torch.empty(kv_heads, dtype=torch.int32, device=q.device)
+        gather_kv[(kv_heads, tokens // page)](
+            keys, values, metadata.block_table, metadata.seq_lens, key, value, packed_bias,
+            kv_heads, 1, head_dim, page, tokens, page,
+            q_offsets, kv_offsets, lengths, VARLEN_QUERY_ROWS=query_rows, num_warps=4,
+        )
+        query = q.reshape(kv_heads, query_rows, 1, head_dim).expand(-1, -1, splits, -1)
+        key = key.expand(-1, -1, splits, -1)
+        value = value.view(kv_heads, tokens, splits, head_dim // splits)
+        bias = packed_bias[:, None, None, :].expand(-1, splits, query_rows, -1)
+        out, *_ = torch.ops.aten._efficient_attention_forward(
+            query, key, value, bias, None, None, None, None, 0.0, 0, False,
+        )
+        return out.view_as(q)
 
     @staticmethod
     def _varlen_sdpa(q, keys, values, metadata, tokens):

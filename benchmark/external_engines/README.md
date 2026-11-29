@@ -126,3 +126,10 @@ pinned Shared-W4 checkpoint. Build it using
 `TORCH_CUDA_ARCH_LIST=12.0 python setup_int4.py --lmhead-only build_ext --inplace`.
 Decode reads the packed weights and Prefill temporarily expands them before the
 original BF16 projection. See the [RTX 5090 retest and memory tradeoff](../../results/shared_w4/20261128_decode_lmhead_single/SUMMARY.md).
+
+`--split-attention-v` requires `--compact-kv` and uses four V column
+slices in the Shared-W4 SM120 Decode buckets of at least 2048 tokens.
+The slices share the gathered Q/K, take independent V views and call
+native CUTLASS SDPA. The result keeps the original query-head and
+feature order. Short buckets and Prefill keep their existing routes.
+See the [matched RTX 5090 experiments](../../results/shared_w4/20261128_decode_attention_value_width/SUMMARY.md).

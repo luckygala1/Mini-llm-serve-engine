@@ -10,7 +10,8 @@ from mini_llm.engine.kv_cache_manager import KVCacheConfig, KVCacheManager
 @pytest.mark.skipif(not torch.cuda.is_available() or torch.cuda.get_device_capability() != (12, 0),
                     reason="Compact KV Graph Replay is verified on SM120")
 @pytest.mark.parametrize("bucket", (24, 144))
-def test_compact_kv_matches_original_after_replacing_physical_pages(bucket):
+@pytest.mark.parametrize("split_attention_v", (False, True))
+def test_compact_kv_matches_original_after_replacing_physical_pages(bucket, split_attention_v, monkeypatch):
     pytest.importorskip("triton")
     from mini_llm.attention.fused_gather import FusedGatherAttention
 
@@ -37,7 +38,16 @@ def test_compact_kv_matches_original_after_replacing_physical_pages(bucket):
         store.k_cache.copy_(source[0])
         store.v_cache.copy_(source[1])
 
-    backends = [FusedGatherAttention(), FusedGatherAttention(compact_kv=True)]
+    compact = FusedGatherAttention(compact_kv=True, split_attention_v=split_attention_v)
+    split_calls = []
+    split = compact._split_value_sdpa
+
+    def record_split(*args):
+        split_calls.append(args[-1])
+        return split(*args)
+
+    monkeypatch.setattr(compact, "_split_value_sdpa", record_split)
+    backends = [FusedGatherAttention(), compact]
     side = torch.cuda.Stream()
     side.wait_stream(torch.cuda.current_stream())
     with torch.cuda.stream(side):
@@ -53,6 +63,7 @@ def test_compact_kv_matches_original_after_replacing_physical_pages(bucket):
         replays.append(graph)
         outputs.append(output)
     pointers = [output.data_ptr() for output in outputs]
+    assert split_calls == ([bucket * page] * 2 if split_attention_v and bucket == 144 else [])
 
     for physical, tokens in (((5,), 16), ((3, 1), 17), ((7, 0, 3, 6), 50)):
         ids = tensor(physical, torch.long)
