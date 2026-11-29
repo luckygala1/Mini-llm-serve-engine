@@ -1,0 +1,42 @@
+From https://github.com/luckygala1/Mini-llm-serve-engine
+ * branch            main       -> FETCH_HEAD
+   ee1cc8f..957fc92  main       -> origin/main
+Sun Nov 29 07:27:41 2026
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5090        On  |   00000001:BE:00.0 Off |                  N/A |
+|  0%   27C    P8             13W /  575W |       2MiB /  32607MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+REAL_ATTENTION_COMPLETE 80
+FREE_DECODE_COMPLETE wiki2048 None
+STEADY_PAIR wiki2048 1 14.187719932367148 12.516118004830918
+STEADY_PAIR wiki2048 2 14.214560483091788 12.518002487922704
+STEADY_PAIR wiki2048 3 14.213914946859903 12.519421115942029
+STEADY_PAIR wiki2048 4 14.204433381642511 12.515529830917876
+TEACHER_COMPLETE wiki2048 None
+FREE_DECODE_COMPLETE wiki_row0_0 None
+TEACHER_COMPLETE wiki_row0_0 None
+FREE_DECODE_COMPLETE wiki_row2_1024 None
+TEACHER_COMPLETE wiki_row2_1024 None
+FREE_DECODE_COMPLETE repeat128 None
+STEADY_PAIR repeat128 1 12.492993101449274 12.497405922705314
+STEADY_PAIR repeat128 2 12.4978261352657 12.498366120772946
+STEADY_PAIR repeat128 3 12.489036830917874 12.493173212560386
+STEADY_PAIR repeat128 4 12.4932287294686 12.49395938647343
+TEACHER_COMPLETE repeat128 None
+PAGED_K8_MODEL_ACCEPTANCE_COMPLETE
