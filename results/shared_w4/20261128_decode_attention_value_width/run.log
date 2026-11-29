@@ -1,0 +1,26 @@
+VALUE_WIDTH_RECEIVER_READY
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+README.md: OK
+cpu_layout.log: OK
+probe.py: OK
+replay_preflight.py: OK
+review_probe.py: OK
+test_value_views.py: OK
+value_width.py: OK
+PREFLIGHT_PASSED 1
+PREFLIGHT_PASSED 2
+PREFLIGHT_PASSED 4
+aten::_efficient_attention_forward(Tensor query, Tensor key, Tensor value, Tensor? bias, Tensor? cu_seqlens_q, Tensor? cu_seqlens_k, SymInt? max_seqlen_q, SymInt? max_seqlen_k, float dropout_p, int custom_mask_type, bool compute_log_sumexp=False, *, float? scale=None, Tensor? seqlen_k=None, int? window_size=None) -> (Tensor output, Tensor logsumexp, Tensor philox_seed, Tensor philox_offset, SymInt max_seqlen_batch_q, SymInt max_seqlen_batch_k)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+MICRO_TIMED 25 {'compact': 178.20751190185547, 'value_splits1': 174.11664009094238, 'value_splits2': 137.30560302734375, 'value_splits4': 134.66335773468018}
+MICRO_TIMED 175 {'compact': 178.3131217956543, 'value_splits1': 174.12832260131836, 'value_splits2': 137.33423709869385, 'value_splits4': 135.1686429977417}
+LOCAL_COMPLETE wiki2048
+ATTENTION_VALUE_WIDTH_COMPLETE
+VALUE_WIDTH_REVIEW_COMPLETE

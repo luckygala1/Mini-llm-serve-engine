@@ -1,0 +1,3 @@
+PASS value_splits=1 storage, grouping and FP64 output
+PASS value_splits=2 storage, grouping and FP64 output
+PASS value_splits=4 storage, grouping and FP64 output

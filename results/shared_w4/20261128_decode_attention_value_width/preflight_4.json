@@ -1,0 +1,38 @@
+{
+  "value_splits": 4,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.13.0+cu132",
+  "capture": true,
+  "replays": [
+    {
+      "length": 2047,
+      "bitwise_equal_count": 6144,
+      "element_count": 6144,
+      "replay_address_stable": true
+    },
+    {
+      "length": 2048,
+      "bitwise_equal_count": 6144,
+      "element_count": 6144,
+      "replay_address_stable": true
+    },
+    {
+      "length": 2049,
+      "bitwise_equal_count": 6144,
+      "element_count": 6144,
+      "replay_address_stable": true
+    },
+    {
+      "length": 2176,
+      "bitwise_equal_count": 6144,
+      "element_count": 6144,
+      "replay_address_stable": true
+    },
+    {
+      "length": 2241,
+      "bitwise_equal_count": 6144,
+      "element_count": 6144,
+      "replay_address_stable": true
+    }
+  ]
+}

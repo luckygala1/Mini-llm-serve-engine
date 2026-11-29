@@ -1,0 +1,48 @@
+{
+  "verified": true,
+  "logits": {
+    "wiki2048": {
+      "token_count": 256,
+      "first_differing_token": null,
+      "equal_logit_rows": 255,
+      "compared_logit_rows": 255
+    },
+    "wiki_row0_0": {
+      "token_count": 128,
+      "first_differing_token": null,
+      "equal_logit_rows": 127,
+      "compared_logit_rows": 127
+    },
+    "wiki_row2_1024": {
+      "token_count": 128,
+      "first_differing_token": null,
+      "equal_logit_rows": 127,
+      "compared_logit_rows": 127
+    }
+  },
+  "long_fixed": {
+    "baseline_tpot_ms": 15.06437995652174,
+    "candidate_tpot_ms": 14.408197777777778,
+    "candidate_tokens_per_s": 69.40493290162436,
+    "paired_delta_pct": 4.339422256915748,
+    "faster_pairs": 4,
+    "individual_pairs_ms": [
+      [
+        15.037680579710145,
+        14.390132942028986
+      ],
+      [
+        15.091079333333335,
+        14.401181826086956
+      ],
+      [
+        15.020656917874396,
+        14.415213729468599
+      ],
+      [
+        15.11649038164251,
+        14.455495004830917
+      ]
+    ]
+  }
+}
