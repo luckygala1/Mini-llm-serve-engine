@@ -1,0 +1,18 @@
+Missing or invalid credentials.
+Error: socket hang up
+    at Socket.socketOnEnd (node:_http_client:798:25)
+    at Socket.emit (node:events:526:24)
+    at endReadableNT (node:internal/streams/readable:1783:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'ECONNRESET'
+}
+Missing or invalid credentials.
+Error: connect ECONNREFUSED /tmp/vscode-git-58a6f8a361.sock
+    at PipeConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '/tmp/vscode-git-58a6f8a361.sock'
+}
+remote: Repository not found.
+fatal: Authentication failed for 'https://github.com/luckygala1/Mini-llm-serve-engine.git/'
