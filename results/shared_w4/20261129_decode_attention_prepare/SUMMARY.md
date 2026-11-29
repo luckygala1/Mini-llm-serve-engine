@@ -1,0 +1,36 @@
+# RTX 5090 · Attention QKV 准备融合
+
+以 `06516a0` 为基线。同一 RTX 5090 SM120、同一公共 27B Shared-W4 AWQ checkpoint，496 个 INT4 Linear、BF16 KV、原有 GDN 双流及卷积融合。基线短档已有 32 步采样。逐层沿同一 stream 识别 INT4 QKV 投影、两次 KV 写入和 gather，QKV 准备共 528 个节点，平均 0.55528 ms/步。现有 SDPA/K8、KV 写入和采样保持原逻辑。[基线对照](../20261129_decode_gdn_conv_pack/SUMMARY.md)
+
+## 数值筛选和算子数据
+
+实测驱动 `d1a81027a82daf53b6a0567187bbd0a2472c28f7`。对 16 组独立投影输入和 Norm 权重做 12 次动态 CUDA Graph Replay。直接在 Triton 里归约的方案共 3 个 Q 和 1 个 K BF16 元素与参考路径不同，最大绝对差为 0.0078125 / 0.00390625。其 V 和 gate 均逐位相同。保留 PyTorch FP32 均值和 rsqrt 的候选，所有 Q、K、V、gate 元素均 finite、逐位一致，输出地址稳定。
+
+后者在同一准备阶段 kernel 中完成 Norm 的其余运算、按原 BF16 舍入顺序做 partial RoPE，并直接写连续的 Q/K/V/gate。十组 CUDA Event AB/BA 配对的 16 层准备阶段中位数从 590.824 µs 降至 211.172 µs，配对中位降幅 **64.26%**，10/10 更快。实验保留了两个数值方案的数据。正式整机只使用通过逐位门槛的原统计归约方案。
+
+## 真实 27B 稳态 Decode
+
+两臂共用同一份权重，独立 KV、GDN 和 Graph 池。单请求 Greedy，输出 256 个 token，每档六组交替 AB/BA，从第 33 到第 240 个 CPU 可见输出的 207 步计算 TPOT。Prefill、模型加载、预热、Capture 和诊断不计入该窗口。
+
+| 输入 | 控制中位 TPOT | 候选中位 TPOT | 配对中位降幅 | 候选更快 |
+|---|---:|---:|---:|---:|
+| 128 token | 12.14783 ms | **11.62311 ms** | **4.284%** | 6/6 |
+| 2048 token | 12.18410 ms | **11.67051 ms** | **4.209%** | 6/6 |
+
+两档各 255 步完整 BF16 logits finite 且逐位一致。全部 24 次正式请求的 256 个 token 匹配同权重基线，均 255 Replay、1 Reuse、0 新 Capture，Eager 来自 Prefill。INT4 Reference 调用为 0，KV、GDN 与活跃 Graph 回收检查通过。双臂独立缓存和 Graph 共用模型，PyTorch 峰值分配 19.78 GiB。
+
+## GPU 节点归因
+
+独立运行捕获短档各 32 次稳态 Replay，原始 SQLite 经 SHA256 核对并在本机复算。准备区间由 QKV INT4 节点和两次 KV 写入界定，覆盖 16 层。门控区间由 SDPA 结束及 O projection GEMV 界定，候选连续 gate 布局省掉原 reshape 拷贝。两臂生成序列一致。
+
+| GPU 时间线 / Decode | 控制 | 候选 |
+|---|---:|---:|
+| QKV 准备节点 | 528 | 192 |
+| QKV 准备累计时间 | 0.55910 ms | 0.21355 ms |
+| Attention 门控节点 | 48 | 32 |
+| Attention 门控累计时间 | 0.05700 ms | 0.03136 ms |
+| 全 Graph 节点 | 1609 | 1257 |
+| 全 Graph kernel 首尾跨度中位数 | 11.95987 ms | 11.46027 ms |
+| Graph 内部空隙中位数 | 0.39824 ms | 0.33044 ms |
+
+全图少 352 个节点，QKV 准备与门控累计少 0.37119 ms。诊断时间线与无 profiler 的 TPOT 单独统计。两份 Nsight 报告及 SQLite 位于 `/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/attention-prepare-20261129-d1a8102`。仓库保留源文件哈希、逐步验证、配对数据及 [复算脚本](analyze_trace.py)。

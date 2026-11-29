@@ -1,0 +1,35 @@
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+ATTENTION_PREPARE_MODEL_DIAGNOSTIC native_stats repeat128 255 None
+ATTENTION_PREPARE_PROFILE control
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-15c5.qdstrm'
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-acc2.qdstrm'
+
+[1/2] [0%                          ] graph.1.nsys-repProcessing events...
+
+[1/2] [0%                          ] graph.1.nsys-rep
+[1/2] [0%                          ] graph.1.nsys-rep
+[1/2] [13%                         ] graph.1.nsys-rep
+[1/2] [====27%                     ] graph.1.nsys-rep
+[1/2] [========40%                 ] graph.1.nsys-rep
+[1/2] [===========50%              ] graph.1.nsys-rep
+[1/2] [========================100%] graph.1.nsys-rep
+[1/2] [========================100%] graph.1.nsys-rep
+
+[2/2] [0%                          ] graph.2.nsys-rep
+[2/2] [0%                          ] graph.2.nsys-rep
+[2/2] [0%                          ] graph.2.nsys-rep
+[2/2] [=16%                        ] graph.2.nsys-rep
+[2/2] [======33%                   ] graph.2.nsys-rep
+[2/2] [==========49%               ] graph.2.nsys-rep
+[2/2] [===========50%              ] graph.2.nsys-rep
+[2/2] [========================100%] graph.2.nsys-rep
+[2/2] [========================100%] graph.2.nsys-rep
+ATTENTION_PREPARE_PROFILE candidate
+ATTENTION_PREPARE_MODEL_COMPLETE native_stats
+Generated:
+	/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/attention-prepare-20261129-d1a8102/graph.1.nsys-rep
+	/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/attention-prepare-20261129-d1a8102/graph.2.nsys-rep
