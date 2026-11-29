@@ -159,3 +159,9 @@ Shared-W4 SM120 shape. For an initialized single-token GDN state it combines
 the projection's BF16 cast, width-four convolution, and Q/K head expansion in
 one launch. The original Conv output and state rounding are preserved.
 [RTX 5090 paired Decode evidence](../../results/shared_w4/20261129_decode_gdn_conv_pack/SUMMARY.md)
+
+`--fuse-attention-decode-prepare` requires `--stack-attention-qkv` on the
+Shared-W4 SM120 shape. It retains the native FP32 Q/K normalization statistics
+and fuses the remaining normalization, BF16-rounded partial RoPE and output
+layout for single-token Decode.
+[RTX 5090 paired Decode evidence](../../results/shared_w4/20261129_decode_attention_prepare/SUMMARY.md)
