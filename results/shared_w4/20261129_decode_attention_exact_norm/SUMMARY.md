@@ -5,3 +5,11 @@
 Nsight 记录 Q 的 FP32 mean 以 32×16 线程块启动，K 以 64×4 启动。按实际归约结构分别实现两条候选。第一条融合 BF16 舍入和平方，保留两个原生 mean，在输出 kernel 内做 rsqrt、Norm 和 partial RoPE。第二条显式复现向量分量累加、K 的跨 warp 相加，以及两个路径共同的降序 shuffle 依赖树，将准备阶段压缩为单个 kernel。两条候选均按原有位置做 BF16 舍入。[PyTorch CUDA 归约源码](https://github.com/pytorch/pytorch/blob/cf30153c4c131c8164ee7798e5022d810682e2cb/aten/src/ATen/native/cuda/Reduce.cuh)
 
 验收从 16 组输入的多幅度、动态范围和换位置 Replay 开始，检查 FP32 inverse RMS 和 BF16 Q/K/V/gate 逐位一致。通过微基准后才进入真实 27B。整机复用上一轮相同的 128/2048 输入、权重和 #33–#240 稳态 Decode 窗口，交替 AB/BA 配对；逐步 logits 校验独立于正式计时。
+
+## 同权重 SGLang 时间线的定位依据
+
+与已归档的 SGLang 0.5.23 短档节点捕获核对了权重及配置 SHA256、完整 128 个输入 ID 和完整 256 个输出 ID，均相同。两份 SQLite 各采集第 33 个输出之后的 32 次 Replay，来自独立时段。基线 Mini 的 QKV 准备平均累计 0.21449 ms/步。SGLang 的 `_fused_qk_rmsnorm_rope_gate_kernel` 平均累计 0.03266 ms/步，每步 16 次。SGLang 的 GPU KV 写入另计 0.01621 ms/步，Mini 的两次 `index_copy_` 也在准备区间之外。该差值是定位本轮的依据。三引擎正式 TPOT 仍使用无 profiler 的结果。[SGLang 节点捕获](../20261129_decode_sglang_nodes/SUMMARY.md) · [三引擎正式基线](../20261129_decode_residual_norm/SUMMARY.md)
+
+## 复算
+
+`analyze_trace.py` 从 SQLite 按已验证的投影、KV 写入与 gather 边界识别准备阶段。`verify.py` 检查各候选的数值记录、重算 GPU 微基准和整机配对，并校验逐步 Replay、输入、输出和时间窗口。
