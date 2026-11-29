@@ -1,0 +1,452 @@
+{
+  "varlen_sdpa": {
+    "source": "graph.1.sqlite",
+    "stats": {
+      "replays": 32,
+      "graph_span_median_ms": 12.136456500000001,
+      "gpu_busy_mean_ms": 11.70690309375,
+      "graph_internal_gap_median_ms": 0.42863950000000006,
+      "stream_overlap_mean_ms": 0.39669815625,
+      "attention_kernels": {
+        "fmha_cutlassF_bf16_aligned_32x128_gmem_sm80": {
+          "calls_per_step": 16,
+          "mean_ms_per_step": 0.443993125
+        },
+        "gather_kv": {
+          "calls_per_step": 16,
+          "mean_ms_per_step": 0.03056396875
+        }
+      },
+      "attention_ms_per_step": 0.47455709375,
+      "graph_nodes_per_step": 1753.0
+    },
+    "streams": {
+      "replays": 32,
+      "primary_stream": 141,
+      "gpu_busy_mean_ms": 11.70690309375,
+      "graph_span_median_ms": 12.136456500000001,
+      "graph_internal_gap_median_ms": 0.42863950000000006,
+      "stream_overlap_mean_ms": 0.39669815625,
+      "stream_overlap_ms_by_replay": [
+        0.395647,
+        0.395391,
+        0.399391,
+        0.395999,
+        0.397695,
+        0.394175,
+        0.400191,
+        0.395551,
+        0.397471,
+        0.397727,
+        0.396607,
+        0.397279,
+        0.396,
+        0.395136,
+        0.397279,
+        0.39744,
+        0.396799,
+        0.394336,
+        0.395328,
+        0.397792,
+        0.395903,
+        0.396895,
+        0.396511,
+        0.396415,
+        0.397567,
+        0.397855,
+        0.394879,
+        0.396543,
+        0.397695,
+        0.395647,
+        0.396894,
+        0.398303
+      ],
+      "intra_stream_timestamp_overlap_mean_ms": 0.0,
+      "streams": [
+        {
+          "id": 141,
+          "cumulative_ms_per_decode": 10.4257575625,
+          "kernels": [
+            {
+              "symbol": "int4_gemv_symmetric_rowpair_kernel",
+              "total_calls": 2048,
+              "ms_per_decode": 3.6930228125
+            },
+            {
+              "symbol": "int4_down_fixed_pairs",
+              "total_calls": 2048,
+              "ms_per_decode": 2.04797
+            },
+            {
+              "symbol": "int4_gemv_group128_kernel",
+              "total_calls": 2560,
+              "ms_per_decode": 1.29094421875
+            },
+            {
+              "symbol": "packed_gemv_kernel",
+              "total_calls": 32,
+              "ms_per_decode": 1.18986159375
+            },
+            {
+              "symbol": "fmha_cutlassF_bf16_aligned_32x128_gmem_sm80",
+              "total_calls": 512,
+              "ms_per_decode": 0.443993125
+            },
+            {
+              "symbol": "vectorized_elementwise_kernel",
+              "total_calls": 16320,
+              "ms_per_decode": 0.36531715625
+            },
+            {
+              "symbol": "int4_gemv_warp_reduce_kernel",
+              "total_calls": 1536,
+              "ms_per_decode": 0.3337391875
+            },
+            {
+              "symbol": "elementwise_kernel",
+              "total_calls": 6176,
+              "ms_per_decode": 0.24094265625
+            },
+            {
+              "symbol": "fused_recurrent_gated_delta_rule_fwd_kernel",
+              "total_calls": 1536,
+              "ms_per_decode": 0.18016475
+            },
+            {
+              "symbol": "_decode_rmsnorm",
+              "total_calls": 4128,
+              "ms_per_decode": 0.16847290625
+            },
+            {
+              "symbol": "CatArrayBatchedCopy",
+              "total_calls": 2048,
+              "ms_per_decode": 0.07948590625
+            },
+            {
+              "symbol": "unrolled_elementwise_kernel",
+              "total_calls": 1600,
+              "ms_per_decode": 0.0787506875
+            },
+            {
+              "symbol": "_gdn_ab_gates",
+              "total_calls": 1536,
+              "ms_per_decode": 0.06997796875
+            },
+            {
+              "symbol": "index_elementwise_kernel",
+              "total_calls": 1056,
+              "ms_per_decode": 0.055938875
+            },
+            {
+              "symbol": "reduce_kernel",
+              "total_calls": 1056,
+              "ms_per_decode": 0.05155796875
+            },
+            {
+              "symbol": "_gated_decode_norm",
+              "total_calls": 1536,
+              "ms_per_decode": 0.051084875
+            },
+            {
+              "symbol": "_gate_up_epilogue",
+              "total_calls": 2048,
+              "ms_per_decode": 0.04945290625
+            },
+            {
+              "symbol": "gather_kv",
+              "total_calls": 512,
+              "ms_per_decode": 0.03056396875
+            },
+            {
+              "symbol": "CatArrayBatchedCopy_vectorized",
+              "total_calls": 64,
+              "ms_per_decode": 0.001609
+            },
+            {
+              "symbol": "indexSelectSmallIndex",
+              "total_calls": 32,
+              "ms_per_decode": 0.00155
+            },
+            {
+              "symbol": "_scatter_gather_elementwise_kernel",
+              "total_calls": 32,
+              "ms_per_decode": 0.001357
+            }
+          ]
+        },
+        {
+          "id": 142,
+          "cumulative_ms_per_decode": 1.6778436875,
+          "kernels": [
+            {
+              "symbol": "int4_gemv_symmetric_rowpair_kernel",
+              "total_calls": 1536,
+              "ms_per_decode": 1.45181909375
+            },
+            {
+              "symbol": "elementwise_kernel",
+              "total_calls": 3072,
+              "ms_per_decode": 0.11556171875
+            },
+            {
+              "symbol": "_update",
+              "total_calls": 1536,
+              "ms_per_decode": 0.06570296875
+            },
+            {
+              "symbol": "vectorized_elementwise_kernel",
+              "total_calls": 1536,
+              "ms_per_decode": 0.04475990625
+            }
+          ]
+        }
+      ],
+      "kernel_pair_overlap": [
+        {
+          "primary": "int4_gemv_warp_reduce_kernel",
+          "secondary": "int4_gemv_symmetric_rowpair_kernel",
+          "ms_per_decode": 0.3267201875
+        },
+        {
+          "primary": "_gdn_ab_gates",
+          "secondary": "int4_gemv_symmetric_rowpair_kernel",
+          "ms_per_decode": 0.06997796875
+        }
+      ]
+    }
+  },
+  "paged_k8": {
+    "source": "graph.2.sqlite",
+    "stats": {
+      "replays": 32,
+      "graph_span_median_ms": 12.2139025,
+      "gpu_busy_mean_ms": 11.755390437500001,
+      "graph_internal_gap_median_ms": 0.4470875000000003,
+      "stream_overlap_mean_ms": 0.41019540625,
+      "attention_kernels": {
+        "qk_k8": {
+          "calls_per_step": 16,
+          "mean_ms_per_step": 0.39003665625
+        },
+        "prepare_probs": {
+          "calls_per_step": 16,
+          "mean_ms_per_step": 0.01639
+        },
+        "pv_k8": {
+          "calls_per_step": 16,
+          "mean_ms_per_step": 0.14250578125
+        },
+        "merge_tiles": {
+          "calls_per_step": 16,
+          "mean_ms_per_step": 0.011515
+        }
+      },
+      "attention_ms_per_step": 0.5604474375,
+      "graph_nodes_per_step": 1785.0
+    },
+    "streams": {
+      "replays": 32,
+      "primary_stream": 143,
+      "gpu_busy_mean_ms": 11.755390437500001,
+      "graph_span_median_ms": 12.2139025,
+      "graph_internal_gap_median_ms": 0.4470875000000003,
+      "stream_overlap_mean_ms": 0.41019540625,
+      "stream_overlap_ms_by_replay": [
+        0.40368,
+        0.40416,
+        0.407423,
+        0.403871,
+        0.409248,
+        0.407647,
+        0.407232,
+        0.405919,
+        0.406464,
+        0.408576,
+        0.410334,
+        0.413599,
+        0.411007,
+        0.408704,
+        0.410112,
+        0.409727,
+        0.409056,
+        0.412863,
+        0.407424,
+        0.411615,
+        0.411711,
+        0.412222,
+        0.410303,
+        0.41216,
+        0.41472,
+        0.411743,
+        0.416159,
+        0.414239,
+        0.41184,
+        0.410656,
+        0.416,
+        0.415839
+      ],
+      "intra_stream_timestamp_overlap_mean_ms": 0.0,
+      "streams": [
+        {
+          "id": 143,
+          "cumulative_ms_per_decode": 10.4891511875,
+          "kernels": [
+            {
+              "symbol": "int4_gemv_symmetric_rowpair_kernel",
+              "total_calls": 2048,
+              "ms_per_decode": 3.69861159375
+            },
+            {
+              "symbol": "int4_down_fixed_pairs",
+              "total_calls": 2048,
+              "ms_per_decode": 2.043816
+            },
+            {
+              "symbol": "int4_gemv_group128_kernel",
+              "total_calls": 2560,
+              "ms_per_decode": 1.27704734375
+            },
+            {
+              "symbol": "packed_gemv_kernel",
+              "total_calls": 32,
+              "ms_per_decode": 1.1904193125
+            },
+            {
+              "symbol": "qk_k8",
+              "total_calls": 512,
+              "ms_per_decode": 0.39003665625
+            },
+            {
+              "symbol": "vectorized_elementwise_kernel",
+              "total_calls": 16320,
+              "ms_per_decode": 0.35493240625
+            },
+            {
+              "symbol": "int4_gemv_warp_reduce_kernel",
+              "total_calls": 1536,
+              "ms_per_decode": 0.3473314375
+            },
+            {
+              "symbol": "elementwise_kernel",
+              "total_calls": 6176,
+              "ms_per_decode": 0.2405836875
+            },
+            {
+              "symbol": "fused_recurrent_gated_delta_rule_fwd_kernel",
+              "total_calls": 1536,
+              "ms_per_decode": 0.18372165625
+            },
+            {
+              "symbol": "_decode_rmsnorm",
+              "total_calls": 4128,
+              "ms_per_decode": 0.16251996875
+            },
+            {
+              "symbol": "pv_k8",
+              "total_calls": 512,
+              "ms_per_decode": 0.14250578125
+            },
+            {
+              "symbol": "CatArrayBatchedCopy",
+              "total_calls": 2048,
+              "ms_per_decode": 0.07854990625
+            },
+            {
+              "symbol": "unrolled_elementwise_kernel",
+              "total_calls": 1600,
+              "ms_per_decode": 0.07853890625
+            },
+            {
+              "symbol": "_gdn_ab_gates",
+              "total_calls": 1536,
+              "ms_per_decode": 0.06991296875
+            },
+            {
+              "symbol": "index_elementwise_kernel",
+              "total_calls": 1056,
+              "ms_per_decode": 0.055097875
+            },
+            {
+              "symbol": "reduce_kernel",
+              "total_calls": 1056,
+              "ms_per_decode": 0.05152084375
+            },
+            {
+              "symbol": "_gated_decode_norm",
+              "total_calls": 1536,
+              "ms_per_decode": 0.0472229375
+            },
+            {
+              "symbol": "_gate_up_epilogue",
+              "total_calls": 2048,
+              "ms_per_decode": 0.04457290625
+            },
+            {
+              "symbol": "prepare_probs",
+              "total_calls": 512,
+              "ms_per_decode": 0.01639
+            },
+            {
+              "symbol": "merge_tiles",
+              "total_calls": 512,
+              "ms_per_decode": 0.011515
+            },
+            {
+              "symbol": "indexSelectSmallIndex",
+              "total_calls": 32,
+              "ms_per_decode": 0.001544
+            },
+            {
+              "symbol": "CatArrayBatchedCopy_vectorized",
+              "total_calls": 64,
+              "ms_per_decode": 0.001399
+            },
+            {
+              "symbol": "_scatter_gather_elementwise_kernel",
+              "total_calls": 32,
+              "ms_per_decode": 0.001361
+            }
+          ]
+        },
+        {
+          "id": 144,
+          "cumulative_ms_per_decode": 1.67643465625,
+          "kernels": [
+            {
+              "symbol": "int4_gemv_symmetric_rowpair_kernel",
+              "total_calls": 1536,
+              "ms_per_decode": 1.45643296875
+            },
+            {
+              "symbol": "elementwise_kernel",
+              "total_calls": 3072,
+              "ms_per_decode": 0.11153384375
+            },
+            {
+              "symbol": "_update",
+              "total_calls": 1536,
+              "ms_per_decode": 0.06414390625
+            },
+            {
+              "symbol": "vectorized_elementwise_kernel",
+              "total_calls": 1536,
+              "ms_per_decode": 0.0443239375
+            }
+          ]
+        }
+      ],
+      "kernel_pair_overlap": [
+        {
+          "primary": "int4_gemv_warp_reduce_kernel",
+          "secondary": "int4_gemv_symmetric_rowpair_kernel",
+          "ms_per_decode": 0.3402824375
+        },
+        {
+          "primary": "_gdn_ab_gates",
+          "secondary": "int4_gemv_symmetric_rowpair_kernel",
+          "ms_per_decode": 0.06991296875
+        }
+      ]
+    }
+  }
+}

@@ -35,3 +35,22 @@
 | 中位数 | **12.24910** | **12.31488** | **+0.508%** |
 
 六组依次交替 AB/BA。TPOT 由输出 #33 至 #240 的 207 个 CPU 可见输出间隔计算。配对变化逐对计算后取中位数。正式数据不含逐步 logits 校验和 profiler。GPU 进程退出 0。根据这轮整机结果，短档继续使用变长 SDPA。微基准收益未传递到整机，具体开销需依据两臂真实节点时间线归因。
+
+## 真实 27B · GPU 节点归因
+
+另起一次 Nsight Systems 2025.6.3 诊断，驱动提交 `c01c9b8cbef487664499affc9cbe9ddbdce586f3`。同一进程和模型分别捕获两臂输出 #34–#65 的 32 次稳态 Replay。每步 16 层 Attention 的 kernel 由 GPU 节点确认。两臂完整输出一致，255 步 logits 仍逐位一致。两份 SQLite 已核对 SHA256，`compare_profile.py` 可独立重算。
+
+| GPU 测量 / Decode | 变长 SDPA | 分页 K8 |
+|---|---:|---:|
+| Attention 累计 | 0.47456 ms | 0.56045 ms |
+| Attention 节点数 | 32 | 64 |
+| 全 Graph 节点数 | 1753 | 1785 |
+| GPU 首尾跨度中位数 | 12.13646 ms | 12.21390 ms |
+| GPU 忙时间并集均值 | 11.70690 ms | 11.75539 ms |
+| Graph 内部空隙中位数 | 0.42864 ms | 0.44709 ms |
+
+原路径由 16 个 SDPA 节点（0.44399 ms）及 16 个 gather 节点（0.03056 ms）组成。候选路径的 QK（0.39004 ms）和 PV（0.14251 ms）合计 0.53254 ms，加上概率准备（0.01639 ms）及合并（0.01152 ms）共 0.56045 ms。两臂 Attention GPU 开销差为 0.08589 ms/步，节点首尾跨度差为 0.07745 ms，方向与正式配对一致。微基准反复访问固定的 KV bank，完整执行同时访问模型权重与中间张量。缓存或资源竞争是待测假设，本轮未采集硬件计数器。Nsight 的阶段采集用法见 [NVIDIA 文档](https://docs.nvidia.com/nsight-systems/UserGuide/)。
+
+短档继续使用变长 SDPA。真实时间线中，基线的 MLP Gate/Up 仍为 3.693 ms/步，MLP Down 为 2.048 ms/步，GDN QKV/Z 为 1.452 ms/步。后续单算子收益需在相同的整机窗口再次验证。
+
+两份原始 `.nsys-rep`、SQLite 和完整日志保存在 `/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/short-k8-profile-20261129-c01c9b8`，仓库保留哈希、原始 JSON 和复算脚本。
