@@ -78,6 +78,7 @@ class GatedDeltaNet(nn.Module):
         self.fuse_decode_conv = False
         self.stacked_ab = None
         self.fuse_ab_gates = False
+        self._decode_ab_stream = None
         self.register_buffer("negative_exp_a", None, persistent=False)
         self.stacked_qkv_z = None
         self.fuse_qkv_z = False
@@ -143,8 +144,24 @@ class GatedDeltaNet(nn.Module):
             setattr(self.in_proj_z, field, z)
         self.stacked_qkv_z = packed
 
+    def _fused_decode_gates(self, x):
+        from mini_llm.ops.gdn_ab_gates import fused_gdn_ab_gates
+        from mini_llm.ops.int4_linear import extension
+
+        ab = extension("gemv_warp_reduce")(*self.stacked_ab, x.reshape(-1).contiguous(), 128)
+        return fused_gdn_ab_gates(ab, self.negative_exp_a, self.dt_bias)
+
     def forward(self, x, state):
         c, t = self.cfg, x.shape[0]
+        stacked_ab = self.stacked_ab is not None and t == 1
+        fused_ab = stacked_ab and self.fuse_ab_gates
+        ab_stream = self._decode_ab_stream if fused_ab else None
+        if ab_stream is not None:
+            primary = torch.cuda.current_stream(x.device)
+            ab_stream.wait_stream(primary)
+            with torch.cuda.stream(ab_stream):
+                decay, beta = self._fused_decode_gates(x)
+
         z = None
         if self.fuse_qkv_z and t == 1 and self.stacked_qkv_z is not None:
             from mini_llm.ops.int4_linear import extension
@@ -171,19 +188,23 @@ class GatedDeltaNet(nn.Module):
         if z is None:
             z = self.in_proj_z(x)
         z = z.reshape(t * c.linear_num_value_heads, c.linear_value_head_dim)
-        if self.stacked_ab is not None and t == 1:
+        if ab_stream is not None:
+            primary.wait_stream(ab_stream)
+            # The read-only activation stays live until both arms have joined.
+            # Mark the auxiliary outputs as used by the primary stream in eager warmup.
+            decay.record_stream(primary)
+            beta.record_stream(primary)
+        elif fused_ab:
+            decay, beta = self._fused_decode_gates(x)
+        elif stacked_ab:
             from mini_llm.ops.int4_linear import extension
             ab = extension("gemv_warp_reduce")(*self.stacked_ab, x.reshape(-1).contiguous(), 128)
-            if self.fuse_ab_gates:
-                from mini_llm.ops.gdn_ab_gates import fused_gdn_ab_gates
-                decay, beta = fused_gdn_ab_gates(ab, self.negative_exp_a, self.dt_bias)
-            else:
-                b, a = ab.to(x.dtype).reshape(1, -1).chunk(2, dim=-1)
-                beta = b.sigmoid().unsqueeze(0)
+            b, a = ab.to(x.dtype).reshape(1, -1).chunk(2, dim=-1)
+            beta = b.sigmoid().unsqueeze(0)
         else:
             beta = self.in_proj_b(x).sigmoid().unsqueeze(0)
             a = self.in_proj_a(x)
-        if not (self.fuse_ab_gates and self.stacked_ab is not None and t == 1):
+        if not fused_ab:
             decay = (-self.A_log.float().exp() *
                      F.softplus(a.float() + self.dt_bias)).unsqueeze(0)
         output, last_state = delta_forward(q, k, v, decay, beta, state, self.backend)
