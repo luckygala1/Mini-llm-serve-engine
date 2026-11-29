@@ -165,3 +165,8 @@ Shared-W4 SM120 shape. It retains the native FP32 Q/K normalization statistics
 and fuses the remaining normalization, BF16-rounded partial RoPE and output
 layout for single-token Decode.
 [RTX 5090 paired Decode evidence](../../results/shared_w4/20261129_decode_attention_prepare/SUMMARY.md)
+
+`--fuse-decode-residual-norm` enables the single-token graph epilogue on the
+prepared Shared-W4 SM120 decoder. The kernel retains the BF16 projection and
+residual rounding points, then produces both the next residual and the
+normalized input. [RTX 5090 paired evidence](../../results/shared_w4/20261129_decode_residual_norm/SUMMARY.md)

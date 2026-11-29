@@ -66,7 +66,7 @@ class PagedAttention(nn.Module):
 
         self.prepare_decode_qkv = prepare
 
-    def forward(self, x, cos, sin, metadata, kv_cache):
+    def forward(self, x, cos, sin, metadata, kv_cache, *, raw_gemv=False):
         t, d = x.shape[0], self.cfg.head_dim
         prepared = None
         if self.fuse_qkv and t == 1 and self.stacked_qkv is not None:
@@ -93,7 +93,7 @@ class PagedAttention(nn.Module):
             q, k, v, gate = prepared
         y = self.backend.forward(q, k, v, self.kv_layer_slot, metadata, kv_cache)
         y = y.reshape(t, -1) * torch.sigmoid(gate.reshape(t, -1))
-        return self.o_proj(y)
+        return self.o_proj(y, raw_gemv=True) if raw_gemv else self.o_proj(y)
 
 
 class GatedDeltaNet(nn.Module):
@@ -189,7 +189,7 @@ class GatedDeltaNet(nn.Module):
         ab = extension("gemv_warp_reduce")(*self.stacked_ab, x.reshape(-1).contiguous(), 128)
         return fused_gdn_ab_gates(ab, self.negative_exp_a, self.dt_bias)
 
-    def forward(self, x, state, *, ab_stream=None, packed_conv=False):
+    def forward(self, x, state, *, ab_stream=None, packed_conv=False, raw_gemv=False):
         c, t = self.cfg, x.shape[0]
         stacked_ab = self.stacked_ab is not None and t == 1
         fused_ab = stacked_ab and self.fuse_ab_gates
@@ -257,7 +257,7 @@ class GatedDeltaNet(nn.Module):
         state.recurrent.copy_(last_state)
         state.initialized = True
         output = self.norm(output.reshape_as(z), z).reshape(t, vd)
-        return self.out_proj(output)
+        return self.out_proj(output, raw_gemv=True) if raw_gemv else self.out_proj(output)
 
 
 class MLP(nn.Module):
@@ -301,7 +301,8 @@ class MLP(nn.Module):
         self.stacked_gate_up = tuple(packed)
         self.stacked_gemv_kernel = gate_kind
 
-    def forward(self, x):
+    def forward(self, x, *, raw_gemv=False):
+        output = {"raw_gemv": True} if raw_gemv else {}
         if self.stacked_gate_up is not None and x.numel() == x.shape[-1]:
             from mini_llm.ops.int4_linear import extension
             y = extension(self.stacked_gemv_kernel)(*self.stacked_gate_up, x.reshape(-1).contiguous(), 128)
@@ -311,14 +312,14 @@ class MLP(nn.Module):
             gate, up = y.reshape(*x.shape[:-1], -1).chunk(2, dim=-1)
             if self.fuse_gate_up:
                 from mini_llm.ops.gate_up_epilogue import fused_gate_up
-                return self.down_proj(fused_gate_up(gate, up))
-            return self.down_proj(F.silu(gate) * up)
+                return self.down_proj(fused_gate_up(gate, up), **output)
+            return self.down_proj(F.silu(gate) * up, **output)
         if self.fuse_gate_up and x.numel() == x.shape[-1]:
             from mini_llm.ops.gate_up_epilogue import fused_gate_up
             gate = self.gate_proj(x, raw_gemv=True)
             up = self.up_proj(x, raw_gemv=True)
-            return self.down_proj(fused_gate_up(gate, up))
-        return self.down_proj(F.silu(self.gate_proj(x)) * self.up_proj(x))
+            return self.down_proj(fused_gate_up(gate, up), **output)
+        return self.down_proj(F.silu(self.gate_proj(x)) * self.up_proj(x), **output)
 
 
 class DecoderLayer(nn.Module):
@@ -333,17 +334,24 @@ class DecoderLayer(nn.Module):
         else:
             self.linear_attn = GatedDeltaNet(cfg, index, gdn_backend)
 
-    def forward(self, x, cos, sin, metadata, kv_cache, request_id, gdn_states, *, gdn_ab_stream=None):
-        h = self.input_layernorm(x)
+    def forward(self, x, cos, sin, metadata, kv_cache, request_id, gdn_states, *, gdn_ab_stream=None,
+                residual_norm=None, normalized=None, next_norm=None):
+        output = {"raw_gemv": True} if residual_norm is not None else {}
+        h = self.input_layernorm(x) if normalized is None else normalized
         if self.kind == "full_attention":
-            h = self.self_attn(h, cos, sin, metadata, kv_cache)
+            h = self.self_attn(h, cos, sin, metadata, kv_cache, **output)
         else:
             state = gdn_states.get(request_id, self.index)
             if self.linear_attn.decode_conv_pack is not None and metadata.is_prefill == [False]:
-                h = self.linear_attn(h, state, ab_stream=gdn_ab_stream, packed_conv=True)
+                h = self.linear_attn(h, state, ab_stream=gdn_ab_stream, packed_conv=True, **output)
             else:
-                h = (self.linear_attn(h, state) if gdn_ab_stream is None
-                     else self.linear_attn(h, state, ab_stream=gdn_ab_stream))
+                h = (self.linear_attn(h, state, **output) if gdn_ab_stream is None
+                     else self.linear_attn(h, state, ab_stream=gdn_ab_stream, **output))
+        if residual_norm is not None:
+            post = self.post_attention_layernorm
+            x, normalized = residual_norm(x, h, post.weight, post.eps)
+            h = self.mlp(normalized, raw_gemv=True)
+            return residual_norm(x, h, next_norm.weight, next_norm.eps)
         x = x + h
         return x + self.mlp(self.post_attention_layernorm(x))
 
@@ -356,6 +364,7 @@ class Qwen35ForCausalLM(nn.Module):
         if gdn_backend not in {"transformers", "reference"}:
             raise ValueError("Unknown GDN backend")
         self.config, self.gdn_backend = config, gdn_backend
+        self.decode_residual_norm = None
         self.attention_slots = {layer: i for i, layer in enumerate(config.attention_layers)}
         self.embed_tokens = nn.Embedding(config.vocab_size, config.hidden_size)
         self.layers = nn.ModuleList(DecoderLayer(config, i, attention_backend, self.attention_slots, gdn_backend)
@@ -363,6 +372,29 @@ class Qwen35ForCausalLM(nn.Module):
         self.norm = RMSNorm(config.hidden_size, config.rms_norm_eps)
         self.rotary_emb = TextRotary(config)
         self.lm_head = nn.Linear(config.hidden_size, config.vocab_size, bias=False)
+
+    def prepare_fused_decode_residual_norm(self):
+        from mini_llm.ops.int4_linear import Int4Linear
+
+        device = self.norm.weight.device
+        norms = [self.norm]
+        projections = []
+        for layer in self.layers:
+            norms.extend((layer.input_layernorm, layer.post_attention_layernorm))
+            mixer = layer.self_attn.o_proj if layer.kind == "full_attention" else layer.linear_attn.out_proj
+            projections.extend((mixer, layer.mlp.down_proj))
+        if (len(self.layers) != 64 or self.config.hidden_size != 5120 or device.type != "cuda"
+                or torch.cuda.get_device_capability(device) != (12, 0)
+                or any(not norm.fuse_decode_norm or norm.gated or norm.weight.shape != (5120,)
+                       or norm.weight.dtype != torch.bfloat16 or norm.weight.device != device
+                       or not norm.weight.is_contiguous() for norm in norms)
+                or any(not isinstance(proj, Int4Linear) or proj.backend != "cuda"
+                       or proj.out_features != 5120 or proj.bias is not None or proj.qweight.device != device
+                       for proj in projections)):
+            raise ValueError("Fused residual norm requires the prepared Shared-W4 SM120 decoder")
+        from mini_llm.ops.residual_norm import residual_norm
+
+        self.decode_residual_norm = residual_norm
 
     def forward_decode_token(self, input_ids, positions, metadata, kv_cache,
                              gdn_states, request_id, *, gdn_ab_stream=None) -> torch.Tensor:
@@ -380,9 +412,18 @@ class Qwen35ForCausalLM(nn.Module):
         x = self.embed_tokens(input_ids)
         cos, sin = self.rotary_emb(positions, x.dtype)
         stream = {"gdn_ab_stream": gdn_ab_stream} if gdn_ab_stream is not None else {}
-        for layer in self.layers:
-            x = layer(x, cos, sin, metadata, kv_cache, request_id, gdn_states, **stream)
-        x = self.norm(x)
+        if self.decode_residual_norm is None:
+            for layer in self.layers:
+                x = layer(x, cos, sin, metadata, kv_cache, request_id, gdn_states, **stream)
+            x = self.norm(x)
+        else:
+            normalized = self.layers[0].input_layernorm(x)
+            for index, layer in enumerate(self.layers):
+                next_norm = self.layers[index + 1].input_layernorm if index + 1 < len(self.layers) else self.norm
+                x, normalized = layer(x, cos, sin, metadata, kv_cache, request_id, gdn_states,
+                                      residual_norm=self.decode_residual_norm, normalized=normalized,
+                                      next_norm=next_norm, **stream)
+            x = normalized
         if isinstance(self.lm_head, PackedBF16Head):
             return self.lm_head.forward_decode(x)
         return self.lm_head(x)
