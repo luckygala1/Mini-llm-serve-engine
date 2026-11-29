@@ -55,3 +55,16 @@
 | 2048 token | 12.17211 / 12.17289 / 12.17523 | **12.17289 ms** | 82.15 |
 
 增量收益以同进程的 AB/BA 配对统计为准。常规入口日志与逐步输出时间保存在 [integrated](integrated/)。
+
+## 本轮同批次三引擎
+
+在同一 5090 上，常规 Mini、vLLM 0.34.0、SGLang 0.5.23 顺序执行。共用经哈希验证的权重、模型配置、固定输入及 BF16 KV。单请求 Greedy、256 输出，每档 3 次正式请求，统一统计输出 #33 至 #240。关闭前缀缓存。SGLang 使用上次已验证的进程内 Marlin N96 补齐适配，实际执行的源码哈希均已核对。
+
+| 输入 | Mini TPOT / token/s | vLLM TPOT / token/s | SGLang TPOT / token/s |
+|---|---:|---:|---:|
+| 128 token | **12.051 ms / 82.98** | 12.856 ms / 77.78 | 11.150 ms / 89.68 |
+| 2048 token | **12.173 ms / 82.15** | 12.915 ms / 77.43 | 11.220 ms / 89.13 |
+
+Mini 的 TPOT 比 vLLM 低 **6.27% / 5.75%**，比 SGLang 高 **8.07% / 8.50%**。短档三引擎每次请求的 256 个 token 完全一致，两档 Mini 与 vLLM 的 token 也完全一致。长档 SGLang 三次相对 Mini 分别从第 47、21、21 个输出分叉，长档 SGLang 延迟对应同输入、同权重下的实际不同续文。最初同权重 Mini 的 TPOT 为 16.3035 / 19.4876 ms。以同一输出窗口比较，本轮常规入口的历史累计降幅为 26.09% / 37.54%。
+
+从原始输出时间戳和 Token IDs 在本机复算，与远端 `comparison.json` 逐字一致。此次三引擎复测退出 0。数据、环境与日志见 [external](external/)，入口三次独立数据见 [integrated](integrated/)。原始文件位于 `/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-conv-pack-external-20261129-91468df`。
