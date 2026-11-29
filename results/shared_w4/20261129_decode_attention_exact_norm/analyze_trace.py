@@ -4,6 +4,7 @@ import argparse
 import importlib.util
 import json
 from pathlib import Path
+import sqlite3
 from statistics import fmean, median
 
 
@@ -11,6 +12,18 @@ previous = Path(__file__).resolve().parents[1] / "20261129_decode_attention_prep
 spec = importlib.util.spec_from_file_location("attention_trace", previous)
 earlier = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(earlier)
+
+
+def kernel_groups(path, replays):
+    with sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True) as db:
+        rows = db.execute("""
+            SELECT s.value,k.gridX,k.gridY,k.gridZ,COUNT(*),SUM(k.end-k.start)
+            FROM CUPTI_ACTIVITY_KIND_KERNEL k JOIN StringIds s ON s.id = k.shortName
+            WHERE k.graphNodeId > 0 GROUP BY s.id,k.gridX,k.gridY,k.gridZ ORDER BY 6 DESC
+        """)
+        return [dict(kernel=name, grid=[x, y, z], calls_per_step=count / replays,
+                     cumulative_ms_per_step=ns / (replays * 1e6))
+                for name, x, y, z, count, ns in rows]
 
 
 def analyze(path):
@@ -24,6 +37,7 @@ def analyze(path):
     result["prep_ms_mean"] = fmean(step["prep_ms"] for step in steps)
     result["graph_span_ms_median"] = median(step["graph_span_ms"] for step in steps)
     result["graph_gap_ms_median"] = median(step["graph_gap_ms"] for step in steps)
+    result["kernel_groups"] = kernel_groups(path, len(steps))
     return result
 
 

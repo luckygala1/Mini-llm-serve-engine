@@ -1,0 +1,2567 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.13.0+cu132",
+  "torch_git": "cf30153c4c131c8164ee7798e5022d810682e2cb",
+  "triton": "3.7.1",
+  "rotary_dim": 64,
+  "banks": 16,
+  "tested_fields": [
+    "q",
+    "k",
+    "v",
+    "gate",
+    "inverse_rms"
+  ],
+  "checks": {
+    "native_mean": [
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      }
+    ],
+    "ordered": [
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      {
+        "timed": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        },
+        "diagnostic": {
+          "q": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "k": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "v": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "gate": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          },
+          "inverse_rms": {
+            "different": 0,
+            "nonfinite": 0,
+            "max_abs": 0.0
+          }
+        }
+      }
+    ]
+  },
+  "timings": {
+    "native_mean": {
+      "samples_us": {
+        "control": [
+          211.41700446605682,
+          211.1700028181076,
+          211.24300360679626,
+          211.21500432491302,
+          211.21899783611298,
+          211.2330049276352,
+          211.22600138187408,
+          211.22199296951294,
+          211.24300360679626,
+          211.23899519443512
+        ],
+        "native_mean": [
+          76.04099810123444,
+          75.99499821662903,
+          75.99599659442902,
+          75.9039968252182,
+          75.9890004992485,
+          75.91100037097931,
+          75.99800080060959,
+          75.91599971055984,
+          75.97500085830688,
+          75.9200006723404
+        ]
+      },
+      "median_us": {
+        "control": 211.22950315475464,
+        "native_mean": 75.9820006787777
+      },
+      "paired_drops_pct": [
+        64.03269533910982,
+        64.01240839017855,
+        64.02437226470869,
+        64.06316063206631,
+        64.0235957571349,
+        64.06290750018677,
+        64.02052763229025,
+        64.0586670718909,
+        64.0343114038819,
+        64.0596658763408
+      ],
+      "paired_drop_pct": 64.03350337149587,
+      "wins": 10
+    },
+    "ordered": {
+      "samples_us": {
+        "control": [
+          211.24400198459625,
+          211.60200238227844,
+          211.67400479316711,
+          211.53199672698975,
+          211.86600625514984,
+          211.77299320697784,
+          211.41399443149567,
+          211.51000261306763,
+          211.559996008873,
+          211.5889936685562
+        ],
+        "ordered": [
+          20.681999623775482,
+          20.596999675035477,
+          20.687999203801155,
+          20.687999203801155,
+          20.6339992582798,
+          20.589999854564667,
+          20.670000463724136,
+          20.5719992518425,
+          20.666999742388725,
+          20.688999444246292
+        ]
+      },
+      "median_us": {
+        "control": 211.5744948387146,
+        "ordered": 20.66850010305643
+      },
+      "paired_drops_pct": [
+        90.2094263366192,
+        90.2661603183579,
+        90.22648093986977,
+        90.21991966988249,
+        90.26082587622372,
+        90.27732500600732,
+        90.222974349779,
+        90.27374639606217,
+        90.23114003957443,
+        90.22208145823757
+      ],
+      "paired_drop_pct": 90.2288104897221,
+      "wins": 10
+    }
+  },
+  "eligible": [
+    "ordered",
+    "native_mean"
+  ]
+}

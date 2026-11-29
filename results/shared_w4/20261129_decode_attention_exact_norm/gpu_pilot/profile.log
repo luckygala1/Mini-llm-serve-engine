@@ -1,0 +1,17 @@
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+QK_STATS_MODEL_DIAGNOSTIC ordered repeat128 255 None
+QK_STATS_PROFILE control
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-7953.qdstrm'
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-5521.qdstrm'
+[1/2] [0%                          ] graph.1.nsys-repProcessing events...
+[1/2] [0%                          ] graph.1.nsys-rep[1/2] [0%                          ] graph.1.nsys-rep[1/2] [==21%                       ] graph.1.nsys-rep[1/2] [========42%                 ] graph.1.nsys-rep[1/2] [===========50%              ] graph.1.nsys-rep[1/2] [========================100%] graph.1.nsys-rep[1/2] [========================100%] graph.1.nsys-rep
+[2/2] [0%                          ] graph.2.nsys-rep[2/2] [0%                          ] graph.2.nsys-rep[2/2] [0%                          ] graph.2.nsys-rep[2/2] [===24%                      ] graph.2.nsys-rep[2/2] [==========49%               ] graph.2.nsys-rep[2/2] [===========50%              ] graph.2.nsys-rep[2/2] [========================100%] graph.2.nsys-rep[2/2] [========================100%] graph.2.nsys-rep
+QK_STATS_PROFILE candidate
+QK_STATS_MODEL_COMPLETE ordered
+Generated:
+	/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/attention-exact-norm-20261129-0b0cf44/results/shared_w4/20261129_decode_attention_exact_norm/graph.1.nsys-rep
+	/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/attention-exact-norm-20261129-0b0cf44/results/shared_w4/20261129_decode_attention_exact_norm/graph.2.nsys-rep

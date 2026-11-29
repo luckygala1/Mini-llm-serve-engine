@@ -1,0 +1,729 @@
+{
+  "micro": {
+    "native_mean": {
+      "comparison": {
+        "q": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "k": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "v": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "gate": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "inverse_rms": {
+          "different": 0,
+          "nonfinite": 0
+        }
+      },
+      "median_us": {
+        "control": 211.22950315475464,
+        "native_mean": 75.9820006787777
+      },
+      "paired_median_drop_pct": 64.03350337149587,
+      "wins": 10
+    },
+    "ordered": {
+      "comparison": {
+        "q": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "k": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "v": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "gate": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "inverse_rms": {
+          "different": 0,
+          "nonfinite": 0
+        }
+      },
+      "median_us": {
+        "control": 211.5744948387146,
+        "ordered": 20.66850010305643
+      },
+      "paired_median_drop_pct": 90.2288104897221,
+      "wins": 10
+    }
+  },
+  "eligible": [
+    "ordered",
+    "native_mean"
+  ],
+  "model": {
+    "ordered": {
+      "repeat128": {
+        "bitwise_logits": 255,
+        "first_differing_output": null,
+        "median_tpot_ms": {
+          "control": 11.467681710144927,
+          "candidate": 11.185251371980677
+        },
+        "paired_drops_pct": [
+          2.2948588966612005,
+          2.580981057336007,
+          2.3294213338706293,
+          2.3444519056325053,
+          2.6461538437786536,
+          2.0965892111145745
+        ],
+        "paired_median_drop_pct": 2.336936619751567,
+        "wins": 6,
+        "qualified": true
+      },
+      "wiki2048": {
+        "bitwise_logits": 255,
+        "first_differing_output": null,
+        "median_tpot_ms": {
+          "control": 11.505220434782608,
+          "candidate": 11.246469485507248
+        },
+        "paired_drops_pct": [
+          2.2854281734150494,
+          2.2740973765958294,
+          1.9197726265982262,
+          2.26143704129087,
+          2.2349150967832188,
+          2.627325385727619
+        ],
+        "paired_median_drop_pct": 2.26776720894335,
+        "wins": 6,
+        "qualified": true
+      }
+    }
+  },
+  "selected_mode": "ordered",
+  "graph": {
+    "control": {
+      "file": "graph.1.sqlite",
+      "replays": 32,
+      "counts": {
+        "prep_nodes": 192,
+        "graph_nodes": 1001
+      },
+      "prep_ms_mean": 0.2176805,
+      "graph_span_ms_median": 11.280263000000001,
+      "graph_gap_ms_median": 0.279713,
+      "kernel_groups": [
+        {
+          "kernel": "int4_gemv_symmetric_rowpair_kernel",
+          "grid": [
+            17408,
+            1,
+            1
+          ],
+          "calls_per_step": 64.0,
+          "cumulative_ms_per_step": 3.68976925
+        },
+        {
+          "kernel": "int4_down_fixed_pairs",
+          "grid": [
+            5120,
+            1,
+            1
+          ],
+          "calls_per_step": 64.0,
+          "cumulative_ms_per_step": 2.0208579375
+        },
+        {
+          "kernel": "int4_gemv_symmetric_rowpair_kernel",
+          "grid": [
+            8192,
+            1,
+            1
+          ],
+          "calls_per_step": 48.0,
+          "cumulative_ms_per_step": 1.435948
+        },
+        {
+          "kernel": "packed_gemv_kernel",
+          "grid": [
+            62080,
+            1,
+            1
+          ],
+          "calls_per_step": 1.0,
+          "cumulative_ms_per_step": 1.18950059375
+        },
+        {
+          "kernel": "int4_gemv_group128_kernel",
+          "grid": [
+            5120,
+            1,
+            1
+          ],
+          "calls_per_step": 64.0,
+          "cumulative_ms_per_step": 0.82733434375
+        },
+        {
+          "kernel": "int4_gemv_group128_kernel",
+          "grid": [
+            14336,
+            1,
+            1
+          ],
+          "calls_per_step": 16.0,
+          "cumulative_ms_per_step": 0.45696709375
+        },
+        {
+          "kernel": "fmha_cutlassF_bf16_aligned_32x128_gmem_sm80",
+          "grid": [
+            1,
+            1,
+            4
+          ],
+          "calls_per_step": 16.0,
+          "cumulative_ms_per_step": 0.43866046875
+        },
+        {
+          "kernel": "int4_gemv_warp_reduce_kernel",
+          "grid": [
+            96,
+            1,
+            1
+          ],
+          "calls_per_step": 48.0,
+          "cumulative_ms_per_step": 0.32982028125
+        },
+        {
+          "kernel": "_residual_norm",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls_per_step": 128.0,
+          "cumulative_ms_per_step": 0.20756153125
+        },
+        {
+          "kernel": "fused_recurrent_gated_delta_rule_fwd_kernel",
+          "grid": [
+            768,
+            1,
+            1
+          ],
+          "calls_per_step": 48.0,
+          "cumulative_ms_per_step": 0.1813010625
+        },
+        {
+          "kernel": "_conv_pack",
+          "grid": [
+            64,
+            1,
+            1
+          ],
+          "calls_per_step": 48.0,
+          "cumulative_ms_per_step": 0.0864215
+        },
+        {
+          "kernel": "_gdn_ab_gates",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls_per_step": 48.0,
+          "cumulative_ms_per_step": 0.07118340625
+        },
+        {
+          "kernel": "vectorized_elementwise_kernel",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls_per_step": 94.0,
+          "cumulative_ms_per_step": 0.06814634375
+        },
+        {
+          "kernel": "index_elementwise_kernel",
+          "grid": [
+            2,
+            1,
+            1
+          ],
+          "calls_per_step": 32.0,
+          "cumulative_ms_per_step": 0.05480525
+        },
+        {
+          "kernel": "_gated_decode_norm",
+          "grid": [
+            48,
+            1,
+            1
+          ],
+          "calls_per_step": 48.0,
+          "cumulative_ms_per_step": 0.0508793125
+        },
+        {
+          "kernel": "_gate_up_epilogue",
+          "grid": [
+            68,
+            1,
+            1
+          ],
+          "calls_per_step": 64.0,
+          "cumulative_ms_per_step": 0.04757315625
+        },
+        {
+          "kernel": "vectorized_elementwise_kernel",
+          "grid": [
+            6,
+            1,
+            1
+          ],
+          "calls_per_step": 48.0,
+          "cumulative_ms_per_step": 0.04371128125
+        },
+        {
+          "kernel": "elementwise_kernel",
+          "grid": [
+            12,
+            1,
+            1
+          ],
+          "calls_per_step": 16.0,
+          "cumulative_ms_per_step": 0.03758321875
+        },
+        {
+          "kernel": "unrolled_elementwise_kernel",
+          "grid": [
+            2,
+            1,
+            1
+          ],
+          "calls_per_step": 16.0,
+          "cumulative_ms_per_step": 0.03258815625
+        },
+        {
+          "kernel": "gather_kv",
+          "grid": [
+            4,
+            24,
+            1
+          ],
+          "calls_per_step": 16.0,
+          "cumulative_ms_per_step": 0.03029921875
+        },
+        {
+          "kernel": "reduce_kernel",
+          "grid": [
+            2,
+            1,
+            1
+          ],
+          "calls_per_step": 16.0,
+          "cumulative_ms_per_step": 0.02707715625
+        },
+        {
+          "kernel": "_prepare",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "calls_per_step": 16.0,
+          "cumulative_ms_per_step": 0.02096025
+        },
+        {
+          "kernel": "reduce_kernel",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls_per_step": 16.0,
+          "cumulative_ms_per_step": 0.01808715625
+        },
+        {
+          "kernel": "vectorized_elementwise_kernel",
+          "grid": [
+            14,
+            1,
+            1
+          ],
+          "calls_per_step": 16.0,
+          "cumulative_ms_per_step": 0.012054125
+        },
+        {
+          "kernel": "reduce_kernel",
+          "grid": [
+            1,
+            31,
+            1
+          ],
+          "calls_per_step": 1.0,
+          "cumulative_ms_per_step": 0.005616
+        },
+        {
+          "kernel": "unrolled_elementwise_kernel",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls_per_step": 2.0,
+          "cumulative_ms_per_step": 0.001651
+        },
+        {
+          "kernel": "CatArrayBatchedCopy_vectorized",
+          "grid": [
+            1,
+            2,
+            1
+          ],
+          "calls_per_step": 2.0,
+          "cumulative_ms_per_step": 0.00161803125
+        },
+        {
+          "kernel": "indexSelectSmallIndex",
+          "grid": [
+            40,
+            1,
+            1
+          ],
+          "calls_per_step": 1.0,
+          "cumulative_ms_per_step": 0.001576
+        },
+        {
+          "kernel": "index_elementwise_kernel",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls_per_step": 1.0,
+          "cumulative_ms_per_step": 0.00133203125
+        },
+        {
+          "kernel": "_decode_rmsnorm",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls_per_step": 1.0,
+          "cumulative_ms_per_step": 0.001303
+        },
+        {
+          "kernel": "_scatter_gather_elementwise_kernel",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls_per_step": 1.0,
+          "cumulative_ms_per_step": 0.001295
+        },
+        {
+          "kernel": "elementwise_kernel",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls_per_step": 1.0,
+          "cumulative_ms_per_step": 0.0008990625
+        }
+      ]
+    },
+    "candidate": {
+      "file": "graph.2.sqlite",
+      "replays": 32,
+      "counts": {
+        "prep_nodes": 16,
+        "graph_nodes": 825
+      },
+      "prep_ms_mean": 0.02220815625,
+      "graph_span_ms_median": 11.664891,
+      "graph_gap_ms_median": 0.269217,
+      "kernel_groups": [
+        {
+          "kernel": "int4_gemv_symmetric_rowpair_kernel",
+          "grid": [
+            17408,
+            1,
+            1
+          ],
+          "calls_per_step": 64.0,
+          "cumulative_ms_per_step": 3.87984040625
+        },
+        {
+          "kernel": "int4_down_fixed_pairs",
+          "grid": [
+            5120,
+            1,
+            1
+          ],
+          "calls_per_step": 64.0,
+          "cumulative_ms_per_step": 2.1071318125
+        },
+        {
+          "kernel": "int4_gemv_symmetric_rowpair_kernel",
+          "grid": [
+            8192,
+            1,
+            1
+          ],
+          "calls_per_step": 48.0,
+          "cumulative_ms_per_step": 1.5005233125
+        },
+        {
+          "kernel": "packed_gemv_kernel",
+          "grid": [
+            62080,
+            1,
+            1
+          ],
+          "calls_per_step": 1.0,
+          "cumulative_ms_per_step": 1.208632625
+        },
+        {
+          "kernel": "int4_gemv_group128_kernel",
+          "grid": [
+            5120,
+            1,
+            1
+          ],
+          "calls_per_step": 64.0,
+          "cumulative_ms_per_step": 0.8885431875
+        },
+        {
+          "kernel": "fmha_cutlassF_bf16_aligned_32x128_gmem_sm80",
+          "grid": [
+            1,
+            1,
+            4
+          ],
+          "calls_per_step": 16.0,
+          "cumulative_ms_per_step": 0.5093541875
+        },
+        {
+          "kernel": "int4_gemv_group128_kernel",
+          "grid": [
+            14336,
+            1,
+            1
+          ],
+          "calls_per_step": 16.0,
+          "cumulative_ms_per_step": 0.49900846875
+        },
+        {
+          "kernel": "int4_gemv_warp_reduce_kernel",
+          "grid": [
+            96,
+            1,
+            1
+          ],
+          "calls_per_step": 48.0,
+          "cumulative_ms_per_step": 0.3526216875
+        },
+        {
+          "kernel": "_residual_norm",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls_per_step": 128.0,
+          "cumulative_ms_per_step": 0.2238105625
+        },
+        {
+          "kernel": "fused_recurrent_gated_delta_rule_fwd_kernel",
+          "grid": [
+            768,
+            1,
+            1
+          ],
+          "calls_per_step": 48.0,
+          "cumulative_ms_per_step": 0.19413021875
+        },
+        {
+          "kernel": "_conv_pack",
+          "grid": [
+            64,
+            1,
+            1
+          ],
+          "calls_per_step": 48.0,
+          "cumulative_ms_per_step": 0.09138346875
+        },
+        {
+          "kernel": "_gdn_ab_gates",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls_per_step": 48.0,
+          "cumulative_ms_per_step": 0.07296265625
+        },
+        {
+          "kernel": "index_elementwise_kernel",
+          "grid": [
+            2,
+            1,
+            1
+          ],
+          "calls_per_step": 32.0,
+          "cumulative_ms_per_step": 0.06292446875
+        },
+        {
+          "kernel": "_gated_decode_norm",
+          "grid": [
+            48,
+            1,
+            1
+          ],
+          "calls_per_step": 48.0,
+          "cumulative_ms_per_step": 0.05387421875
+        },
+        {
+          "kernel": "_gate_up_epilogue",
+          "grid": [
+            68,
+            1,
+            1
+          ],
+          "calls_per_step": 64.0,
+          "cumulative_ms_per_step": 0.04869234375
+        },
+        {
+          "kernel": "vectorized_elementwise_kernel",
+          "grid": [
+            6,
+            1,
+            1
+          ],
+          "calls_per_step": 32.0,
+          "cumulative_ms_per_step": 0.033922125
+        },
+        {
+          "kernel": "gather_kv",
+          "grid": [
+            4,
+            24,
+            1
+          ],
+          "calls_per_step": 16.0,
+          "cumulative_ms_per_step": 0.03349221875
+        },
+        {
+          "kernel": "_prepare",
+          "grid": [
+            32,
+            1,
+            1
+          ],
+          "calls_per_step": 16.0,
+          "cumulative_ms_per_step": 0.02220815625
+        },
+        {
+          "kernel": "vectorized_elementwise_kernel",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls_per_step": 14.0,
+          "cumulative_ms_per_step": 0.0135440625
+        },
+        {
+          "kernel": "reduce_kernel",
+          "grid": [
+            1,
+            31,
+            1
+          ],
+          "calls_per_step": 1.0,
+          "cumulative_ms_per_step": 0.00620603125
+        },
+        {
+          "kernel": "unrolled_elementwise_kernel",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls_per_step": 2.0,
+          "cumulative_ms_per_step": 0.001881
+        },
+        {
+          "kernel": "indexSelectSmallIndex",
+          "grid": [
+            40,
+            1,
+            1
+          ],
+          "calls_per_step": 1.0,
+          "cumulative_ms_per_step": 0.001802
+        },
+        {
+          "kernel": "CatArrayBatchedCopy_vectorized",
+          "grid": [
+            1,
+            2,
+            1
+          ],
+          "calls_per_step": 2.0,
+          "cumulative_ms_per_step": 0.00157303125
+        },
+        {
+          "kernel": "index_elementwise_kernel",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls_per_step": 1.0,
+          "cumulative_ms_per_step": 0.001436
+        },
+        {
+          "kernel": "_scatter_gather_elementwise_kernel",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls_per_step": 1.0,
+          "cumulative_ms_per_step": 0.001426
+        },
+        {
+          "kernel": "_decode_rmsnorm",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls_per_step": 1.0,
+          "cumulative_ms_per_step": 0.001374
+        },
+        {
+          "kernel": "elementwise_kernel",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "calls_per_step": 1.0,
+          "cumulative_ms_per_step": 0.00121
+        }
+      ]
+    }
+  }
+}

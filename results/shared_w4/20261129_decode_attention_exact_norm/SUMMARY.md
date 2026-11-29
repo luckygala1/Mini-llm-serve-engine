@@ -23,3 +23,36 @@ Nsight 记录 Q 的 FP32 mean 以 32×16 线程块启动，K 以 64×4 启动。
 Triton 3.7.1 解释执行原候选的平方和显式归约。参考用 PyTorch 2.13.0+cpu 逐级复算 Q 的 32-lane 和 K 的 64-lane 向量累加树。随机、高动态范围、混合量级和零行四组数据下，112 个 FP32 均值和 28,672 个平方值全部逐位匹配。故意对换 Q/K 的树会产生 11 处均值差异，覆盖了实际浮点顺序的区别。
 
 解释器的默认 BF16 窄化采用截断。本项对照以 BF16 可精确表示的 FP32 数据隔离平方和归约。另复查五个 SM120 变体生成的 PTX，确认其中 FP32 到 BF16 使用 `cvt.rn`。完整 inverse RMS、RoPE、BF16 输出及整机 TPOT 仍由实机程序检查。GPU 启动命令继续使用已编译的源码 `0b0cf44`。[归约原始记录](offline_reduction.json) · [PTX 指令统计](offline_compile.json) · [Triton 3.7.1 解释器](https://github.com/triton-lang/triton/blob/v3.7.1/python/triton/runtime/interpreter.py)
+
+## RTX 5090 算子与真实 27B 配对
+
+实机执行提交 `0b0cf446e0e3757bfc3c9d14fe04426b85f9c6b5`，PyTorch 2.13.0+cu132，Triton 3.7.1，SM120。VS Code 的远端 Git 凭据失效后，直接传入四个固定源码文件，复用远端已有的七个逐字节相同的依赖。远端记录了包及源文件 SHA256，实际后台任务退出 0。
+
+每个方案 24 次换输入 Replay，每次 16 组 QKV。计时及诊断 Graph 的四个 BF16 输出均有限且逐位一致。诊断同时确认 10,752 个 FP32 inverse RMS 全部逐位匹配。算子正式计时使用十组交替 AB/BA CUDA Event，每组重放 32 次。
+
+| 16 层准备阶段 | 控制中位数 | 候选中位数 | 配对中位降幅 | 更快 |
+|---|---:|---:|---:|---:|
+| 保留原生 mean | 211.23 µs | 75.98 µs | 64.03% | 10/10 |
+| 显式 Q/K 归约 | 211.57 µs | 20.67 µs | 90.23% | 10/10 |
+
+显式归约进入 27B 整机。两臂使用同一份 Shared-W4 权重、固定输入、BF16 KV、单请求 Greedy 和 256 输出，各自持有 KV、GDN 和 Graph 池。模型加载、Prefill、预热、Capture 和诊断均在正式窗口之外。每档六组 AB/BA，取第 33 至第 240 个 CPU 可见输出之间的 207 个间隔。
+
+| 输入 | 控制稳态 TPOT | 候选稳态 TPOT | 配对中位降幅 | 更快 |
+|---|---:|---:|---:|---:|
+| 128 token | 11.46768 ms | **11.18525 ms** | **2.337%** | 6/6 |
+| 2048 token | 11.50522 ms | **11.24647 ms** | **2.268%** | 6/6 |
+
+510 步完整 BF16 logits 均有限且逐位一致。24 次正式请求的全部 256 个输出均匹配历史基线，每次执行 255 次 Replay、1 次复用、0 次新 Capture。Eager 计数来自 Prefill，INT4 Reference 为零，KV、GDN 和活跃 Graph 回收检查通过。双臂 PyTorch 峰值分配 19.78 GiB。
+
+## Nsys 短档复算
+
+独立抓取控制与候选各 32 次实际 GPU Replay，两个 SQLite 均核对 SHA256。应用 Q/K 归约后，Graph 的每步节点数从 1001 降至 825。
+
+| GPU 指标 | 控制 | 候选 |
+|---|---:|---:|
+| QKV 准备节点 / 步 | 192 | 16 |
+| QKV 准备累计 GPU 时间 / 步 | 0.21768 ms | 0.02221 ms |
+| Graph 内部空隙中位数 | 0.27971 ms | 0.26922 ms |
+| Graph GPU 首尾跨度中位数 | 11.28026 ms | 11.66489 ms |
+
+本次 profiler 捕获中候选 Graph 首尾跨度更长。同期未改动的 Gate/Up、Down 与短档 SDPA 累计时间也分别由 3.690、2.021、0.439 ms 增至 3.880、2.107、0.509 ms。按实际观测报告节点归因，未测量这些波动的硬件原因。端到端稳态收益采用前述无 profiler 的交替配对。原始 Nsight 文件在远端 `/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/attention-exact-norm-20261129-0b0cf44/results/shared_w4/20261129_decode_attention_exact_norm`。[原始配对与日志](gpu_pilot/) · [节点与计时复算](gpu_pilot/verified.json)
