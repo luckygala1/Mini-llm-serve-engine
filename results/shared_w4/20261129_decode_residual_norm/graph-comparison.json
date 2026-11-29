@@ -1,0 +1,694 @@
+{
+  "control": {
+    "file": "graph.1.sqlite",
+    "replays": 32,
+    "counts": {
+      "unfused_chains": [
+        128
+      ],
+      "fused_nodes": [
+        0
+      ],
+      "residual_phase_nodes": [
+        384
+      ],
+      "graph_nodes": [
+        1257
+      ]
+    },
+    "times_ms": {
+      "graph_span_ms": 11.461824499999999,
+      "gap_ms": 0.330118,
+      "residual_phase_ms": 0.33888771875,
+      "gpu_busy_ms": 11.13141525
+    },
+    "steps": [
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.337965,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.452478,
+        "gpu_busy_ms": 11.121956,
+        "gap_ms": 0.330522
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.338914,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.457632,
+        "gpu_busy_ms": 11.127994,
+        "gap_ms": 0.329638
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.338693,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.459072,
+        "gpu_busy_ms": 11.129237,
+        "gap_ms": 0.329835
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.339843,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.457696,
+        "gpu_busy_ms": 11.128868,
+        "gap_ms": 0.328828
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.340032,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.465922,
+        "gpu_busy_ms": 11.135485,
+        "gap_ms": 0.330437
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.337764,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.452829,
+        "gpu_busy_ms": 11.123036,
+        "gap_ms": 0.329793
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.339749,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.463489,
+        "gpu_busy_ms": 11.133843,
+        "gap_ms": 0.329646
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.339197,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.450941,
+        "gpu_busy_ms": 11.120671,
+        "gap_ms": 0.33027
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.337193,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.46336,
+        "gpu_busy_ms": 11.133793,
+        "gap_ms": 0.329567
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.338302,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.462912,
+        "gpu_busy_ms": 11.133002,
+        "gap_ms": 0.32991
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.339338,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.461889,
+        "gpu_busy_ms": 11.13225,
+        "gap_ms": 0.329639
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.338985,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.455487,
+        "gpu_busy_ms": 11.123709,
+        "gap_ms": 0.331778
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.338939,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.457599,
+        "gpu_busy_ms": 11.126974,
+        "gap_ms": 0.330625
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.339909,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.463361,
+        "gpu_busy_ms": 11.133733,
+        "gap_ms": 0.329628
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.338756,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.460031,
+        "gpu_busy_ms": 11.128376,
+        "gap_ms": 0.331655
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.33924,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.461633,
+        "gpu_busy_ms": 11.129986,
+        "gap_ms": 0.331647
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.338981,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.471619,
+        "gpu_busy_ms": 11.140259,
+        "gap_ms": 0.33136
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.339457,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.466274,
+        "gpu_busy_ms": 11.135644,
+        "gap_ms": 0.33063
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.339296,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.463777,
+        "gpu_busy_ms": 11.133214,
+        "gap_ms": 0.330563
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.338853,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.46176,
+        "gpu_busy_ms": 11.132903,
+        "gap_ms": 0.328857
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.340197,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.469699,
+        "gpu_busy_ms": 11.139547,
+        "gap_ms": 0.330152
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.338893,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.465889,
+        "gpu_busy_ms": 11.134628,
+        "gap_ms": 0.331261
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.338076,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.467426,
+        "gpu_busy_ms": 11.138237,
+        "gap_ms": 0.329189
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.338372,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.457023,
+        "gpu_busy_ms": 11.127337,
+        "gap_ms": 0.329686
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.337958,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.463873,
+        "gpu_busy_ms": 11.132741,
+        "gap_ms": 0.331132
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.339745,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.465474,
+        "gpu_busy_ms": 11.135425,
+        "gap_ms": 0.330049
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.337674,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.461344,
+        "gpu_busy_ms": 11.133063,
+        "gap_ms": 0.328281
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.340196,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.469603,
+        "gpu_busy_ms": 11.14005,
+        "gap_ms": 0.329553
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.338081,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.457535,
+        "gpu_busy_ms": 11.127101,
+        "gap_ms": 0.330434
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.337948,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.459039,
+        "gpu_busy_ms": 11.128014,
+        "gap_ms": 0.331025
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.338498,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.46112,
+        "gpu_busy_ms": 11.130743,
+        "gap_ms": 0.330377
+      },
+      {
+        "unfused_chains": 128,
+        "fused_nodes": 0,
+        "residual_phase_nodes": 384,
+        "residual_phase_ms": 0.339363,
+        "graph_nodes": 1257,
+        "graph_span_ms": 11.463553,
+        "gpu_busy_ms": 11.133469,
+        "gap_ms": 0.330084
+      }
+    ]
+  },
+  "candidate": {
+    "file": "graph.2.sqlite",
+    "replays": 32,
+    "counts": {
+      "unfused_chains": [
+        0
+      ],
+      "fused_nodes": [
+        128
+      ],
+      "residual_phase_nodes": [
+        128
+      ],
+      "graph_nodes": [
+        1001
+      ]
+    },
+    "times_ms": {
+      "graph_span_ms": 11.2814615,
+      "gap_ms": 0.28282,
+      "residual_phase_ms": 0.206720125,
+      "gpu_busy_ms": 10.992156218749999
+    },
+    "steps": [
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.204191,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.226422,
+        "gpu_busy_ms": 10.945232,
+        "gap_ms": 0.28119
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.203417,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.22879,
+        "gpu_busy_ms": 10.947252,
+        "gap_ms": 0.281538
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.204607,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.231927,
+        "gpu_busy_ms": 10.952413,
+        "gap_ms": 0.279514
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.203385,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.226166,
+        "gpu_busy_ms": 10.946504,
+        "gap_ms": 0.279662
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.204186,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.222453,
+        "gpu_busy_ms": 10.941312,
+        "gap_ms": 0.281141
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.204509,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.22623,
+        "gpu_busy_ms": 10.945535,
+        "gap_ms": 0.280695
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.204865,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.228246,
+        "gpu_busy_ms": 10.948411,
+        "gap_ms": 0.279835
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.20422,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.232151,
+        "gpu_busy_ms": 10.950882,
+        "gap_ms": 0.281269
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.203484,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.234712,
+        "gpu_busy_ms": 10.954415,
+        "gap_ms": 0.280297
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.204513,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.236281,
+        "gpu_busy_ms": 10.954689,
+        "gap_ms": 0.281592
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.203898,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.246587,
+        "gpu_busy_ms": 10.964886,
+        "gap_ms": 0.281701
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.205214,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.256447,
+        "gpu_busy_ms": 10.97284,
+        "gap_ms": 0.283607
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.205371,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.255166,
+        "gpu_busy_ms": 10.973004,
+        "gap_ms": 0.282162
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.206078,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.259391,
+        "gpu_busy_ms": 10.977134,
+        "gap_ms": 0.282257
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.20566,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.263008,
+        "gpu_busy_ms": 10.98063,
+        "gap_ms": 0.282378
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.206041,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.275396,
+        "gpu_busy_ms": 10.992754,
+        "gap_ms": 0.282642
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.20825,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.287527,
+        "gpu_busy_ms": 11.004372,
+        "gap_ms": 0.283155
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.208923,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.296682,
+        "gpu_busy_ms": 11.014068,
+        "gap_ms": 0.282614
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.207142,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.291881,
+        "gpu_busy_ms": 11.008276,
+        "gap_ms": 0.283605
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.208381,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.291336,
+        "gpu_busy_ms": 11.006841,
+        "gap_ms": 0.284495
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.207032,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.294121,
+        "gpu_busy_ms": 11.009264,
+        "gap_ms": 0.284857
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.208123,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.294153,
+        "gpu_busy_ms": 11.010914,
+        "gap_ms": 0.283239
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.208156,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.299722,
+        "gpu_busy_ms": 11.016724,
+        "gap_ms": 0.282998
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.209021,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.305612,
+        "gpu_busy_ms": 11.020957,
+        "gap_ms": 0.284655
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.207671,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.312366,
+        "gpu_busy_ms": 11.027836,
+        "gap_ms": 0.28453
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.209181,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.314382,
+        "gpu_busy_ms": 11.029402,
+        "gap_ms": 0.28498
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.210173,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.324658,
+        "gpu_busy_ms": 11.038395,
+        "gap_ms": 0.286263
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.209215,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.318288,
+        "gpu_busy_ms": 11.033757,
+        "gap_ms": 0.284531
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.209438,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.330836,
+        "gpu_busy_ms": 11.045077,
+        "gap_ms": 0.285759
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.209496,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.322481,
+        "gpu_busy_ms": 11.036661,
+        "gap_ms": 0.28582
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.210684,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.333172,
+        "gpu_busy_ms": 11.047974,
+        "gap_ms": 0.285198
+      },
+      {
+        "unfused_chains": 0,
+        "fused_nodes": 128,
+        "residual_phase_nodes": 128,
+        "residual_phase_ms": 0.210519,
+        "graph_nodes": 1001,
+        "graph_span_ms": 11.336917,
+        "gpu_busy_ms": 11.050588,
+        "gap_ms": 0.286329
+      }
+    ]
+  }
+}

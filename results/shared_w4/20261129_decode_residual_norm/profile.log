@@ -1,0 +1,32 @@
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+RESIDUAL_NORM_MODEL_DIAGNOSTIC residual_norm repeat128 255 None
+RESIDUAL_NORM_PROFILE control
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-7115.qdstrm'
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-907d.qdstrm'
+
+[1/2] [0%                          ] graph.1.nsys-repProcessing events...
+
+[1/2] [0%                          ] graph.1.nsys-rep
+[1/2] [=17%                        ] graph.1.nsys-rep
+[1/2] [======34%                   ] graph.1.nsys-rep
+[1/2] [===========50%              ] graph.1.nsys-rep
+[1/2] [========================100%] graph.1.nsys-rep
+[1/2] [========================100%] graph.1.nsys-rep
+
+[2/2] [0%                          ] graph.2.nsys-rep
+[2/2] [0%                          ] graph.2.nsys-rep
+[2/2] [0%                          ] graph.2.nsys-rep
+[2/2] [==20%                       ] graph.2.nsys-rep
+[2/2] [========40%                 ] graph.2.nsys-rep
+[2/2] [===========50%              ] graph.2.nsys-rep
+[2/2] [========================100%] graph.2.nsys-rep
+[2/2] [========================100%] graph.2.nsys-rep
+RESIDUAL_NORM_PROFILE candidate
+RESIDUAL_NORM_MODEL_COMPLETE residual_norm
+Generated:
+	/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/residual-norm-20261129-ef27d48/graph.1.nsys-rep
+	/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/residual-norm-20261129-ef27d48/graph.2.nsys-rep
