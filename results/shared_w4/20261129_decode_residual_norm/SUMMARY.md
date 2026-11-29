@@ -43,3 +43,16 @@ Graph、Engine 和 Paged Attention 共 **28 项通过，0 跳过**。正式 kern
 | 2048 token | 11.50899 / 11.52150 / 11.50694 | **11.50899 ms** | 86.89 |
 
 算子和整机增量收益使用同进程 AB/BA 配对结果。跨引擎数据采用常规入口当前批次。关键源码和已有 CUDA 扩展均核对 SHA256。[原始日志与 JSON](integrated/)
+
+## 本轮同批次三引擎
+
+同一 RTX 5090 顺序测量 Mini、vLLM 0.34.0、SGLang 0.5.23。权重与配置 SHA256 固定，Prompt、BF16 KV、Greedy、256 输出和关闭前缀缓存的设置一致。各档 3 次正式请求，统一第 33 到第 240 个 CPU 可见输出间隔。SGLang 沿用已验证的进程内 Marlin N96 补齐适配。
+
+| 输入 | Mini TPOT / token/s | vLLM TPOT / token/s | SGLang TPOT / token/s |
+|---|---:|---:|---:|
+| 128 token | **11.499 ms / 86.97** | 12.852 ms / 77.81 | 11.136 ms / 89.80 |
+| 2048 token | **11.509 ms / 86.89** | 12.913 ms / 77.44 | 11.218 ms / 89.14 |
+
+Mini TPOT 比 vLLM 低 **10.53% / 10.87%**，比 SGLang 高 **3.26% / 2.59%**。短档全部 256 个输出逐 token 相同，两档 Mini 与 vLLM 也完全一致。长档 SGLang 三次相对 Mini 分别在第 175、47、44 个输出分叉，因此长档延迟来自同输入与同权重下的不同续文。相对最初同权重 Mini，常规入口短、长档累计分别下降 29.47% 和 40.94%。
+
+验收和三引擎对照的原后台任务均退出 0。SSH 中断后从原任务目录取回数据。使用锁定版本的既有 [三引擎驱动](../20261129_decode_gdn_conv_pack/run_external.sh)，执行源码 SHA256 均已核对，本机从逐步时间戳和 token 重算的 JSON 与远端逐字一致。原始远端实验目录 `/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/residual-norm-external-20261129-4494dd8`。[三引擎原始对照](external/comparison.json)
