@@ -1,0 +1,47 @@
+From https://github.com/luckygala1/Mini-llm-serve-engine
+ * branch            main       -> FETCH_HEAD
+   957fc92..50526de  main       -> origin/main
+Sun Nov 29 07:41:50 2026
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5090        On  |   00000001:BE:00.0 Off |                  N/A |
+|  0%   25C    P8             12W /  575W |       2MiB /  32607MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+REAL_TAIL_SLICE 127 {'post_norm': 0, 'match': 0, 'fused_carry_native_final': 0, 'fused_carry_native_final_fast_exp': 0, 'fused_carry_final_unfused': 0, 'fused_carry_final_fuse_source': 0, 'rounded_carry_post_norm': 0, 'rounded_carry_native_final_fast_exp': 0}
+REAL_TAIL_SLICE 128 {'post_norm': 0, 'match': 0, 'fused_carry_native_final': 0, 'fused_carry_native_final_fast_exp': 0, 'fused_carry_final_unfused': 0, 'fused_carry_final_fuse_source': 0, 'rounded_carry_post_norm': 0, 'rounded_carry_native_final_fast_exp': 0}
+REAL_TAIL_SLICE 129 {'post_norm': 0, 'match': 0, 'fused_carry_native_final': 0, 'fused_carry_native_final_fast_exp': 0, 'fused_carry_final_unfused': 0, 'fused_carry_final_fuse_source': 0, 'rounded_carry_post_norm': 0, 'rounded_carry_native_final_fast_exp': 0}
+REAL_TAIL_SLICE 130 {'post_norm': 0, 'match': 1, 'fused_carry_native_final': 0, 'fused_carry_native_final_fast_exp': 0, 'fused_carry_final_unfused': 0, 'fused_carry_final_fuse_source': 0, 'rounded_carry_post_norm': 2, 'rounded_carry_native_final_fast_exp': 1}
+REAL_TAIL_SLICE 131 {'post_norm': 1, 'match': 1, 'fused_carry_native_final': 0, 'fused_carry_native_final_fast_exp': 0, 'fused_carry_final_unfused': 0, 'fused_carry_final_fuse_source': 1, 'rounded_carry_post_norm': 2, 'rounded_carry_native_final_fast_exp': 1}
+REAL_TAIL_SLICE 132 {'post_norm': 0, 'match': 0, 'fused_carry_native_final': 0, 'fused_carry_native_final_fast_exp': 0, 'fused_carry_final_unfused': 0, 'fused_carry_final_fuse_source': 0, 'rounded_carry_post_norm': 0, 'rounded_carry_native_final_fast_exp': 0}
+REAL_TAIL_SLICE 133 {'post_norm': 1, 'match': 1, 'fused_carry_native_final': 0, 'fused_carry_native_final_fast_exp': 0, 'fused_carry_final_unfused': 0, 'fused_carry_final_fuse_source': 0, 'rounded_carry_post_norm': 1, 'rounded_carry_native_final_fast_exp': 1}
+REAL_TAIL_SLICE 134 {'post_norm': 0, 'match': 0, 'fused_carry_native_final': 0, 'fused_carry_native_final_fast_exp': 0, 'fused_carry_final_unfused': 0, 'fused_carry_final_fuse_source': 0, 'rounded_carry_post_norm': 0, 'rounded_carry_native_final_fast_exp': 0}
+REAL_TAIL_SLICE 135 {'post_norm': 0, 'match': 0, 'fused_carry_native_final': 0, 'fused_carry_native_final_fast_exp': 0, 'fused_carry_final_unfused': 0, 'fused_carry_final_fuse_source': 0, 'rounded_carry_post_norm': 0, 'rounded_carry_native_final_fast_exp': 0}
+REAL_TAIL_SLICE 136 {'post_norm': 0, 'match': 1, 'fused_carry_native_final': 0, 'fused_carry_native_final_fast_exp': 0, 'fused_carry_final_unfused': 1, 'fused_carry_final_fuse_source': 1, 'rounded_carry_post_norm': 1, 'rounded_carry_native_final_fast_exp': 1}
+REAL_TAIL_SLICE 137 {'post_norm': 2, 'match': 0, 'fused_carry_native_final': 0, 'fused_carry_native_final_fast_exp': 0, 'fused_carry_final_unfused': 0, 'fused_carry_final_fuse_source': 1, 'rounded_carry_post_norm': 3, 'rounded_carry_native_final_fast_exp': 0}
+REAL_TAIL_SLICE 145 {'post_norm': 2, 'match': 0, 'fused_carry_native_final': 0, 'fused_carry_native_final_fast_exp': 0, 'fused_carry_final_unfused': 4, 'fused_carry_final_fuse_source': 3, 'rounded_carry_post_norm': 2, 'rounded_carry_native_final_fast_exp': 0}
+REAL_TAIL_SLICE 163 {'post_norm': 0, 'match': 1, 'fused_carry_native_final': 0, 'fused_carry_native_final_fast_exp': 0, 'fused_carry_final_unfused': 0, 'fused_carry_final_fuse_source': 1, 'rounded_carry_post_norm': 1, 'rounded_carry_native_final_fast_exp': 1}
+REAL_TAIL_SLICE 174 {'post_norm': 2, 'match': 2, 'fused_carry_native_final': 0, 'fused_carry_native_final_fast_exp': 0, 'fused_carry_final_unfused': 2, 'fused_carry_final_fuse_source': 2, 'rounded_carry_post_norm': 3, 'rounded_carry_native_final_fast_exp': 2}
+REAL_TAIL_SLICE 175 {'post_norm': 2, 'match': 1, 'fused_carry_native_final': 0, 'fused_carry_native_final_fast_exp': 0, 'fused_carry_final_unfused': 2, 'fused_carry_final_fuse_source': 4, 'rounded_carry_post_norm': 4, 'rounded_carry_native_final_fast_exp': 1}
+REAL_TAIL_SLICE 200 {'post_norm': 1, 'match': 0, 'fused_carry_native_final': 0, 'fused_carry_native_final_fast_exp': 0, 'fused_carry_final_unfused': 1, 'fused_carry_final_fuse_source': 1, 'rounded_carry_post_norm': 1, 'rounded_carry_native_final_fast_exp': 0}
+REAL_TAIL_SLICE 239 {'post_norm': 2, 'match': 0, 'fused_carry_native_final': 0, 'fused_carry_native_final_fast_exp': 0, 'fused_carry_final_unfused': 0, 'fused_carry_final_fuse_source': 0, 'rounded_carry_post_norm': 2, 'rounded_carry_native_final_fast_exp': 0}
+REAL_TAIL_SLICE 255 {'post_norm': 0, 'match': 1, 'fused_carry_native_final': 0, 'fused_carry_native_final_fast_exp': 0, 'fused_carry_final_unfused': 0, 'fused_carry_final_fuse_source': 0, 'rounded_carry_post_norm': 1, 'rounded_carry_native_final_fast_exp': 1}
+TAIL_TEACHER prior_post_norm 131 None
+TAIL_TEACHER candidate_only_before_first None None
+TAIL_TEACHER candidate_only_at_first 131 None
+TAIL_TEACHER candidate_exact_snapshots None None
+ATTENTION_TAIL_DIAGNOSIS_COMPLETE
