@@ -1,0 +1,16 @@
+From https://github.com/luckygala1/Mini-llm-serve-engine
+ * branch            codex/decode-gdn-ab-stream -> FETCH_HEAD
+ * [new branch]      codex/decode-gdn-ab-stream -> origin/codex/decode-gdn-ab-stream
+Traceback (most recent call last):
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-ab-stream-20261129-2f699c2/results/shared_w4/20261129_decode_gdn_ab_stream/stream_ab.py", line 188, in <module>
+    run(options)
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-ab-stream-20261129-2f699c2/results/shared_w4/20261129_decode_gdn_ab_stream/stream_ab.py", line 138, in run
+    model, cfg, loaded = prepare_model(args.model, weights)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-ab-stream-20261129-2f699c2/results/shared_w4/20261129_decode_gateup_cta/model_ab.py", line 49, in prepare_model
+    loaded = load_linears_and_dense(model, weights, "cuda", expected_linears=496, linear_backend="cuda",
+             ^^^^^^^^^^^^^^^^^^^^^^
+NameError: name 'load_linears_and_dense' is not defined

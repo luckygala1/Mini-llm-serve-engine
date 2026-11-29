@@ -53,18 +53,17 @@ nsys profile --trace=cuda,nvtx,osrt --cuda-graph-trace=node --capture-range=cuda
 nsys export --type=sqlite --output="$out/candidate.sqlite" "$out/candidate.nsys-rep" \
     2>&1 | tee "$out/export.log"
 "$python" "$shared/20261128_raw_decode_baseline/analyze_nodes.py" "$out/candidate.sqlite" > "$out/nodes.json"
-"$python" - "$shared/20261129_decode_sglang_nodes" "$out/candidate.sqlite" > "$out/streams.json" <<'PY'
+"$python" - "$shared/20261129_decode_sglang_nodes" "$lab" "$out/candidate.sqlite" > "$out/streams.json" <<'PY'
 import json
 from pathlib import Path
 import sys
 
-sys.path.insert(0, sys.argv[1])
+sys.path[:0] = sys.argv[1:3]
 from analyze_streams import analyze
+from verify_model import verify_streams
 
-result = analyze(Path(sys.argv[2]))
-assert len(result["streams"]) == 2
-auxiliary = {row["symbol"]: row["total_calls"] for row in result["streams"][1]["kernels"]}
-assert auxiliary == {"int4_gemv_warp_reduce_kernel": 48 * 32, "_gdn_ab_gates": 48 * 32}, auxiliary
+result = analyze(Path(sys.argv[3]))
+verify_streams(result)
 print(json.dumps(result, indent=2, allow_nan=False))
 PY
 sha256sum "$out/"candidate.{nsys-rep,sqlite} > "$out/trace.sha256"
