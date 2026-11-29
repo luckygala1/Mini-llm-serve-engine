@@ -30,3 +30,16 @@
 | Graph 内部间隙中位数 | 0.33012 ms | 0.28282 ms |
 
 每步减少 256 个节点，残差准备累计少 0.13217 ms。诊断耗时和正式配对 TPOT 分别统计。两份原始 Nsight 文件保存在 `/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/residual-norm-20261129-ef27d48`。本目录保留哈希、日志、原始统计与 [复算脚本](analyze_trace.py)。
+
+## 常规入口验收
+
+实测 `4494dd81f0fd691ad9a76e22dc52529e0e4e9f17`。使用 `--fuse-decode-residual-norm` 启用 64 层的单 token Graph 路由。入口提前校验 SM120、模型宽度、BF16 Norm 参数和 128 个 INT4 输出投影的布局与设备。Prefill 保持原有入口。
+
+Graph、Engine 和 Paged Attention 共 **28 项通过，0 跳过**。正式 kernel 的 14 次换输入复验继续逐位一致。常规长档 CLI 六次生成均匹配基线，各 19 Replay，后五次复用 Graph。独立稳态复测六次各输出 256 个匹配 token，均 255 Replay、1 次复用、0 次新 Capture。
+
+| 输入 | 常规入口三次 TPOT（ms/token） | 中位 TPOT | token/s |
+|---|---|---:|---:|
+| 128 token | 11.49884 / 11.46535 / 11.51240 | **11.49884 ms** | 86.97 |
+| 2048 token | 11.50899 / 11.52150 / 11.50694 | **11.50899 ms** | 86.89 |
+
+算子和整机增量收益使用同进程 AB/BA 配对结果。跨引擎数据采用常规入口当前批次。关键源码和已有 CUDA 扩展均核对 SHA256。[原始日志与 JSON](integrated/)

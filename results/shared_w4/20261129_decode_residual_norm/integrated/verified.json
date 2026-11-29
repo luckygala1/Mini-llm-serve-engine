@@ -1,0 +1,113 @@
+{
+  "micro": {
+    "median_us": {
+      "control": 348.193496465683,
+      "candidate": 188.8130009174347
+    },
+    "paired_drop_pct": 45.77637322041907,
+    "wins": 10
+  },
+  "model": {
+    "repeat128": {
+      "medians_ms": {
+        "control": 11.556269553140098,
+        "candidate": 11.371320855072465
+      },
+      "paired_drops_pct": [
+        1.769894155414209,
+        1.7487719239215216,
+        1.543081772787891,
+        1.610539056971616,
+        1.5464607718073897,
+        1.5557764133373175
+      ],
+      "paired_median_drop_pct": 1.5831577351544668,
+      "wins": 6
+    },
+    "wiki2048": {
+      "medians_ms": {
+        "control": 11.682937562801932,
+        "candidate": 11.503096120772947
+      },
+      "paired_drops_pct": [
+        1.6454281584782127,
+        1.6325246084621714,
+        1.4846242223133799,
+        1.4801955310364545,
+        1.2815737622740575,
+        1.74538218877488
+      ],
+      "paired_median_drop_pct": 1.5585744153877756,
+      "wins": 6
+    }
+  },
+  "graph": {
+    "control": {
+      "counts": {
+        "unfused_chains": [
+          128
+        ],
+        "fused_nodes": [
+          0
+        ],
+        "residual_phase_nodes": [
+          384
+        ],
+        "graph_nodes": [
+          1257
+        ]
+      },
+      "times_ms": {
+        "graph_span_ms": 11.461824499999999,
+        "gap_ms": 0.330118,
+        "residual_phase_ms": 0.33888771875,
+        "gpu_busy_ms": 11.13141525
+      }
+    },
+    "candidate": {
+      "counts": {
+        "unfused_chains": [
+          0
+        ],
+        "fused_nodes": [
+          128
+        ],
+        "residual_phase_nodes": [
+          128
+        ],
+        "graph_nodes": [
+          1001
+        ]
+      },
+      "times_ms": {
+        "graph_span_ms": 11.2814615,
+        "gap_ms": 0.28282,
+        "residual_phase_ms": 0.206720125,
+        "gpu_busy_ms": 10.992156218749999
+      }
+    }
+  },
+  "integrated": {
+    "cli_trials": 6,
+    "cases": {
+      "repeat128": {
+        "samples_ms": [
+          11.498837178743962,
+          11.465351855072464,
+          11.512399086956522
+        ],
+        "median_tpot_ms": 11.498837178743962,
+        "tok_per_s": 86.96531522757257
+      },
+      "wiki2048": {
+        "samples_ms": [
+          11.508994362318841,
+          11.521502323671498,
+          11.506942811594202
+        ],
+        "median_tpot_ms": 11.508994362318841,
+        "tok_per_s": 86.88856458858488
+      }
+    }
+  }
+}

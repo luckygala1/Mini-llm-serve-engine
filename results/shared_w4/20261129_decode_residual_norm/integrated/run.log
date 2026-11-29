@@ -1,0 +1,30 @@
+............................                                             [100%]
+28 passed in 3.97s
+RESIDUAL_NORM_INTEGRATED_TESTS_COMPLETE
+RESIDUAL_NORM_STEP 1 [0, 0] [0, 0]
+RESIDUAL_NORM_STEP 2 [0, 0] [0, 0]
+RESIDUAL_NORM_STEP 3 [0, 0] [0, 0]
+RESIDUAL_NORM_STEP 4 [0, 0] [0, 0]
+RESIDUAL_NORM_STEP 5 [0, 0] [0, 0]
+RESIDUAL_NORM_STEP 6 [0, 0] [0, 0]
+RESIDUAL_NORM_STEP 7 [0, 0] [0, 0]
+RESIDUAL_NORM_STEP 8 [0, 0] [0, 0]
+RESIDUAL_NORM_STEP 9 [0, 0] [0, 0]
+RESIDUAL_NORM_STEP 10 [0, 0] [0, 0]
+RESIDUAL_NORM_STEP 11 [0, 0] [0, 0]
+RESIDUAL_NORM_STEP 12 [0, 0] [0, 0]
+RESIDUAL_NORM_STEP 13 [0, 0] [0, 0]
+RESIDUAL_NORM_STEP 14 [0, 0] [0, 0]
+RESIDUAL_NORM_PROBE_COMPLETE True 45.760960578260374
+RESIDUAL_NORM_INTEGRATED_OPERATOR_COMPLETE
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+RESIDUAL_NORM_INTEGRATED_CLI_COMPLETE
+FULL_LM_HEAD_BITWISE_VERIFIED {'bytes': 1984673536, 'packed': True, 'unpack_ms': [3.4423680305480957, 3.3313920497894287, 3.3389759063720703, 3.356544017791748, 3.3374719619750977], 'bitwise_weight_reconstruction': True}
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+MINI_TRIAL repeat128 repetition=1 tpot=11.4988
+MINI_TRIAL repeat128 repetition=2 tpot=11.4654
+MINI_TRIAL repeat128 repetition=3 tpot=11.5124
+MINI_TRIAL wiki2048 repetition=1 tpot=11.5090
+MINI_TRIAL wiki2048 repetition=2 tpot=11.5215
+MINI_TRIAL wiki2048 repetition=3 tpot=11.5069
+RESIDUAL_NORM_INTEGRATED_COMPLETE
