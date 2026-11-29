@@ -1,0 +1,130 @@
+--- a/model_ab_attention.py
++++ b/model_ab_attention.py
+@@ -1,4 +1,4 @@
+-"""Whole-model, bitwise-gated Attention preparation on two archived workloads."""
++"""Whole-model, bitwise-gated residual norm on two archived workloads."""
+
+ import argparse
+ import json
+@@ -11,7 +11,7 @@
+
+ from mini_llm.models.qwen3_5.model import GatedDeltaNet, PagedAttention
+ from mini_llm.ops.int4_linear import Int4Linear
+-from qkv_prepare import prepare
++from residual_norm import residual_norm
+ from stream_ab import compare_rows, make_engine, metrics, prepare_model, request
+ from workload import CONFIG_SHA, MODEL_SHA, verified_inputs
+
+@@ -45,26 +45,23 @@
+     ids = base["prompts"][name]
+     expected = base["cases"][name]["trials"][0]["token_ids"]
+     arms = {k: make_engine(model, cfg, len(ids), ab_stream=True) for k in ("control", "candidate")}
+-    layers = [m for m in model.modules() if isinstance(m, PagedAttention)]
+-    assert len(layers) == 16 and all(m.prepare_decode_qkv is None for m in layers)
++    assert model.decode_residual_norm is None
+     calls = {"warmup": 0, "capture": 0}
+
+-    def use(y, q_weight, k_weight, cos, sin, eps):
++    def use(x, projection, weight, eps):
+         phase = "capture" if torch.cuda.is_current_stream_capturing() else "warmup"
+         calls[phase] += 1
+-        return prepare(y, q_weight, k_weight, cos, sin, eps, native_stats=mode == "native_stats")
++        return residual_norm(x, projection, weight, eps)
+
+     try:
+         a, logits_a = request(arms["control"], name, ids, True, diagnostic=True)
+         assert a["token_ids"] == expected
+         try:
+-            for layer in layers:
+-                layer.prepare_decode_qkv = use
++            model.decode_residual_norm = use
+             b, logits_b = request(arms["candidate"], name, ids, True, diagnostic=True)
+         finally:
+-            for layer in layers:
+-                layer.prepare_decode_qkv = None
+-        assert calls == {"warmup": 32, "capture": 16}
++            model.decode_residual_norm = None
++        assert calls == {"warmup": 256, "capture": 128}
+         first_diff = next((i for i, (x, y) in enumerate(zip(expected, b["token_ids"], strict=True), 1)
+                            if x != y), None)
+         compared = 255 if first_diff is None else first_diff - 1
+@@ -75,7 +72,7 @@
+         result.update(control=a, candidate=b, dispatch_counts=calls, bitwise_logits=exact,
+                       first_differing_output=first_diff, numeric_gate=passed, logits=diff, pairs=[])
+         save()
+-        print("ATTENTION_PREPARE_MODEL_DIAGNOSTIC", mode, name, exact, first_diff, flush=True)
++        print("RESIDUAL_NORM_MODEL_DIAGNOSTIC", mode, name, exact, first_diff, flush=True)
+         if not passed:
+             return False
+
+@@ -86,7 +83,7 @@
+                 assert row["token_ids"] == expected
+                 result["profiles"][label] = row
+                 save()
+-                print("ATTENTION_PREPARE_PROFILE", label, flush=True)
++                print("RESIDUAL_NORM_PROFILE", label, flush=True)
+             return True
+
+         for engine in arms.values():
+@@ -101,7 +98,7 @@
+                 row.update(metrics(row["timestamps_ns"]))
+                 pair[label] = row
+             result["pairs"].append(pair)
+-            print("ATTENTION_PREPARE_MODEL_PAIR", mode, name, i + 1,
++            print("RESIDUAL_NORM_MODEL_PAIR", mode, name, i + 1,
+                   [pair[label]["tpot_ms"] for label in order], flush=True)
+             save()
+         drops = [100 * (1 - pair["candidate"]["tpot_ms"] / pair["control"]["tpot_ms"])
+@@ -122,16 +119,18 @@
+ def run(args):
+     micro = json.loads(args.probe.read_text())
+     base = json.loads(args.baseline.read_text())
+-    assert base["complete"] and base["fused_gdn_conv_pack"] and base["gdn_ab_stream"]
++    assert base["complete"] and base["fused_attention_decode_prepare"] and base["fused_gdn_conv_pack"] and base["gdn_ab_stream"]
+     assert base["model_sha256"] == MODEL_SHA and base["config_sha256"] == CONFIG_SHA
+-    assert base["timed_output_boundary"] == [33, 240] and micro["eligible"]
++    assert base["timed_output_boundary"] == [33, 240] and micro["exact"] and micro["wins"] >= 8
+     assert torch.cuda.get_device_capability() == (12, 0)
+     weights, _ = verified_inputs(args.model, args.prompt_artifact)
+     model, cfg, loaded = prepare_model(args.model, weights)
+-    assert loaded == base["loaded"] and cfg.rotary_dim == micro["rotary_dim"] == 64
++    assert loaded == base["loaded"] and cfg.hidden_size == 5120
+     for layer in model.modules():
+         if isinstance(layer, GatedDeltaNet):
+             layer.prepare_fused_decode_conv_pack()
++        elif isinstance(layer, PagedAttention):
++            layer.prepare_fused_decode_qkv()
+     report = dict(complete=False, profile=args.profile, model_sha256=MODEL_SHA, config_sha256=CONFIG_SHA,
+                   loaded=loaded, gpu=torch.cuda.get_device_name(), torch=str(torch.__version__),
+                   timed_output_boundary=base["timed_output_boundary"], trials={}, selected_mode=None)
+@@ -140,10 +139,10 @@
+         tmp.write_text(json.dumps(report, allow_nan=False, indent=2) + "\n")
+         tmp.replace(args.output)
+
+-    modes = [args.mode] if args.profile else micro["eligible"]
++    modes = [args.mode] if args.profile else ["residual_norm"]
+     names = ("repeat128",) if args.profile else ("repeat128", "wiki2048")
+     for mode in modes:
+-        assert mode in micro["eligible"]
++        assert mode in ["residual_norm"]
+         passed = True
+         results = {}
+         report["trials"][mode] = results
+@@ -157,7 +156,7 @@
+     assert all(m.reference_calls == 0 for m in model.modules() if isinstance(m, Int4Linear))
+     report.update(complete=True, peak_cuda_bytes=torch.cuda.max_memory_allocated())
+     save()
+-    print("ATTENTION_PREPARE_MODEL_COMPLETE", report["selected_mode"], flush=True)
++    print("RESIDUAL_NORM_MODEL_COMPLETE", report["selected_mode"], flush=True)
+
+
+ if __name__ == "__main__":
+@@ -165,7 +164,7 @@
+     for name in ("model", "prompt-artifact", "baseline", "probe", "output"):
+         parser.add_argument("--" + name, required=True, type=Path)
+     parser.add_argument("--profile", action="store_true")
+-    parser.add_argument("--mode", choices=("fused", "native_stats"))
++    parser.add_argument("--mode", choices=("residual_norm",))
+     args = parser.parse_args()
+     if args.profile != bool(args.mode) or args.output.exists() or args.output.with_suffix(".tmp").exists():
+         parser.error("Choose a new output and supply --mode only with --profile")
