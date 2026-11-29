@@ -20,6 +20,7 @@ from mini_llm.models.qwen3_5.ops import RMSNorm
 from mini_llm.ops import _int4_gemv_group128, int4_linear
 from mini_llm.sampling_params import SamplingParams
 from raw_decode import NEW_TOKENS, metrics, save
+from shared_w4 import load_linears_and_dense
 from workload import CONFIG_SHA, MODEL_SHA, sha256, verified_inputs
 
 
