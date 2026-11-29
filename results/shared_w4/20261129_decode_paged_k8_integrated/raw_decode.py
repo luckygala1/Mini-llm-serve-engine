@@ -44,6 +44,7 @@ def run_mini(args, weights, prompts, report):
     from mini_llm.sampling_params import SamplingParams
     from shared_w4 import load_linears_and_dense
 
+    fuse_gdn_conv_pack = getattr(args, "fuse_gdn_conv_pack", False)
     config = Qwen35Config.from_path(args.model)
     with torch.device("meta"):
         model = Qwen35ForCausalLM(config, FusedGatherAttention(
@@ -88,6 +89,8 @@ def run_mini(args, weights, prompts, report):
             module.prepare_stacked_ab()
             module.prepare_stacked_qkv_z()
             module.fuse_qkv_z = True
+            if fuse_gdn_conv_pack:
+                module.prepare_fused_decode_conv_pack()
             module.prepare_fused_ab_gates()
             module.fuse_ab_gates = args.fuse_gdn_ab_gates
         if isinstance(module, PagedAttention):
@@ -103,7 +106,7 @@ def run_mini(args, weights, prompts, report):
     assert routes.get("gemv_group128_gdn_lane_pair", 0) == (96 if args.gdn_lane_pack else 0)
     report.update(attention='paged_k8_sm120', head=head_report, packed_bytes=packed_bytes, resident_after_load=torch.cuda.memory_allocated(),
                   gdn_lane_pack=args.gdn_lane_pack, fuse_gdn_ab_gates=args.fuse_gdn_ab_gates, loaded=loaded, gemv_routes=routes, fused_conv=True, graph_window=args.window,
-                  gdn_ab_stream=args.gdn_ab_stream,
+                  gdn_ab_stream=args.gdn_ab_stream, fused_gdn_conv_pack=fuse_gdn_conv_pack,
                   kv_dtype="bfloat16", fused_kv_gather=True, split_attention_v=False, paged_k8=True, varlen_kv_max_bucket_tokens=384, stacked_gdn_ab=48, symmetric_vec4=True, paired_down=64, paired_gate_up=128)
     block_size = 16
     params = SamplingParams(temperature=0)
@@ -281,9 +284,12 @@ if __name__ == "__main__":
     parser.add_argument("--gdn-lane-pack", action="store_true")
     parser.add_argument("--fuse-gdn-ab-gates", action="store_true")
     parser.add_argument("--gdn-ab-stream", action="store_true")
+    parser.add_argument("--fuse-gdn-conv-pack", action="store_true")
     parser.add_argument("--history", type=Path)
     args = parser.parse_args()
     assert bool(args.corpus) != bool(args.history)
     assert args.repetitions > 0 and args.window > 0 and not args.output.exists()
+    if args.fuse_gdn_conv_pack and (args.engine != "mini" or not args.gdn_lane_pack):
+        parser.error("--fuse-gdn-conv-pack requires Mini with --gdn-lane-pack")
     with torch.inference_mode():
         main(args)

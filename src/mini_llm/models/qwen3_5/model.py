@@ -81,6 +81,7 @@ class GatedDeltaNet(nn.Module):
         self.register_buffer("negative_exp_a", None, persistent=False)
         self.stacked_qkv_z = None
         self.fuse_qkv_z = False
+        self.decode_conv_pack = None
         self.cfg, self.layer_idx, self.backend = cfg, layer_idx, backend
         h, hv, dk, dv = cfg.hidden_size, cfg.linear_num_value_heads, cfg.linear_key_head_dim, cfg.linear_value_head_dim
         vd = hv * dv
@@ -143,6 +144,20 @@ class GatedDeltaNet(nn.Module):
             setattr(self.in_proj_z, field, z)
         self.stacked_qkv_z = packed
 
+    def prepare_fused_decode_conv_pack(self):
+        c = self.cfg
+        layout = (c.linear_num_key_heads, c.linear_num_value_heads, c.linear_key_head_dim,
+                  c.linear_value_head_dim, c.linear_conv_kernel_dim)
+        weight = self.conv1d.weight
+        if (not self.fuse_decode_conv or not self.fuse_qkv_z or self.stacked_qkv_z is None
+                or layout != (16, 48, 128, 128, 4) or not weight.is_cuda
+                or weight.dtype != torch.bfloat16 or not weight.is_contiguous()
+                or torch.cuda.get_device_capability(weight.device) != (12, 0)):
+            raise ValueError("Fused GDN Conv pack requires the prepared Shared-W4 SM120 QKV/Z path")
+        from mini_llm.ops.gdn_conv_pack import conv_pack
+
+        self.decode_conv_pack = conv_pack
+
     def _fused_decode_gates(self, x):
         from mini_llm.ops.gdn_ab_gates import fused_gdn_ab_gates
         from mini_llm.ops.int4_linear import extension
@@ -150,7 +165,7 @@ class GatedDeltaNet(nn.Module):
         ab = extension("gemv_warp_reduce")(*self.stacked_ab, x.reshape(-1).contiguous(), 128)
         return fused_gdn_ab_gates(ab, self.negative_exp_a, self.dt_bias)
 
-    def forward(self, x, state, *, ab_stream=None):
+    def forward(self, x, state, *, ab_stream=None, packed_conv=False):
         c, t = self.cfg, x.shape[0]
         stacked_ab = self.stacked_ab is not None and t == 1
         fused_ab = stacked_ab and self.fuse_ab_gates
@@ -161,29 +176,35 @@ class GatedDeltaNet(nn.Module):
             with torch.cuda.stream(ab_stream):
                 decay, beta = self._fused_decode_gates(x)
 
-        z = None
+        z = packed = None
         if self.fuse_qkv_z and t == 1 and self.stacked_qkv_z is not None:
             from mini_llm.ops.int4_linear import extension
             y = extension("gemv_group128_gdn_lane_pair")(*self.stacked_qkv_z, x.reshape(-1).contiguous(), 128)
-            qkv, z = y.to(x.dtype).reshape(1, -1).split((10240, 6144), dim=-1)
+            if packed_conv and self.decode_conv_pack is not None and state.initialized:
+                packed = self.decode_conv_pack(y, state.conv, self.conv1d.weight)
+            else:
+                qkv, z = y.to(x.dtype).reshape(1, -1).split((10240, 6144), dim=-1)
         else:
             qkv = self.in_proj_qkv(x)
-        qkv = qkv.T.unsqueeze(0)
-        if self.fuse_decode_conv and state.initialized and t == 1:
-            from mini_llm.ops.gdn_conv_update import fused_conv_update
-            qkv = fused_conv_update(qkv, state.conv, self.conv1d.weight)
-        else:
-            qkv = conv_forward(qkv, state, self.conv1d.weight, self.backend)
-        qkv = qkv.transpose(1, 2)
-        kd = c.linear_num_key_heads * c.linear_key_head_dim
         vd = c.linear_num_value_heads * c.linear_value_head_dim
-        q, k, v = qkv.split((kd, kd, vd), dim=-1)
-        q = q.reshape(1, t, c.linear_num_key_heads, c.linear_key_head_dim)
-        k = k.reshape_as(q)
-        v = v.reshape(1, t, c.linear_num_value_heads, c.linear_value_head_dim)
-        ratio = c.linear_num_value_heads // c.linear_num_key_heads
-        if ratio > 1:
-            q, k = q.repeat_interleave(ratio, 2), k.repeat_interleave(ratio, 2)
+        if packed is None:
+            qkv = qkv.T.unsqueeze(0)
+            if self.fuse_decode_conv and state.initialized and t == 1:
+                from mini_llm.ops.gdn_conv_update import fused_conv_update
+                qkv = fused_conv_update(qkv, state.conv, self.conv1d.weight)
+            else:
+                qkv = conv_forward(qkv, state, self.conv1d.weight, self.backend)
+            qkv = qkv.transpose(1, 2)
+            kd = c.linear_num_key_heads * c.linear_key_head_dim
+            q, k, v = qkv.split((kd, kd, vd), dim=-1)
+            q = q.reshape(1, t, c.linear_num_key_heads, c.linear_key_head_dim)
+            k = k.reshape_as(q)
+            v = v.reshape(1, t, c.linear_num_value_heads, c.linear_value_head_dim)
+            ratio = c.linear_num_value_heads // c.linear_num_key_heads
+            if ratio > 1:
+                q, k = q.repeat_interleave(ratio, 2), k.repeat_interleave(ratio, 2)
+        else:
+            q, k, v, z = packed
         if z is None:
             z = self.in_proj_z(x)
         z = z.reshape(t * c.linear_num_value_heads, c.linear_value_head_dim)
@@ -294,8 +315,11 @@ class DecoderLayer(nn.Module):
             h = self.self_attn(h, cos, sin, metadata, kv_cache)
         else:
             state = gdn_states.get(request_id, self.index)
-            h = (self.linear_attn(h, state) if gdn_ab_stream is None
-                 else self.linear_attn(h, state, ab_stream=gdn_ab_stream))
+            if self.linear_attn.decode_conv_pack is not None and metadata.is_prefill == [False]:
+                h = self.linear_attn(h, state, ab_stream=gdn_ab_stream, packed_conv=True)
+            else:
+                h = (self.linear_attn(h, state) if gdn_ab_stream is None
+                     else self.linear_attn(h, state, ab_stream=gdn_ab_stream))
         x = x + h
         return x + self.mlp(self.post_attention_layernorm(x))
 

@@ -153,3 +153,9 @@ The Shared-W4 Mini runner accepts `--gdn-ab-stream` with
 owns its auxiliary stream and passes it to the model during warmup and
 capture. GDN submits the fused B/A path on that stream and joins before
 the recurrent update. [RTX 5090 pairing and node-level evidence](../../results/shared_w4/20261129_decode_gdn_ab_stream/SUMMARY.md)
+
+`--fuse-gdn-conv-pack` requires `--stack-gdn-qkv-z` on the validated
+Shared-W4 SM120 shape. For an initialized single-token GDN state it combines
+the projection's BF16 cast, width-four convolution, and Q/K head expansion in
+one launch. The original Conv output and state rounding are preserved.
+[RTX 5090 paired Decode evidence](../../results/shared_w4/20261129_decode_gdn_conv_pack/SUMMARY.md)
