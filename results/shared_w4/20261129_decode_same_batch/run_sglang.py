@@ -14,18 +14,36 @@ from raw_decode import FIRST, LAST, NEW_TOKENS, metrics, save
 from workload import CONFIG_SHA, MODEL_SHA, verified_inputs
 
 
-def run(args):
+def open_engine(model, prompts):
     from sglang import Engine
 
+    return Engine(model_path=str(model), dtype="bfloat16",
+                  context_length=max(map(len, prompts.values())) + NEW_TOKENS + 32, max_running_requests=1,
+                  disable_radix_cache=True, skip_tokenizer_init=True, enable_metrics=False,
+                  stream_interval=1)
+
+
+def collect(engine, ids):
+    params = dict(temperature=0, max_new_tokens=NEW_TOKENS, ignore_eos=True)
+    start = perf_counter_ns()
+    tokens, marks = [], []
+    for response in engine.generate(input_ids=ids, sampling_params=params, stream=True):
+        output = list(response["output_ids"])
+        assert output[:len(tokens)] == tokens
+        count = len(output) - len(tokens)
+        assert count in (0, 1), f"Unexpected output coalescing: {count}"
+        marks.extend([perf_counter_ns() - start] * count)
+        tokens = output
+    assert len(tokens) == NEW_TOKENS
+    return dict(token_ids=tokens, timestamps_ns=marks, ttft_ms=marks[0] / 1e6, **metrics(marks))
+
+
+def run(args):
     verified_inputs(args.model, args.prompt_artifact)
     mini = json.loads(args.mini.read_text())
     assert mini["complete"] and mini["model_sha256"] == MODEL_SHA and mini["config_sha256"] == CONFIG_SHA
     prompts = mini["prompts"]
-    engine = Engine(model_path=str(args.model), dtype="bfloat16",
-                    context_length=max(map(len,prompts.values()))+NEW_TOKENS+32, max_running_requests=1,
-                    disable_radix_cache=True, skip_tokenizer_init=True, enable_metrics=False,
-                    stream_interval=1)
-    params = dict(temperature=0, max_new_tokens=NEW_TOKENS, ignore_eos=True)
+    engine = open_engine(args.model, prompts)
     report = dict(engine="sglang", version=version("sglang"), model_sha256=MODEL_SHA,
         config_sha256=CONFIG_SHA, prompts=prompts, timed_output_boundary=[FIRST,LAST], kv_dtype="bfloat16",
         marlin="symmetric g128 N96 padded to 128 and sliced, in-process compatibility patch", cases={},
@@ -35,17 +53,8 @@ def run(args):
             case = dict(trials=[])
             report["cases"][name] = case
             for i in range(len(mini["cases"][name]["trials"])+1):
-                start = perf_counter_ns()
-                tokens, marks = [], []
-                for response in engine.generate(input_ids=ids, sampling_params=params, stream=True):
-                    output = list(response["output_ids"])
-                    assert output[:len(tokens)] == tokens
-                    count = len(output)-len(tokens)
-                    assert count in (0,1), f"Unexpected output coalescing: {count}"
-                    marks.extend([perf_counter_ns()-start]*count)
-                    tokens = output
-                assert len(tokens) == NEW_TOKENS, (name, len(tokens), response["meta_info"].get("finish_reason"))
-                item = dict(token_ids=tokens, timestamps_ns=marks, ttft_ms=marks[0]/1e6, **metrics(marks))
+                item = collect(engine, ids)
+                tokens = item["token_ids"]
                 if not i:
                     case["warmup"] = item
                 else:

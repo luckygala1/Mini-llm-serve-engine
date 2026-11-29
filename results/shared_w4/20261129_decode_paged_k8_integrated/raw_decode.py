@@ -251,7 +251,7 @@ def main(args):
     prompts = {"repeat128": short, "wiki2048": long}
     if args.profile:
         assert args.engine == "mini" and args.window == 1
-        prompts = {"wiki2048": long}
+        prompts = {args.profile_case: prompts[args.profile_case]}
     report = dict(engine=args.engine, complete=False, profile=args.profile, model_sha256=MODEL_SHA,
                   config_sha256=CONFIG_SHA, corpus_sha256=corpus_sha,
                   prompts=prompts, torch=str(torch.__version__), gpu=torch.cuda.get_device_name(),
@@ -273,6 +273,7 @@ if __name__ == "__main__":
     parser.add_argument("--repetitions", type=int, default=3)
     parser.add_argument("--window", type=int, default=1)
     parser.add_argument("--profile", action="store_true")
+    parser.add_argument("--profile-case", choices=("repeat128", "wiki2048"), default="wiki2048")
     parser.add_argument("--packed-lm-head", action="store_true")
     parser.add_argument("--diagnostic-output", type=Path)
     parser.add_argument("--gdn-lane-pack", action="store_true")
