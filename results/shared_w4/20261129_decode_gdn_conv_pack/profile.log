@@ -1,0 +1,36 @@
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+CONV_PACK_MODEL_DIAGNOSTIC repeat128 255 True
+CONV_PACK_PROFILE_WINDOW control
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-c4aa.qdstrm'
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-ee77.qdstrm'
+
+[1/2] [0%                          ] graph.1.nsys-repProcessing events...
+
+[1/2] [0%                          ] graph.1.nsys-rep
+[1/2] [0%                          ] graph.1.nsys-rep
+[1/2] [12%                         ] graph.1.nsys-rep
+[1/2] [===24%                      ] graph.1.nsys-rep
+[1/2] [=======37%                  ] graph.1.nsys-rep
+[1/2] [==========49%               ] graph.1.nsys-rep
+[1/2] [===========50%              ] graph.1.nsys-rep
+[1/2] [========================100%] graph.1.nsys-rep
+[1/2] [========================100%] graph.1.nsys-rep
+
+[2/2] [0%                          ] graph.2.nsys-rep
+[2/2] [0%                          ] graph.2.nsys-rep
+[2/2] [0%                          ] graph.2.nsys-rep
+[2/2] [13%                         ] graph.2.nsys-rep
+[2/2] [====26%                     ] graph.2.nsys-rep
+[2/2] [=======39%                  ] graph.2.nsys-rep
+[2/2] [===========50%              ] graph.2.nsys-rep
+[2/2] [========================100%] graph.2.nsys-rep
+[2/2] [========================100%] graph.2.nsys-rep
+CONV_PACK_PROFILE_WINDOW packed
+CONV_PACK_MODEL_COMPLETE True
+Generated:
+	/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-conv-pack-20261129-ea69424/graph.1.nsys-rep
+	/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-conv-pack-20261129-ea69424/graph.2.nsys-rep

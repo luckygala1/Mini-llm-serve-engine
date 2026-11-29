@@ -1,0 +1,44 @@
+# RTX 5090 · GDN Decode Conv 与投影布局融合
+
+同一 RTX 5090 SM120，驱动 610.57.04，PyTorch 2.13.0+cu132。同一公共 27B Shared-W4 AWQ 权重，496 个 INT4 Linear 和 GDN B/A 双流。原始 Graph 时间线中，48 个堆叠 QKV/Z 的 BF16 转换和 96 个 Q/K head 展开拷贝合计约 0.161 ms/步。候选在现有四阶 Conv 内完成这两项准备工作，并将 Q/K/V 直接写入 recurrence 所需布局。Conv 乘加、BF16 舍入、SiLU 与持久状态推进顺序相同。只改初始化后的单 token Decode。
+
+## 算子验证
+
+探针提交 `a725c2be72f45fcc3232d0be8565b33cee6bab0b`。48 组独立状态和权重做 12 次换输入 Replay，Q/K/V/Z 与 Conv state 全部 finite 且逐位一致，输出和状态缓冲地址稳定。十组交替 AB/BA 的 CUDA Event 中位数从 **213.167 µs** 降至 **63.760 µs**，逐对中位降幅 **70.09%**，10/10 组更快。该实验使用合成输入和 Conv 权重，真实模型数据见下表。
+
+## 真实 27B 稳态 Decode
+
+实测驱动 `ea694243c933f20c6b0c368f579aeed2dc2dcd0a`。两臂共享权重，分别持有独立 KV、GDN 和 Graph 池。Greedy、256 个输出、128-token Prefill chunk。两档各六组交替 AB/BA，统计第 33 到第 240 个 CPU 可见输出间的 207 步。计时排除模型加载、Prefill、Graph 捕获、预热和数值诊断。
+
+| 输入 | 原路径 TPOT | 融合 TPOT | 配对中位降幅 | 候选胜出 |
+|---|---:|---:|---:|---:|
+| 128 token | 12.25394 ms | **12.08044 ms** | **1.413%** | 6/6 |
+| 2048 token | 12.36928 ms | **12.19156 ms** | **1.448%** | 6/6 |
+
+两档共 510 步全量 BF16 logits finite 且逐位一致，所有正式请求的 256 个生成 token 均匹配既有同权重基线。每次计时请求 255 Replay、1 Reuse、0 Capture，Eager 计数来自 Prefill。INT4 Reference 为零，单位请求结束后 KV、GDN 与活跃 Graph 的回收检查通过。峰值 CUDA 分配 19.78 GiB，包含两臂独立的缓存和 Graph。
+
+| 输入 | 本轮 Mini | 已归档同权重 vLLM 0.34.0 | 已归档同权重 SGLang 0.5.23 |
+|---|---:|---:|---:|
+| 128 token | 12.080 ms | 12.852 ms | 11.147 ms |
+| 2048 token | 12.192 ms | 12.909 ms | 11.217 ms |
+
+外部引擎数据沿用同卡、同 checkpoint、同输入与相同 Decode 窗口的独立历史实测。短档输出完全一致，SGLang 长档有输出分叉。[三引擎原始数据](../20261129_decode_paged_k8_integrated/SUMMARY.md)
+
+## GPU 节点证据
+
+独立运行采集短档两臂各 32 次实际稳态 Graph Replay，核对两份 SQLite SHA256 并从真实 GPU 节点复算。
+
+| 实测 / Decode | 原路径 | 融合 |
+|---|---:|---:|
+| GDN 转换节点 | 48 | 0 |
+| GDN Conv 节点 | 48 | 48 |
+| GDN 展开拷贝节点 | 96 | 0 |
+| GDN 相关准备阶段累计时间 | 0.22467 ms | 0.09104 ms |
+| 全 Graph GPU 节点数 | 1753 | 1609 |
+| 全 Graph GPU 首尾跨度中位数 | 12.05794 ms | 11.90052 ms |
+
+实测减少 144 个节点，相关阶段累计节省 0.13363 ms/步。正式 TPOT 来自无 profiler 配对。本轮时间线也确认 B/A 发往辅助 stream 的路径未改动。
+
+首跑在整机预热暴露实验接线中 `vd` 漏赋值，清理错误随后出现在堆栈尾。修复把 `vd` 移回公用作用域，并保留首次异常的原始栈。第二次沿用同一份已通过微基准数据，校验探针和 kernel 源码逐字相同。两次运行各用独立目录，最终退出码为 0。
+
+原始 Nsight 文件保存在 `/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-conv-pack-20261129-ea69424`。本目录含原始日志、哈希、数值与配对 JSON 和复算源码。

@@ -1,0 +1,75 @@
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+Traceback (most recent call last):
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-conv-pack-20261129-a725c2b/model_ab_conv.py", line 38, in run_case
+    b, logits_b = request(candidate, name, ids, True, diagnostic=True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-ab-stream-integration-20261129-e718894/results/shared_w4/20261129_decode_gateup_cta/model_ab.py", line 117, in request
+    tokens = engine.step(params)["sampled_tokens"]
+             ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-conv-pack-20261129-a725c2b/src/mini_llm/engine/llm_engine.py", line 19, in step
+    return self._execute_scheduled_step(scheduled, sampling_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-conv-pack-20261129-a725c2b/src/mini_llm/engine/llm_engine.py", line 31, in _execute_scheduled_step
+    logits, next_tokens = runner.execute_graph_decode(batch, sampling_params)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-ab-stream-integration-20261129-e718894/results/shared_w4/20261129_decode_gateup_cta/model_ab.py", line 102, in capture_logits
+    scores, tokens = original(batch, sampling_params)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-conv-pack-20261129-a725c2b/src/mini_llm/engine/hybrid_model_runner.py", line 290, in execute_graph_decode
+    session = self._get_graph_session(batch)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-conv-pack-20261129-a725c2b/src/mini_llm/engine/hybrid_model_runner.py", line 253, in _get_graph_session
+    session.capture(batch)
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-conv-pack-20261129-a725c2b/src/mini_llm/engine/cuda_graph_runner.py", line 187, in capture
+    self._warmup_static()
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-conv-pack-20261129-a725c2b/src/mini_llm/engine/cuda_graph_runner.py", line 163, in _warmup_static
+    logits = self._run_model_with_static_inputs()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-conv-pack-20261129-a725c2b/src/mini_llm/engine/cuda_graph_runner.py", line 122, in _run_model_with_static_inputs
+    return self.model.forward_decode_token(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-conv-pack-20261129-a725c2b/src/mini_llm/models/qwen3_5/model.py", line 343, in forward_decode_token
+    x = layer(x, cos, sin, metadata, kv_cache, request_id, gdn_states, **stream)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-conv-pack-20261129-a725c2b/src/mini_llm/models/qwen3_5/model.py", line 305, in forward
+    else self.linear_attn(h, state, ab_stream=gdn_ab_stream))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-conv-pack-20261129-a725c2b/src/mini_llm/models/qwen3_5/model.py", line 221, in forward
+    output = self.norm(output.reshape_as(z), z).reshape(t, vd)
+                                                           ^^
+UnboundLocalError: cannot access local variable 'vd' where it is not associated with a value
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-conv-pack-20261129-a725c2b/model_ab_conv.py", line 132, in <module>
+    run(args)
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-conv-pack-20261129-a725c2b/model_ab_conv.py", line 116, in run
+    passed = run_case(model, config, base, name, result, save, profile=args.profile) and passed
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-conv-pack-20261129-a725c2b/model_ab_conv.py", line 87, in run_case
+    engine.model_runner.clear_decode_graph_cache()
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-conv-pack-20261129-a725c2b/src/mini_llm/engine/hybrid_model_runner.py", line 71, in clear_decode_graph_cache
+    raise RuntimeError("Finish active Graph work before clearing the Graph cache")
+RuntimeError: Finish active Graph work before clearing the Graph cache
