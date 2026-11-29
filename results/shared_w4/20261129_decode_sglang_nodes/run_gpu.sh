@@ -26,11 +26,15 @@ if [ -z "$resume" ]; then
 else
     test -s "$out/mini.nsys-rep"
     test -s "$out/mini.json"
-    test ! -e "$out/sglang.nsys-rep"
     test ! -e "$out/sglang.json"
-    test ! -e "$out/sglang-first.log"
-    if [ -f "$out/sglang.log" ]; then
-        mv "$out/sglang.log" "$out/sglang-first.log"
+    if [[ -e "$out/sglang.log" || -e "$out/sglang.nsys-rep" ]]; then
+        failure_dir="$(mktemp -d "$out/sglang-failure.XXXXXX")"
+        for artifact in sglang.log sglang.nsys-rep source.resume.sha256; do
+            if [ -e "$out/$artifact" ]; then
+                mv "$out/$artifact" "$failure_dir/"
+            fi
+        done
+        printf 'Previous SGLang attempt saved in %s\n' "$failure_dir"
     fi
 fi
 nsys --version > "$out/nsys-version.txt"

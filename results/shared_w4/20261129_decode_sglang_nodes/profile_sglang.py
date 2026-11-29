@@ -73,13 +73,13 @@ def run(args):
         first_forward = NEW_TOKENS + START_AFTER_OUTPUT + 1
         engine.start_profile(start_step=first_forward, num_steps=STEPS,
                              activities=["CUDA_PROFILER"], output_dir=str(args.output.parent))
-        captured = collect(engine, ids)
+        captured = collect(engine, ids, allow_coalescing=True)
         assert captured["token_ids"] == expected
     finally:
         engine.shutdown()
 
     for item in (warm, captured):
-        for key in set(item) - {"token_ids", "timestamps_ns"}:
+        for key in set(item) - {"token_ids", "timestamps_ns", "max_stream_chunk"}:
             del item[key]
     report = dict(complete=True, engine="sglang", version=SG_VERSION, profile=True,
                   model_sha256=MODEL_SHA, config_sha256=CONFIG_SHA, prompt=ids, case=CASE,

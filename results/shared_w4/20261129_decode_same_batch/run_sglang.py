@@ -23,18 +23,24 @@ def open_engine(model, prompts):
                   stream_interval=1)
 
 
-def collect(engine, ids):
+def collect(engine, ids, *, allow_coalescing=False):
     params = dict(temperature=0, max_new_tokens=NEW_TOKENS, ignore_eos=True)
     start = perf_counter_ns()
     tokens, marks = [], []
+    max_chunk = 0
     for response in engine.generate(input_ids=ids, sampling_params=params, stream=True):
         output = list(response["output_ids"])
         assert output[:len(tokens)] == tokens
         count = len(output) - len(tokens)
-        assert count in (0, 1), f"Unexpected output coalescing: {count}"
+        assert count >= 0
+        if not allow_coalescing:
+            assert count in (0, 1), f"Unexpected output coalescing: {count}"
+        max_chunk = max(count, max_chunk)
         marks.extend([perf_counter_ns() - start] * count)
         tokens = output
     assert len(tokens) == NEW_TOKENS
+    if allow_coalescing:
+        return dict(token_ids=tokens, timestamps_ns=marks, max_stream_chunk=max_chunk)
     return dict(token_ids=tokens, timestamps_ns=marks, ttft_ms=marks[0] / 1e6, **metrics(marks))
 
 
