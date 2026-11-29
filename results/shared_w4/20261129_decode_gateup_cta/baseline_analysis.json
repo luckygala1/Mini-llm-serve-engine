@@ -1,0 +1,68 @@
+{
+  "checkpoint_sha256": "c99b7605df7431d56d1917c4e8487e62d2dad4e00d839fac2dc01beb7dcbbe91",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "graph_replays": 32,
+  "stream_reference_workload": "1024/8192",
+  "stream_reference_logical_gb_s": 1697.250561033009,
+  "kernels": {
+    "gate_up": {
+      "shape": [
+        34816,
+        5120
+      ],
+      "measured_gpu_ms": 3.6859429375,
+      "measured_launches": 64,
+      "logical_weight_and_scale_bytes": 5882511360,
+      "logical_gb_s": 1595.931206680543,
+      "extrapolated_ms_at_stream_reference": 3.46590626926627,
+      "extrapolated_headroom_ms": 0.22003666823373003
+    },
+    "down": {
+      "shape": [
+        5120,
+        17408
+      ],
+      "measured_gpu_ms": 2.0510745625,
+      "measured_launches": 64,
+      "logical_weight_and_scale_bytes": 2941255680,
+      "logical_gb_s": 1434.0071949480869,
+      "extrapolated_ms_at_stream_reference": 1.732953134633135,
+      "extrapolated_headroom_ms": 0.31812142786686515
+    },
+    "gdn_qkv_z": {
+      "shape": [
+        16384,
+        5120
+      ],
+      "measured_gpu_ms": 1.43872859375,
+      "measured_launches": 48,
+      "logical_weight_and_scale_bytes": 2076180480,
+      "logical_gb_s": 1443.066113385918,
+      "extrapolated_ms_at_stream_reference": 1.2232610362116247,
+      "extrapolated_headroom_ms": 0.21546755753837532
+    }
+  },
+  "same_batch_steady_decode": {
+    "repeat128": {
+      "mini_tpot_ms": 12.406113661835748,
+      "sglang_tpot_ms": 11.147350826086956,
+      "mini_minus_sglang_ms": 1.2587628357487919,
+      "sglang_output_first_difference_by_trial": [
+        null,
+        null,
+        null
+      ]
+    },
+    "wiki2048": {
+      "mini_tpot_ms": 12.51932057004831,
+      "sglang_tpot_ms": 11.217419212560385,
+      "mini_minus_sglang_ms": 1.3019013574879246,
+      "sglang_output_first_difference_by_trial": [
+        21,
+        47,
+        142
+      ]
+    }
+  },
+  "gate_up_reduction_pct_needed_to_cover_2048_gap_if_fully_additive": 35.320713846181846
+}
