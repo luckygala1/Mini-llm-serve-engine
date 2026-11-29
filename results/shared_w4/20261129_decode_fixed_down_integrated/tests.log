@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.11, pytest-9.2.0, pluggy-1.7.0 -- /workspace/venvs/qwen38-quant/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1
+plugins: anyio-4.16.0
+collecting ... collected 36 items
+
+tests/integration_m1m2/test_cuda_paired_down.py::test_paired_down_matches_full_k_gemv_and_all_ordered_prefill_tiles PASSED [  2%]
+tests/integration_m1m2/test_cuda_paired_down.py::test_paired_loads_keep_generic_schedule_for_other_shapes PASSED [  5%]
+tests/integration_m1m2/test_cuda_paired_gate_up.py::test_paired_gate_up_matches_full_k_gemv_and_all_ordered_prefill_tiles PASSED [  8%]
+tests/integration_m1m2/test_cuda_int4_symmetric_vec4.py::test_symmetric_vec4_requires_exact_minimum_and_matches_original PASSED [ 11%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128-idle_warps] PASSED [ 13%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128-nine_groups_uneven_warps] PASSED [ 16%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128-real_k_multiple_rounds] PASSED [ 19%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_w4-idle_warps] PASSED [ 22%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_w4-nine_groups_uneven_warps] PASSED [ 25%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_w4-real_k_multiple_rounds] PASSED [ 27%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_w8-idle_warps] PASSED [ 30%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_w8-nine_groups_uneven_warps] PASSED [ 33%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_w8-real_k_multiple_rounds] PASSED [ 36%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_w16-idle_warps] PASSED [ 38%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_w16-nine_groups_uneven_warps] PASSED [ 41%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_w16-real_k_multiple_rounds] PASSED [ 44%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_warp_row-idle_warps] PASSED [ 47%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_warp_row-nine_groups_uneven_warps] PASSED [ 50%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_warp_row-real_k_multiple_rounds] PASSED [ 52%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_vec4-idle_warps] PASSED [ 55%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_vec4-nine_groups_uneven_warps] PASSED [ 58%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_vec4-real_k_multiple_rounds] PASSED [ 61%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_nondefault_stream_and_two_graph_inputs[gemv_group128] PASSED [ 63%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_nondefault_stream_and_two_graph_inputs[gemv_group128_w4] PASSED [ 66%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_nondefault_stream_and_two_graph_inputs[gemv_group128_w8] PASSED [ 69%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_nondefault_stream_and_two_graph_inputs[gemv_group128_w16] PASSED [ 72%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_nondefault_stream_and_two_graph_inputs[gemv_group128_warp_row] PASSED [ 75%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_nondefault_stream_and_two_graph_inputs[gemv_group128_vec4] PASSED [ 77%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_rejects_other_groups_and_partial_group[gemv_group128] PASSED [ 80%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_rejects_other_groups_and_partial_group[gemv_group128_w4] PASSED [ 83%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_rejects_other_groups_and_partial_group[gemv_group128_w8] PASSED [ 86%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_rejects_other_groups_and_partial_group[gemv_group128_w16] PASSED [ 88%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_rejects_other_groups_and_partial_group[gemv_group128_warp_row] PASSED [ 91%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_rejects_other_groups_and_partial_group[gemv_group128_vec4] PASSED [ 94%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_vec4_rejects_unaligned_contiguous_views[weight] PASSED [ 97%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_vec4_rejects_unaligned_contiguous_views[activation] PASSED [100%]
+
+============================== 36 passed in 3.33s ==============================

@@ -70,7 +70,10 @@ projections (N=5120, K=17408). It requires `--symmetric-vec4`,
 rounds of packed weights with one 32-bit load per lane. The matching
 Prefill GEMM indexes the same packed buffer in logical K order. The
 layout is an opt-in runtime conversion from the original checkpoint.
-See [the RTX 5090 results](../../results/shared_w4/20261128_decode_paired_down/SUMMARY.md).
+On SM120, the 5120×17408 Decode kernel runs 17 fixed pairs of group rounds
+using the same packed allocation and FP32 accumulation order. See
+[the original layout measurements](../../results/shared_w4/20261128_decode_paired_down/SUMMARY.md)
+and [the fixed-loop A/B](../../results/shared_w4/20261129_decode_mlp_schedule/SUMMARY.md).
 
 `--paired-gate-up` interleaves adjacent rows within each of the 128
 Shared-W4 gate and up projections before stacking them. It requires

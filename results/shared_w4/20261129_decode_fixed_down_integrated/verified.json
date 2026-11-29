@@ -1,0 +1,26 @@
+{
+  "cases": {
+    "repeat128": {
+      "tpot_ms_all": [
+        12.306525917874396,
+        12.406873420289854,
+        12.406936033816425
+      ],
+      "median_tpot_ms": 12.406873420289854,
+      "median_tok_per_s": 80.60048379026968
+    },
+    "wiki2048": {
+      "tpot_ms_all": [
+        14.206548555555557,
+        14.218694106280193,
+        14.212713314009662
+      ],
+      "median_tpot_ms": 14.212713314009662,
+      "median_tok_per_s": 70.3595420456618
+    }
+  },
+  "fixed_kernel_per_replay": 64,
+  "fixed_kernel_mean_ms": 2.11597953125,
+  "replays": 32,
+  "kernels_per_replay": 1753
+}

@@ -1,0 +1,282 @@
+FIXED_DOWN_INPUT_READY
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+setup_int4.py: OK
+csrc/optimized/int4_gemv_group128.cu: OK
+raw_decode.py: OK
+workload.py: OK
+src/mini_llm/ops/int4_linear.py: OK
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py: OK
+tests/integration_m1m2/test_cuda_int4_symmetric_vec4.py: OK
+tests/integration_m1m2/test_cuda_paired_down.py: OK
+tests/integration_m1m2/test_cuda_paired_gate_up.py: OK
+running build_ext
+W1129 06:34:48.149000 11257 site-packages/torch/utils/cpp_extension.py:657] There are no g++ version bounds defined for CUDA version 13.2
+building 'mini_llm.ops._int4_gemv_group128' extension
+creating /workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/build/temp.linux-x86_64-cpython-312/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/csrc/optimized
+[1/1] /usr/local/cuda/bin/nvcc -MD -MF /workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/build/temp.linux-x86_64-cpython-312/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/csrc/optimized/int4_gemv_group128.o.d -I/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/include -I/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -I/usr/local/cuda/include -I/workspace/venvs/qwen38-quant/include -I/usr/local/miniconda3/envs/py312/include/python3.12 -c -c /workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/csrc/optimized/int4_gemv_group128.cu -o /workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/build/temp.linux-x86_64-cpython-312/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/csrc/optimized/int4_gemv_group128.o -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options ''"'"'-fPIC'"'"'' -O3 -lineinfo --ptxas-options=-v -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_int4_gemv_group128 -gencode=arch=compute_120,code=sm_120 -std=c++20
+ptxas info    : 46 bytes gmem
+ptxas info    : Compiling entry function '_ZN3cub17_V_300200_SM_12006detail11EmptyKernelIvEEvv' for 'sm_120'
+ptxas info    : Function properties for _ZN3cub17_V_300200_SM_12006detail11EmptyKernelIvEEvv
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 4 registers, used 0 barriers
+ptxas info    : Compile time = 2.141 ms
+ptxas info    : Compiling entry function '_Z34int4_gemv_symmetric_rowpair_kernelILi4ELb1ELb1EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z34int4_gemv_symmetric_rowpair_kernelILi4ELb1ELb1EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 1 barriers
+ptxas info    : Compile time = 13.940 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4ELb0ELb0ELb1ELb0ELb1EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4ELb0ELb0ELb1ELb0ELb1EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 14.888 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4ELb0ELb0ELb0ELb0ELb1EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4ELb0ELb0ELb0ELb0ELb1EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 15.158 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi16ELb0ELb0ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi16ELb0ELb0ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 15.048 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4ELb0ELb0ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4ELb0ELb0ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 15.042 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4ELb1ELb0ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4ELb1ELb0ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers
+ptxas info    : Compile time = 14.197 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4ELb0ELb1ELb1ELb1ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4ELb0ELb1ELb1ELb1ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 1 barriers
+ptxas info    : Compile time = 19.961 ms
+ptxas info    : Compiling entry function '_Z34int4_gemv_symmetric_rowpair_kernelILi4ELb1ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z34int4_gemv_symmetric_rowpair_kernelILi4ELb1ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 18.998 ms
+ptxas info    : Compiling entry function '_Z34int4_gemv_symmetric_rowpair_kernelILi4ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z34int4_gemv_symmetric_rowpair_kernelILi4ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 19.257 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4ELb0ELb1ELb1ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4ELb0ELb1ELb1ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 22.576 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi4ELb0ELb1ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi4ELb0ELb1ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 23.515 ms
+ptxas info    : Compiling entry function '_Z25int4_gemv_group128_kernelILi8ELb0ELb0ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z25int4_gemv_group128_kernelILi8ELb0ELb0ELb0ELb0ELb0EEvPKhPK13__nv_bfloat16S4_S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 15.024 ms
+ptxas info    : Compiling entry function '_Z21int4_down_fixed_pairsPKhPK13__nv_bfloat16S3_Pf' for 'sm_120'
+ptxas info    : Function properties for _Z21int4_down_fixed_pairsPKhPK13__nv_bfloat16S3_Pf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 34 registers, used 1 barriers
+ptxas info    : Compile time = 8.770 ms
+creating build/lib.linux-x86_64-cpython-312/mini_llm/ops
+g++ -pthread -B /usr/local/miniconda3/envs/py312/compiler_compat -fno-strict-overflow -Wsign-compare -DNDEBUG -O2 -Wall -fPIC -O2 -isystem /usr/local/miniconda3/envs/py312/include -fPIC -O2 -isystem /usr/local/miniconda3/envs/py312/include -pthread -B /usr/local/miniconda3/envs/py312/compiler_compat -shared -Wl,-rpath,/usr/local/miniconda3/envs/py312/lib -Wl,-rpath-link,/usr/local/miniconda3/envs/py312/lib -L/usr/local/miniconda3/envs/py312/lib -Wl,-rpath,/usr/local/miniconda3/envs/py312/lib -Wl,-rpath-link,/usr/local/miniconda3/envs/py312/lib -L/usr/local/miniconda3/envs/py312/lib /workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/build/temp.linux-x86_64-cpython-312/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/csrc/optimized/int4_gemv_group128.o -L/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/lib -L/usr/local/cuda/lib64 -lc10 -ltorch -ltorch_cpu -ltorch_python -lcudart -lc10_cuda -ltorch_cuda -o build/lib.linux-x86_64-cpython-312/mini_llm/ops/_int4_gemv_group128.cpython-312-x86_64-linux-gnu.so
+copying build/lib.linux-x86_64-cpython-312/mini_llm/ops/_int4_gemv_group128.cpython-312-x86_64-linux-gnu.so -> src/mini_llm/ops
+FIXED_DOWN_BUILD_COMPLETE
+============================= test session starts ==============================
+platform linux -- Python 3.12.11, pytest-9.2.0, pluggy-1.7.0 -- /workspace/venvs/qwen38-quant/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1
+plugins: anyio-4.16.0
+collecting ... collected 36 items
+
+tests/integration_m1m2/test_cuda_paired_down.py::test_paired_down_matches_full_k_gemv_and_all_ordered_prefill_tiles PASSED [  2%]
+tests/integration_m1m2/test_cuda_paired_down.py::test_paired_loads_keep_generic_schedule_for_other_shapes PASSED [  5%]
+tests/integration_m1m2/test_cuda_paired_gate_up.py::test_paired_gate_up_matches_full_k_gemv_and_all_ordered_prefill_tiles PASSED [  8%]
+tests/integration_m1m2/test_cuda_int4_symmetric_vec4.py::test_symmetric_vec4_requires_exact_minimum_and_matches_original PASSED [ 11%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128-idle_warps] PASSED [ 13%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128-nine_groups_uneven_warps] PASSED [ 16%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128-real_k_multiple_rounds] PASSED [ 19%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_w4-idle_warps] PASSED [ 22%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_w4-nine_groups_uneven_warps] PASSED [ 25%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_w4-real_k_multiple_rounds] PASSED [ 27%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_w8-idle_warps] PASSED [ 30%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_w8-nine_groups_uneven_warps] PASSED [ 33%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_w8-real_k_multiple_rounds] PASSED [ 36%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_w16-idle_warps] PASSED [ 38%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_w16-nine_groups_uneven_warps] PASSED [ 41%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_w16-real_k_multiple_rounds] PASSED [ 44%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_warp_row-idle_warps] PASSED [ 47%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_warp_row-nine_groups_uneven_warps] PASSED [ 50%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_warp_row-real_k_multiple_rounds] PASSED [ 52%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_vec4-idle_warps] PASSED [ 55%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_vec4-nine_groups_uneven_warps] PASSED [ 58%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_matches_cpu_dot_product[gemv_group128_vec4-real_k_multiple_rounds] PASSED [ 61%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_nondefault_stream_and_two_graph_inputs[gemv_group128] PASSED [ 63%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_nondefault_stream_and_two_graph_inputs[gemv_group128_w4] PASSED [ 66%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_nondefault_stream_and_two_graph_inputs[gemv_group128_w8] PASSED [ 69%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_nondefault_stream_and_two_graph_inputs[gemv_group128_w16] PASSED [ 72%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_nondefault_stream_and_two_graph_inputs[gemv_group128_warp_row] PASSED [ 75%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_nondefault_stream_and_two_graph_inputs[gemv_group128_vec4] PASSED [ 77%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_rejects_other_groups_and_partial_group[gemv_group128] PASSED [ 80%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_rejects_other_groups_and_partial_group[gemv_group128_w4] PASSED [ 83%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_rejects_other_groups_and_partial_group[gemv_group128_w8] PASSED [ 86%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_rejects_other_groups_and_partial_group[gemv_group128_w16] PASSED [ 88%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_rejects_other_groups_and_partial_group[gemv_group128_warp_row] PASSED [ 91%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_group128_rejects_other_groups_and_partial_group[gemv_group128_vec4] PASSED [ 94%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_vec4_rejects_unaligned_contiguous_views[weight] PASSED [ 97%]
+tests/integration_m1m2/test_cuda_int4_gemv_group128.py::test_vec4_rejects_unaligned_contiguous_views[activation] PASSED [100%]
+
+============================== 36 passed in 3.33s ==============================
+FIXED_DOWN_TESTS_COMPLETE
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+FIXED_DOWN_CLI_COMPLETE
+FULL_LM_HEAD_BITWISE_VERIFIED {'bytes': 1984673536, 'packed': True, 'unpack_ms': [3.4259839057922363, 3.375744104385376, 3.3544321060180664, 3.374527931213379, 3.3431999683380127], 'bitwise_weight_reconstruction': True}
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+MINI_TRIAL repeat128 repetition=1 tpot=12.3065
+MINI_TRIAL repeat128 repetition=2 tpot=12.4069
+MINI_TRIAL repeat128 repetition=3 tpot=12.4069
+MINI_TRIAL wiki2048 repetition=1 tpot=14.2065
+MINI_TRIAL wiki2048 repetition=2 tpot=14.2187
+MINI_TRIAL wiki2048 repetition=3 tpot=14.2127
+FIXED_DOWN_STEADY_COMPLETE
+FULL_LM_HEAD_BITWISE_VERIFIED {'bytes': 1984673536, 'packed': True, 'unpack_ms': [3.4089279174804688, 3.347327947616577, 3.3856959342956543, 3.387200117111206, 3.3613760471343994], 'bitwise_weight_reconstruction': True}
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-f421.qdstrm'
+
+[1/1] [0%                          ] decode_nodes.nsys-repProcessing events...
+
+[1/1] [0%                          ] decode_nodes.nsys-rep
+[1/1] [0%                          ] decode_nodes.nsys-rep
+[1/1] [====25%                     ] decode_nodes.nsys-rep
+[1/1] [=16%                        ] decode_nodes.nsys-rep
+[1/1] [12%                         ] decode_nodes.nsys-rep
+[1/1] [===24%                      ] decode_nodes.nsys-rep
+[1/1] [=======37%                  ] decode_nodes.nsys-rep
+[1/1] [==========49%               ] decode_nodes.nsys-rep
+[1/1] [===========50%              ] decode_nodes.nsys-rep
+[1/1] [========================100%] decode_nodes.nsys-rep
+[1/1] [========================100%] decode_nodes.nsys-rep
+MINI_TRIAL wiki2048 repetition=1 tpot=30.3377
+Generated:
+	/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/decode_nodes.nsys-rep
+Processing 58185 events:
+
+[1%                                                                            ]
+[2%                                                                            ]
+[3%                                                                            ]
+[=4%                                                                           ]
+[=5%                                                                           ]
+[==6%                                                                          ]
+[===7%                                                                         ]
+[====8%                                                                        ]
+[=====9%                                                                       ]
+[====10%                                                                       ]
+[=====11%                                                                      ]
+[======12%                                                                     ]
+[=======13%                                                                    ]
+[=======14%                                                                    ]
+[========15%                                                                   ]
+[=========16%                                                                  ]
+[==========17%                                                                 ]
+[===========18%                                                                ]
+[===========19%                                                                ]
+[============20%                                                               ]
+[=============21%                                                              ]
+[==============22%                                                             ]
+[==============23%                                                             ]
+[===============24%                                                            ]
+[================25%                                                           ]
+[=================26%                                                          ]
+[==================27%                                                         ]
+[==================28%                                                         ]
+[===================29%                                                        ]
+[====================30%                                                       ]
+[=====================31%                                                      ]
+[=====================32%                                                      ]
+[======================33%                                                     ]
+[=======================34%                                                    ]
+[========================35%                                                   ]
+[=========================36%                                                  ]
+[=========================37%                                                  ]
+[==========================38%                                                 ]
+[===========================39%                                                ]
+[============================40%                                               ]
+[============================41%                                               ]
+[=============================42%                                              ]
+[==============================43%                                             ]
+[===============================44%                                            ]
+[================================45%                                           ]
+[================================46%                                           ]
+[=================================47%                                          ]
+[==================================48%                                         ]
+[===================================49%                                        ]
+[====================================50%                                       ]
+[====================================51%                                       ]
+[=====================================52%                                      ]
+[======================================53%                                     ]
+[=======================================54%                                    ]
+[=======================================55%                                    ]
+[========================================56%                                   ]
+[=========================================57%                                  ]
+[==========================================58%                                 ]
+[===========================================59%                                ]
+[===========================================60%                                ]
+[============================================61%                               ]
+[=============================================62%                              ]
+[==============================================63%                             ]
+[==============================================64%                             ]
+[===============================================65%                            ]
+[================================================66%                           ]
+[=================================================67%                          ]
+[==================================================68%                         ]
+[==================================================69%                         ]
+[===================================================70%                        ]
+[====================================================71%                       ]
+[=====================================================72%                      ]
+[=====================================================73%                      ]
+[======================================================74%                     ]
+[=======================================================75%                    ]
+[========================================================76%                   ]
+[=========================================================77%                  ]
+[=========================================================78%                  ]
+[==========================================================79%                 ]
+[===========================================================80%                ]
+[============================================================81%               ]
+[============================================================82%               ]
+[=============================================================83%              ]
+[==============================================================84%             ]
+[===============================================================85%            ]
+[================================================================86%           ]
+[================================================================87%           ]
+[=================================================================88%          ]
+[==================================================================89%         ]
+[===================================================================90%        ]
+[===================================================================91%        ]
+[====================================================================92%       ]
+[=====================================================================93%      ]
+[======================================================================94%     ]
+[=======================================================================95%    ]
+[=======================================================================96%    ]
+[========================================================================97%   ]
+[=========================================================================98%  ]
+[==========================================================================99% ]
+[==========================================================================100%]
+FIXED_DOWN_FINAL_COMPLETE
