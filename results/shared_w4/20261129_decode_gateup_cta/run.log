@@ -1,0 +1,95 @@
+From https://github.com/luckygala1/Mini-llm-serve-engine
+ * branch            codex/decode-gateup-cta -> FETCH_HEAD
+ * [new branch]      codex/decode-gateup-cta -> origin/codex/decode-gateup-cta
+Sun Nov 29 08:56:36 2026
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5090        On  |   00000001:BE:00.0 Off |                  N/A |
+|  0%   25C    P8             13W /  575W |       2MiB /  32607MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Mon_Mar_02_09:52:23_PM_PST_2026
+Cuda compilation tools, release 13.2, V13.2.51
+Build cuda_13.2.r13.2/compiler.37434383_0
+/workspace/venvs/qwen38-quant/bin/python 2.13.0+cu132 13.2 NVIDIA GeForce RTX 5090
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF gateup_cta.cuda.o.d -DTORCH_EXTENSION_NAME=gateup_cta_probe -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/include -isystem /usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/local/miniconda3/envs/py312/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -O3 -lineinfo --ptxas-options=-v -std=c++20 -c /workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gateup-cta-20261129-0d8f6ff/results/shared_w4/20261129_decode_gateup_cta/gateup_cta.cu -o gateup_cta.cuda.o
+ptxas info    : 46 bytes gmem
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi2ELb1EEEvPKjPK13__nv_bfloat16S5_Pf' for 'sm_120'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi2ELb1EEEvPKjPK13__nv_bfloat16S5_Pf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 64 bytes smem
+ptxas info    : Compile time = 16.008 ms
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi1ELb1EEEvPKjPK13__nv_bfloat16S5_Pf' for 'sm_120'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi1ELb1EEEvPKjPK13__nv_bfloat16S5_Pf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 1 barriers, 32 bytes smem
+ptxas info    : Compile time = 10.077 ms
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi4ELb0EEEvPKjPK13__nv_bfloat16S5_Pf' for 'sm_120'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi4ELb0EEEvPKjPK13__nv_bfloat16S5_Pf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 1 barriers, 128 bytes smem
+ptxas info    : Compile time = 24.590 ms
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi2ELb0EEEvPKjPK13__nv_bfloat16S5_Pf' for 'sm_120'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi2ELb0EEEvPKjPK13__nv_bfloat16S5_Pf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 1 barriers, 64 bytes smem
+ptxas info    : Compile time = 14.285 ms
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi1ELb0EEEvPKjPK13__nv_bfloat16S5_Pf' for 'sm_120'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi1ELb0EEEvPKjPK13__nv_bfloat16S5_Pf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 34 registers, used 1 barriers, 32 bytes smem
+ptxas info    : Compile time = 9.815 ms
+ptxas info    : Compiling entry function '_ZN3cub17_V_300200_SM_12006detail11EmptyKernelIvEEvv' for 'sm_120'
+ptxas info    : Function properties for _ZN3cub17_V_300200_SM_12006detail11EmptyKernelIvEEvv
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 4 registers, used 0 barriers
+ptxas info    : Compile time = 0.707 ms
+[2/2] c++ gateup_cta.cuda.o -shared -L/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o gateup_cta_probe.so
+GATEUP_CTA production 56.29493395487467 0.0 0
+GATEUP_CTA rows2 57.42302205827501 -2.0325741239228368 0
+GATEUP_CTA rows4 58.0984910329183 -3.1943219712769144 0
+GATEUP_CTA rows8 58.175645934210884 -3.3683913619514616 0
+GATEUP_CTA rows2_cg 57.49662187364366 -2.159005825535565 0
+GATEUP_CTA rows4_cg 58.103556103176544 -3.214316088639624 0
+GATEUP_CTA_PROBE_COMPLETE
+
+Fatbin elf code:
+================
+arch = sm_120
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = /workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gateup-cta-20261129-0d8f6ff/results/shared_w4/20261129_decode_gateup_cta/gateup_cta.cu
+
+Resource usage:
+ Common:
+  GLOBAL:46 CONSTANT[4]:368
+ Function _ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi2ELb1EEEvPKjPK13__nv_bfloat16S5_Pf:
+  REG:40 STACK:0 SHARED:1088 LOCAL:0 CONSTANT[0]:928 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi1ELb1EEEvPKjPK13__nv_bfloat16S5_Pf:
+  REG:36 STACK:0 SHARED:1056 LOCAL:0 CONSTANT[0]:928 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi4ELb0EEEvPKjPK13__nv_bfloat16S5_Pf:
+  REG:48 STACK:0 SHARED:1152 LOCAL:0 CONSTANT[0]:928 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi2ELb0EEEvPKjPK13__nv_bfloat16S5_Pf:
+  REG:39 STACK:0 SHARED:1088 LOCAL:0 CONSTANT[0]:928 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi1ELb0EEEvPKjPK13__nv_bfloat16S5_Pf:
+  REG:34 STACK:0 SHARED:1056 LOCAL:0 CONSTANT[0]:928 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3cub17_V_300200_SM_12006detail11EmptyKernelIvEEvv:
+  REG:4 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:896 TEXTURE:0 SURFACE:0 SAMPLER:0
+GATEUP_CTA_COMPLETE
+GATEUP_NO_CANDIDATE_AT_MICRO_GATE

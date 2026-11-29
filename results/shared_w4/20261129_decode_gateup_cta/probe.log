@@ -1,0 +1,40 @@
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF gateup_cta.cuda.o.d -DTORCH_EXTENSION_NAME=gateup_cta_probe -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/include -isystem /usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/local/miniconda3/envs/py312/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_120,code=sm_120 --compiler-options '-fPIC' -O3 -lineinfo --ptxas-options=-v -std=c++20 -c /workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gateup-cta-20261129-0d8f6ff/results/shared_w4/20261129_decode_gateup_cta/gateup_cta.cu -o gateup_cta.cuda.o
+ptxas info    : 46 bytes gmem
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi2ELb1EEEvPKjPK13__nv_bfloat16S5_Pf' for 'sm_120'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi2ELb1EEEvPKjPK13__nv_bfloat16S5_Pf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 64 bytes smem
+ptxas info    : Compile time = 16.008 ms
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi1ELb1EEEvPKjPK13__nv_bfloat16S5_Pf' for 'sm_120'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi1ELb1EEEvPKjPK13__nv_bfloat16S5_Pf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 1 barriers, 32 bytes smem
+ptxas info    : Compile time = 10.077 ms
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi4ELb0EEEvPKjPK13__nv_bfloat16S5_Pf' for 'sm_120'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi4ELb0EEEvPKjPK13__nv_bfloat16S5_Pf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 1 barriers, 128 bytes smem
+ptxas info    : Compile time = 24.590 ms
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi2ELb0EEEvPKjPK13__nv_bfloat16S5_Pf' for 'sm_120'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi2ELb0EEEvPKjPK13__nv_bfloat16S5_Pf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 1 barriers, 64 bytes smem
+ptxas info    : Compile time = 14.285 ms
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi1ELb0EEEvPKjPK13__nv_bfloat16S5_Pf' for 'sm_120'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi1ELb0EEEvPKjPK13__nv_bfloat16S5_Pf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 34 registers, used 1 barriers, 32 bytes smem
+ptxas info    : Compile time = 9.815 ms
+ptxas info    : Compiling entry function '_ZN3cub17_V_300200_SM_12006detail11EmptyKernelIvEEvv' for 'sm_120'
+ptxas info    : Function properties for _ZN3cub17_V_300200_SM_12006detail11EmptyKernelIvEEvv
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 4 registers, used 0 barriers
+ptxas info    : Compile time = 0.707 ms
+[2/2] c++ gateup_cta.cuda.o -shared -L/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o gateup_cta_probe.so
+GATEUP_CTA production 56.29493395487467 0.0 0
+GATEUP_CTA rows2 57.42302205827501 -2.0325741239228368 0
+GATEUP_CTA rows4 58.0984910329183 -3.1943219712769144 0
+GATEUP_CTA rows8 58.175645934210884 -3.3683913619514616 0
+GATEUP_CTA rows2_cg 57.49662187364366 -2.159005825535565 0
+GATEUP_CTA rows4_cg 58.103556103176544 -3.214316088639624 0
+GATEUP_CTA_PROBE_COMPLETE

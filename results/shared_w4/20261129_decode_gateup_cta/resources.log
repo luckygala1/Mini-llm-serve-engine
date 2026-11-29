@@ -1,0 +1,24 @@
+
+Fatbin elf code:
+================
+arch = sm_120
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = /workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gateup-cta-20261129-0d8f6ff/results/shared_w4/20261129_decode_gateup_cta/gateup_cta.cu
+
+Resource usage:
+ Common:
+  GLOBAL:46 CONSTANT[4]:368
+ Function _ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi2ELb1EEEvPKjPK13__nv_bfloat16S5_Pf:
+  REG:40 STACK:0 SHARED:1088 LOCAL:0 CONSTANT[0]:928 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi1ELb1EEEvPKjPK13__nv_bfloat16S5_Pf:
+  REG:36 STACK:0 SHARED:1056 LOCAL:0 CONSTANT[0]:928 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi4ELb0EEEvPKjPK13__nv_bfloat16S5_Pf:
+  REG:48 STACK:0 SHARED:1152 LOCAL:0 CONSTANT[0]:928 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi2ELb0EEEvPKjPK13__nv_bfloat16S5_Pf:
+  REG:39 STACK:0 SHARED:1088 LOCAL:0 CONSTANT[0]:928 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN52_GLOBAL__N__d785e372_13_gateup_cta_cu_5ecba036_4080520gateup_adjacent_rowsILi1ELb0EEEvPKjPK13__nv_bfloat16S5_Pf:
+  REG:34 STACK:0 SHARED:1056 LOCAL:0 CONSTANT[0]:928 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3cub17_V_300200_SM_12006detail11EmptyKernelIvEEvv:
+  REG:4 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:896 TEXTURE:0 SURFACE:0 SAMPLER:0
