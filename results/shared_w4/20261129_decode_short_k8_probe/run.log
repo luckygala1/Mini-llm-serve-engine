@@ -1,0 +1,3 @@
+SHORT_K8_BUCKET 160 exact True mismatched_replays 0 / 192
+SHORT_K8_BUCKET 384 exact True mismatched_replays 0 / 384
+SHORT_K8_PROBE_COMPLETE
