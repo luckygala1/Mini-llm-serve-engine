@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.11, pytest-9.2.0, pluggy-1.7.0
+rootdir: /workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/attention-k8-integrated-20261129-6c850f0
+plugins: anyio-4.16.0
+collected 16 items
+
+tests/integration_m1m2/test_fused_gather_compact_kv.py ....              [ 25%]
+tests/integration_m1m2/test_fused_gather_varlen_kv.py ...                [ 43%]
+tests/integration_m1m2/test_graph_paged_attention.py .........           [100%]
+
+============================== 16 passed in 3.11s ==============================

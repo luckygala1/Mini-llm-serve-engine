@@ -1,0 +1,37 @@
+{
+  "cases": {
+    "repeat128": {
+      "median_tpot_ms": 12.406113661835748,
+      "tpot_ms_all": [
+        12.406113661835748,
+        12.390487864734299,
+        12.436277927536231
+      ],
+      "median_tok_per_s": 80.60541981621896
+    },
+    "wiki2048": {
+      "median_tpot_ms": 12.51932057004831,
+      "tpot_ms_all": [
+        12.51314311111111,
+        12.51932057004831,
+        12.525989053140096
+      ],
+      "median_tok_per_s": 79.87653917836703
+    }
+  },
+  "graph": {
+    "attention_ms": 0.5678819687500001,
+    "replays": 32,
+    "nodes_per_replay": 1785,
+    "kernel_span_median_ms": 12.424956,
+    "busy_union_median_ms": 11.973932999999999,
+    "internal_gap_median_ms": 0.4509105,
+    "kernels": {
+      "qk_k8": 0.37694428125,
+      "pv_k8": 0.14567171875,
+      "prepare_probs": 0.012952,
+      "merge_tiles": 0.03231396875,
+      "int4_down_fixed_pairs": 2.0510745625
+    }
+  }
+}
