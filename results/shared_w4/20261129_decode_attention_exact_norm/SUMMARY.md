@@ -17,3 +17,9 @@ Nsight 记录 Q 的 FP32 mean 以 32×16 线程块启动，K 以 64×4 启动。
 ## SM120 离线编译
 
 用与 5090 相同的 Triton 3.7.1，在本地隔离的 Linux 容器中离线编译。首版把 256 元素的列偏移传成归约基址，与 32-lane 的列索引形状不兼容。修正为标量行基址后，平方 kernel 与两种方案的计时和诊断变体共 5 个 kernel 均生成 SM120 cubin。显式归约的计时变体编译结果无共享内存和 PTX barrier。记录包含实测源码 SHA256、编译产物哈希和 PTX 统计。该项只验证编译，数值、Graph Replay 和稳态 TPOT 由 5090 验收。 [离线记录](offline_compile.json) · [Triton 编译入口](https://github.com/triton-lang/triton/blob/v3.7.1/python/triton/compiler/compiler.py)
+
+## CPU 归约对照
+
+Triton 3.7.1 解释执行原候选的平方和显式归约。参考用 PyTorch 2.13.0+cpu 逐级复算 Q 的 32-lane 和 K 的 64-lane 向量累加树。随机、高动态范围、混合量级和零行四组数据下，112 个 FP32 均值和 28,672 个平方值全部逐位匹配。故意对换 Q/K 的树会产生 11 处均值差异，覆盖了实际浮点顺序的区别。
+
+解释器的默认 BF16 窄化采用截断。本项对照以 BF16 可精确表示的 FP32 数据隔离平方和归约。另复查五个 SM120 变体生成的 PTX，确认其中 FP32 到 BF16 使用 `cvt.rn`。完整 inverse RMS、RoPE、BF16 输出及整机 TPOT 仍由实机程序检查。GPU 启动命令继续使用已编译的源码 `0b0cf44`。[归约原始记录](offline_reduction.json) · [PTX 指令统计](offline_compile.json) · [Triton 3.7.1 解释器](https://github.com/triton-lang/triton/blob/v3.7.1/python/triton/runtime/interpreter.py)

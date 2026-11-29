@@ -1,9 +1,11 @@
 """Compile the exact Q/K experiment kernels for SM120 without a CUDA device."""
 
+from collections import Counter
 from hashlib import sha256
 from importlib.util import find_spec
 import json
 from pathlib import Path
+import re
 import sys
 from types import ModuleType
 
@@ -39,11 +41,15 @@ def compile_kernels():
         cubin = kernel.asm["cubin"]
         ptx = kernel.asm["ptx"]
         assert ".target sm_120" in ptx and cubin.startswith(b"\x7fELF")
+        bf16_casts = Counter(re.findall(r"\bcvt\.[^\s;]*bf16[^\s;]*", ptx))
         report["kernels"][label] = dict(num_warps=warps, shared_bytes=kernel.metadata.shared,
                                         cubin_bytes=len(cubin), cubin_sha256=sha256(cubin).hexdigest(),
                                         ptx_has_rsqrt="rsqrt.approx" in ptx,
                                         ptx_shuffle_ops=ptx.count("shfl.sync"),
-                                        ptx_barriers=ptx.count("bar.sync"))
+                                        ptx_barriers=ptx.count("bar.sync"),
+                                        ptx_bf16_casts=dict(sorted(bf16_casts.items())))
+        assert any(op.startswith("cvt.rn.bf16") for op in bf16_casts)
+        assert not any(op.startswith("cvt.rz.bf16") for op in bf16_casts)
 
     compile_variant("square_qk", _square_qk, ("*fp32",) * 3, {}, 4)
     prepare_types = ("*fp32",) + ("*bf16",) * 4 + ("*fp32",) * 2 + ("*bf16",) * 4 + ("*fp32",) + ("constexpr",) * 4

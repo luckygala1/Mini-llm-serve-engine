@@ -1,0 +1,67 @@
+{
+  "torch": "2.13.0+cpu",
+  "triton": "3.7.1",
+  "source_sha256": "c44dbd8f513885785486bced931e42db04c4a45af2e6c1959edf677046aff16d",
+  "device": "cpu",
+  "input_kind": "bf16_exact_fp32",
+  "checked_means": 112,
+  "checked_squares": 28672,
+  "cases": {
+    "random": {
+      "mean_diffs": {
+        "q": 0,
+        "k": 0
+      },
+      "square_diffs": {
+        "q": 0,
+        "k": 0
+      },
+      "wrong_tree_diffs": {
+        "q": 0,
+        "k": 1
+      }
+    },
+    "dynamic_range": {
+      "mean_diffs": {
+        "q": 0,
+        "k": 0
+      },
+      "square_diffs": {
+        "q": 0,
+        "k": 0
+      },
+      "wrong_tree_diffs": {
+        "q": 3,
+        "k": 1
+      }
+    },
+    "mixed_magnitude": {
+      "mean_diffs": {
+        "q": 0,
+        "k": 0
+      },
+      "square_diffs": {
+        "q": 0,
+        "k": 0
+      },
+      "wrong_tree_diffs": {
+        "q": 5,
+        "k": 1
+      }
+    },
+    "zero_rows": {
+      "mean_diffs": {
+        "q": 0,
+        "k": 0
+      },
+      "square_diffs": {
+        "q": 0,
+        "k": 0
+      },
+      "wrong_tree_diffs": {
+        "q": 0,
+        "k": 0
+      }
+    }
+  }
+}
