@@ -49,13 +49,20 @@ class FusedGatherAttention(GraphPagedAttentionBackend):
 
     compact_kv = False
     varlen_kv = False
+    paged_k8 = None
 
-    def __init__(self, *, compact_kv=False, varlen_kv=False, split_attention_v=False):
+    def __init__(self, *, compact_kv=False, varlen_kv=False, split_attention_v=False, paged_k8=False):
         if split_attention_v and not compact_kv:
             raise ValueError("Attention V splitting requires Compact KV")
+        if paged_k8 and not compact_kv:
+            raise ValueError("Paged K8 Attention requires Compact KV")
         self.compact_kv = compact_kv
         self.varlen_kv = varlen_kv
         self.split_attention_v = split_attention_v
+        self.paged_k8 = None
+        if paged_k8:
+            from mini_llm.attention.paged_k8 import load_paged_k8
+            self.paged_k8 = load_paged_k8()
 
     def _decode_attention(self, q, k, v, layer_idx, metadata, kv_cache):
         if (q.shape != (1, 24, 256) or k.shape != (1, 4, 256) or v.shape != k.shape
@@ -77,6 +84,8 @@ class FusedGatherAttention(GraphPagedAttentionBackend):
         if self.varlen_kv and tokens <= VARLEN_KV_MAX_BUCKET_TOKENS:
             return self._varlen_sdpa(q, keys, values, metadata, tokens)
         use_compact = self.compact_kv and tokens >= COMPACT_KV_MIN_BUCKET_TOKENS
+        if use_compact and self.paged_k8 is not None:
+            return self.paged_k8(q, keys, values, metadata)
         if use_compact and self.split_attention_v:
             return self._split_value_sdpa(q, keys, values, metadata, tokens)
         groups = kv_heads if use_compact else heads

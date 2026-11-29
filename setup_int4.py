@@ -2,6 +2,7 @@
 
 Use --gemv-only to build all three GEMVs, or --group128-only for the new
 candidate when the baseline/warp_reduce extensions are already available.
+Use --paged-k8-only to build the SM120 BF16 Decode Attention extension.
 """
 import json
 import hashlib
@@ -32,9 +33,13 @@ lmhead_only = "--lmhead-only" in sys.argv
 ordered_only = "--ordered-bn32-only" in sys.argv
 gemv_only = "--gemv-only" in sys.argv
 group128_only = "--group128-only" in sys.argv
-if sum((gemv_only, group128_only, ordered_only, lmhead_only)) > 1:
+paged_k8_only = "--paged-k8-only" in sys.argv
+if sum((gemv_only, group128_only, ordered_only, lmhead_only, paged_k8_only)) > 1:
     raise SystemExit("Choose only one extension build scope")
-if lmhead_only:
+if paged_k8_only:
+    sys.argv.remove("--paged-k8-only")
+    sources = {"_paged_attention_k8": ROOT / "csrc/optimized/paged_attention_k8.cu"}
+elif lmhead_only:
     sys.argv.remove("--lmhead-only")
     sources = {"_bf16_lm_head_packed": sources["_bf16_lm_head_packed"]}
 elif ordered_only:

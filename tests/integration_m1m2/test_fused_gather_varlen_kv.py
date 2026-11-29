@@ -9,9 +9,11 @@ from mini_llm.engine.kv_cache_manager import KVCacheConfig, KVCacheManager
 
 @pytest.mark.skipif(not torch.cuda.is_available() or torch.cuda.get_device_capability() != (12, 0),
                     reason="Compact KV Graph Replay is verified on SM120")
-@pytest.mark.parametrize("bucket", (24, 144))
-def test_sentinel_matches_fixed_bucket_after_replacing_physical_pages(bucket):
+@pytest.mark.parametrize(("bucket", "paged_k8"), ((24, False), (144, False), (144, True)))
+def test_sentinel_matches_fixed_bucket_after_replacing_physical_pages(bucket, paged_k8):
     pytest.importorskip("triton")
+    if paged_k8:
+        pytest.importorskip("mini_llm.ops._paged_attention_k8")
     from mini_llm.attention.fused_gather import FusedGatherAttention
 
     device, dtype = "cuda", torch.bfloat16
@@ -37,7 +39,10 @@ def test_sentinel_matches_fixed_bucket_after_replacing_physical_pages(bucket):
         store.k_cache.copy_(source[0])
         store.v_cache.copy_(source[1])
 
-    backends = [FusedGatherAttention(compact_kv=True), FusedGatherAttention(compact_kv=True, varlen_kv=True)]
+    backends = [
+        FusedGatherAttention(compact_kv=True, split_attention_v=paged_k8),
+        FusedGatherAttention(compact_kv=True, varlen_kv=True, paged_k8=paged_k8),
+    ]
     side = torch.cuda.Stream()
     side.wait_stream(torch.cuda.current_stream())
     with torch.cuda.stream(side):
@@ -55,7 +60,7 @@ def test_sentinel_matches_fixed_bucket_after_replacing_physical_pages(bucket):
     pointers = [output.data_ptr() for output in outputs]
 
     lengths = [1,16,17,127,128,129,255,256,257]
-    lengths += [2048,2049,2176,2177] if bucket == 144 else []
+    lengths += [2048, 2049, 2176, 2177, 2178, 2179] if bucket == 144 else []
     for tokens in (*lengths, bucket * page - 1, bucket * page):
         page_count = (tokens + page - 1) // page
         ids = torch.randperm(blocks, generator=rng, device=device)[:page_count]

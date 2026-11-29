@@ -136,3 +136,11 @@ The slices share the gathered Q/K, take independent V views and call
 native CUTLASS SDPA. The result keeps the original query-head and
 feature order. Short buckets and Prefill keep their existing routes.
 See the [matched RTX 5090 experiments](../../results/shared_w4/20261128_decode_attention_value_width/SUMMARY.md).
+
+`--paged-attention-k8` enables direct-paged BF16 Attention on SM120 for
+Shared-W4 single-token Decode buckets of at least 2048 tokens. It requires
+`--compact-kv`. Build its extension with
+`TORCH_CUDA_ARCH_LIST=12.0 python setup_int4.py --paged-k8-only build_ext --inplace`.
+The option preserves shorter buckets and Prefill on their existing routes.
+The CLI emits `paged_k8_decode` for the selected graph bucket.
+[27B numerical and performance validation](../../results/shared_w4/20261129_decode_paged_k8_tail/SUMMARY.md).
