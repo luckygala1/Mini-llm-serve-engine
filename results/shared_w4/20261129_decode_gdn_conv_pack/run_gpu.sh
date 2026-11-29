@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [ "$#" -ne 3 ]; then
-    printf 'Usage: bash run_gpu.sh INTEGRATED_GDN_RUN INTEGRATED_K8_RUN MODEL_DIRECTORY\n' >&2
+if [ "$#" -lt 3 ] || [ "$#" -gt 4 ]; then
+    printf 'Usage: bash run_gpu.sh INTEGRATED_GDN_RUN INTEGRATED_K8_RUN MODEL_DIRECTORY [VALIDATED_PROBE_RUN]\n' >&2
     exit 2
 fi
 base="$(realpath "$1")"
@@ -33,8 +33,16 @@ gpu_idle() {
     fi
     nvidia-smi >> environment.log
 }
-gpu_idle
-"$python" -u probe.py --output "$lab/probe.json" 2>&1 | tee probe.log
+if [ "$#" -eq 4 ]; then
+    probe_run="$(realpath "$4")"
+    cmp "$probe_run/conv_pack.py" conv_pack.py
+    cmp "$probe_run/probe.py" probe.py
+    cp "$probe_run/probe.json" "$probe_run/probe.log" .
+    printf '%s\n' "$probe_run" > probe-source.txt
+else
+    gpu_idle
+    "$python" -u probe.py --output "$lab/probe.json" 2>&1 | tee probe.log
+fi
 if ! "$python" - "$lab/probe.json" <<'PY'
 import json, sys
 from pathlib import Path

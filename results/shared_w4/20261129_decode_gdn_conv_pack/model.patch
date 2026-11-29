@@ -32,7 +32,7 @@
 -            qkv = conv_forward(qkv, state, self.conv1d.weight, self.backend)
 -        qkv = qkv.transpose(1, 2)
 -        kd = c.linear_num_key_heads * c.linear_key_head_dim
--        vd = c.linear_num_value_heads * c.linear_value_head_dim
+         vd = c.linear_num_value_heads * c.linear_value_head_dim
 -        q, k, v = qkv.split((kd, kd, vd), dim=-1)
 -        q = q.reshape(1, t, c.linear_num_key_heads, c.linear_key_head_dim)
 -        k = k.reshape_as(q)
@@ -49,7 +49,6 @@
 +                qkv = conv_forward(qkv, state, self.conv1d.weight, self.backend)
 +            qkv = qkv.transpose(1, 2)
 +            kd = c.linear_num_key_heads * c.linear_key_head_dim
-+            vd = c.linear_num_value_heads * c.linear_value_head_dim
 +            q, k, v = qkv.split((kd, kd, vd), dim=-1)
 +            q = q.reshape(1, t, c.linear_num_key_heads, c.linear_key_head_dim)
 +            k = k.reshape_as(q)

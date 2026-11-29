@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 from statistics import median
+import sys
 
 import torch
 
@@ -83,8 +84,9 @@ def run_case(model, config, base, name, output, save, *, profile):
         save()
         return True
     finally:
-        for engine in arms.values():
-            engine.model_runner.clear_decode_graph_cache()
+        if sys.exc_info()[0] is None:
+            for engine in arms.values():
+                engine.model_runner.clear_decode_graph_cache()
 
 
 @torch.inference_mode()
