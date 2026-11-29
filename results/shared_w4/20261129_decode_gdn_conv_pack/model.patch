@@ -1,0 +1,64 @@
+--- a/src/mini_llm/models/qwen3_5/model.py
++++ b/src/mini_llm/models/qwen3_5/model.py
+@@ -81,6 +81,7 @@
+         self.register_buffer("negative_exp_a", None, persistent=False)
+         self.stacked_qkv_z = None
+         self.fuse_qkv_z = False
++        self.decode_conv_pack = None
+         self.cfg, self.layer_idx, self.backend = cfg, layer_idx, backend
+         h, hv, dk, dv = cfg.hidden_size, cfg.linear_num_value_heads, cfg.linear_key_head_dim, cfg.linear_value_head_dim
+         vd = hv * dv
+@@ -161,29 +162,35 @@
+             with torch.cuda.stream(ab_stream):
+                 decay, beta = self._fused_decode_gates(x)
+
+-        z = None
++        z = packed = None
+         if self.fuse_qkv_z and t == 1 and self.stacked_qkv_z is not None:
+             from mini_llm.ops.int4_linear import extension
+             y = extension("gemv_group128_gdn_lane_pair")(*self.stacked_qkv_z, x.reshape(-1).contiguous(), 128)
+-            qkv, z = y.to(x.dtype).reshape(1, -1).split((10240, 6144), dim=-1)
++            if self.decode_conv_pack is not None and self.fuse_decode_conv and state.initialized:
++                packed = self.decode_conv_pack(y, state.conv, self.conv1d.weight)
++            else:
++                qkv, z = y.to(x.dtype).reshape(1, -1).split((10240, 6144), dim=-1)
+         else:
+             qkv = self.in_proj_qkv(x)
+-        qkv = qkv.T.unsqueeze(0)
+-        if self.fuse_decode_conv and state.initialized and t == 1:
+-            from mini_llm.ops.gdn_conv_update import fused_conv_update
+-            qkv = fused_conv_update(qkv, state.conv, self.conv1d.weight)
+-        else:
+-            qkv = conv_forward(qkv, state, self.conv1d.weight, self.backend)
+-        qkv = qkv.transpose(1, 2)
+-        kd = c.linear_num_key_heads * c.linear_key_head_dim
+-        vd = c.linear_num_value_heads * c.linear_value_head_dim
+-        q, k, v = qkv.split((kd, kd, vd), dim=-1)
+-        q = q.reshape(1, t, c.linear_num_key_heads, c.linear_key_head_dim)
+-        k = k.reshape_as(q)
+-        v = v.reshape(1, t, c.linear_num_value_heads, c.linear_value_head_dim)
+-        ratio = c.linear_num_value_heads // c.linear_num_key_heads
+-        if ratio > 1:
+-            q, k = q.repeat_interleave(ratio, 2), k.repeat_interleave(ratio, 2)
++        if packed is None:
++            qkv = qkv.T.unsqueeze(0)
++            if self.fuse_decode_conv and state.initialized and t == 1:
++                from mini_llm.ops.gdn_conv_update import fused_conv_update
++                qkv = fused_conv_update(qkv, state.conv, self.conv1d.weight)
++            else:
++                qkv = conv_forward(qkv, state, self.conv1d.weight, self.backend)
++            qkv = qkv.transpose(1, 2)
++            kd = c.linear_num_key_heads * c.linear_key_head_dim
++            vd = c.linear_num_value_heads * c.linear_value_head_dim
++            q, k, v = qkv.split((kd, kd, vd), dim=-1)
++            q = q.reshape(1, t, c.linear_num_key_heads, c.linear_key_head_dim)
++            k = k.reshape_as(q)
++            v = v.reshape(1, t, c.linear_num_value_heads, c.linear_value_head_dim)
++            ratio = c.linear_num_value_heads // c.linear_num_key_heads
++            if ratio > 1:
++                q, k = q.repeat_interleave(ratio, 2), k.repeat_interleave(ratio, 2)
++        else:
++            q, k, v, z = packed
+         if z is None:
+             z = self.in_proj_z(x)
+         z = z.reshape(t * c.linear_num_value_heads, c.linear_value_head_dim)
