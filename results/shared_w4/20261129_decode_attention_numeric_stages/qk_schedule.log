@@ -1,0 +1,29 @@
+Sun Nov 29 07:02:15 2026
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5090        On  |   00000001:BE:00.0 Off |                  N/A |
+|  0%   25C    P8             12W /  575W |       2MiB /  32607MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+QK_SCHEDULE 5090 128 {'triton_current': (1311, 1), 'triton_q32': (1311, 1), 'triton_transpose': (1311, 1), 'triton_q32_transpose': (1311, 1), 'cublas_bf16_float32': (1311, 1), 'native_centered': (0, 1)}
+QK_SCHEDULE 5090 1024 {'triton_current': (10439, 82), 'triton_q32': (10439, 82), 'triton_transpose': (10439, 82), 'triton_q32_transpose': (10439, 82), 'cublas_bf16_float32': (10439, 82), 'native_centered': (0, 1)}
+QK_SCHEDULE 5090 2048 {'triton_current': (20978, 56), 'triton_q32': (20978, 56), 'triton_transpose': (20978, 56), 'triton_q32_transpose': (20978, 56), 'cublas_bf16_float32': (20978, 56), 'native_centered': (0, 1)}
+QK_SCHEDULE 5090 2177 {'triton_current': (22309, 63), 'triton_q32': (22309, 63), 'triton_transpose': (22309, 63), 'triton_q32_transpose': (22309, 63), 'cublas_bf16_float32': (22309, 63), 'native_centered': (0, 1)}
+QK_SCHEDULE 5091 128 {'triton_current': (1304, 43), 'triton_q32': (1304, 43), 'triton_transpose': (1304, 43), 'triton_q32_transpose': (1304, 43), 'cublas_bf16_float32': (1304, 43), 'native_centered': (0, 0)}
+QK_SCHEDULE 5091 1024 {'triton_current': (10103, 20), 'triton_q32': (10103, 20), 'triton_transpose': (10103, 20), 'triton_q32_transpose': (10103, 20), 'cublas_bf16_float32': (10103, 20), 'native_centered': (0, 2)}
+QK_SCHEDULE 5091 2048 {'triton_current': (20262, 40), 'triton_q32': (20262, 40), 'triton_transpose': (20262, 40), 'triton_q32_transpose': (20262, 40), 'cublas_bf16_float32': (20262, 40), 'native_centered': (0, 0)}
+QK_SCHEDULE 5091 2177 {'triton_current': (21590, 36), 'triton_q32': (21590, 36), 'triton_transpose': (21590, 36), 'triton_q32_transpose': (21590, 36), 'cublas_bf16_float32': (21590, 36), 'native_centered': (0, 1)}
+ATTENTION_QK_SCHEDULE_COMPLETE

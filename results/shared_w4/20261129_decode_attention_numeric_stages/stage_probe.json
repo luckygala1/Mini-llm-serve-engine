@@ -1,0 +1,7465 @@
+{
+  "complete": true,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.13.0+cu132",
+  "lengths": [
+    127,
+    128,
+    129,
+    255,
+    256,
+    1024,
+    2047,
+    2048,
+    2049,
+    2177
+  ],
+  "modes": [
+    "random",
+    "uniform_qk",
+    "single_tile_value",
+    "exact_qk"
+  ],
+  "cases": [
+    {
+      "seed": 5090,
+      "input_mode": "random",
+      "length": 127,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 2679,
+          "values": 3048,
+          "max_abs": 1.6689300537109375e-06,
+          "rms": 3.246691733238549e-07
+        },
+        "single_key_tensor_core": {
+          "different": 1529,
+          "values": 3048,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 1.0115764581541953e-07
+        },
+        "single_key_fp64": {
+          "different": 2799,
+          "values": 3048,
+          "max_abs": 1.430511474609375e-06,
+          "rms": 2.8703448151645716e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 4344,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 6.596817314630243e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 6.229374776012264e-06
+          },
+          "lse": {
+            "different": 2,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 2.1764539326341037e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 0.0009765625,
+            "rms": 1.3929305168858264e-05
+          },
+          "lse": {
+            "different": 2,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 2.1764539326341037e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 4344,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 6.596817314630243e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 0.0009765625,
+            "rms": 1.3929305168858264e-05
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 2.920019426255749e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 0.0009765625,
+            "rms": 1.3929305168858264e-05
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 2.920019426255749e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "random",
+      "length": 128,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 2699,
+          "values": 3072,
+          "max_abs": 1.6689300537109375e-06,
+          "rms": 3.254285729781259e-07
+        },
+        "single_key_tensor_core": {
+          "different": 762,
+          "values": 1536,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 9.884426788175915e-08
+        },
+        "single_key_fp64": {
+          "different": 1406,
+          "values": 1536,
+          "max_abs": 1.430511474609375e-06,
+          "rms": 2.8943063057340623e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 4367,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 6.618407155656314e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 1.9073486328125e-06,
+            "rms": 2.4333495218797907e-08
+          },
+          "lse": {
+            "different": 2,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 1.3765102835350262e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 2,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 1.3765102835350262e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 4367,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 6.618407155656314e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 0.0009765625,
+            "rms": 1.2458773198886774e-05
+          },
+          "lse": {
+            "different": 12,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.129530850605079e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 0.0009765625,
+            "rms": 1.2458749552024528e-05
+          },
+          "lse": {
+            "different": 12,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.129530850605079e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "random",
+      "length": 129,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 2721,
+          "values": 3096,
+          "max_abs": 1.6689300537109375e-06,
+          "rms": 3.2590884302408085e-07
+        },
+        "single_key_tensor_core": {
+          "different": 777,
+          "values": 1560,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 9.863378380714494e-08
+        },
+        "single_key_fp64": {
+          "different": 1430,
+          "values": 1560,
+          "max_abs": 1.430511474609375e-06,
+          "rms": 2.89739261916111e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 4367,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 6.618407155656314e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 5,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.1764539326341037e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 6.083373804699477e-09
+          },
+          "lse": {
+            "different": 5,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.1764539326341037e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 4367,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 6.618407155656314e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 12,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 3.3717478231665154e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 6.083373804699477e-09
+          },
+          "lse": {
+            "different": 12,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 3.3717478231665154e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "random",
+      "length": 255,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 5334,
+          "values": 6120,
+          "max_abs": 1.6689300537109375e-06,
+          "rms": 3.232948131426383e-07
+        },
+        "single_key_tensor_core": {
+          "different": 1029,
+          "values": 2040,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 1.0539107364593292e-07
+        },
+        "single_key_fp64": {
+          "different": 1862,
+          "values": 2040,
+          "max_abs": 1.430511474609375e-06,
+          "rms": 2.907209761815466e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 8726,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 8.430021836147716e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 6,
+            "values": 6144,
+            "max_abs": 0.0001220703125,
+            "rms": 1.910569153551478e-06
+          },
+          "lse": {
+            "different": 4,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 1.9466796175038326e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 6,
+            "values": 6144,
+            "max_abs": 0.0001220703125,
+            "rms": 1.910569153551478e-06
+          },
+          "lse": {
+            "different": 4,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 1.9466796175038326e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 8725,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 8.425886477425593e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 16,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 8.371456715394743e-06
+          },
+          "lse": {
+            "different": 8,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 3.228202842819883e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 16,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 8.371456715394743e-06
+          },
+          "lse": {
+            "different": 8,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 3.228202842819883e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "random",
+      "length": 256,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 5356,
+          "values": 6144,
+          "max_abs": 1.6689300537109375e-06,
+          "rms": 3.237406929201825e-07
+        },
+        "single_key_tensor_core": {
+          "different": 785,
+          "values": 1536,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 9.982121440543779e-08
+        },
+        "single_key_fp64": {
+          "different": 1403,
+          "values": 1536,
+          "max_abs": 1.430511474609375e-06,
+          "rms": 2.831074255027488e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 8751,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 8.4405186839831e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 4,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 9.376450179843232e-06
+          },
+          "lse": {
+            "different": 8,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.7530205670700525e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 4,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 9.376450179843232e-06
+          },
+          "lse": {
+            "different": 8,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.7530205670700525e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 8752,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 8.437302057018314e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 14,
+            "values": 6144,
+            "max_abs": 0.0009765625,
+            "rms": 1.8280139556736685e-05
+          },
+          "lse": {
+            "different": 9,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 3.3717478231665154e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 14,
+            "values": 6144,
+            "max_abs": 0.0009765625,
+            "rms": 1.8280139556736685e-05
+          },
+          "lse": {
+            "different": 9,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 3.3717478231665154e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "random",
+      "length": 1024,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 21512,
+          "values": 24576,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 3.2588894782747957e-07
+        },
+        "single_key_tensor_core": {
+          "different": 771,
+          "values": 1536,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 9.641865972298547e-08
+        },
+        "single_key_fp64": {
+          "different": 1404,
+          "values": 1536,
+          "max_abs": 1.430511474609375e-06,
+          "rms": 2.837839190306113e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 34918,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 1.3422264544260543e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 82,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.3698071597900707e-05
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.384185791015625e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 82,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.3720185961574316e-05
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.384185791015625e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 34923,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 1.342087045941298e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 105,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.4436111086979508e-05
+          },
+          "lse": {
+            "different": 14,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.3529078652682074e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 105,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.4436111086979508e-05
+          },
+          "lse": {
+            "different": 14,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.3529078652682074e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "random",
+      "length": 2047,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 43004,
+          "values": 49128,
+          "max_abs": 2.1457672119140625e-06,
+          "rms": 3.298974888821249e-07
+        },
+        "single_key_tensor_core": {
+          "different": 762,
+          "values": 1608,
+          "max_abs": 8.344650268554688e-07,
+          "rms": 1.0215320145334772e-07
+        },
+        "single_key_fp64": {
+          "different": 1467,
+          "values": 1608,
+          "max_abs": 1.6689300537109375e-06,
+          "rms": 2.8310682864685077e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 70321,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 1.6648590417389642e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 58,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 7.579073098895606e-06
+          },
+          "lse": {
+            "different": 7,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.150430411049456e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 59,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 9.810578376345802e-06
+          },
+          "lse": {
+            "different": 7,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.150430411049456e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 70325,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 1.6647426548388466e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 90,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.1166465810674708e-05
+          },
+          "lse": {
+            "different": 12,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 6.743495646333031e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 91,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.1592722330533434e-05
+          },
+          "lse": {
+            "different": 12,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 6.743495646333031e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "random",
+      "length": 2048,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 43028,
+          "values": 49152,
+          "max_abs": 2.1457672119140625e-06,
+          "rms": 3.2988165798997215e-07
+        },
+        "single_key_tensor_core": {
+          "different": 778,
+          "values": 1536,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 9.979011394989357e-08
+        },
+        "single_key_fp64": {
+          "different": 1405,
+          "values": 1536,
+          "max_abs": 1.6689300537109375e-06,
+          "rms": 2.945150754385395e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 70342,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 1.6650810152896156e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 56,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 6.9451757553906646e-06
+          },
+          "lse": {
+            "different": 8,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.506041134140105e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 57,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 7.117638688214356e-06
+          },
+          "lse": {
+            "different": 8,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.506041134140105e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 70346,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 1.664964486280951e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 91,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.1557030120457057e-05
+          },
+          "lse": {
+            "different": 5,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.3529078652682074e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 89,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.1556619938346557e-05
+          },
+          "lse": {
+            "different": 5,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.3529078652682074e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "random",
+      "length": 2049,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 43052,
+          "values": 49176,
+          "max_abs": 2.1457672119140625e-06,
+          "rms": 3.298972899301589e-07
+        },
+        "single_key_tensor_core": {
+          "different": 788,
+          "values": 1560,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 9.927649813334938e-08
+        },
+        "single_key_fp64": {
+          "different": 1429,
+          "values": 1560,
+          "max_abs": 1.6689300537109375e-06,
+          "rms": 2.9408951718323806e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 70342,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 1.6650810152896156e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 53,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 4.791926585312467e-06
+          },
+          "lse": {
+            "different": 5,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.3529078652682074e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 55,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 4.854780854657292e-06
+          },
+          "lse": {
+            "different": 5,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.3529078652682074e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 70346,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 1.664964486280951e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 79,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 6.0965612647123635e-06
+          },
+          "lse": {
+            "different": 8,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.506041134140105e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 81,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 6.146087798697408e-06
+          },
+          "lse": {
+            "different": 8,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.506041134140105e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "random",
+      "length": 2177,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 45741,
+          "values": 52248,
+          "max_abs": 2.1457672119140625e-06,
+          "rms": 3.3006404009938706e-07
+        },
+        "single_key_tensor_core": {
+          "different": 809,
+          "values": 1560,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 1.0598630240110651e-07
+        },
+        "single_key_fp64": {
+          "different": 1434,
+          "values": 1560,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 2.9314603011698637e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 74699,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 1.6927798185406573e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 63,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.0793392902996857e-05
+          },
+          "lse": {
+            "different": 9,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.840038852511498e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 65,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.079339472198626e-05
+          },
+          "lse": {
+            "different": 9,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.840038852511498e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 74703,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 1.6926654211602e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 89,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.2263564713066444e-05
+          },
+          "lse": {
+            "different": 9,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.840038852511498e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 90,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.2263661119504832e-05
+          },
+          "lse": {
+            "different": 9,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.840038852511498e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "uniform_qk",
+      "length": 127,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 3048,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 3048,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 3048,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 60,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 2.1739728239822398e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 60,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 2.1739728239822398e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "uniform_qk",
+      "length": 128,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 3072,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 54,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 2.0852754190059386e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 54,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 2.0852754190059386e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "uniform_qk",
+      "length": 129,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 3096,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 54,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 2.0852754190059386e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 54,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 2.0852754190059386e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "uniform_qk",
+      "length": 255,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 6120,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 2040,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 2040,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 84,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 4.0997004902010303e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 84,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 4.0997004902010303e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "uniform_qk",
+      "length": 256,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 6144,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 90,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 4.333736569606117e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 90,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 4.333736569606117e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "uniform_qk",
+      "length": 1024,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 24576,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 300,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 6.892905446420627e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 300,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 6.892905446420627e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "uniform_qk",
+      "length": 2047,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 49128,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1608,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1608,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 522,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 8.53096935315989e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 522,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 8.53096935315989e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "uniform_qk",
+      "length": 2048,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 49152,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 522,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 8.552631669545008e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 522,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 8.552631669545008e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "uniform_qk",
+      "length": 2049,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 49176,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 522,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 8.552631669545008e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 522,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 8.552631669545008e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "uniform_qk",
+      "length": 2177,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 52248,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 552,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 8.843369414535118e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 552,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 8.843369414535118e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "single_tile_value",
+      "length": 127,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 2679,
+          "values": 3048,
+          "max_abs": 1.6689300537109375e-06,
+          "rms": 3.246691733238549e-07
+        },
+        "single_key_tensor_core": {
+          "different": 1529,
+          "values": 3048,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 1.0115764581541953e-07
+        },
+        "single_key_fp64": {
+          "different": 2799,
+          "values": 3048,
+          "max_abs": 1.430511474609375e-06,
+          "rms": 2.8703448151645716e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 2,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 2.1764539326341037e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 2,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 2.1764539326341037e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 2.920019426255749e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 2.920019426255749e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "single_tile_value",
+      "length": 128,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 2699,
+          "values": 3072,
+          "max_abs": 1.6689300537109375e-06,
+          "rms": 3.254285729781259e-07
+        },
+        "single_key_tensor_core": {
+          "different": 762,
+          "values": 1536,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 9.884426788175915e-08
+        },
+        "single_key_fp64": {
+          "different": 1406,
+          "values": 1536,
+          "max_abs": 1.430511474609375e-06,
+          "rms": 2.8943063057340623e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 2,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 1.3765102835350262e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 2,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 1.3765102835350262e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 12,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.129530850605079e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 12,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.129530850605079e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "single_tile_value",
+      "length": 129,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 2721,
+          "values": 3096,
+          "max_abs": 1.6689300537109375e-06,
+          "rms": 3.2590884302408085e-07
+        },
+        "single_key_tensor_core": {
+          "different": 777,
+          "values": 1560,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 9.863378380714494e-08
+        },
+        "single_key_fp64": {
+          "different": 1430,
+          "values": 1560,
+          "max_abs": 1.430511474609375e-06,
+          "rms": 2.89739261916111e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 5,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.1764539326341037e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 5,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.1764539326341037e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 12,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 3.3717478231665154e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 12,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 3.3717478231665154e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "single_tile_value",
+      "length": 255,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 5334,
+          "values": 6120,
+          "max_abs": 1.6689300537109375e-06,
+          "rms": 3.232948131426383e-07
+        },
+        "single_key_tensor_core": {
+          "different": 1029,
+          "values": 2040,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 1.0539107364593292e-07
+        },
+        "single_key_fp64": {
+          "different": 1862,
+          "values": 2040,
+          "max_abs": 1.430511474609375e-06,
+          "rms": 2.907209761815466e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 4,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 1.9466796175038326e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 4,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 1.9466796175038326e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 8,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 3.228202842819883e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 8,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 3.228202842819883e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "single_tile_value",
+      "length": 256,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 5356,
+          "values": 6144,
+          "max_abs": 1.6689300537109375e-06,
+          "rms": 3.237406929201825e-07
+        },
+        "single_key_tensor_core": {
+          "different": 785,
+          "values": 1536,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 9.982121440543779e-08
+        },
+        "single_key_fp64": {
+          "different": 1403,
+          "values": 1536,
+          "max_abs": 1.430511474609375e-06,
+          "rms": 2.831074255027488e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 8,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.7530205670700525e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 8,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.7530205670700525e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 9,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 3.3717478231665154e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 9,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 3.3717478231665154e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "single_tile_value",
+      "length": 1024,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 21512,
+          "values": 24576,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 3.2588894782747957e-07
+        },
+        "single_key_tensor_core": {
+          "different": 771,
+          "values": 1536,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 9.641865972298547e-08
+        },
+        "single_key_fp64": {
+          "different": 1404,
+          "values": 1536,
+          "max_abs": 1.430511474609375e-06,
+          "rms": 2.837839190306113e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.384185791015625e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.384185791015625e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 1.9073486328125e-06,
+            "rms": 2.4333495218797907e-08
+          },
+          "lse": {
+            "different": 14,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.3529078652682074e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 1.9073486328125e-06,
+            "rms": 2.4333495218797907e-08
+          },
+          "lse": {
+            "different": 14,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.3529078652682074e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "single_tile_value",
+      "length": 2047,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 43004,
+          "values": 49128,
+          "max_abs": 2.1457672119140625e-06,
+          "rms": 3.298974888821249e-07
+        },
+        "single_key_tensor_core": {
+          "different": 762,
+          "values": 1608,
+          "max_abs": 8.344650268554688e-07,
+          "rms": 1.0215320145334772e-07
+        },
+        "single_key_fp64": {
+          "different": 1467,
+          "values": 1608,
+          "max_abs": 1.6689300537109375e-06,
+          "rms": 2.8310682864685077e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 7,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.150430411049456e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 7,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.150430411049456e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 12,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 6.743495646333031e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 12,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 6.743495646333031e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "single_tile_value",
+      "length": 2048,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 43028,
+          "values": 49152,
+          "max_abs": 2.1457672119140625e-06,
+          "rms": 3.2988165798997215e-07
+        },
+        "single_key_tensor_core": {
+          "different": 778,
+          "values": 1536,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 9.979011394989357e-08
+        },
+        "single_key_fp64": {
+          "different": 1405,
+          "values": 1536,
+          "max_abs": 1.6689300537109375e-06,
+          "rms": 2.945150754385395e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 8,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.506041134140105e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 8,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.506041134140105e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 5,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.3529078652682074e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 5,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.3529078652682074e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "single_tile_value",
+      "length": 2049,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 43052,
+          "values": 49176,
+          "max_abs": 2.1457672119140625e-06,
+          "rms": 3.298972899301589e-07
+        },
+        "single_key_tensor_core": {
+          "different": 788,
+          "values": 1560,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 9.927649813334938e-08
+        },
+        "single_key_fp64": {
+          "different": 1429,
+          "values": 1560,
+          "max_abs": 1.6689300537109375e-06,
+          "rms": 2.9408951718323806e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 5,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.3529078652682074e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 5,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.3529078652682074e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 8,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.506041134140105e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 8,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.506041134140105e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "single_tile_value",
+      "length": 2177,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 45741,
+          "values": 52248,
+          "max_abs": 2.1457672119140625e-06,
+          "rms": 3.3006404009938706e-07
+        },
+        "single_key_tensor_core": {
+          "different": 809,
+          "values": 1560,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 1.0598630240110651e-07
+        },
+        "single_key_fp64": {
+          "different": 1434,
+          "values": 1560,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 2.9314603011698637e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 9,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.840038852511498e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 9,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.840038852511498e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 9,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.840038852511498e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 9,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.840038852511498e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "exact_qk",
+      "length": 127,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 3048,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 3048,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 3048,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 3330,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 1.3964431389013043e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 3330,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 1.3964431389013043e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "exact_qk",
+      "length": 128,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 3072,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 3366,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 1.4064242748190736e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 6,
+            "values": 6144,
+            "max_abs": 0.001953125,
+            "rms": 6.103515625e-05
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 3366,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 1.4064242748190736e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 6,
+            "values": 6144,
+            "max_abs": 0.001953125,
+            "rms": 6.103515625e-05
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "exact_qk",
+      "length": 129,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 3096,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 3366,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 1.4064242748190736e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 3366,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 1.4064242748190736e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "exact_qk",
+      "length": 255,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 6120,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 2040,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 2040,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 6834,
+          "values": 110592,
+          "max_abs": 4.76837158203125e-06,
+          "rms": 2.2447936487424158e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 6834,
+          "values": 110592,
+          "max_abs": 4.76837158203125e-06,
+          "rms": 2.2447936487424158e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "exact_qk",
+      "length": 256,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 6144,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 6888,
+          "values": 110592,
+          "max_abs": 4.76837158203125e-06,
+          "rms": 2.229714510804115e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 6888,
+          "values": 110592,
+          "max_abs": 4.76837158203125e-06,
+          "rms": 2.229714510804115e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "exact_qk",
+      "length": 1024,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 24576,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 27102,
+          "values": 110592,
+          "max_abs": 5.7220458984375e-06,
+          "rms": 4.2837925207095395e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 27102,
+          "values": 110592,
+          "max_abs": 5.7220458984375e-06,
+          "rms": 4.2837925207095395e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "exact_qk",
+      "length": 2047,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 49128,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1608,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1608,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 53730,
+          "values": 110592,
+          "max_abs": 5.7220458984375e-06,
+          "rms": 6.005600994285487e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 53730,
+          "values": 110592,
+          "max_abs": 5.7220458984375e-06,
+          "rms": 6.005600994285487e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "exact_qk",
+      "length": 2048,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 49152,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 53742,
+          "values": 110592,
+          "max_abs": 5.7220458984375e-06,
+          "rms": 6.008460786688374e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 53742,
+          "values": 110592,
+          "max_abs": 5.7220458984375e-06,
+          "rms": 6.008460786688374e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "exact_qk",
+      "length": 2049,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 49176,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 53742,
+          "values": 110592,
+          "max_abs": 5.7220458984375e-06,
+          "rms": 6.008460786688374e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 6,
+            "values": 6144,
+            "max_abs": 3.725290298461914e-09,
+            "rms": 1.1641532182693481e-10
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 53742,
+          "values": 110592,
+          "max_abs": 5.7220458984375e-06,
+          "rms": 6.008460786688374e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 6,
+            "values": 6144,
+            "max_abs": 3.725290298461914e-09,
+            "rms": 1.1641532182693481e-10
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "input_mode": "exact_qk",
+      "length": 2177,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 52248,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 57240,
+          "values": 110592,
+          "max_abs": 5.7220458984375e-06,
+          "rms": 6.208977083588252e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 6,
+            "values": 6144,
+            "max_abs": 3.814697265625e-06,
+            "rms": 1.1920928955078125e-07
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 57240,
+          "values": 110592,
+          "max_abs": 5.7220458984375e-06,
+          "rms": 6.208977083588252e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 6,
+            "values": 6144,
+            "max_abs": 3.814697265625e-06,
+            "rms": 1.1920928955078125e-07
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "random",
+      "length": 127,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 2642,
+          "values": 3048,
+          "max_abs": 2.384185791015625e-06,
+          "rms": 3.525664169501397e-07
+        },
+        "single_key_tensor_core": {
+          "different": 1525,
+          "values": 3048,
+          "max_abs": 9.5367431640625e-07,
+          "rms": 1.0989999310595522e-07
+        },
+        "single_key_fp64": {
+          "different": 2779,
+          "values": 3048,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 3.14449607685674e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 4506,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 6.690916620755161e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 40,
+            "values": 6144,
+            "max_abs": 0.001953125,
+            "rms": 4.2774823668878525e-05
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.384185791015625e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 40,
+            "values": 6144,
+            "max_abs": 0.001953125,
+            "rms": 4.2774823668878525e-05
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.384185791015625e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 4503,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 6.705161581521679e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 46,
+            "values": 6144,
+            "max_abs": 0.001953125,
+            "rms": 4.678325421991758e-05
+          },
+          "lse": {
+            "different": 16,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.242689897182572e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 46,
+            "values": 6144,
+            "max_abs": 0.001953125,
+            "rms": 4.678325421991758e-05
+          },
+          "lse": {
+            "different": 16,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.242689897182572e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "random",
+      "length": 128,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 2664,
+          "values": 3072,
+          "max_abs": 2.384185791015625e-06,
+          "rms": 3.5260768527223263e-07
+        },
+        "single_key_tensor_core": {
+          "different": 768,
+          "values": 1536,
+          "max_abs": 9.5367431640625e-07,
+          "rms": 1.1045440828638675e-07
+        },
+        "single_key_fp64": {
+          "different": 1393,
+          "values": 1536,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 3.133107782105071e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 4520,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 6.692420839726765e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 43,
+            "values": 6144,
+            "max_abs": 0.0009765625,
+            "rms": 3.3745458495104685e-05
+          },
+          "lse": {
+            "different": 7,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.575215205524728e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 43,
+            "values": 6144,
+            "max_abs": 0.0009765625,
+            "rms": 3.3745458495104685e-05
+          },
+          "lse": {
+            "different": 7,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.575215205524728e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 4517,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 6.703787391870719e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 48,
+            "values": 6144,
+            "max_abs": 0.0009765625,
+            "rms": 3.406970790820196e-05
+          },
+          "lse": {
+            "different": 15,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.331201577973843e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 48,
+            "values": 6144,
+            "max_abs": 0.0009765625,
+            "rms": 3.406970790820196e-05
+          },
+          "lse": {
+            "different": 15,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.331201577973843e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "random",
+      "length": 129,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 2685,
+          "values": 3096,
+          "max_abs": 2.384185791015625e-06,
+          "rms": 3.5290102573526383e-07
+        },
+        "single_key_tensor_core": {
+          "different": 779,
+          "values": 1560,
+          "max_abs": 9.5367431640625e-07,
+          "rms": 1.1064131655302845e-07
+        },
+        "single_key_fp64": {
+          "different": 1415,
+          "values": 1560,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 3.1425699376086413e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 4520,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 6.692420839726765e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 43,
+            "values": 6144,
+            "max_abs": 0.001953125,
+            "rms": 4.230471677146852e-05
+          },
+          "lse": {
+            "different": 1,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 9.733398087519163e-08
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 43,
+            "values": 6144,
+            "max_abs": 0.001953125,
+            "rms": 4.230471677146852e-05
+          },
+          "lse": {
+            "different": 1,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 9.733398087519163e-08
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 4517,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 6.703787391870719e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 47,
+            "values": 6144,
+            "max_abs": 0.001953125,
+            "rms": 4.230667764204554e-05
+          },
+          "lse": {
+            "different": 11,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 3.228202842819883e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 47,
+            "values": 6144,
+            "max_abs": 0.001953125,
+            "rms": 4.230667764204554e-05
+          },
+          "lse": {
+            "different": 11,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 3.228202842819883e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "random",
+      "length": 255,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 5327,
+          "values": 6120,
+          "max_abs": 2.384185791015625e-06,
+          "rms": 3.427112176268565e-07
+        },
+        "single_key_tensor_core": {
+          "different": 1007,
+          "values": 2040,
+          "max_abs": 9.5367431640625e-07,
+          "rms": 1.0931680805015276e-07
+        },
+        "single_key_fp64": {
+          "different": 1853,
+          "values": 2040,
+          "max_abs": 1.6689300537109375e-06,
+          "rms": 3.083353590227489e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 9007,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 8.49049257567458e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 35,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.0983466381730977e-05
+          },
+          "lse": {
+            "different": 3,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 1.6858739115832577e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 36,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.0983574611600488e-05
+          },
+          "lse": {
+            "different": 3,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 1.6858739115832577e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 9004,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 8.499455361743458e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 39,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.1423403520893771e-05
+          },
+          "lse": {
+            "different": 12,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 3.769728778024728e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 39,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.1423403520893771e-05
+          },
+          "lse": {
+            "different": 12,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 3.769728778024728e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "random",
+      "length": 256,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 5349,
+          "values": 6144,
+          "max_abs": 2.384185791015625e-06,
+          "rms": 3.4241750768160273e-07
+        },
+        "single_key_tensor_core": {
+          "different": 740,
+          "values": 1536,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 1.1219769646686473e-07
+        },
+        "single_key_fp64": {
+          "different": 1413,
+          "values": 1536,
+          "max_abs": 1.6689300537109375e-06,
+          "rms": 3.1047815696183534e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 8994,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 8.510851046139578e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 36,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.4510517758026253e-05
+          },
+          "lse": {
+            "different": 5,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.1764539326341037e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 37,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.4841038137092255e-05
+          },
+          "lse": {
+            "different": 5,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.1764539326341037e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 8991,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 8.519791805383647e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 45,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.5186439668468665e-05
+          },
+          "lse": {
+            "different": 10,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 3.0779708026784647e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 44,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.5166464436333627e-05
+          },
+          "lse": {
+            "different": 10,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 3.0779708026784647e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "random",
+      "length": 1024,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 21376,
+          "values": 24576,
+          "max_abs": 2.384185791015625e-06,
+          "rms": 3.286015726189362e-07
+        },
+        "single_key_tensor_core": {
+          "different": 775,
+          "values": 1536,
+          "max_abs": 9.5367431640625e-07,
+          "rms": 1.1163445634565505e-07
+        },
+        "single_key_fp64": {
+          "different": 1404,
+          "values": 1536,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 2.934917517904978e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 35279,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 1.3127105091825797e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 20,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 7.5306293183530215e-06
+          },
+          "lse": {
+            "different": 9,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 3.3717478231665154e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 20,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 7.5306293183530215e-06
+          },
+          "lse": {
+            "different": 9,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 3.3717478231665154e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 35276,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 1.3133050913438638e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 44,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.069734207703732e-05
+          },
+          "lse": {
+            "different": 14,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.3529078652682074e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 44,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.0697343896026723e-05
+          },
+          "lse": {
+            "different": 14,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.3529078652682074e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "random",
+      "length": 2047,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 42805,
+          "values": 49128,
+          "max_abs": 2.384185791015625e-06,
+          "rms": 3.291096390967141e-07
+        },
+        "single_key_tensor_core": {
+          "different": 792,
+          "values": 1608,
+          "max_abs": 9.5367431640625e-07,
+          "rms": 1.0514796855431996e-07
+        },
+        "single_key_fp64": {
+          "different": 1491,
+          "values": 1608,
+          "max_abs": 1.1920928955078125e-06,
+          "rms": 2.8637506943596236e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 71010,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 1.586858218161069e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 47,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 7.60874172556214e-06
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.76837158203125e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 48,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 7.618696599820396e-06
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.76837158203125e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 71015,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 1.587425657589847e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 69,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 8.229999366449192e-06
+          },
+          "lse": {
+            "different": 9,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.840038852511498e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 70,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 8.239203452831134e-06
+          },
+          "lse": {
+            "different": 9,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.840038852511498e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "random",
+      "length": 2048,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 42826,
+          "values": 49152,
+          "max_abs": 2.384185791015625e-06,
+          "rms": 3.2909088076849e-07
+        },
+        "single_key_tensor_core": {
+          "different": 747,
+          "values": 1536,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 1.0617983292604549e-07
+        },
+        "single_key_fp64": {
+          "different": 1390,
+          "values": 1536,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 3.0357895752786135e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 71020,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 1.5867411207182158e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 40,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 7.408234523609281e-06
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.76837158203125e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 40,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 7.408234523609281e-06
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.76837158203125e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 71025,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 1.5873085601469938e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 60,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.0034612387244124e-05
+          },
+          "lse": {
+            "different": 10,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 6.155941605356929e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 60,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.0034612387244124e-05
+          },
+          "lse": {
+            "different": 10,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 6.155941605356929e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "random",
+      "length": 2049,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 42845,
+          "values": 49176,
+          "max_abs": 2.384185791015625e-06,
+          "rms": 3.2903986380006245e-07
+        },
+        "single_key_tensor_core": {
+          "different": 757,
+          "values": 1560,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 1.0563783092720769e-07
+        },
+        "single_key_fp64": {
+          "different": 1410,
+          "values": 1560,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 3.019226255673857e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 71020,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 1.5867411207182158e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 33,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 4.9776876949181315e-06
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.76837158203125e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 33,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 4.9776876949181315e-06
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.76837158203125e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 71025,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 1.5873085601469938e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 47,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 5.179761501494795e-06
+          },
+          "lse": {
+            "different": 8,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.506041134140105e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 47,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 5.179761501494795e-06
+          },
+          "lse": {
+            "different": 8,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.506041134140105e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "random",
+      "length": 2177,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 45538,
+          "values": 52248,
+          "max_abs": 2.384185791015625e-06,
+          "rms": 3.2933638749454985e-07
+        },
+        "single_key_tensor_core": {
+          "different": 748,
+          "values": 1560,
+          "max_abs": 8.344650268554688e-07,
+          "rms": 1.0508983194768007e-07
+        },
+        "single_key_fp64": {
+          "different": 1449,
+          "values": 1560,
+          "max_abs": 1.430511474609375e-06,
+          "rms": 2.94667188427411e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 75410,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 1.608467101732458e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 36,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 5.396172127802856e-06
+          },
+          "lse": {
+            "different": 5,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.3529078652682074e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 37,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 5.3963913160259835e-06
+          },
+          "lse": {
+            "different": 5,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.3529078652682074e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 75415,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 1.60902686729969e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 54,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 9.335110917163547e-06
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.76837158203125e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 55,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 9.841015526035335e-06
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.76837158203125e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "uniform_qk",
+      "length": 127,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 3048,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 3048,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 3048,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 42,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 2.8855975386932187e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 42,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 2.8855975386932187e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "uniform_qk",
+      "length": 128,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 3072,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 42,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 2.8855975386932187e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 42,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 2.8855975386932187e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "uniform_qk",
+      "length": 129,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 3096,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 42,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 2.8855975386932187e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 42,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 2.8855975386932187e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "uniform_qk",
+      "length": 255,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 6120,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 2040,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 2040,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 96,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 4.3123353776763906e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 96,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 4.3123353776763906e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "uniform_qk",
+      "length": 256,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 6144,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 90,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 4.077070769881175e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 90,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 4.077070769881175e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "uniform_qk",
+      "length": 1024,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 24576,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 240,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 5.661270208179303e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 240,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 5.661270208179303e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "uniform_qk",
+      "length": 2047,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 49128,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1608,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1608,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 432,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 7.34584659767279e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 432,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 7.34584659767279e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "uniform_qk",
+      "length": 2048,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 49152,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 432,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 7.34584659767279e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 432,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 7.34584659767279e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "uniform_qk",
+      "length": 2049,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 49176,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 432,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 7.34584659767279e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 432,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 7.34584659767279e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "uniform_qk",
+      "length": 2177,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 52248,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 468,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 7.6567580720166e-08
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 468,
+          "values": 110592,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 7.6567580720166e-08
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "single_tile_value",
+      "length": 127,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 2642,
+          "values": 3048,
+          "max_abs": 2.384185791015625e-06,
+          "rms": 3.525664169501397e-07
+        },
+        "single_key_tensor_core": {
+          "different": 1525,
+          "values": 3048,
+          "max_abs": 9.5367431640625e-07,
+          "rms": 1.0989999310595522e-07
+        },
+        "single_key_fp64": {
+          "different": 2779,
+          "values": 3048,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 3.14449607685674e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 6.103515625e-05,
+            "rms": 7.78671847001533e-07
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.384185791015625e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 6.103515625e-05,
+            "rms": 7.78671847001533e-07
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.384185791015625e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 6.103515625e-05,
+            "rms": 7.801912147442636e-07
+          },
+          "lse": {
+            "different": 16,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.242689897182572e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 6.103515625e-05,
+            "rms": 7.801912147442636e-07
+          },
+          "lse": {
+            "different": 16,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.242689897182572e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "single_tile_value",
+      "length": 128,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 2664,
+          "values": 3072,
+          "max_abs": 2.384185791015625e-06,
+          "rms": 3.5260768527223263e-07
+        },
+        "single_key_tensor_core": {
+          "different": 768,
+          "values": 1536,
+          "max_abs": 9.5367431640625e-07,
+          "rms": 1.1045440828638675e-07
+        },
+        "single_key_fp64": {
+          "different": 1393,
+          "values": 1536,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 3.133107782105071e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 6.103515625e-05,
+            "rms": 7.78671847001533e-07
+          },
+          "lse": {
+            "different": 7,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.575215205524728e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 6.103515625e-05,
+            "rms": 7.78671847001533e-07
+          },
+          "lse": {
+            "different": 7,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.575215205524728e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 6.103515625e-05,
+            "rms": 7.801912147442636e-07
+          },
+          "lse": {
+            "different": 15,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.331201577973843e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 6.103515625e-05,
+            "rms": 7.801912147442636e-07
+          },
+          "lse": {
+            "different": 15,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.331201577973843e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "single_tile_value",
+      "length": 129,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 2685,
+          "values": 3096,
+          "max_abs": 2.384185791015625e-06,
+          "rms": 3.5290102573526383e-07
+        },
+        "single_key_tensor_core": {
+          "different": 779,
+          "values": 1560,
+          "max_abs": 9.5367431640625e-07,
+          "rms": 1.1064131655302845e-07
+        },
+        "single_key_fp64": {
+          "different": 1415,
+          "values": 1560,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 3.1425699376086413e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 6.103515625e-05,
+            "rms": 7.78671847001533e-07
+          },
+          "lse": {
+            "different": 1,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 9.733398087519163e-08
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 6.103515625e-05,
+            "rms": 7.78671847001533e-07
+          },
+          "lse": {
+            "different": 1,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 9.733398087519163e-08
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 6.103515625e-05,
+            "rms": 7.801912147442636e-07
+          },
+          "lse": {
+            "different": 11,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 3.228202842819883e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 6.103515625e-05,
+            "rms": 7.801912147442636e-07
+          },
+          "lse": {
+            "different": 11,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 3.228202842819883e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "single_tile_value",
+      "length": 255,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 5327,
+          "values": 6120,
+          "max_abs": 2.384185791015625e-06,
+          "rms": 3.427112176268565e-07
+        },
+        "single_key_tensor_core": {
+          "different": 1007,
+          "values": 2040,
+          "max_abs": 9.5367431640625e-07,
+          "rms": 1.0931680805015276e-07
+        },
+        "single_key_fp64": {
+          "different": 1853,
+          "values": 2040,
+          "max_abs": 1.6689300537109375e-06,
+          "rms": 3.083353590227489e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 3.0517578125e-05,
+            "rms": 3.893359235007665e-07
+          },
+          "lse": {
+            "different": 3,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 1.6858739115832577e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 3.0517578125e-05,
+            "rms": 3.893359235007665e-07
+          },
+          "lse": {
+            "different": 3,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 1.6858739115832577e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 3.0517578125e-05,
+            "rms": 3.900956073721318e-07
+          },
+          "lse": {
+            "different": 12,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 3.769728778024728e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 3.0517578125e-05,
+            "rms": 3.900956073721318e-07
+          },
+          "lse": {
+            "different": 12,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 3.769728778024728e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "single_tile_value",
+      "length": 256,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 5349,
+          "values": 6144,
+          "max_abs": 2.384185791015625e-06,
+          "rms": 3.4241750768160273e-07
+        },
+        "single_key_tensor_core": {
+          "different": 740,
+          "values": 1536,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 1.1219769646686473e-07
+        },
+        "single_key_fp64": {
+          "different": 1413,
+          "values": 1536,
+          "max_abs": 1.6689300537109375e-06,
+          "rms": 3.1047815696183534e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 3.0517578125e-05,
+            "rms": 3.893359235007665e-07
+          },
+          "lse": {
+            "different": 5,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.1764539326341037e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 3.0517578125e-05,
+            "rms": 3.893359235007665e-07
+          },
+          "lse": {
+            "different": 5,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.1764539326341037e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 3.0517578125e-05,
+            "rms": 3.900956073721318e-07
+          },
+          "lse": {
+            "different": 10,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 3.0779708026784647e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 3.0517578125e-05,
+            "rms": 3.900956073721318e-07
+          },
+          "lse": {
+            "different": 10,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 3.0779708026784647e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "single_tile_value",
+      "length": 1024,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 21376,
+          "values": 24576,
+          "max_abs": 2.384185791015625e-06,
+          "rms": 3.286015726189362e-07
+        },
+        "single_key_tensor_core": {
+          "different": 775,
+          "values": 1536,
+          "max_abs": 9.5367431640625e-07,
+          "rms": 1.1163445634565505e-07
+        },
+        "single_key_fp64": {
+          "different": 1404,
+          "values": 1536,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 2.934917517904978e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 7.62939453125e-06,
+            "rms": 9.733398087519163e-08
+          },
+          "lse": {
+            "different": 9,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 3.3717478231665154e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 7.62939453125e-06,
+            "rms": 9.733398087519163e-08
+          },
+          "lse": {
+            "different": 9,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 3.3717478231665154e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 7.62939453125e-06,
+            "rms": 9.752390184303295e-08
+          },
+          "lse": {
+            "different": 14,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.3529078652682074e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 7.62939453125e-06,
+            "rms": 9.752390184303295e-08
+          },
+          "lse": {
+            "different": 14,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.3529078652682074e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "single_tile_value",
+      "length": 2047,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 42805,
+          "values": 49128,
+          "max_abs": 2.384185791015625e-06,
+          "rms": 3.291096390967141e-07
+        },
+        "single_key_tensor_core": {
+          "different": 792,
+          "values": 1608,
+          "max_abs": 9.5367431640625e-07,
+          "rms": 1.0514796855431996e-07
+        },
+        "single_key_fp64": {
+          "different": 1491,
+          "values": 1608,
+          "max_abs": 1.1920928955078125e-06,
+          "rms": 2.8637506943596236e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 3.814697265625e-06,
+            "rms": 4.8666990437595814e-08
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.76837158203125e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 3.814697265625e-06,
+            "rms": 4.8666990437595814e-08
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.76837158203125e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 3.814697265625e-06,
+            "rms": 4.876195092151647e-08
+          },
+          "lse": {
+            "different": 9,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.840038852511498e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 3.814697265625e-06,
+            "rms": 4.876195092151647e-08
+          },
+          "lse": {
+            "different": 9,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.840038852511498e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "single_tile_value",
+      "length": 2048,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 42826,
+          "values": 49152,
+          "max_abs": 2.384185791015625e-06,
+          "rms": 3.2909088076849e-07
+        },
+        "single_key_tensor_core": {
+          "different": 747,
+          "values": 1536,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 1.0617983292604549e-07
+        },
+        "single_key_fp64": {
+          "different": 1390,
+          "values": 1536,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 3.0357895752786135e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 3.814697265625e-06,
+            "rms": 4.8666990437595814e-08
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.76837158203125e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 3.814697265625e-06,
+            "rms": 4.8666990437595814e-08
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.76837158203125e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 3.814697265625e-06,
+            "rms": 4.876195092151647e-08
+          },
+          "lse": {
+            "different": 10,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 6.155941605356929e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 3.814697265625e-06,
+            "rms": 4.876195092151647e-08
+          },
+          "lse": {
+            "different": 10,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 6.155941605356929e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "single_tile_value",
+      "length": 2049,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 42845,
+          "values": 49176,
+          "max_abs": 2.384185791015625e-06,
+          "rms": 3.2903986380006245e-07
+        },
+        "single_key_tensor_core": {
+          "different": 757,
+          "values": 1560,
+          "max_abs": 7.152557373046875e-07,
+          "rms": 1.0563783092720769e-07
+        },
+        "single_key_fp64": {
+          "different": 1410,
+          "values": 1560,
+          "max_abs": 1.9073486328125e-06,
+          "rms": 3.019226255673857e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.76837158203125e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.76837158203125e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 2.384185791015625e-07,
+            "rms": 3.0416869023497384e-09
+          },
+          "lse": {
+            "different": 8,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.506041134140105e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 2.384185791015625e-07,
+            "rms": 3.0416869023497384e-09
+          },
+          "lse": {
+            "different": 8,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.506041134140105e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "single_tile_value",
+      "length": 2177,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 45538,
+          "values": 52248,
+          "max_abs": 2.384185791015625e-06,
+          "rms": 3.2933638749454985e-07
+        },
+        "single_key_tensor_core": {
+          "different": 748,
+          "values": 1560,
+          "max_abs": 8.344650268554688e-07,
+          "rms": 1.0508983194768007e-07
+        },
+        "single_key_fp64": {
+          "different": 1449,
+          "values": 1560,
+          "max_abs": 1.430511474609375e-06,
+          "rms": 2.94667188427411e-07
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 5,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.3529078652682074e-07
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 5,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.3529078652682074e-07
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 0,
+          "values": 110592,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 2.384185791015625e-07,
+            "rms": 3.0416869023497384e-09
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.76837158203125e-07
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 2.384185791015625e-07,
+            "rms": 3.0416869023497384e-09
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.76837158203125e-07
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "exact_qk",
+      "length": 127,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 3048,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 3048,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 3048,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 3426,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 1.5216471638268558e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 3426,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 1.5216471638268558e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "exact_qk",
+      "length": 128,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 3072,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 3438,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 1.5202016356852255e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 3438,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 1.5202016356852255e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "exact_qk",
+      "length": 129,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 3096,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 3438,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 1.5202016356852255e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 3438,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 1.5202016356852255e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "exact_qk",
+      "length": 255,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 6120,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 2040,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 2040,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 6726,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 2.128979303961387e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 6,
+            "values": 6144,
+            "max_abs": 1.862645149230957e-09,
+            "rms": 5.820766091346741e-11
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 6726,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 2.128979303961387e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 6,
+            "values": 6144,
+            "max_abs": 1.862645149230957e-09,
+            "rms": 5.820766091346741e-11
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "exact_qk",
+      "length": 256,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 6144,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 6762,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 2.1316009224392474e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 6762,
+          "values": 110592,
+          "max_abs": 3.814697265625e-06,
+          "rms": 2.1316009224392474e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "exact_qk",
+      "length": 1024,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 24576,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 27402,
+          "values": 110592,
+          "max_abs": 5.7220458984375e-06,
+          "rms": 4.2500786889831943e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 27402,
+          "values": 110592,
+          "max_abs": 5.7220458984375e-06,
+          "rms": 4.2500786889831943e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "exact_qk",
+      "length": 2047,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 49128,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1608,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1608,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 54204,
+          "values": 110592,
+          "max_abs": 5.7220458984375e-06,
+          "rms": 5.949644901193096e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 54204,
+          "values": 110592,
+          "max_abs": 5.7220458984375e-06,
+          "rms": 5.949644901193096e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "exact_qk",
+      "length": 2048,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 49152,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1536,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 54186,
+          "values": 110592,
+          "max_abs": 5.7220458984375e-06,
+          "rms": 5.955486699349422e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 54186,
+          "values": 110592,
+          "max_abs": 5.7220458984375e-06,
+          "rms": 5.955486699349422e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "exact_qk",
+      "length": 2049,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 49176,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 54186,
+          "values": 110592,
+          "max_abs": 5.7220458984375e-06,
+          "rms": 5.955486699349422e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 54186,
+          "values": 110592,
+          "max_abs": 5.7220458984375e-06,
+          "rms": 5.955486699349422e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "input_mode": "exact_qk",
+      "length": 2177,
+      "measurements": {
+        "qk_vs_fp64": {
+          "different": 0,
+          "values": 52248,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_tensor_core": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "single_key_fp64": {
+          "different": 0,
+          "values": 1560,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "triton_qk_pv_vs_fp64": {
+          "different": 57360,
+          "values": 110592,
+          "max_abs": 5.7220458984375e-06,
+          "rms": 6.09378957960871e-07
+        },
+        "triton_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "triton_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_pv_vs_fp64": {
+          "different": 57360,
+          "values": 110592,
+          "max_abs": 5.7220458984375e-06,
+          "rms": 6.09378957960871e-07
+        },
+        "fp64_qk_triton_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "fp64_qk_fp64_pv": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    }
+  ]
+}

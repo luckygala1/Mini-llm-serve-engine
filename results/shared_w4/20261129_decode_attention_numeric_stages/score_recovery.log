@@ -1,0 +1,41 @@
+Sun Nov 29 06:59:44 2026
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5090        On  |   00000001:BE:00.0 Off |                  N/A |
+|  0%   25C    P8             12W /  575W |       2MiB /  32607MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+SCORE_RECOVERY 5090 random 128 {'triton': 1, 'native_plain': 1, 'native_centered': 1, 'native_centered_adjacent': 1}
+SCORE_RECOVERY 5090 random 129 {'triton': 0, 'native_plain': 0, 'native_centered': 0, 'native_centered_adjacent': 0}
+SCORE_RECOVERY 5090 random 1024 {'triton': 82, 'native_plain': 1, 'native_centered': 1, 'native_centered_adjacent': 1}
+SCORE_RECOVERY 5090 random 2048 {'triton': 56, 'native_plain': 1, 'native_centered': 1, 'native_centered_adjacent': 1}
+SCORE_RECOVERY 5090 random 2177 {'triton': 63, 'native_plain': 1, 'native_centered': 1, 'native_centered_adjacent': 1}
+SCORE_RECOVERY 5090 exact_qk 128 {'triton': 0, 'native_plain': 0, 'native_centered': 0, 'native_centered_adjacent': 0}
+SCORE_RECOVERY 5090 exact_qk 129 {'triton': 0, 'native_plain': 0, 'native_centered': 0, 'native_centered_adjacent': 0}
+SCORE_RECOVERY 5090 exact_qk 1024 {'triton': 0, 'native_plain': 0, 'native_centered': 0, 'native_centered_adjacent': 0}
+SCORE_RECOVERY 5090 exact_qk 2048 {'triton': 0, 'native_plain': 0, 'native_centered': 0, 'native_centered_adjacent': 0}
+SCORE_RECOVERY 5090 exact_qk 2177 {'triton': 0, 'native_plain': 0, 'native_centered': 0, 'native_centered_adjacent': 0}
+SCORE_RECOVERY 5091 random 128 {'triton': 43, 'native_plain': 0, 'native_centered': 0, 'native_centered_adjacent': 0}
+SCORE_RECOVERY 5091 random 129 {'triton': 43, 'native_plain': 0, 'native_centered': 0, 'native_centered_adjacent': 0}
+SCORE_RECOVERY 5091 random 1024 {'triton': 20, 'native_plain': 2, 'native_centered': 2, 'native_centered_adjacent': 2}
+SCORE_RECOVERY 5091 random 2048 {'triton': 40, 'native_plain': 0, 'native_centered': 0, 'native_centered_adjacent': 0}
+SCORE_RECOVERY 5091 random 2177 {'triton': 36, 'native_plain': 1, 'native_centered': 1, 'native_centered_adjacent': 1}
+SCORE_RECOVERY 5091 exact_qk 128 {'triton': 0, 'native_plain': 0, 'native_centered': 0, 'native_centered_adjacent': 0}
+SCORE_RECOVERY 5091 exact_qk 129 {'triton': 0, 'native_plain': 0, 'native_centered': 0, 'native_centered_adjacent': 0}
+SCORE_RECOVERY 5091 exact_qk 1024 {'triton': 0, 'native_plain': 0, 'native_centered': 0, 'native_centered_adjacent': 0}
+SCORE_RECOVERY 5091 exact_qk 2048 {'triton': 0, 'native_plain': 0, 'native_centered': 0, 'native_centered_adjacent': 0}
+SCORE_RECOVERY 5091 exact_qk 2177 {'triton': 0, 'native_plain': 0, 'native_centered': 0, 'native_centered_adjacent': 0}
+ATTENTION_SCORE_RECOVERY_COMPLETE

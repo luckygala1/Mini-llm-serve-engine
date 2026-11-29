@@ -1,0 +1,1867 @@
+{
+  "complete": true,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.13.0+cu132",
+  "cases": [
+    {
+      "seed": 5090,
+      "mode": "random",
+      "length": 128,
+      "centered_vs_adjacent": {
+        "different": 0,
+        "values": 3072,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "variants": {
+        "triton": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 1.9073486328125e-06,
+            "rms": 2.4333495218797907e-08
+          },
+          "lse": {
+            "different": 2,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 1.3765102835350262e-07
+          },
+          "qk_vs_centered": {
+            "different": 1311,
+            "values": 3072,
+            "max_abs": 1.1920928955078125e-06,
+            "rms": 1.4884773236190085e-07
+          }
+        },
+        "native_plain": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 1.9073486328125e-06,
+            "rms": 2.4333495218797907e-08
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3072,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 1.9073486328125e-06,
+            "rms": 2.4333495218797907e-08
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3072,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered_adjacent": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 1.9073486328125e-06,
+            "rms": 2.4333495218797907e-08
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3072,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "mode": "random",
+      "length": 129,
+      "centered_vs_adjacent": {
+        "different": 0,
+        "values": 3096,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "variants": {
+        "triton": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 5,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.1764539326341037e-07
+          },
+          "qk_vs_centered": {
+            "different": 1325,
+            "values": 3096,
+            "max_abs": 1.1920928955078125e-06,
+            "rms": 1.4870059317217965e-07
+          }
+        },
+        "native_plain": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3096,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3096,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered_adjacent": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3096,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "mode": "random",
+      "length": 1024,
+      "centered_vs_adjacent": {
+        "different": 0,
+        "values": 24576,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "variants": {
+        "triton": {
+          "output": {
+            "different": 82,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.3698071597900707e-05
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.384185791015625e-07
+          },
+          "qk_vs_centered": {
+            "different": 10439,
+            "values": 24576,
+            "max_abs": 2.1457672119140625e-06,
+            "rms": 1.5224281924020033e-07
+          }
+        },
+        "native_plain": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 1.4901161193847656e-08,
+            "rms": 1.9010543139685865e-10
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 24576,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 1.4901161193847656e-08,
+            "rms": 1.9010543139685865e-10
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 24576,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered_adjacent": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 1.4901161193847656e-08,
+            "rms": 1.9010543139685865e-10
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 24576,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "mode": "random",
+      "length": 2048,
+      "centered_vs_adjacent": {
+        "different": 0,
+        "values": 49152,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "variants": {
+        "triton": {
+          "output": {
+            "different": 56,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 6.9451757553906646e-06
+          },
+          "lse": {
+            "different": 8,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.506041134140105e-07
+          },
+          "qk_vs_centered": {
+            "different": 20978,
+            "values": 49152,
+            "max_abs": 2.1457672119140625e-06,
+            "rms": 1.5527807306625618e-07
+          }
+        },
+        "native_plain": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 3.114687388006132e-06
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 49152,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 3.114687388006132e-06
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 49152,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered_adjacent": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 3.114687388006132e-06
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 49152,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "mode": "random",
+      "length": 2177,
+      "centered_vs_adjacent": {
+        "different": 0,
+        "values": 52248,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "variants": {
+        "triton": {
+          "output": {
+            "different": 63,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 1.0793392902996857e-05
+          },
+          "lse": {
+            "different": 9,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 5.840038852511498e-07
+          },
+          "qk_vs_centered": {
+            "different": 22309,
+            "values": 52248,
+            "max_abs": 2.1457672119140625e-06,
+            "rms": 1.5480300419312698e-07
+          }
+        },
+        "native_plain": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 1.1920928955078125e-07,
+            "rms": 1.5208434511748692e-09
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 52248,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 1.1920928955078125e-07,
+            "rms": 1.5208434511748692e-09
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 52248,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered_adjacent": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 1.1920928955078125e-07,
+            "rms": 1.5208434511748692e-09
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 52248,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "mode": "exact_qk",
+      "length": 128,
+      "centered_vs_adjacent": {
+        "different": 0,
+        "values": 3072,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "variants": {
+        "triton": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3072,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_plain": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3072,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3072,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered_adjacent": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3072,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "mode": "exact_qk",
+      "length": 129,
+      "centered_vs_adjacent": {
+        "different": 0,
+        "values": 3096,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "variants": {
+        "triton": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3096,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_plain": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3096,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3096,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered_adjacent": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3096,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "mode": "exact_qk",
+      "length": 1024,
+      "centered_vs_adjacent": {
+        "different": 0,
+        "values": 24576,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "variants": {
+        "triton": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 24576,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_plain": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 24576,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 24576,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered_adjacent": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 24576,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "mode": "exact_qk",
+      "length": 2048,
+      "centered_vs_adjacent": {
+        "different": 0,
+        "values": 49152,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "variants": {
+        "triton": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 49152,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_plain": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 49152,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 49152,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered_adjacent": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 49152,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5090,
+      "mode": "exact_qk",
+      "length": 2177,
+      "centered_vs_adjacent": {
+        "different": 0,
+        "values": 52248,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "variants": {
+        "triton": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 52248,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_plain": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 52248,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 52248,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered_adjacent": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 52248,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "mode": "random",
+      "length": 128,
+      "centered_vs_adjacent": {
+        "different": 0,
+        "values": 3072,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "variants": {
+        "triton": {
+          "output": {
+            "different": 43,
+            "values": 6144,
+            "max_abs": 0.0009765625,
+            "rms": 3.3745458495104685e-05
+          },
+          "lse": {
+            "different": 7,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 2.575215205524728e-07
+          },
+          "qk_vs_centered": {
+            "different": 1304,
+            "values": 3072,
+            "max_abs": 1.430511474609375e-06,
+            "rms": 1.6434502470019652e-07
+          }
+        },
+        "native_plain": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3072,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3072,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered_adjacent": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3072,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "mode": "random",
+      "length": 129,
+      "centered_vs_adjacent": {
+        "different": 0,
+        "values": 3096,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "variants": {
+        "triton": {
+          "output": {
+            "different": 43,
+            "values": 6144,
+            "max_abs": 0.001953125,
+            "rms": 4.230471677146852e-05
+          },
+          "lse": {
+            "different": 1,
+            "values": 24,
+            "max_abs": 4.76837158203125e-07,
+            "rms": 9.733398087519163e-08
+          },
+          "qk_vs_centered": {
+            "different": 1315,
+            "values": 3096,
+            "max_abs": 1.430511474609375e-06,
+            "rms": 1.642866749307359e-07
+          }
+        },
+        "native_plain": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3096,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3096,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered_adjacent": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3096,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "mode": "random",
+      "length": 1024,
+      "centered_vs_adjacent": {
+        "different": 0,
+        "values": 24576,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "variants": {
+        "triton": {
+          "output": {
+            "different": 20,
+            "values": 6144,
+            "max_abs": 0.00048828125,
+            "rms": 7.5306293183530215e-06
+          },
+          "lse": {
+            "different": 9,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 3.3717478231665154e-07
+          },
+          "qk_vs_centered": {
+            "different": 10103,
+            "values": 24576,
+            "max_abs": 1.430511474609375e-06,
+            "rms": 1.5662321573017834e-07
+          }
+        },
+        "native_plain": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 7.62939453125e-06,
+            "rms": 9.752390184303295e-08
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 24576,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 7.62939453125e-06,
+            "rms": 9.752390184303295e-08
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 24576,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered_adjacent": {
+          "output": {
+            "different": 2,
+            "values": 6144,
+            "max_abs": 7.62939453125e-06,
+            "rms": 9.752390184303295e-08
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 24576,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "mode": "random",
+      "length": 2048,
+      "centered_vs_adjacent": {
+        "different": 0,
+        "values": 49152,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "variants": {
+        "triton": {
+          "output": {
+            "different": 40,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 7.408234523609281e-06
+          },
+          "lse": {
+            "different": 6,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.76837158203125e-07
+          },
+          "qk_vs_centered": {
+            "different": 20262,
+            "values": 49152,
+            "max_abs": 1.9073486328125e-06,
+            "rms": 1.5624938498604024e-07
+          }
+        },
+        "native_plain": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 49152,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 49152,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered_adjacent": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 49152,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "mode": "random",
+      "length": 2177,
+      "centered_vs_adjacent": {
+        "different": 0,
+        "values": 52248,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "variants": {
+        "triton": {
+          "output": {
+            "different": 36,
+            "values": 6144,
+            "max_abs": 0.000244140625,
+            "rms": 5.396172127802856e-06
+          },
+          "lse": {
+            "different": 5,
+            "values": 24,
+            "max_abs": 9.5367431640625e-07,
+            "rms": 4.3529078652682074e-07
+          },
+          "qk_vs_centered": {
+            "different": 21590,
+            "values": 52248,
+            "max_abs": 1.9073486328125e-06,
+            "rms": 1.5634117289664573e-07
+          }
+        },
+        "native_plain": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 2.9802322387695312e-08,
+            "rms": 3.802108627937173e-10
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 52248,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 2.9802322387695312e-08,
+            "rms": 3.802108627937173e-10
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 52248,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered_adjacent": {
+          "output": {
+            "different": 1,
+            "values": 6144,
+            "max_abs": 2.9802322387695312e-08,
+            "rms": 3.802108627937173e-10
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 52248,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "mode": "exact_qk",
+      "length": 128,
+      "centered_vs_adjacent": {
+        "different": 0,
+        "values": 3072,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "variants": {
+        "triton": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3072,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_plain": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3072,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3072,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered_adjacent": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3072,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "mode": "exact_qk",
+      "length": 129,
+      "centered_vs_adjacent": {
+        "different": 0,
+        "values": 3096,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "variants": {
+        "triton": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3096,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_plain": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3096,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3096,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered_adjacent": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 3096,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "mode": "exact_qk",
+      "length": 1024,
+      "centered_vs_adjacent": {
+        "different": 0,
+        "values": 24576,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "variants": {
+        "triton": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 24576,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_plain": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 24576,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 24576,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered_adjacent": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 24576,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "mode": "exact_qk",
+      "length": 2048,
+      "centered_vs_adjacent": {
+        "different": 0,
+        "values": 49152,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "variants": {
+        "triton": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 49152,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_plain": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 49152,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 49152,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered_adjacent": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 49152,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "seed": 5091,
+      "mode": "exact_qk",
+      "length": 2177,
+      "centered_vs_adjacent": {
+        "different": 0,
+        "values": 52248,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "variants": {
+        "triton": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 52248,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_plain": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 52248,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 52248,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        },
+        "native_centered_adjacent": {
+          "output": {
+            "different": 0,
+            "values": 6144,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "lse": {
+            "different": 0,
+            "values": 24,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "qk_vs_centered": {
+            "different": 0,
+            "values": 52248,
+            "max_abs": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    }
+  ]
+}
