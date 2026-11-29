@@ -230,18 +230,21 @@ def run(args):
     save(args.output, report)
     print("REAL_ATTENTION_COMPLETE", len(report["real_attention"]["rows"]), flush=True)
     seq_id = 0
-    for name, ids in {**prompts, **heldout["prompts"]}.items():
+    cases = {"wiki2048": prompts["wiki2048"], **heldout["prompts"], "repeat128": prompts["repeat128"]}
+    for name, ids in cases.items():
         fixed = name in prompts
         count = NEW_TOKENS if fixed else 128
         engines = [assemble(model, config, ids) for _ in range(2)]
 
-        def run_arm(arm, diag):
+        def run_arm(arm, diag, *, warm=False):
             nonlocal seq_id
             attention.split = bool(arm)
             seq_id += 1
-            result = run_request(model, engines[arm], name, ids, count, seq_id, diagnostic=diag)
-            if not diag:
-                assert result["graph"]["captures"] == 0 and result["graph"]["reuses"] == 1
+            result = run_request(model, engines[arm], name, ids, 40 if warm else count, seq_id, diagnostic=diag)
+            captured = diag or warm
+            assert (result["graph"]["captures"], result["graph"]["reuses"]) == (
+                int(captured), int(not captured),
+            ), result["graph"]
             return result
 
         try:
@@ -255,7 +258,12 @@ def run(args):
             save(args.output, report)
             print("FREE_DECODE_COMPLETE", name, first, flush=True)
             if fixed and first is None:
+                # Finiteness diagnostics use a distinct Graph cache key.
+                # Seed the uninstrumented Graph before formal timing.
+                case["graph_seed"] = [run_arm(arm, False, warm=True) for arm in (0, 1)]
+                assert all(row["ids"] == expected[name][:40] for row in case["graph_seed"])
                 paired = []
+                case["completed_pairs"] = paired
                 for index in range(PAIRS):
                     pair = {}
                     for arm in ((0, 1) if index % 2 == 0 else (1, 0)):
@@ -265,6 +273,8 @@ def run(args):
                         pair[arm] = row
                     paired.append([pair[0], pair[1]])
                     print("STEADY_PAIR", name, index + 1, pair[0]["tpot_ms"], pair[1]["tpot_ms"], flush=True)
+                    save(args.output, report)
+                del case["completed_pairs"]
                 drops = [100 * (1 - b["tpot_ms"] / a["tpot_ms"]) for a, b in paired]
                 case["performance"] = dict(
                     pairs=paired, median_paired_drop_pct=median(drops), wins=sum(d > 0 for d in drops),

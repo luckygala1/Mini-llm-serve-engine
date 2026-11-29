@@ -1,0 +1,39 @@
+From https://github.com/luckygala1/Mini-llm-serve-engine
+ * branch            main       -> FETCH_HEAD
+   22ef392..ee1cc8f  main       -> origin/main
+Sun Nov 29 07:23:51 2026
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5090        On  |   00000001:BE:00.0 Off |                  N/A |
+|  0%   25C    P8             13W /  575W |       2MiB /  32607MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+REAL_ATTENTION_COMPLETE 80
+FREE_DECODE_COMPLETE repeat128 None
+Traceback (most recent call last):
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/attention-k8-model-20261129-ee1cc8f/results/shared_w4/20261129_decode_paged_k8_acceptance/model_acceptance.py", line 295, in <module>
+    run(args)
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/attention-k8-model-20261129-ee1cc8f/results/shared_w4/20261129_decode_paged_k8_acceptance/model_acceptance.py", line 262, in run
+    row = run_arm(arm, False)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/attention-k8-model-20261129-ee1cc8f/results/shared_w4/20261129_decode_paged_k8_acceptance/model_acceptance.py", line 244, in run_arm
+    assert result["graph"]["captures"] == 0 and result["graph"]["reuses"] == 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
