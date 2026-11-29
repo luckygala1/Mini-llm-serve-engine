@@ -13,3 +13,7 @@ Nsight 记录 Q 的 FP32 mean 以 32×16 线程块启动，K 以 64×4 启动。
 ## 复算
 
 `analyze_trace.py` 从 SQLite 按已验证的投影、KV 写入与 gather 边界识别准备阶段。`verify.py` 检查各候选的数值记录、重算 GPU 微基准和整机配对，并校验逐步 Replay、输入、输出和时间窗口。
+
+## SM120 离线编译
+
+用与 5090 相同的 Triton 3.7.1，在本地隔离的 Linux 容器中离线编译。首版把 256 元素的列偏移传成归约基址，与 32-lane 的列索引形状不兼容。修正为标量行基址后，平方 kernel 与两种方案的计时和诊断变体共 5 个 kernel 均生成 SM120 cubin。显式归约的计时变体编译结果无共享内存和 PTX barrier。记录包含实测源码 SHA256、编译产物哈希和 PTX 统计。该项只验证编译，数值、Graph Replay 和稳态 TPOT 由 5090 验收。 [离线记录](offline_compile.json) · [Triton 编译入口](https://github.com/triton-lang/triton/blob/v3.7.1/python/triton/compiler/compiler.py)

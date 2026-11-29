@@ -53,20 +53,20 @@ def _prepare(Y, WQ, WK, COS, SIN, IQ, IK, Q, K, V, G, STATS, ROTARY: tl.constexp
     j = tl.arange(0, 256)
     if h < 28:
         if h < 24:
-            offset = h * 512 + j
+            row = h * 512
             w = tl.load(WQ + j).to(tl.float32)
-            tl.store(G + h * 256 + j, tl.load(Y + offset + 256).to(tl.bfloat16))
+            tl.store(G + h * 256 + j, tl.load(Y + row + j + 256).to(tl.bfloat16))
         else:
-            offset = 12288 + (h - 24) * 256 + j
+            row = 12288 + (h - 24) * 256
             w = tl.load(WK + j).to(tl.float32)
         if ORDERED:
-            mean = _ordered_mean(Y + offset, h < 24)
+            mean = _ordered_mean(Y + row, h < 24)
         else:
             mean = tl.load(IQ + h) if h < 24 else tl.load(IK + h - 24)
         scale = tl.rsqrt(mean + EPS)
         if SAVE_STATS:
             tl.store(STATS + h, scale)
-        x = tl.load(Y + offset).to(tl.bfloat16).to(tl.float32)
+        x = tl.load(Y + row + j).to(tl.bfloat16).to(tl.float32)
         norm = ((x * scale) * (1.0 + w)).to(tl.bfloat16).to(tl.float32)
         partner = tl.where(j < ROTARY, (j + ROTARY // 2) % ROTARY, j)
         shifted = tl.gather(norm, partner, axis=0)

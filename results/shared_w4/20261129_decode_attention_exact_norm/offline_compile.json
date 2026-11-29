@@ -1,0 +1,54 @@
+{
+  "torch_dispatch_exercised": false,
+  "torch_runtime_available": false,
+  "target": "sm_120",
+  "triton": "3.7.1",
+  "source_sha256": "c44dbd8f513885785486bced931e42db04c4a45af2e6c1959edf677046aff16d",
+  "kernels": {
+    "square_qk": {
+      "num_warps": 4,
+      "shared_bytes": 0,
+      "cubin_bytes": 10128,
+      "cubin_sha256": "752d7eb009541667461eec4f195162cb6c56b3a575747e618b94d29d085f789d",
+      "ptx_has_rsqrt": false,
+      "ptx_shuffle_ops": 0,
+      "ptx_barriers": 0
+    },
+    "native_mean_timed": {
+      "num_warps": 4,
+      "shared_bytes": 1024,
+      "cubin_bytes": 20384,
+      "cubin_sha256": "f4519b2eeb627af5d792780e22bd31d8ba46f622003aadcede0c35f1175fd282",
+      "ptx_has_rsqrt": true,
+      "ptx_shuffle_ops": 0,
+      "ptx_barriers": 1
+    },
+    "native_mean_diagnostic": {
+      "num_warps": 4,
+      "shared_bytes": 1024,
+      "cubin_bytes": 20904,
+      "cubin_sha256": "c580b00dcd95330290f708f646445d2148627be3457136657cff89ee82be3e4f",
+      "ptx_has_rsqrt": true,
+      "ptx_shuffle_ops": 0,
+      "ptx_barriers": 1
+    },
+    "ordered_timed": {
+      "num_warps": 1,
+      "shared_bytes": 0,
+      "cubin_bytes": 38008,
+      "cubin_sha256": "2610ea10374721633fabc6276f133fc2931ebd36a4054ada160d97b3d586f1a1",
+      "ptx_has_rsqrt": true,
+      "ptx_shuffle_ops": 70,
+      "ptx_barriers": 0
+    },
+    "ordered_diagnostic": {
+      "num_warps": 1,
+      "shared_bytes": 0,
+      "cubin_bytes": 38192,
+      "cubin_sha256": "f68cc8a8d8ea0d1054d731262350872760268945d33274ad5e55b90c5c794ac9",
+      "ptx_has_rsqrt": true,
+      "ptx_shuffle_ops": 70,
+      "ptx_barriers": 0
+    }
+  }
+}
