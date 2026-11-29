@@ -42,3 +42,16 @@
 首跑在整机预热暴露实验接线中 `vd` 漏赋值，清理错误随后出现在堆栈尾。修复把 `vd` 移回公用作用域，并保留首次异常的原始栈。第二次沿用同一份已通过微基准数据，校验探针和 kernel 源码逐字相同。两次运行各用独立目录，最终退出码为 0。
 
 原始 Nsight 文件保存在 `/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/gdn-conv-pack-20261129-ea69424`。本目录含原始日志、哈希、数值与配对 JSON 和复算源码。
+
+## 常规入口验收
+
+实测 `f0de3f1d4400fe64ee3b7801d692ed22fc61dfd5`，通过 `--fuse-gdn-conv-pack --stack-gdn-qkv-z --gdn-lane-pack` 显式启用。入口核对 48 个 GDN 层均准备了该路径。Prefill 元数据使用原逻辑，单 token Decode 且状态已初始化时才进入新融合。新 kernel 文件与实测候选逐字相同。
+
+定向 Graph、Engine 和 Paged Attention 共 **28 项通过，0 跳过**。常规 CLI 的长档六次 20-token 请求输出一致，各执行 19 次 Replay。首个正式请求 Capture，后五次复用。独立稳态复测六次各生成 256 个与基线匹配的 token，每次 255 Replay、1 Reuse、0 Capture。CUDA 扩展和实测源码哈希均已核对。
+
+| 输入 | 常规入口三次 TPOT（ms） | 中位 TPOT | token/s |
+|---|---|---:|---:|
+| 128 token | 11.98677 / 12.05338 / 12.05055 | **12.05055 ms** | 82.98 |
+| 2048 token | 12.17211 / 12.17289 / 12.17523 | **12.17289 ms** | 82.15 |
+
+增量收益以同进程的 AB/BA 配对统计为准。常规入口日志与逐步输出时间保存在 [integrated](integrated/)。
