@@ -47,3 +47,16 @@ Graph、Engine 和 Paged Attention 共 **28 项通过，0 跳过**。常规长�
 | 2048 token | 11.67806 / 11.66426 / 11.67556 | **11.67556 ms** | 85.65 |
 
 常规入口验证与独立配对数据分别归档。关键源码和已有 CUDA 扩展均核对 SHA256。[定向测试及原始 JSON](integrated/)
+
+## 本轮同批次三引擎
+
+在同一张 5090 上顺序运行 Mini、vLLM 0.34.0 和 SGLang 0.5.23。使用同权重及同配置哈希、固定输入、Greedy、256 输出、BF16 KV，关闭前缀缓存。每档每引擎 3 次正式请求，统一计算输出 #33 至 #240 的 CPU 可见间隔。SGLang 沿用经过验证的进程内 Marlin N96 补齐适配。
+
+| 输入 | Mini | vLLM | SGLang |
+|---|---:|---:|---:|
+| 128 token | **11.551 ms / 86.58 token/s** | 12.855 ms / 77.79 token/s | 11.143 ms / 89.75 token/s |
+| 2048 token | **11.676 ms / 85.65 token/s** | 12.912 ms / 77.45 token/s | 11.219 ms / 89.14 token/s |
+
+Mini 的 TPOT 比 vLLM 低 **10.14% / 9.58%**，比 SGLang 高 **3.66% / 4.07%**。短档所有输出逐 token 相同，两档 Mini 与 vLLM 也都完全匹配。长档 SGLang 三次相对 Mini 分别从第 239、21、21 个输出分叉，长档时间对应同权重和输入下的不同续文。相对最初同权重 Mini，当前常规入口短档及长档 TPOT 累计下降 29.15% 和 40.09%。
+
+远端退出 0，最新常规 Mini 与外部引擎原始时间戳和 token 由已锁定的比较脚本独立复算，与远端输出逐字一致。外部脚本复用 [上轮三引擎驱动](../20261129_decode_gdn_conv_pack/run_external.sh)，实际执行文件均核对 SHA256。原始运行目录 `/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/attention-prepare-external-20261129-64b6465`。[实验原始数据](external/comparison.json)
