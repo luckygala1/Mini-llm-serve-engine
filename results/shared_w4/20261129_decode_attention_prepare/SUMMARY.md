@@ -34,3 +34,16 @@
 | Graph 内部空隙中位数 | 0.39824 ms | 0.33044 ms |
 
 全图少 352 个节点，QKV 准备与门控累计少 0.37119 ms。诊断时间线与无 profiler 的 TPOT 单独统计。两份 Nsight 报告及 SQLite 位于 `/workspace/shared-benchmark-prep-20261127/gpu-acceptance-20261128/raw-decode-fixed-down-final-1/attention-prepare-20261129-d1a8102`。仓库保留源文件哈希、逐步验证、配对数据及 [复算脚本](analyze_trace.py)。
+
+## 常规入口验收
+
+实测 `64b6465305d41be7767ac7e3e4c9e34a868336c3`。使用 `--fuse-attention-decode-prepare --stack-attention-qkv` 显式启用 16 层。正式 kernel 仅提供保持原统计归约的版本，其输出复跑 12 次换输入后仍逐位一致。形状和设备提前检查。Prefill 走原元数据路由。
+
+Graph、Engine 和 Paged Attention 共 **28 项通过，0 跳过**。常规长档 CLI 的六次 20-token 请求全部匹配历史输出，每次 19 Replay，后五次复用 Graph。独立的六次 256-token 请求均匹配原基线，每次 255 Replay、1 Reuse、0 新 Capture。
+
+| 输入 | 常规入口 TPOT 三次样本（ms/token） | 中位 TPOT | token/s |
+|---|---|---:|---:|
+| 128 token | 11.54905 / 11.55063 / 11.55205 | **11.55063 ms** | 86.58 |
+| 2048 token | 11.67806 / 11.66426 / 11.67556 | **11.67556 ms** | 85.65 |
+
+常规入口验证与独立配对数据分别归档。关键源码和已有 CUDA 扩展均核对 SHA256。[定向测试及原始 JSON](integrated/)

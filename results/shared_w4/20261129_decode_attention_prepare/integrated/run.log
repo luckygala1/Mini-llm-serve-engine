@@ -1,0 +1,28 @@
+............................                                             [100%]
+28 passed in 4.07s
+ATTENTION_PREPARE_INTEGRATED_TESTS_COMPLETE
+ATTENTION_PREPARE_STEP 1 {'fused': [0, 0, 0, 0], 'native_stats': [0, 0, 0, 0]}
+ATTENTION_PREPARE_STEP 2 {'fused': [1, 0, 0, 0], 'native_stats': [0, 0, 0, 0]}
+ATTENTION_PREPARE_STEP 3 {'fused': [0, 0, 0, 0], 'native_stats': [0, 0, 0, 0]}
+ATTENTION_PREPARE_STEP 4 {'fused': [0, 0, 0, 0], 'native_stats': [0, 0, 0, 0]}
+ATTENTION_PREPARE_STEP 5 {'fused': [0, 0, 0, 0], 'native_stats': [0, 0, 0, 0]}
+ATTENTION_PREPARE_STEP 6 {'fused': [0, 0, 0, 0], 'native_stats': [0, 0, 0, 0]}
+ATTENTION_PREPARE_STEP 7 {'fused': [0, 0, 0, 0], 'native_stats': [0, 0, 0, 0]}
+ATTENTION_PREPARE_STEP 8 {'fused': [0, 1, 0, 0], 'native_stats': [0, 0, 0, 0]}
+ATTENTION_PREPARE_STEP 9 {'fused': [0, 0, 0, 0], 'native_stats': [0, 0, 0, 0]}
+ATTENTION_PREPARE_STEP 10 {'fused': [0, 0, 0, 0], 'native_stats': [0, 0, 0, 0]}
+ATTENTION_PREPARE_STEP 11 {'fused': [2, 0, 0, 0], 'native_stats': [0, 0, 0, 0]}
+ATTENTION_PREPARE_STEP 12 {'fused': [0, 0, 0, 0], 'native_stats': [0, 0, 0, 0]}
+ATTENTION_PREPARE_PROBE_COMPLETE ['native_stats']
+ATTENTION_PREPARE_INTEGRATED_OPERATOR_COMPLETE
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+ATTENTION_PREPARE_INTEGRATED_CLI_COMPLETE
+FULL_LM_HEAD_BITWISE_VERIFIED {'bytes': 1984673536, 'packed': True, 'unpack_ms': [3.4476161003112793, 3.391007900238037, 3.373152017593384, 3.3889598846435547, 3.39683198928833], 'bitwise_weight_reconstruction': True}
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+MINI_TRIAL repeat128 repetition=1 tpot=11.5491
+MINI_TRIAL repeat128 repetition=2 tpot=11.5506
+MINI_TRIAL repeat128 repetition=3 tpot=11.5521
+MINI_TRIAL wiki2048 repetition=1 tpot=11.6781
+MINI_TRIAL wiki2048 repetition=2 tpot=11.6643
+MINI_TRIAL wiki2048 repetition=3 tpot=11.6756
+ATTENTION_PREPARE_INTEGRATED_COMPLETE
