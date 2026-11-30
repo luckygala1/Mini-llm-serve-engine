@@ -1,0 +1,164 @@
+{
+  "model_sha256": "c99b7605df7431d56d1917c4e8487e62d2dad4e00d839fac2dc01beb7dcbbe91",
+  "config_sha256": "5a7682704f8c5d356fad32a7d1ae1d6bd4949962d3096a37e56aa4c6d8f12014",
+  "timed_output_boundary": [
+    33,
+    240
+  ],
+  "cases": {
+    "repeat128": {
+      "mini": {
+        "median_tpot_ms": 10.999686903381642,
+        "median_tok_per_s": 90.91167855810234,
+        "tpot_ms_all": [
+          10.999686903381642,
+          11.079739734299517,
+          10.989873222222222
+        ],
+        "min_tpot_ms": 10.989873222222222,
+        "max_tpot_ms": 11.079739734299517,
+        "median_ttft_ms": 766.715217,
+        "first_differing_output_vs_mini": null,
+        "per_trial_first_difference_vs_mini": [
+          null,
+          null,
+          null
+        ],
+        "repeat_greedy_equal": true,
+        "e2e_ms": [
+          3571.516764,
+          3591.974369,
+          3538.696596
+        ],
+        "median_e2e_ms": 3571.516764
+      },
+      "vllm": {
+        "median_tpot_ms": 12.897222038647342,
+        "median_tok_per_s": 77.53607691667528,
+        "tpot_ms_all": [
+          12.853111164251208,
+          12.897222038647342,
+          12.89949331400966
+        ],
+        "min_tpot_ms": 12.853111164251208,
+        "max_tpot_ms": 12.89949331400966,
+        "median_ttft_ms": 108.345713,
+        "first_differing_output_vs_mini": null,
+        "per_trial_first_difference_vs_mini": [
+          null,
+          null,
+          null
+        ],
+        "repeat_greedy_equal": true,
+        "e2e_ms": [
+          3388.819274,
+          3395.757335,
+          3389.916466
+        ],
+        "median_e2e_ms": 3389.916466
+      },
+      "sglang": {
+        "median_tpot_ms": 11.14532497584541,
+        "median_tok_per_s": 89.7237184350604,
+        "tpot_ms_all": [
+          11.147048850241546,
+          11.14532497584541,
+          11.13347961835749
+        ],
+        "min_tpot_ms": 11.13347961835749,
+        "max_tpot_ms": 11.147048850241546,
+        "median_ttft_ms": 57.121985,
+        "first_differing_output_vs_mini": null,
+        "per_trial_first_difference_vs_mini": [
+          null,
+          null,
+          null
+        ],
+        "repeat_greedy_equal": true,
+        "e2e_ms": [
+          2899.179347,
+          2898.896047,
+          2884.143193
+        ],
+        "median_e2e_ms": 2898.896047
+      }
+    },
+    "wiki2048": {
+      "mini": {
+        "median_tpot_ms": 11.00678025120773,
+        "median_tok_per_s": 90.8530902931649,
+        "tpot_ms_all": [
+          11.081883309178744,
+          11.00678025120773,
+          10.980315149758454
+        ],
+        "min_tpot_ms": 10.980315149758454,
+        "max_tpot_ms": 11.081883309178744,
+        "median_ttft_ms": 11943.538576,
+        "first_differing_output_vs_mini": null,
+        "per_trial_first_difference_vs_mini": [
+          null,
+          null,
+          null
+        ],
+        "repeat_greedy_equal": true,
+        "e2e_ms": [
+          14770.644382,
+          15225.18781,
+          14736.566394
+        ],
+        "median_e2e_ms": 14770.644382
+      },
+      "vllm": {
+        "median_tpot_ms": 12.9524908647343,
+        "median_tok_per_s": 77.20522719863068,
+        "tpot_ms_all": [
+          12.9524908647343,
+          12.949801487922706,
+          12.9526368647343
+        ],
+        "min_tpot_ms": 12.949801487922706,
+        "max_tpot_ms": 12.9526368647343,
+        "median_ttft_ms": 482.133013,
+        "first_differing_output_vs_mini": null,
+        "per_trial_first_difference_vs_mini": [
+          null,
+          null,
+          null
+        ],
+        "repeat_greedy_equal": true,
+        "e2e_ms": [
+          3784.105337,
+          3783.415559,
+          3784.61095
+        ],
+        "median_e2e_ms": 3784.105337
+      },
+      "sglang": {
+        "median_tpot_ms": 11.214216608695653,
+        "median_tok_per_s": 89.17252402852525,
+        "tpot_ms_all": [
+          11.214479497584541,
+          11.214216608695653,
+          11.21187601932367
+        ],
+        "min_tpot_ms": 11.21187601932367,
+        "max_tpot_ms": 11.214479497584541,
+        "median_ttft_ms": 498.245266,
+        "first_differing_output_vs_mini": 47,
+        "per_trial_first_difference_vs_mini": [
+          47,
+          21,
+          21
+        ],
+        "repeat_greedy_equal": false,
+        "e2e_ms": [
+          3358.03936,
+          3357.012047,
+          3357.115297
+        ],
+        "median_e2e_ms": 3357.115297
+      }
+    }
+  }
+}

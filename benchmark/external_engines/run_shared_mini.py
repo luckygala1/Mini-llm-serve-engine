@@ -13,6 +13,7 @@ from mini_llm.engine.sequence import Sequence
 from mini_llm.models.qwen3_5.config import Qwen35Config
 from mini_llm.models.qwen3_5.model import GatedDeltaNet, MLP, PagedAttention, Qwen35ForCausalLM
 from mini_llm.models.qwen3_5.ops import RMSNorm
+from mini_llm.models.qwen3_5.prefill import TENSOR_CORE_PREFILL_POLICIES, configure_tensor_core_prefill
 from mini_llm.ops.int4_linear import Int4Linear
 from mini_llm.sampling_params import SamplingParams
 from shared_w4 import load_linears_and_dense
@@ -23,7 +24,8 @@ from workload import CONFIG_SHA, MODEL_SHA, sha256, verified_inputs
 @torch.inference_mode()
 def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=False, symmetric_vec4=False, stack_gdn_ab=False, fused_kv_gather=False, rowpair_gate_up=False, paired_down=False, paired_gate_up=False, compact_kv=False, split_attention_v=False, corpus=None, varlen_kv=False, gdn_lane_pack=False, packed_lm_head=False, stack_gdn_qkv_z=False, stack_attention_qkv=False, fuse_gdn_ab_gates=False, paged_k8=False, gdn_ab_stream=False,
         fuse_gdn_conv_pack=False, fuse_attention_decode_prepare=False, ordered_attention_stats=False,
-        fuse_decode_residual_norm=False):
+        fuse_decode_residual_norm=False, tensor_core_prefill="off", fuse_decode_kv_write=False,
+        fuse_paged_k8_gate=False, inplace_gdn_state=False):
     if rowpair_gate_up and not symmetric_vec4:
         raise ValueError("Row-paired gate/up requires --symmetric-vec4")
     if paired_down and (not symmetric_vec4 or gemm_backend != "ordered_prefill_gdn_ab"):
@@ -40,10 +42,16 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=
         raise ValueError("Stacked GDN QKV/Z requires --gdn-lane-pack")
     if ordered_attention_stats and not fuse_attention_decode_prepare:
         raise ValueError("Ordered Q/K statistics require --fuse-attention-decode-prepare")
+    if fuse_decode_kv_write and not (fused_kv_gather and ordered_attention_stats):
+        raise ValueError("Direct KV write requires --fused-kv-gather and --ordered-attention-stats")
+    if fuse_paged_k8_gate and not (paged_k8 and ordered_attention_stats):
+        raise ValueError("Fused Paged K8 gate requires --paged-attention-k8 and --ordered-attention-stats")
     if fuse_attention_decode_prepare and not stack_attention_qkv:
         raise ValueError("Fused Attention preparation requires --stack-attention-qkv")
     if fuse_gdn_conv_pack and not stack_gdn_qkv_z:
         raise ValueError("Fused GDN Conv pack requires --stack-gdn-qkv-z")
+    if inplace_gdn_state and not (fuse_gdn_conv_pack and fuse_gdn_ab_gates):
+        raise ValueError("In-place GDN state requires --fuse-gdn-conv-pack and --fuse-gdn-ab-gates")
     if fuse_gdn_ab_gates and not stack_gdn_ab:
         raise ValueError("Fused GDN gates require --stack-gdn-ab")
     if gdn_ab_stream and not fuse_gdn_ab_gates:
@@ -119,6 +127,11 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=
     gate_up_count = sum(isinstance(m, Int4Linear) and m.gemm_backend == "ordered_gate_up_tiled" for m in model.modules())
     if gate_up_count != (128 if inherited_backend == "ordered_prefill_gate_up64" and torch.cuda.get_device_capability() == (12, 0) else 0):
         raise RuntimeError(f"Unexpected tiled gate/up modules: {gate_up_count}")
+    recurrent = None
+    if inplace_gdn_state:
+        from mini_llm.ops.gdn_inplace_state import load_inplace_recurrent
+
+        recurrent = load_inplace_recurrent()
     for m in model.modules():
         if isinstance(m, MLP):
             m.prepare_stacked_gate_up(rowpair=rowpair_gate_up)
@@ -127,7 +140,8 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=
             m.prepare_stacked_qkv()
             m.fuse_qkv = True
             if fuse_attention_decode_prepare:
-                m.prepare_fused_decode_qkv(ordered_stats=ordered_attention_stats)
+                m.prepare_fused_decode_qkv(ordered_stats=ordered_attention_stats, write_paged_kv=fuse_decode_kv_write)
+                m.fuse_paged_k8_gate = fuse_paged_k8_gate
         if isinstance(m, GatedDeltaNet):
             m.fuse_decode_conv = True
             if stack_gdn_ab:
@@ -140,6 +154,7 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=
                 m.fuse_qkv_z = True
             if fuse_gdn_conv_pack:
                 m.prepare_fused_decode_conv_pack()
+                m.decode_recurrent_inplace = recurrent
         if isinstance(m, RMSNorm):
             m.fuse_decode_norm = m.fuse_gdn_norm = True
     if fuse_decode_residual_norm:
@@ -177,6 +192,7 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=
                               for m in model.modules())
     if fused_gdn_gate_count != (48 if fuse_gdn_ab_gates else 0):
         raise RuntimeError(f"Unexpected fused GDN A/B gates count: {fused_gdn_gate_count}")
+    tensor_core_count = configure_tensor_core_prefill(model, tensor_core_prefill)
     block_size, prefill_chunk, output_tokens = 16, 128, 20
     graph_blocks = max(10, ceil((len(prompt) + output_tokens - 1) / block_size))
     engine = assemble_hybrid_engine(model, cfg, block_size=block_size, num_blocks=max(64, graph_blocks),
@@ -193,6 +209,10 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=
                   gdn_ab_stream=runner.decode_graph_gdn_ab_stream, fused_gdn_conv_pack=fused_conv_pack_count,
                   fused_attention_decode_prepare=fused_attention_prepare_count,
                   ordered_attention_stats=ordered_attention_stats,
+                  tensor_core_prefill=tensor_core_prefill, tensor_core_prefill_linears=tensor_core_count,
+                  fused_decode_kv_write=fuse_decode_kv_write,
+                  fused_paged_k8_gate=fuse_paged_k8_gate,
+                  inplace_gdn_state=inplace_gdn_state,
                   fused_decode_residual_norm=model.decode_residual_norm is not None,
                   torch=str(torch.__version__),gpu=torch.cuda.get_device_name(),loaded=loaded,gemm_backend=gemm_backend,ordered_linears=ordered_count,tiled_linears=tiled_count,down64_linears=down64_count,qkv_tiled_linears=qkv_count,out_tiled_linears=out_count,gate_up64_linears=gate_up_count,attention_qo_linears=qo_count,gdn_ab_linears=gdn_ab_count,graph_reuse=graph_reuse,symmetric_vec4_linears=symmetric_count,symmetric_vec4_stacks=symmetric_stacks,stacked_gdn_ab=stacked_ab_count,fused_kv_gather=fused_kv_gather,compact_kv=compact_kv,varlen_kv=varlen_kv,rowpair_gate_up=rowpair_gate_up,paired_down_linears=paired_down_count,paired_gate_up_linears=paired_gate_up_count,trials=[])
     for index in range(7 if graph_reuse else 6):
@@ -263,10 +283,22 @@ if __name__ == "__main__":
     parser.add_argument("--ordered-attention-stats", action="store_true",
                         help="Fuse the fixed-layout Q/K mean in Shared-W4 SM120 Decode")
     parser.add_argument("--fuse-decode-residual-norm", action="store_true")
+    parser.add_argument("--tensor-core-prefill", default="off", choices=TENSOR_CORE_PREFILL_POLICIES,
+                        help="Opt-in one-shot INT4 unpack plus BF16 GEMM on Shared-W4 SM120")
+    parser.add_argument("--fuse-decode-kv-write", action="store_true",
+                        help="Write the physical BF16 KV slot in ordered Q/K preparation")
+    parser.add_argument("--fuse-paged-k8-gate", action="store_true",
+                        help="Apply the BF16 gate in the Paged K8 tile reduction")
+    parser.add_argument("--inplace-gdn-state", action="store_true",
+                        help="Store the reviewed FLA recurrent state in its input buffer")
     args=parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new result path")
+    if args.tensor_core_prefill != "off":
+        torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction = False
     run(args.model,args.prompt_artifact,args.output,args.gemm_backend,graph_reuse=args.reuse_decode_graph, symmetric_vec4=args.symmetric_vec4, stack_gdn_ab=args.stack_gdn_ab, fused_kv_gather=args.fused_kv_gather, rowpair_gate_up=args.rowpair_gate_up, paired_down=args.paired_down, paired_gate_up=args.paired_gate_up, compact_kv=args.compact_kv, split_attention_v=args.split_attention_v, corpus=args.corpus, varlen_kv=args.varlen_kv, gdn_lane_pack=args.gdn_lane_pack, packed_lm_head=args.packed_lm_head, stack_gdn_qkv_z=args.stack_gdn_qkv_z, stack_attention_qkv=args.stack_attention_qkv, fuse_gdn_ab_gates=args.fuse_gdn_ab_gates, paged_k8=args.paged_attention_k8, gdn_ab_stream=args.gdn_ab_stream, fuse_gdn_conv_pack=args.fuse_gdn_conv_pack,
         fuse_attention_decode_prepare=args.fuse_attention_decode_prepare,
         ordered_attention_stats=args.ordered_attention_stats,
-        fuse_decode_residual_norm=args.fuse_decode_residual_norm)
+        fuse_decode_residual_norm=args.fuse_decode_residual_norm, tensor_core_prefill=args.tensor_core_prefill,
+        fuse_decode_kv_write=args.fuse_decode_kv_write, fuse_paged_k8_gate=args.fuse_paged_k8_gate,
+        inplace_gdn_state=args.inplace_gdn_state)

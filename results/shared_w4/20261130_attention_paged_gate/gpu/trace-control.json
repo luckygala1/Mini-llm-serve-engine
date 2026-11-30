@@ -1,0 +1,238 @@
+{
+  "sqlite_sha256": "e60d77a416605f9b6120b71a14578337e083c1ec7c69efe5cd18693fe57f9a04",
+  "merge_mean_us": 37.53809375,
+  "output_gate_mean_us": 29.69503125,
+  "graph_nodes": [
+    857
+  ],
+  "output_gate_nodes": [
+    32
+  ],
+  "span_median_ms": 11.1626635,
+  "replays": [
+    {
+      "merge_ns": 37472,
+      "gates_ns": 29600,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11158007
+    },
+    {
+      "merge_ns": 37569,
+      "gates_ns": 29792,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11153976
+    },
+    {
+      "merge_ns": 37120,
+      "gates_ns": 29825,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11165432
+    },
+    {
+      "merge_ns": 37216,
+      "gates_ns": 29440,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11158007
+    },
+    {
+      "merge_ns": 37472,
+      "gates_ns": 29664,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11159479
+    },
+    {
+      "merge_ns": 37728,
+      "gates_ns": 29472,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11161175
+    },
+    {
+      "merge_ns": 37504,
+      "gates_ns": 29600,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11162040
+    },
+    {
+      "merge_ns": 37536,
+      "gates_ns": 29696,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11153976
+    },
+    {
+      "merge_ns": 37536,
+      "gates_ns": 29568,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11167768
+    },
+    {
+      "merge_ns": 37408,
+      "gates_ns": 29632,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11157464
+    },
+    {
+      "merge_ns": 37537,
+      "gates_ns": 29536,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11157976
+    },
+    {
+      "merge_ns": 37472,
+      "gates_ns": 29632,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11160119
+    },
+    {
+      "merge_ns": 37280,
+      "gates_ns": 29440,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11169399
+    },
+    {
+      "merge_ns": 37696,
+      "gates_ns": 29792,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11161719
+    },
+    {
+      "merge_ns": 37920,
+      "gates_ns": 30016,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11172151
+    },
+    {
+      "merge_ns": 37568,
+      "gates_ns": 29760,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11163415
+    },
+    {
+      "merge_ns": 37537,
+      "gates_ns": 29728,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11163576
+    },
+    {
+      "merge_ns": 37568,
+      "gates_ns": 29696,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11165688
+    },
+    {
+      "merge_ns": 37600,
+      "gates_ns": 29600,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11166392
+    },
+    {
+      "merge_ns": 37344,
+      "gates_ns": 29632,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11161048
+    },
+    {
+      "merge_ns": 37600,
+      "gates_ns": 29568,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11161368
+    },
+    {
+      "merge_ns": 37984,
+      "gates_ns": 29824,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11163832
+    },
+    {
+      "merge_ns": 37536,
+      "gates_ns": 29696,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11163287
+    },
+    {
+      "merge_ns": 37600,
+      "gates_ns": 29824,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11165175
+    },
+    {
+      "merge_ns": 37408,
+      "gates_ns": 29856,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11159927
+    },
+    {
+      "merge_ns": 37504,
+      "gates_ns": 30048,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11171671
+    },
+    {
+      "merge_ns": 37216,
+      "gates_ns": 29440,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11165975
+    },
+    {
+      "merge_ns": 37536,
+      "gates_ns": 29664,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11167032
+    },
+    {
+      "merge_ns": 37920,
+      "gates_ns": 30208,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11165912
+    },
+    {
+      "merge_ns": 37792,
+      "gates_ns": 29664,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11160152
+    },
+    {
+      "merge_ns": 37536,
+      "gates_ns": 29632,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11180152
+    },
+    {
+      "merge_ns": 37504,
+      "gates_ns": 29696,
+      "graph_kernel_nodes": 857,
+      "gate_nodes": 32,
+      "span_ns": 11161688
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-e8ae.qdstrm'
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-2602.qdstrm'
+[1/2] [0%                          ] graph.1.nsys-repProcessing events...
+[1/2] [0%                          ] graph.1.nsys-rep[1/2] [====25%                     ] graph.1.nsys-rep[1/2] [===========50%              ] graph.1.nsys-rep[1/2] [========================100%] graph.1.nsys-rep[1/2] [========================100%] graph.1.nsys-rep
+[2/2] [0%                          ] graph.2.nsys-rep[2/2] [0%                          ] graph.2.nsys-rep[2/2] [0%                          ] graph.2.nsys-rep[2/2] [====26%                     ] graph.2.nsys-rep[2/2] [===========50%              ] graph.2.nsys-rep[2/2] [========================100%] graph.2.nsys-rep[2/2] [========================100%] graph.2.nsys-rep
+P1_GDN_STATE_MODEL_COMPLETE
+Generated:
+	/workspace/token-rush-p1-gdn-state-547a7df/gpu_run/graph.1.nsys-rep
+	/workspace/token-rush-p1-gdn-state-547a7df/gpu_run/graph.2.nsys-rep

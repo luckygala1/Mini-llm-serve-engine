@@ -1,0 +1,241 @@
+{
+  "device": "NVIDIA GeForce RTX 5090",
+  "torch": "2.13.0+cu132",
+  "correctness": [
+    {
+      "bucket_tokens": 128,
+      "per_replay": [
+        {
+          "length": 16,
+          "slot": 159,
+          "exact": {
+            "q": true,
+            "gate": true,
+            "attention": true,
+            "gated_attention": true,
+            "k_cache": true,
+            "v_cache": true
+          }
+        },
+        {
+          "length": 17,
+          "slot": 416,
+          "exact": {
+            "q": true,
+            "gate": true,
+            "attention": true,
+            "gated_attention": true,
+            "k_cache": true,
+            "v_cache": true
+          }
+        },
+        {
+          "length": 32,
+          "slot": 431,
+          "exact": {
+            "q": true,
+            "gate": true,
+            "attention": true,
+            "gated_attention": true,
+            "k_cache": true,
+            "v_cache": true
+          }
+        },
+        {
+          "length": 33,
+          "slot": 688,
+          "exact": {
+            "q": true,
+            "gate": true,
+            "attention": true,
+            "gated_attention": true,
+            "k_cache": true,
+            "v_cache": true
+          }
+        },
+        {
+          "length": 64,
+          "slot": 975,
+          "exact": {
+            "q": true,
+            "gate": true,
+            "attention": true,
+            "gated_attention": true,
+            "k_cache": true,
+            "v_cache": true
+          }
+        },
+        {
+          "length": 65,
+          "slot": 1232,
+          "exact": {
+            "q": true,
+            "gate": true,
+            "attention": true,
+            "gated_attention": true,
+            "k_cache": true,
+            "v_cache": true
+          }
+        },
+        {
+          "length": 127,
+          "slot": 2062,
+          "exact": {
+            "q": true,
+            "gate": true,
+            "attention": true,
+            "gated_attention": true,
+            "k_cache": true,
+            "v_cache": true
+          }
+        },
+        {
+          "length": 128,
+          "slot": 2063,
+          "exact": {
+            "q": true,
+            "gate": true,
+            "attention": true,
+            "gated_attention": true,
+            "k_cache": true,
+            "v_cache": true
+          }
+        }
+      ],
+      "exact": true
+    },
+    {
+      "bucket_tokens": 2080,
+      "per_replay": [
+        {
+          "length": 16,
+          "slot": 159,
+          "exact": {
+            "q": true,
+            "gate": true,
+            "attention": true,
+            "gated_attention": true,
+            "k_cache": true,
+            "v_cache": true
+          }
+        },
+        {
+          "length": 17,
+          "slot": 416,
+          "exact": {
+            "q": true,
+            "gate": true,
+            "attention": true,
+            "gated_attention": true,
+            "k_cache": true,
+            "v_cache": true
+          }
+        },
+        {
+          "length": 32,
+          "slot": 431,
+          "exact": {
+            "q": true,
+            "gate": true,
+            "attention": true,
+            "gated_attention": true,
+            "k_cache": true,
+            "v_cache": true
+          }
+        },
+        {
+          "length": 33,
+          "slot": 688,
+          "exact": {
+            "q": true,
+            "gate": true,
+            "attention": true,
+            "gated_attention": true,
+            "k_cache": true,
+            "v_cache": true
+          }
+        },
+        {
+          "length": 2032,
+          "slot": 1055,
+          "exact": {
+            "q": true,
+            "gate": true,
+            "attention": true,
+            "gated_attention": true,
+            "k_cache": true,
+            "v_cache": true
+          }
+        },
+        {
+          "length": 2033,
+          "slot": 1312,
+          "exact": {
+            "q": true,
+            "gate": true,
+            "attention": true,
+            "gated_attention": true,
+            "k_cache": true,
+            "v_cache": true
+          }
+        },
+        {
+          "length": 2048,
+          "slot": 1327,
+          "exact": {
+            "q": true,
+            "gate": true,
+            "attention": true,
+            "gated_attention": true,
+            "k_cache": true,
+            "v_cache": true
+          }
+        },
+        {
+          "length": 2065,
+          "slot": 1856,
+          "exact": {
+            "q": true,
+            "gate": true,
+            "attention": true,
+            "gated_attention": true,
+            "k_cache": true,
+            "v_cache": true
+          }
+        }
+      ],
+      "exact": true
+    }
+  ],
+  "performance": {
+    "pairs_us": [
+      {
+        "control": 70.26349753141403,
+        "candidate": 20.740000531077385
+      },
+      {
+        "candidate": 20.556999370455742,
+        "control": 69.72700357437134
+      },
+      {
+        "control": 69.78049874305725,
+        "candidate": 20.591499283909798
+      },
+      {
+        "candidate": 20.553000271320343,
+        "control": 69.72700357437134
+      },
+      {
+        "control": 69.75749880075455,
+        "candidate": 20.586499944329262
+      },
+      {
+        "candidate": 20.53450047969818,
+        "control": 69.72850114107132
+      }
+    ],
+    "median_drop": 0.7050445976593553,
+    "candidate_faster": 6
+  },
+  "eligible": true
+}
