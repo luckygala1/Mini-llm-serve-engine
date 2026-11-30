@@ -1,0 +1,4 @@
+/workspace/venvs/qwen38-quant/lib/python3.12/site-packages/flash_linear_attention-0.6.0.dist-info/METADATA:Version: 0.6.0
+/workspace/venvs/qwen38-quant/lib/python3.12/site-packages/transformers-5.22.2.dist-info/METADATA:Version: 5.22.2
+af05d0acfe79fff8aea1c75f93516a6a72bc80f6f901329a73e66a3866fe1e7c  /workspace/venvs/qwen38-quant/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py
+13b7c86656ddc0ece1eab56ebd8fd85a6ad7e1e45096fc4e17a6bba7fa688ed1  /workspace/venvs/qwen38-quant/lib/python3.12/site-packages/fla/ops/gated_delta_rule/fused_recurrent.py

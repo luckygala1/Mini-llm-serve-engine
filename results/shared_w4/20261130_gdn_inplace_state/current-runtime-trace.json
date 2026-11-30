@@ -1,0 +1,876 @@
+{
+  "sqlite_sha256": "ba0f5e436df47e2646860edfdd6c7388b727c4d40a51fd17786e2e5acb9f29c8",
+  "events_per_graph": {
+    "_gdn_ab_gates": {
+      "count": [
+        48
+      ],
+      "cumulative_mean_us": 69.63646875
+    },
+    "recurrent": {
+      "count": [
+        48
+      ],
+      "cumulative_mean_us": 183.2765625
+    },
+    "out_projection": {
+      "count": [
+        48
+      ],
+      "cumulative_mean_us": 605.61853125
+    },
+    "state_d2d": {
+      "count": [
+        48
+      ],
+      "cumulative_mean_us": 70.6796875
+    },
+    "_gated_decode_norm": {
+      "count": [
+        48
+      ],
+      "cumulative_mean_us": 49.9086875
+    },
+    "_conv_pack": {
+      "count": [
+        48
+      ],
+      "cumulative_mean_us": 84.28846875
+    }
+  },
+  "state_copy_bytes": 3145728,
+  "replays": [
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 67903
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 183070
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 604636
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70079
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49312
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 83614
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 69855
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 183230
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 606972
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70591
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49439
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 84255
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 68448
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 183391
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 603162
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70208
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49344
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 84607
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 70239
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 183007
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 602458
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70047
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49920
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 83872
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 68224
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 183520
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 603642
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70143
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49535
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 83999
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 69630
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 182654
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 604445
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70336
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49599
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 83680
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 70623
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 182078
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 604025
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70336
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49600
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 84352
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 68128
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 183263
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 603161
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70304
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49888
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 84447
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 69600
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 182398
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 605276
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70304
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49696
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 83200
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 70368
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 182751
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 604348
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70591
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49887
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 83135
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 70656
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 182687
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 605053
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70207
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49632
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 83392
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 69696
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 183487
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 604699
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70656
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49887
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 83455
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 69248
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 182782
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 606716
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70559
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 50560
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 84160
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 69984
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 182078
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 606525
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70848
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49759
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 84863
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 69312
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 183135
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 606746
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70720
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49600
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 84543
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 68832
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 183615
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 606972
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70559
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49984
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 84992
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 68320
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 182462
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 605083
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 71135
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49632
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 83872
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 69183
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 182880
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 607902
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70624
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 50176
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 84031
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 69120
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 184031
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 603034
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70688
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49984
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 84063
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 68639
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 182975
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 605435
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70623
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49920
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 85279
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 68895
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 183197
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 608857
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70944
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49823
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 84192
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 68895
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 182751
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 606077
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70688
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49920
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 83839
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 71390
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 183453
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 604599
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70848
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 50368
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 84479
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 68799
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 183871
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 605824
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70752
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49696
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 84320
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 69279
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 184285
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 604505
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 71232
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 50047
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 85246
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 69760
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 183901
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 606970
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70944
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 50494
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 85280
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 71968
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 183679
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 606144
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 71072
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49920
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 84896
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 70495
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 184384
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 607898
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 70944
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 49920
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 84320
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 70751
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 182272
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 608509
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 71040
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 50144
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 85216
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 71648
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 183776
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 607456
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 71328
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 50176
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 85056
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 70143
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 183995
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 606686
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 71296
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 50848
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 84384
+      }
+    },
+    {
+      "_gdn_ab_gates": {
+        "count": 48,
+        "sum_ns": 70336
+      },
+      "recurrent": {
+        "count": 48,
+        "sum_ns": 185792
+      },
+      "out_projection": {
+        "count": 48,
+        "sum_ns": 605978
+      },
+      "state_d2d": {
+        "count": 48,
+        "sum_ns": 71104
+      },
+      "_gated_decode_norm": {
+        "count": 48,
+        "sum_ns": 50368
+      },
+      "_conv_pack": {
+        "count": 48,
+        "sum_ns": 84192
+      }
+    }
+  ]
+}

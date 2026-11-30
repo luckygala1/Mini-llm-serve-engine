@@ -107,6 +107,7 @@ class GatedDeltaNet(nn.Module):
         self.stacked_qkv_z = None
         self.fuse_qkv_z = False
         self.decode_conv_pack = None
+        self.decode_recurrent_inplace = None
         self.cfg, self.layer_idx, self.backend = cfg, layer_idx, backend
         h, hv, dk, dv = cfg.hidden_size, cfg.linear_num_value_heads, cfg.linear_key_head_dim, cfg.linear_value_head_dim
         vd = hv * dv
@@ -252,10 +253,13 @@ class GatedDeltaNet(nn.Module):
         if not fused_ab:
             decay = (-self.A_log.float().exp() *
                      F.softplus(a.float() + self.dt_bias)).unsqueeze(0)
-        output, last_state = delta_forward(q, k, v, decay, beta, state, self.backend)
-        if last_state is None or last_state.shape != state.recurrent.shape:
-            raise RuntimeError("GDN primitive returned an invalid final state")
-        state.recurrent.copy_(last_state)
+        if packed is not None and self.decode_recurrent_inplace is not None:
+            output = self.decode_recurrent_inplace(q, k, v, decay, beta, state.recurrent)
+        else:
+            output, last_state = delta_forward(q, k, v, decay, beta, state, self.backend)
+            if last_state is None or last_state.shape != state.recurrent.shape:
+                raise RuntimeError("GDN primitive returned an invalid final state")
+            state.recurrent.copy_(last_state)
         state.initialized = True
         output = self.norm(output.reshape_as(z), z).reshape(t, vd)
         return self.out_proj(output, raw_gemv=True) if raw_gemv else self.out_proj(output)
