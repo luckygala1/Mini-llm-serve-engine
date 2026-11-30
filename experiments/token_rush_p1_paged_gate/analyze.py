@@ -1,7 +1,7 @@
 """Measure Paged K8 tile merge and its output gate from Graph node timestamps."""
 
 import argparse
-from collections import Counter, defaultdict
+from collections import defaultdict
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -12,12 +12,13 @@ from statistics import fmean, median
 def analyze(path):
     launches = defaultdict(lambda: defaultdict(list))
     with sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True) as db:
-        for corr, stream, start, end, name in db.execute("""
-            SELECT k.correlationId, k.streamId, k.start, k.end, s.value
+        for corr, stream, start, end, name, symbol in db.execute("""
+            SELECT k.correlationId, k.streamId, k.start, k.end, s.value, f.value
             FROM CUPTI_ACTIVITY_KIND_KERNEL k JOIN StringIds s ON s.id = k.shortName
+            JOIN StringIds f ON f.id = k.demangledName
             WHERE k.graphNodeId > 0 ORDER BY k.start
         """):
-            launches[corr][stream].append((start, end, name))
+            launches[corr][stream].append((start, end, name, symbol))
     runs = []
     for streams in launches.values():
         kernels = [node for nodes in streams.values() for node in nodes]
@@ -27,14 +28,16 @@ def analyze(path):
                 if row[2] != "merge_tiles":
                     continue
                 merges.append(row)
-                if nodes[i+1][2] == "elementwise_kernel":
-                    assert nodes[i+2][2] == "vectorized_elementwise_kernel"
-                    gates.extend(nodes[i+1:i+3])
+                projection = next(j for j in range(i+1, i+5) if nodes[j][2] == "int4_gemv_group128_kernel")
+                gate_nodes = [node for node in nodes[i+1:projection]
+                              if "sigmoid_kernel_cuda" in node[3] or "MulFunctor<float>" in node[3]]
+                if gate_nodes:
+                    assert len(gate_nodes) == 2
+                    assert "sigmoid_kernel_cuda" in gate_nodes[0][3] and "MulFunctor<float>" in gate_nodes[1][3]
+                    gates.extend(gate_nodes)
         assert len(merges) == 16 and len(gates) in (0, 32)
-        if gates:
-            assert Counter(n for _, _, n in gates) == {"elementwise_kernel": 16, "vectorized_elementwise_kernel": 16}
-        span = max(b for _, b, _ in kernels) - min(a for a, _, _ in kernels)
-        runs.append(dict(merge_ns=sum(b-a for a,b,_ in merges), gates_ns=sum(b-a for a,b,_ in gates),
+        span = max(b for _, b, _, _ in kernels) - min(a for a, _, _, _ in kernels)
+        runs.append(dict(merge_ns=sum(b-a for a,b,*_ in merges), gates_ns=sum(b-a for a,b,*_ in gates),
                          graph_kernel_nodes=len(kernels), gate_nodes=len(gates), span_ns=span))
     assert len(runs) == 32
     return dict(sqlite_sha256=sha256(path.read_bytes()).hexdigest(),

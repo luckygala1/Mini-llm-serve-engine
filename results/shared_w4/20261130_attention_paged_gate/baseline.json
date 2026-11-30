@@ -1,7 +1,7 @@
 {
   "sqlite_sha256": "0c1bc03cf8606b5c5697a7455e81e90ce9ce12068cf2f25cd355a5948489897b",
   "merge_mean_us": 32.31396875,
-  "output_gate_mean_us": 38.29196875,
+  "output_gate_mean_us": 26.12796875,
   "graph_nodes": [
     1785
   ],
@@ -12,224 +12,224 @@
   "replays": [
     {
       "merge_ns": 32192,
-      "gates_ns": 38432,
+      "gates_ns": 26368,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12408268
     },
     {
       "merge_ns": 32224,
-      "gates_ns": 38080,
+      "gates_ns": 26176,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12408716
     },
     {
       "merge_ns": 32223,
-      "gates_ns": 38304,
+      "gates_ns": 26016,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12414700
     },
     {
       "merge_ns": 32128,
-      "gates_ns": 38368,
+      "gates_ns": 26208,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12416108
     },
     {
       "merge_ns": 32384,
-      "gates_ns": 38304,
+      "gates_ns": 26336,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12420332
     },
     {
       "merge_ns": 32288,
-      "gates_ns": 38176,
+      "gates_ns": 26368,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12420876
     },
     {
       "merge_ns": 32288,
-      "gates_ns": 38464,
+      "gates_ns": 26080,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12426731
     },
     {
       "merge_ns": 32160,
-      "gates_ns": 38112,
+      "gates_ns": 25920,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12424843
     },
     {
       "merge_ns": 32320,
-      "gates_ns": 38464,
+      "gates_ns": 26112,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12425003
     },
     {
       "merge_ns": 32288,
-      "gates_ns": 38176,
+      "gates_ns": 25920,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12419403
     },
     {
       "merge_ns": 32352,
-      "gates_ns": 38368,
+      "gates_ns": 26208,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12424747
     },
     {
       "merge_ns": 32224,
-      "gates_ns": 38304,
+      "gates_ns": 26272,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12424075
     },
     {
       "merge_ns": 32288,
-      "gates_ns": 38496,
+      "gates_ns": 26272,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12425035
     },
     {
       "merge_ns": 32512,
-      "gates_ns": 38432,
+      "gates_ns": 26272,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12429100
     },
     {
       "merge_ns": 32384,
-      "gates_ns": 38240,
+      "gates_ns": 26560,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12429228
     },
     {
       "merge_ns": 32256,
-      "gates_ns": 38112,
+      "gates_ns": 26080,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12424940
     },
     {
       "merge_ns": 32320,
-      "gates_ns": 38304,
+      "gates_ns": 26176,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12418315
     },
     {
       "merge_ns": 32448,
-      "gates_ns": 38400,
+      "gates_ns": 26303,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12425227
     },
     {
       "merge_ns": 32288,
-      "gates_ns": 38240,
+      "gates_ns": 25952,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12420268
     },
     {
       "merge_ns": 32416,
-      "gates_ns": 38208,
+      "gates_ns": 25760,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12430956
     },
     {
       "merge_ns": 32544,
-      "gates_ns": 38303,
+      "gates_ns": 26272,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12431404
     },
     {
       "merge_ns": 32192,
-      "gates_ns": 38368,
+      "gates_ns": 26144,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12424876
     },
     {
       "merge_ns": 32416,
-      "gates_ns": 38208,
+      "gates_ns": 26176,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12430860
     },
     {
       "merge_ns": 32160,
-      "gates_ns": 38368,
+      "gates_ns": 26048,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12426700
     },
     {
       "merge_ns": 32448,
-      "gates_ns": 38080,
+      "gates_ns": 26016,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12433036
     },
     {
       "merge_ns": 32224,
-      "gates_ns": 38272,
+      "gates_ns": 25952,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12424972
     },
     {
       "merge_ns": 32448,
-      "gates_ns": 38208,
+      "gates_ns": 25920,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12430412
     },
     {
       "merge_ns": 32384,
-      "gates_ns": 38368,
+      "gates_ns": 26112,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12432652
     },
     {
       "merge_ns": 32288,
-      "gates_ns": 38240,
+      "gates_ns": 25952,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12432971
     },
     {
       "merge_ns": 32256,
-      "gates_ns": 38272,
+      "gates_ns": 25920,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12422891
     },
     {
       "merge_ns": 32320,
-      "gates_ns": 38432,
+      "gates_ns": 26080,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12422827
     },
     {
       "merge_ns": 32384,
-      "gates_ns": 38240,
+      "gates_ns": 26144,
       "graph_kernel_nodes": 1785,
       "gate_nodes": 32,
       "span_ns": 12428811
