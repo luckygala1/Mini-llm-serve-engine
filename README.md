@@ -44,6 +44,7 @@ CUDA C++ · Triton · PyTorch · CUDA Graph · Nsight Systems · GPTQ / AWQ INT4
 
 ## 文档
 
+- [面试准备 01：模型架构与性能瓶颈推导](docs/interview/01_MODEL_ARCHITECTURE.md)
 - [普通推理优化路线与 Token Rush 对照](docs/experiments/TOKEN_RUSH_ORDINARY_INFERENCE.md)
 - [简历与面试项目要点](docs/experiments/TOKEN_RUSH_PROJECT_BRIEF.md)
 - [完整性能数据与验收记录](results/shared_w4/20261130_token_rush_ordinary_inference/SUMMARY.md)
