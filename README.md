@@ -1,188 +1,184 @@
-# Mini-vLLM · 单 GPU 大模型推理引擎
+# Mini LLM Serve Engine
 
-> A minimal, educational LLM inference engine with token-budget scheduling, paged KV cache, whole-block prefix caching, and reproducible TTFT benchmarks.
+<p align="center">
+  <strong>面向 Qwen3.5-27B 混合 Attention/GDN 模型的单卡 INT4 推理优化实验</strong>
+  <br/>
+  <em>从 CUDA Kernel 到完整 Decode 执行路径：以 Profiling 驱动优化，以 vLLM / SGLang 作为外部性能参照。</em>
+</p>
 
+<p align="center">
+  <img alt="GPU" src="https://img.shields.io/badge/GPU-RTX%205090%20%7C%20SM120-76B900"/>
+  <img alt="Quantization" src="https://img.shields.io/badge/Weights-INT4%20Group128-blue"/>
+  <img alt="Decode" src="https://img.shields.io/badge/Decode-CUDA%20Graph-orange"/>
+  <img alt="Speculative decoding" src="https://img.shields.io/badge/Speculative%20Decoding-Not%20included-lightgrey"/>
+</p>
 
-## 1. 当前实现
+## 项目概览
 
-| 模块 | 实现说明 | 核心文件 |
-| --- | --- | --- |
-| Scheduler | Waiting/Running 队列，按 `max_num_batched_tokens` 分配 Token Budget，支持分块 Prefill 与多请求执行 | [`scheduler.py`](src/mini_llm/engine/scheduler.py) |
-| Sequence | 维护 Prompt、已生成 Token、已计算 Token 和结束状态 | [`sequence.py`](src/mini_llm/engine/sequence.py) |
-| BlockManager | 物理 KV Block 分配/回收、Block Table、整块链式 Hash Prefix Cache、引用计数 | [`block_manager.py`](src/mini_llm/engine/block_manager.py) |
-| KVCacheManager | 预分配 K/V Tensor，构造 `slot_mapping` 和 Batch Block Table | [`kv_cache_manager.py`](src/mini_llm/engine/kv_cache_manager.py) |
-| ModelRunner | 基础 Eager 路径：`prepare_eager()` 构造变长 Batch，`execute_eager()` 执行模型 | [`model_runner.py`](src/mini_llm/engine/model_runner.py) |
-| HybridModelRunner | 为混合 Attention/GDN 模型提供显式的 Eager 与 Graph Decode 入口，共用资源校验和进度提交 | [`hybrid_model_runner.py`](src/mini_llm/engine/hybrid_model_runner.py) |
-| Decode Window | 预留窗口所需 KV，连续重放完整 Decode Graph，统一回读 GPU token 历史 | [`hybrid_factory.py`](src/mini_llm/engine/hybrid_factory.py) / [`cuda_graph_runner.py`](src/mini_llm/engine/cuda_graph_runner.py) |
-| Attention | 从分页物理 KV Block 读取历史 K/V，执行因果注意力（基础参考实现，性能未优化） | [`naive.py`](src/mini_llm/attention/naive.py) |
-| Engine & Sampler | 调度、执行、采样、状态回写与结束后资源释放 | [`llm_engine.py`](src/mini_llm/engine/llm_engine.py) |
+这是一个围绕 Qwen3.5-27B 混合 Attention/Gated DeltaNet（GDN）架构构建的单 GPU 推理引擎与性能优化项目。项目重点不是复刻某个通用 serving 框架，而是参考 [Token Rush](https://github.com/zyhector/token-rush) 的 **profiling → 定位瓶颈 → 针对性优化 → 完整模型验证** 方法，逐步优化普通（non-speculative）Prefill 和 Decode 路径。
 
-### Hybrid INT4 与 Decode Graph
+当前优化覆盖：
 
-`run_hybrid.py` 接入 Qwen 混合 Attention/GDN 模型及自研 INT4 算子。
-可选的 `--decode-graph` 捕获**单 token 的完整 Decode 步骤**：模型前向、Greedy Argmax、
-下一 token 回填和 GPU 位置更新。CPU 仍负责调度、物理 KV Block 分配、Block Table 上传、
-token 回读、进度提交和结束处理。Hybrid 路径暂不支持 Prefix Cache。
+- **INT4 权重路径：** GPTQ / AWQ Group-128 权重布局、CUDA C++ GEMV、Vec4 加载、按形状路由，以及 Prefill GEMM 实验。
+- **Decode 执行路径：** 单请求 Greedy CUDA Graph、Graph Replay、paged KV、GDN recurrent state 管理。
+- **Kernel Fusion：** MLP Gate/Up、Norm、GDN convolution、Attention preparation、Paged Attention output gate。
+- **性能分析：** Nsight Systems 时间线与 Graph 节点归因、算子微基准、AB/BA 配对、逐步 logits 和跨引擎对照。
 
-新增可选的 `--decode-window-size 4`：一次提前预留最多 4 步所需 KV Block，连续提交
-4 次自回归 Replay，再统一回读 token 列表。每步的输入、位置和 KV/GDN 状态在 GPU 上推进，
-每个生成 token 都保存到固定地址的历史缓冲区。窗口内遇到 EOS 时只返回到首个 EOS 为止，
-等待已提交工作完成后释放该请求的全部状态。默认单步接口保持不变。
+**范围说明：** 当前冻结版的外部性能比较是单请求、Greedy、固定输出长度的稳态 Decode 测试；它不是多用户高并发 serving 吞吐测试。项目不包含 MTP、DFlash 或其他 speculative decoding。完整请求的 TTFT / E2E 仍有明显优化空间，见下方结果。
 
-阅读时先看 [`LLMEngine.step()`](src/mini_llm/engine/llm_engine.py) 中的
-`can_use_decode_graph()` 分支，再看 [调用链与捕获范围](docs/integration/DECODE_GRAPH_V1.md)。
-`DecodeGraphSession` 管捕获与重放，`Qwen35ForCausalLM.forward_decode_token()` 跑整模型，
-`GraphPagedAttentionBackend._decode_attention()` 只计算一个 Attention 层的核心。
-下方原有运行示例与 Prefix Cache 实验使用 Qwen2.5 路径。
+## 性能结果
 
-窗口路径从 [`HybridEngine.step_decode_window()`](src/mini_llm/engine/hybrid_factory.py) 开始阅读，
-完整接口、停止语义和上机命令见 [Decode Window v1](docs/integration/DECODE_WINDOW_V1.md)。
-窗口减少回读和主机介入次数；实际 TPOT 收益需要
-[`run_decode_window_benchmark.py`](run_decode_window_benchmark.py) 的配对测量，不能从窗口大小推导加速比。
+### RTX 5090 单请求稳态 Decode
 
-### INT4 GEMV 归约候选
+同一张 RTX 5090、同一份公共 Shared-W4 27B AWQ checkpoint、相同 Prompt Token IDs、BF16 KV、Greedy、每次生成 256 个 Token。TPOT 使用第 33 至第 240 个 CPU 可见输出之间的时间间隔，排除 Prefill、预热和首次 Graph Capture。
 
-新增独立的 `--gemv-backend warp_reduce`：8 个 warp 分别先求和，再通过 8 个 shared float
-和一次 block barrier 完成跨 warp 归约。默认仍是 `baseline`；完整模型收益需单独验证。
-原始 AdaSprint CUDA 文件和来源哈希保持不变，权重布局、反量化循环及 Prefill GEMM 保持一致。
-单算子 A/B、3 项定向 CUDA 检查和 NCU 命令见
-[INT4 GEMV 归约实验](docs/experiments/INT4_GEMV_WARP_REDUCE.md)。后端须在 Graph capture 前选定。
+| 输入长度 | Mini Engine | vLLM 0.34.0 | SGLang 0.5.23 |
+|---:|---:|---:|---:|
+| 128 tokens | **90.91 tok/s** | 77.54 tok/s | 89.72 tok/s |
+| 2048 tokens | **90.85 tok/s** | 77.21 tok/s | 89.17 tok/s |
 
-### INT4 GEMV 参考对比
+相同数据换算为 TPOT：
 
-单算子脚本新增 `--backend reference`，对比自研 `warp_reduce` 与固定版本 Token Rush 的
-Triton GEMV。两边消费相同的 UINT4 权重、BF16 Scale/Min 和输入，并统一返回 BF16；
-CUDA 侧的 FP32→BF16 转换计入 Graph 计时。参考源码单独下载并校验 SHA256，
-JIT/Autotune 在捕获前完成；不加载完整模型，也不改变生产后端。
-原 `--backend both` 保留两个 CUDA 实现的 FP32 对比语义。
-准备参考源码、定向检查、两形状 A/B 和结果口径见
-[INT4 GEMV 参考实验](docs/experiments/INT4_GEMV_REFERENCE.md)。
+| 输入长度 | Mini Engine | vLLM | SGLang |
+|---:|---:|---:|---:|
+| 128 tokens | **11.00 ms/token** | 12.90 ms/token | 11.15 ms/token |
+| 2048 tokens | **11.01 ms/token** | 12.95 ms/token | 11.21 ms/token |
 
-### INT4 GEMV g128 组内计算候选
+在这两档单请求稳态 Decode 测试中，Mini Engine 的 TPOT 比 vLLM 低约 **14.7% / 15.0%**，比 SGLang 低约 **1.3% / 1.9%**。短档三引擎生成的 256 个 Token IDs 一致；长档 SGLang 与 Mini 的生成序列出现分叉，因此长档吞吐比较应理解为相同输入与配置下的运行时间比较，而不是完全相同续文的逐 Token 对照。
 
-当前 `group128` 候选让每个线程先合并同组四个元素的 `sum(q*x)` 和 `sum(x)`，
-应用当前组的 Scale/Min 并累加；全部组处理完后才做 Warp 归约。
-保留一 Block 一行、256 线程与 FP32 输出。首版“每组归约”的源码和 GPU 结果保留在历史提交中。
-`--backend group128_ab` 比较 `warp_reduce` / `group128`；
-`--backend group128_reference` 加入固定 Token Rush 参考，统一 BF16 输出。
-两种新比较默认轮换 9 份权重、图内调用 36 次，分别保存输出约定与逐轮结果。
-可用 `setup_int4.py --group128-only build_ext --inplace` 只构建新候选。
-新 `.so` 导出实现标记，Benchmark 拒绝把首版二进制作为当前版本计时。
-当前调整后的候选仍需重新编译和上机确认；
-代码说明、定向验收与完整命令见 [g128 组内计算实验](docs/experiments/INT4_GEMV_GROUP128.md)。
+### 必须同时披露：TTFT 与完整请求 E2E
 
-### 单轮数据流
+同一冻结版的三引擎结果如下。E2E 是从请求执行到最后一个输出 Token 可见的完整请求时间，包含 Prefill 与 Decode；不包含模型加载、Tokenizer 和 HTTP 服务时间。
 
-`Scheduler.schedule()` 产生本轮计划后，`LLMEngine.step()` 显式选择执行路径：
+| 输入长度 | 引擎 | TTFT | E2E（256 输出） |
+|---:|---|---:|---:|
+| 128 | Mini Engine | 766.72 ms | 3571.52 ms |
+| 128 | vLLM | 108.35 ms | 3389.92 ms |
+| 128 | SGLang | 57.12 ms | 2898.90 ms |
+| 2048 | Mini Engine | 11943.54 ms | 14770.64 ms |
+| 2048 | vLLM | 482.13 ms | 3784.11 ms |
+| 2048 | SGLang | 498.25 ms | 3357.12 ms |
 
-| 路径 | 准备 | 执行 | 采样与回读 |
-| --- | --- | --- | --- |
-| Eager：基础引擎、Hybrid Prefill 或不符合 Graph 条件的批次 | `prepare_eager()` → `PreparedBatch` | `execute_eager()` → `model(...)` | 图外 Sampler，然后 `.tolist()` |
-| Graph：已启用、单请求、单 token、Greedy、上下文在捕获档位内 | `prepare_graph_decode()` → `GraphDecodeBatch` | `execute_graph_decode()` → `session.replay()` → `graph.replay()` | 图内 Argmax；返回 GPU token，提交 pinned D2H 并等待 Event |
-| Graph Window：显式调用 `step_decode_window()`、仅一个活跃请求、Greedy | `prepare_graph_window()` → `GraphDecodeWindow`，预留全部窗口页 | `execute_graph_window()` → `session.replay_window()` → 多次 `graph.replay()` | 图内保存每步 token；一次 D2H / Event 等待后提交状态并处理停止条件 |
+**结论：当前领先的是稳态 Decode，不是 TTFT 或 E2E。** Mini Engine 的 Prefill 和请求首 Token 路径仍明显落后于 vLLM / SGLang。Tensor Core Prefill 是一个显式可选实验路由，有显著 TTFT 收益，但因少量全词表 logits 离群差异，尚未作为默认冻结路径。不要把单项 Prefill 实验收益与上表冻结版 E2E 混为一谈。
 
-原有 `step()` 返回 `{seq_id: token_id}`，其中单步 Graph 仍然每 token 等待一次。
-新增 `step_decode_window()` 返回 `sampled_token_lists`，并报告实际执行步数和 EOS 后丢弃的输出数。
-它在 Prefill 或不满足窗口条件时执行一次原有单步路径，不重复调度。
-窗口回读顺序为 **连续提交 Replay → 提交 D2H → 等待 Event → 提交 GDN 进度 →
-追加有效输出并记账 → 结束时释放状态**。这会增加输出交付的批量和等待间隔，适用于当前单请求实验；
-尚未实现跨请求的异步调度或即时取消已排队的 EOS 后计算。
+> **Benchmark 口径与全部原始数据：** [冻结验收报告](results/shared_w4/20261130_token_rush_ordinary_inference/SUMMARY.md) · [逐次三引擎数据](results/shared_w4/20261130_token_rush_ordinary_inference/comparison.json)
 
-### Prefix Cache 机制
+## 模型架构与主要瓶颈
 
-- 一个物理 Block 存储固定数量的 Token 的 K/V；每个请求使用 `block_table` 将逻辑块映射到物理块。
-- 完整 Block 的缓存键基于 **当前 Block 的 Token IDs + 父 Block Hash** 生成，保证相同局部 Token、不同前缀上下文不会被直接视为同一缓存。
-- 新请求在调度时寻找最长的可复用整块前缀，命中后复用对应物理块，跳过这部分 Prefill 计算；剩余 Prompt 继续正常执行。
-- 请求结束会释放其 Block 引用；可复用且没有活跃引用的 Block 可暂留于缓存池，内存需要重新分配时再被覆盖。
+模型实现位于 `src/mini_llm/models/qwen3_5/`。它采用混合 Attention/GDN Decoder：16 层 Full Attention 与 48 层 Gated DeltaNet。两类层有不同的历史状态：
 
+- Full Attention 使用分页 KV Cache，Decode 时读取历史 K/V。
+- GDN 使用固定形状的 recurrent state 和 convolution state，逐 Token 更新。
 
-## 2. 本地/服务器运行
+MLP 是主要权重计算路径之一：每层包含 Gate、Up、Down 三个投影；此外还有 Attention/GDN 投影和大词表 LM Head。单 Token Decode 的线性层接近 GEMV，权重读取、INT4 解包和归约组织很关键；Prefill 有多行 Token 共享权重，更适合 GEMM。因此项目分别优化 Decode GEMV 和 Prefill GEMM，而不是用同一个 Kernel 覆盖所有场景。
 
-### 依赖
-
-- Python ≥ 3.10
-- PyTorch（CUDA GPU 推理需要可用的 NVIDIA Driver 与 CUDA 运行环境）
-- Transformers、Safetensors
-- 测试依赖：pytest
-- 模型：`Qwen/Qwen2.5-0.5B-Instruct` 的**本地权重目录**（模型权重不在仓库中）
-
-```bash
-python -m pip install -e .
-python -m pip install pytest
+```mermaid
+flowchart TD
+    A[Prompt Tokens] --> B[Prefill]
+    B --> C[Hybrid Decoder]
+    C --> D[48 GDN Layers]
+    C --> E[16 Full Attention Layers]
+    D --> F[Recurrent + Conv State]
+    E --> G[Paged KV Cache]
+    F --> H[LM Head]
+    G --> H
+    H --> I[Greedy Token]
+    I --> J[CUDA Graph Replay]
+    J --> C
 ```
 
-在项目根目录执行：
+## 优化路线
 
-```bash
-python run.py \
-  --model /workspace/models/Qwen2.5-0.5B-Instruct \
-  --device cuda \
-  --prompt "解释一下 CUDA 是什么" \
-  --max-new-tokens 64
+优化顺序由实际 Profile 决定，而不是按算子目录罗列。
+
+| 阶段 | 观察到的问题 | 优化方法 | 验证方式 |
+|---|---|---|---|
+| 1. Decode GEMV | Nsight Systems 显示自研 INT4 GEMV 是主要 Decode 热点 | Group-128 数学重构、Thread Fold4、W4 CTA 调优、Vec4 向量化加载、shape-specific dispatch | 真实矩阵微基准、完整模型 TPOT、数值检查 |
+| 2. Decode Fusion | GEMV 变快后，小算子与中间张量边界变得更明显 | Gate/Up 合并、SiLU×Up epilogue、RMSNorm/Gated RMSNorm、GDN Conv + state update + SiLU | Kernel A/B、Graph 节点统计、完整模型配对 |
+| 3. Prefill GEMM | Prefill Profile 显示量化 GEMM 占据主要 Kernel 时间 | Ordered SIMT GEMM、BM16/BM32/BM64、按投影与输入行数分派、LM Head tail 计算 | 不同 Prompt 长度 TTFT、完整请求、logits 对照 |
+| 4. Attention / KV | Q/K 准备、分页 KV 写入、Paged K8 输出后处理仍有独立边界 | 有序 Q/K 统计与 RoPE 融合、直接写物理 KV slot、Paged K8 merge + output gate | 跨页 Graph Replay、逐位 logits、Nsight 节点和 TPOT |
+| 5. GDN State | 每步存在 recurrent state D2D copy | 复用已安装 FLA recurrent kernel，输入/输出 state 原地别名写回 | 单层状态逐位检查、完整模型 logits、Memcpy 时间线 |
+
+### INT4 GEMV：从归约到访存
+
+Group-128 中同组权重共享 scale / minimum：
+
+```text
+w_i = q_i * scale_g + min_g
+sum(w_i * x_i)
+  = scale_g * sum(q_i * x_i) + min_g * sum(x_i)
 ```
 
-`--model` 应指向本机实际下载的 Hugging Face 模型目录；上述路径只是原服务器示例。入口脚本 **没有调用 `transformers.generate()`**，而是使用仓库中的自有调度、模型前向与采样路径。
+首版 group128 在每个量化组内做两次 Warp Reduction，长 K 的 Down 形状出现退化。Thread Fold4 改为每个 Lane 在寄存器中完成本组四元素的局部计算，立即应用该组 scale/min 并累加到线程私有 FP32 accumulator，所有 Group 处理完后再做 Warp Reduction。之后继续调优 W4/W8/W16，并对适合的形状使用 Vec4 连续加载。
 
-CPU 侧小模型单元/集成测试（不需要下载 Qwen 权重）：
+关键点：**首版每组两次归约是历史实现的问题，不是当前 Thread Fold4/W4/Vec4 的计算方式。** 详细历史版本、源码和原始配对数据见 [普通推理优化对照](docs/experiments/TOKEN_RUSH_ORDINARY_INFERENCE.md) 及仓库历史提交。
+
+### Kernel Fusion：减少边界而不改变数值合同
+
+- MLP：合并共享输入的 Gate/Up 投影，并融合 `SiLU(Gate) × Up`。
+- Norm：针对单 Token 固定形状融合归约、归一化和权重缩放；保留原 BF16 舍入点。
+- GDN：融合 Conv state update 与 SiLU；进一步复用 FLA recurrent kernel 原地写回 FP32 state。
+- Attention：融合有序 Q/K 统计、Norm、partial RoPE 和布局准备；直接写入分页 KV；Paged K8 merge 融合输出 gate。
+
+Split-K + ResidualNorm 做过真实形状的独立实验，但六种配置共 36 对全部慢于原路径，因此没有进入冻结配置。负结果和原因也保留在实验记录中。
+
+## 架构与代码入口
+
+| 子系统 | 主要实现 |
+|---|---|
+| Hybrid Qwen 模型 | `src/mini_llm/models/qwen3_5/model.py` |
+| Scheduler / Request 生命周期 | `src/mini_llm/engine/scheduler.py`、`sequence.py`、`llm_engine.py` |
+| Paged KV 与 Block 管理 | `src/mini_llm/engine/block_manager.py`、`kv_cache_manager.py` |
+| CUDA Graph Decode | `src/mini_llm/engine/cuda_graph_runner.py`、`hybrid_model_runner.py` |
+| INT4 GEMV / GEMM 路由 | `src/mini_llm/ops/int4_linear.py`、`csrc/optimized/` |
+| Attention 准备与融合 | `src/mini_llm/ops/attention_decode_prepare.py`、`src/mini_llm/attention/` |
+| GDN 融合 | `src/mini_llm/ops/gdn_conv_pack.py`、`gdn_ab_gates.py` |
+| Residual + Norm | `src/mini_llm/ops/residual_norm.py` |
+
+## 运行与复现
+
+模型权重不随仓库分发。当前冻结版的 GPU 验收依赖 RTX 5090 / SM120、已编译 Shared-W4 CUDA 扩展、固定模型目录和固定 Prompt artifact。不同实验的 checkpoint 不可混用：内部量化/Kernel 实验与外部三引擎对照采用的权重配置可能不同。
+
+建议先检查 CLI 和环境：
 
 ```bash
+python run_hybrid.py --help
 python -m pytest -q
 ```
 
-相关测试包含 Sequence、Token Budget、变长 Batch、Chunked Prefill 与 Prefix Cache 的功能检查。GPU 真实性能测试需要独立运行下述 Benchmarks。
+冻结版 RTX 5090 复现命令、参数、模型与 Prompt 约束、环境版本、源码/扩展 SHA256 见：
 
-## 3. Benchmark：Prefix Cache A/B
+- [TOKEN_RUSH_ORDINARY_INFERENCE.md](docs/experiments/TOKEN_RUSH_ORDINARY_INFERENCE.md)
+- [冻结版结果与完整验收](results/shared_w4/20261130_token_rush_ordinary_inference/SUMMARY.md)
+- [原始 Mini / vLLM / SGLang 时间戳](results/shared_w4/20261130_token_rush_ordinary_inference/)
 
-**硬件：** NVIDIA RTX 5880 Ada（48 GB）；**模型：** Qwen2.5-0.5B-Instruct；**注意力后端：** NaivePagedAttention；**KV Block Size：** 16。
+这些命令需要项目对应的 CUDA 扩展和模型文件已准备好；仓库不包含模型权重，也不承诺在任意 GPU 上直接复现 RTX 5090 的数字。
 
-测试流程：对每组长度，先运行 Request A 写入可复用前缀，再测共享前缀但末尾问题不同的 Request B；Cache OFF 和 ON 使用**独立 Engine**，且预先完成 GPU 预热；每组 3 次，交替 ON/OFF 执行顺序。测量从请求 admission 到首个输出 Token 采样完成的 GPU 同步 TTFT，使用 3 次的**中位数**。每次仅生成 1 个 Token，不代表持续 Decode 性能。
+## 正确性与性能验收
 
-| 实际 Request B Prompt | Cache OFF TTFT (ms) | Cache ON TTFT (ms) | 命中 Token | 待计算 Token (ON) | TTFT 加速比 |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| ≈691 | 34.50 | 33.11 | 672 | 19 | **1.04×** |
-| ≈1,322 | 47.09 | 38.88 | 1,296 | 26 | **1.21×** |
-| ≈2,580 | 148.48 | 50.97 | 2,560 | 20 | **2.91×** |
+每个进入冻结配置的优化都经过适用的分层检查：
 
-> 最长一档实测为约 2,580 Token：148.48 ms → 50.97 ms（中位数，2.91×，TTFT 下降约 65.7%）。
->
-> 注意：结果是**已缓存共享前缀的同一自研实现内部 ON/OFF 对照**，不是相对于官方 vLLM 的速度提升，也不表示所有负载均可获得相同收益。原始记录中每次测试的首 Token ID 一致，但这不是完整模型数值一致性的证明。仅测量了 3 次重复，置信范围有限。
+1. 算子级输出与参考路径对照。
+2. 固定输入、多次 Graph Replay 和状态更新检查。
+3. 完整 BF16 logits 有限性与逐位比较（适用于要求严格等价的 Decode 路径）。
+4. AB/BA 交替配对，报告中位 TPOT / TTFT / E2E。
+5. 独立 Nsight Systems 捕获，用于归因，不把 Profiler 下的时间当作正式性能数字。
+6. 保存环境、源码、权重、扩展哈希及原始 JSON/日志。
 
-原始 CSV：[benchmark/prefix_ttft_ab.csv](benchmark/prefix_ttft_ab.csv)；对应脚本：[benchmark/benchmark_prefix_ttft_ab.py](benchmark/benchmark_prefix_ttft_ab.py)。
+Tensor Core Prefill 保持显式可选，因为虽然 TTFT 有明显改善，Teacher-Forced 测试仍观察到少量 argmax 变化和局部 logits 偏差；质量敏感的冻结配置继续使用有序 GEMM。
 
-复现命令：
+## 与 Token Rush 的关系
 
-```bash
-python benchmark/benchmark_prefix_ttft_ab.py \
-  --model /workspace/models/Qwen2.5-0.5B-Instruct \
-  --lengths 512 1024 2048 \
-  --repeats 3 \
-  --csv benchmark/prefix_ttft_ab.csv
-```
+本项目**参考 Token Rush 的普通推理优化方法和 Step 1–11 的技术路线**，但模型执行组织、分页 KV、GDN 状态管理和调度设计按本项目实现。Token Rush 是方法参照，不是最终性能基线；最终外部对照使用同一硬件、同一权重和固定请求配置下的 vLLM / SGLang。
 
-其他实验脚本：`benchmark_single.py`（TTFT/TPOT）、`benchmark_batch.py`（1/2/4/8 请求）、`benchmark_kv_memory.py`（上下文长度与 PyTorch 峰值显存分配）、`benchmark_prefix_verify.py`（整块缓存命中功能验证）。详见 [benchmark/README.md](benchmark/README.md)。
+本项目不包含 speculative decoding。当前目标是把普通 Prefill / Decode 路径的瓶颈定位、Kernel 优化、完整模型验证和性能取舍讲清楚。
 
-## 4. 项目结构
+## 文档
 
-```text
-.
-├── run.py                         # 运行 Qwen2.5 单请求示例
-├── run_hybrid.py                  # Hybrid INT4 / Decode Graph 集成验证
-├── run_decode_window_benchmark.py # 一次加载模型，配对测量 W=1 / W=4
-├── src/mini_llm/
-│   ├── engine/                    # Scheduler / Sequence / KV Cache / ModelRunner
-│   ├── attention/                 # Naive paged causal attention 与实验性适配器
-│   ├── models/qwen2_5/             # Qwen2 模型与权重加载
-│   ├── models/qwen3_5/             # Hybrid 模型与 INT4 权重加载
-│   ├── ops/                       # 自研 INT4 算子适配
-│   ├── sampler.py
-│   └── sampling_params.py
-├── benchmark/
-│   ├── benchmark_prefix_ttft_ab.py
-│   ├── benchmark_prefix_verify.py
-│   ├── benchmark_batch.py
-│   ├── benchmark_single.py
-│   ├── benchmark_kv_memory.py
-│   └── prefix_ttft_ab.csv
-└── tests/                          # 小模型 CPU 正确性测试
-```
+- [普通推理优化路线与 Token Rush 对照](docs/experiments/TOKEN_RUSH_ORDINARY_INFERENCE.md)
+- [简历与面试项目要点](docs/experiments/TOKEN_RUSH_PROJECT_BRIEF.md)
+- [冻结版 RTX 5090 三引擎结果](results/shared_w4/20261130_token_rush_ordinary_inference/SUMMARY.md)
 
+## License
+
+请以仓库中的 LICENSE 文件为准。
