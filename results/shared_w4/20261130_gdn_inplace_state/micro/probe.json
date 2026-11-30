@@ -1,0 +1,261 @@
+{
+  "fla_source_sha256": "13b7c86656ddc0ece1eab56ebd8fd85a6ad7e1e45096fc4e17a6bba7fa688ed1",
+  "per_replay": [
+    {
+      "replay": 1,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 2,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 3,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 4,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 5,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 6,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 7,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 8,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 9,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 10,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 11,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 12,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 13,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 14,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 15,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 16,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 17,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 18,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 19,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 20,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 21,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 22,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 23,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 24,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 25,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 26,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 27,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 28,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 29,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 30,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 31,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    },
+    {
+      "replay": 32,
+      "output_mismatches": 0,
+      "state_mismatches": 0,
+      "finite": true,
+      "nontrivial": true
+    }
+  ],
+  "exact": true,
+  "timing_us": [
+    {
+      "control": 6.3184997998178005,
+      "candidate": 4.047499969601631
+    },
+    {
+      "candidate": 3.7915001157671213,
+      "control": 6.2049999833106995
+    },
+    {
+      "control": 6.2095001339912415,
+      "candidate": 3.768499940633774
+    },
+    {
+      "candidate": 4.145999904721975,
+      "control": 6.223499774932861
+    },
+    {
+      "control": 6.219999864697456,
+      "candidate": 3.9229998365044594
+    },
+    {
+      "candidate": 3.823499893769622,
+      "control": 6.196000147610903
+    }
+  ],
+  "paired_drop": 0.37610048843362187,
+  "wins": 6,
+  "eligible": true,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.13.0+cu132"
+}
