@@ -34,6 +34,7 @@ gpu_idle() {
 gpu_idle
 sha256sum "$raw" "$same"/{run_sglang,sglang_pad,compare_decode,workload}.py \
     "$exp"/*.py src/mini_llm/{models/qwen3_5/model.py,ops/attention_decode_prepare.py,attention/fused_gather.py} \
+    src/mini_llm/{attention/paged_k8.py,ops/gdn_inplace_state.py,ops/int4_prefill.py} benchmark/external_engines/run_shared_mini.py \
     > "$out/source.sha256"
 sha256sum src/mini_llm/ops/*.so > "$out/extensions.sha256"
 "$python" -m pytest -q tests/integration_m1m2/{test_decode_graph,test_engine,test_graph_paged_attention,test_int4_tensor_core_prefill}.py \
