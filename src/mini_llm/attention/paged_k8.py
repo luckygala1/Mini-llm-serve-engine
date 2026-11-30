@@ -47,7 +47,15 @@ def prepare_probs(scores, maxima, probs, sums, prefixes, TILES: tl.constexpr,
 
 
 @triton.jit
-def merge_tiles(partial, sums, prefixes, out, TILES: tl.constexpr):
+def _rounded_gate(value, gate):
+    # The existing output gate consumes BF16 Attention and rounds sigmoid
+    # to BF16 before multiplication.
+    sigmoid = tl.div_rn(1.0, 1.0 + libdevice.exp(-gate.to(tl.float32)))
+    return value.to(tl.bfloat16).to(tl.float32) * sigmoid.to(tl.bfloat16).to(tl.float32)
+
+
+@triton.jit
+def merge_tiles(partial, sums, prefixes, out, TILES: tl.constexpr, gate=None):
     head = tl.program_id(0)
     column = tl.arange(0, 256)
     maximum = tl.full((), -float("inf"), tl.float32)
@@ -67,7 +75,10 @@ def merge_tiles(partial, sums, prefixes, out, TILES: tl.constexpr):
         else:
             value = tl.fma(scale, value, new)
         maximum = new_max
-    tl.store(out + head * 256 + column, value)
+    index = head * 256 + column
+    if gate is not None:
+        value = _rounded_gate(value, tl.load(gate + index))
+    tl.store(out + index, value)
 
 
 def load_paged_k8():
@@ -76,8 +87,11 @@ def load_paged_k8():
     except ImportError as exc:
         raise RuntimeError("Build the optional K8 Attention extension with setup_int4.py --paged-k8-only") from exc
 
-    def decode(q, keys, values, meta):
+    def decode(q, keys, values, meta, *, gate=None):
         q = q.contiguous()
+        if gate is not None and (gate.shape != q.shape or gate.dtype != torch.bfloat16
+                                 or gate.device != q.device or not gate.is_contiguous()):
+            raise ValueError("Paged K8 output gating requires a contiguous BF16 tensor in query-head layout")
         tiles = triton.cdiv(meta.block_table.shape[1], 8)
         fp32 = dict(device=q.device, dtype=torch.float32)
         scores = torch.empty((24, tiles, 128), **fp32)
@@ -91,7 +105,7 @@ def load_paged_k8():
         prepare_probs[(4, tiles)](scores, maxima, probs, sums, prefixes, tiles,
                                   triton.next_power_of_2(tiles), num_warps=4)
         ops.launch_pv(probs, values, meta.block_table, meta.seq_lens, partial)
-        merge_tiles[(24,)](partial, sums, prefixes, out, tiles, num_warps=4, enable_fp_fusion=False)
+        merge_tiles[(24,)](partial, sums, prefixes, out, tiles, gate, num_warps=4, enable_fp_fusion=False)
         return out
 
     return decode
