@@ -1,0 +1,359 @@
+{
+  "policy": "mlp-gdn-upper-half",
+  "cases": [
+    {
+      "corpus": "wikitext2",
+      "input_tokens": 16,
+      "stats": {
+        "ttft_ms": {
+          "control": 310.81818050000004,
+          "candidate": 310.01153250000004,
+          "paired_fraction": 0.0014860162346966854,
+          "candidate_faster": 6
+        },
+        "e2e_ms": {
+          "control": 516.4272875,
+          "candidate": 515.620353,
+          "paired_fraction": 0.0009629071517663346,
+          "candidate_faster": 5
+        },
+        "tpot_ms": {
+          "control": 10.810094805555556,
+          "candidate": 10.815093722222223,
+          "paired_fraction": -0.00015484900796181034,
+          "candidate_faster": 2
+        }
+      },
+      "generation_first_differences": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "memory": {
+        "peak_allocated_bytes": {
+          "control": 20368650240,
+          "candidate": 20368650240
+        },
+        "peak_reserved_bytes": {
+          "control": 21822963712,
+          "candidate": 21822963712
+        },
+        "materialized_bf16_bytes": {
+          "control": 0,
+          "candidate": 0
+        }
+      }
+    },
+    {
+      "corpus": "code",
+      "input_tokens": 49,
+      "stats": {
+        "ttft_ms": {
+          "control": 473.433802,
+          "candidate": 201.21401,
+          "paired_fraction": 0.5744771298224703,
+          "candidate_faster": 6
+        },
+        "e2e_ms": {
+          "control": 678.9624165,
+          "candidate": 406.825871,
+          "paired_fraction": 0.4004731668018822,
+          "candidate_faster": 6
+        },
+        "tpot_ms": {
+          "control": 10.807407916666667,
+          "candidate": 10.8059805,
+          "paired_fraction": 0.0001731379150757273,
+          "candidate_faster": 4
+        }
+      },
+      "generation_first_differences": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "memory": {
+        "peak_allocated_bytes": {
+          "control": 20387821568,
+          "candidate": 20387821568
+        },
+        "peak_reserved_bytes": {
+          "control": 21822963712,
+          "candidate": 21822963712
+        },
+        "materialized_bf16_bytes": {
+          "control": 0,
+          "candidate": 39762001920
+        }
+      }
+    },
+    {
+      "corpus": "math",
+      "input_tokens": 97,
+      "stats": {
+        "ttft_ms": {
+          "control": 731.7050525,
+          "candidate": 260.1208575,
+          "paired_fraction": 0.6444011640294207,
+          "candidate_faster": 6
+        },
+        "e2e_ms": {
+          "control": 937.9998415,
+          "candidate": 466.33225949999996,
+          "paired_fraction": 0.502801943938621,
+          "candidate_faster": 6
+        },
+        "tpot_ms": {
+          "control": 10.846611444444445,
+          "candidate": 10.84146163888889,
+          "paired_fraction": 0.0004473941860765329,
+          "candidate_faster": 5
+        }
+      },
+      "generation_first_differences": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "memory": {
+        "peak_allocated_bytes": {
+          "control": 20415802880,
+          "candidate": 20415802880
+        },
+        "peak_reserved_bytes": {
+          "control": 21822963712,
+          "candidate": 21822963712
+        },
+        "materialized_bf16_bytes": {
+          "control": 0,
+          "candidate": 39762001920
+        }
+      }
+    },
+    {
+      "corpus": "wikitext2",
+      "input_tokens": 128,
+      "stats": {
+        "ttft_ms": {
+          "control": 742.308448,
+          "candidate": 265.91560849999996,
+          "paired_fraction": 0.6417177161081151,
+          "candidate_faster": 6
+        },
+        "e2e_ms": {
+          "control": 950.956708,
+          "candidate": 474.5865745,
+          "paired_fraction": 0.5009235564175314,
+          "candidate_faster": 6
+        },
+        "tpot_ms": {
+          "control": 10.970136,
+          "candidate": 10.969877416666666,
+          "paired_fraction": -9.453873714426742e-06,
+          "candidate_faster": 2
+        }
+      },
+      "generation_first_differences": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "memory": {
+        "peak_allocated_bytes": {
+          "control": 20434724352,
+          "candidate": 20434724352
+        },
+        "peak_reserved_bytes": {
+          "control": 21822963712,
+          "candidate": 21822963712
+        },
+        "materialized_bf16_bytes": {
+          "control": 0,
+          "candidate": 39762001920
+        }
+      }
+    },
+    {
+      "corpus": "code",
+      "input_tokens": 177,
+      "stats": {
+        "ttft_ms": {
+          "control": 1218.5385620000002,
+          "candidate": 471.5315845,
+          "paired_fraction": 0.6130351157897238,
+          "candidate_faster": 6
+        },
+        "e2e_ms": {
+          "control": 1428.245369,
+          "candidate": 681.322329,
+          "paired_fraction": 0.5229326624043585,
+          "candidate_faster": 6
+        },
+        "tpot_ms": {
+          "control": 11.021778972222222,
+          "candidate": 11.018459444444444,
+          "paired_fraction": 0.000508789638447249,
+          "candidate_faster": 3
+        }
+      },
+      "generation_first_differences": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "memory": {
+        "peak_allocated_bytes": {
+          "control": 20438656000,
+          "candidate": 20438656000
+        },
+        "peak_reserved_bytes": {
+          "control": 21822963712,
+          "candidate": 21822963712
+        },
+        "materialized_bf16_bytes": {
+          "control": 0,
+          "candidate": 79524003840
+        }
+      }
+    },
+    {
+      "corpus": "math",
+      "input_tokens": 256,
+      "stats": {
+        "ttft_ms": {
+          "control": 1487.2611545,
+          "candidate": 533.073679,
+          "paired_fraction": 0.6417145882790058,
+          "candidate_faster": 6
+        },
+        "e2e_ms": {
+          "control": 1699.9826615000002,
+          "candidate": 745.9456729999999,
+          "paired_fraction": 0.5613396352193454,
+          "candidate_faster": 6
+        },
+        "tpot_ms": {
+          "control": 11.173542055555556,
+          "candidate": 11.173877722222223,
+          "paired_fraction": 8.11627852657093e-05,
+          "candidate_faster": 3
+        }
+      },
+      "generation_first_differences": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "memory": {
+        "peak_allocated_bytes": {
+          "control": 20442588672,
+          "candidate": 20442588672
+        },
+        "peak_reserved_bytes": {
+          "control": 21822963712,
+          "candidate": 21822963712
+        },
+        "materialized_bf16_bytes": {
+          "control": 0,
+          "candidate": 79524003840
+        }
+      }
+    },
+    {
+      "corpus": "wikitext2",
+      "input_tokens": 2048,
+      "stats": {
+        "ttft_ms": {
+          "control": 11948.774897,
+          "candidate": 4311.946577000001,
+          "paired_fraction": 0.6390666448283122,
+          "candidate_faster": 6
+        },
+        "e2e_ms": {
+          "control": 12164.297233000001,
+          "candidate": 4527.312368,
+          "paired_fraction": 0.6277618657611093,
+          "candidate_faster": 6
+        },
+        "tpot_ms": {
+          "control": 11.312035388888889,
+          "candidate": 11.309394277777777,
+          "paired_fraction": -0.0007980211377821012,
+          "candidate_faster": 3
+        }
+      },
+      "generation_first_differences": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "memory": {
+        "peak_allocated_bytes": {
+          "control": 20560291840,
+          "candidate": 20560291840
+        },
+        "peak_reserved_bytes": {
+          "control": 24366809088,
+          "candidate": 24366809088
+        },
+        "materialized_bf16_bytes": {
+          "control": 0,
+          "candidate": 636192030720
+        }
+      }
+    }
+  ],
+  "teacher_forced_quality": {
+    "wikitext2": {
+      "steps": 60,
+      "mean_reference_nll": 1.7633526655257203,
+      "mean_candidate_nll": 1.7593606882941655,
+      "mean_kl": 0.00038949329992477754,
+      "max_kl": 0.0019933059957972406,
+      "max_abs": 0.328125,
+      "max_relative_l2": 0.015129440783699105,
+      "argmax_matches": 60
+    },
+    "code": {
+      "steps": 40,
+      "mean_reference_nll": 0.9341998482996393,
+      "mean_candidate_nll": 0.9326305425522963,
+      "mean_kl": 0.0004155792028571282,
+      "max_kl": 0.001962074282512897,
+      "max_abs": 0.375,
+      "max_relative_l2": 0.02669560544911156,
+      "argmax_matches": 39
+    },
+    "math": {
+      "steps": 40,
+      "mean_reference_nll": 1.0112761230838117,
+      "mean_candidate_nll": 1.0069440196761916,
+      "mean_kl": 0.0006592312868045464,
+      "max_kl": 0.005263351760489517,
+      "max_abs": 8.6953125,
+      "max_relative_l2": 0.4874260340895032,
+      "argmax_matches": 40
+    }
+  }
+}
