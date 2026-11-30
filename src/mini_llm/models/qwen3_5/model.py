@@ -31,6 +31,7 @@ class PagedAttention(nn.Module):
         self.stacked_qkv = None
         self.fuse_qkv = False
         self.prepare_decode_qkv = None
+        self.fuse_decode_kv_write = False
 
     def prepare_stacked_qkv(self):
         """Give all three projections views of one read-only g128 allocation."""
@@ -52,7 +53,7 @@ class PagedAttention(nn.Module):
                 setattr(proj, field, view)
         self.stacked_qkv = packed
 
-    def prepare_fused_decode_qkv(self, *, ordered_stats=False):
+    def prepare_fused_decode_qkv(self, *, ordered_stats=False, write_paged_kv=False):
         cfg = self.cfg
         q_weight, k_weight = self.q_norm.weight, self.k_norm.weight
         if (self.stacked_qkv is None or not self.fuse_qkv or self.q_norm.eps != self.k_norm.eps
@@ -65,17 +66,29 @@ class PagedAttention(nn.Module):
             raise ValueError("Fused Attention preparation requires the Shared-W4 SM120 QKV stack")
         from mini_llm.ops.attention_decode_prepare import prepare
 
+        if write_paged_kv:
+            from mini_llm.attention.fused_gather import FusedGatherAttention
+
+            if not ordered_stats or not isinstance(self.backend, FusedGatherAttention):
+                raise ValueError("Direct KV write requires ordered Q/K statistics and FusedGatherAttention")
+        self.fuse_decode_kv_write = write_paged_kv
         self.prepare_decode_qkv = partial(prepare, ordered_stats=True) if ordered_stats else prepare
 
     def forward(self, x, cos, sin, metadata, kv_cache, *, raw_gemv=False):
         t, d = x.shape[0], self.cfg.head_dim
         prepared = None
+        kv_target = None
         if self.fuse_qkv and t == 1 and self.stacked_qkv is not None:
             from mini_llm.ops.int4_linear import extension
             y = extension("gemv_group128_w4")(*self.stacked_qkv, x.reshape(-1).contiguous(), 128)
             if self.prepare_decode_qkv is not None and metadata.is_prefill == [False]:
-                prepared = self.prepare_decode_qkv(y, self.q_norm.weight, self.k_norm.weight,
-                                                   cos, sin, self.q_norm.eps)
+                args = (y, self.q_norm.weight, self.k_norm.weight, cos, sin, self.q_norm.eps)
+                if self.fuse_decode_kv_write:
+                    self.backend.validate_decode_metadata(metadata)
+                    kv_target = kv_cache.get_layer_cache(self.kv_layer_slot)
+                    prepared = self.prepare_decode_qkv(*args, paged_kv=(*kv_target, metadata.slot_mapping))
+                else:
+                    prepared = self.prepare_decode_qkv(*args)
             else:
                 q_raw, k_raw, v_raw = y.to(x.dtype).reshape(1, -1).split((12288, 1024, 1024), dim=-1)
         else:
@@ -92,7 +105,10 @@ class PagedAttention(nn.Module):
             v = v_raw.view(t, self.cfg.num_key_value_heads, d)
         else:
             q, k, v, gate = prepared
-        y = self.backend.forward(q, k, v, self.kv_layer_slot, metadata, kv_cache)
+        if kv_target is None:
+            y = self.backend.forward(q, k, v, self.kv_layer_slot, metadata, kv_cache)
+        else:
+            y = self.backend.attend_written_kv(q, *kv_target, metadata)
         y = y.reshape(t, -1) * torch.sigmoid(gate.reshape(t, -1))
         return self.o_proj(y, raw_gemv=True) if raw_gemv else self.o_proj(y)
 

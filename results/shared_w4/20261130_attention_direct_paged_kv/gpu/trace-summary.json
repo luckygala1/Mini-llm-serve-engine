@@ -1,0 +1,472 @@
+{
+  "control": {
+    "counts": {
+      "graph_nodes": 825,
+      "write_nodes": 32
+    },
+    "write_ms_mean": 0.0591214375,
+    "prepare_ms_mean": 0.0231658125,
+    "graph_span_ms_median": 11.249645000000001,
+    "replays": [
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.059295,
+        "prepare_ms": 0.02304,
+        "graph_span_ms": 11.254221
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.05888,
+        "prepare_ms": 0.022816,
+        "graph_span_ms": 11.241806
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.058975,
+        "prepare_ms": 0.023136,
+        "graph_span_ms": 11.249997
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.059104,
+        "prepare_ms": 0.023328,
+        "graph_span_ms": 11.241645
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.058655,
+        "prepare_ms": 0.022784,
+        "graph_span_ms": 11.257965
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.058944,
+        "prepare_ms": 0.023456,
+        "graph_span_ms": 11.244941
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.059359,
+        "prepare_ms": 0.023903,
+        "graph_span_ms": 11.255757
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.05907,
+        "prepare_ms": 0.023072,
+        "graph_span_ms": 11.243373
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.059072,
+        "prepare_ms": 0.023136,
+        "graph_span_ms": 11.247566
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.058944,
+        "prepare_ms": 0.023199,
+        "graph_span_ms": 11.247309
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.059103,
+        "prepare_ms": 0.023232,
+        "graph_span_ms": 11.250061
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.059296,
+        "prepare_ms": 0.023328,
+        "graph_span_ms": 11.243533
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.058912,
+        "prepare_ms": 0.022848,
+        "graph_span_ms": 11.248333
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.0592,
+        "prepare_ms": 0.023232,
+        "graph_span_ms": 11.243885
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.058879,
+        "prepare_ms": 0.023392,
+        "graph_span_ms": 11.254029
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.059231,
+        "prepare_ms": 0.02304,
+        "graph_span_ms": 11.242957
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.058559,
+        "prepare_ms": 0.0232,
+        "graph_span_ms": 11.255597
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.059264,
+        "prepare_ms": 0.023072,
+        "graph_span_ms": 11.246285
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.059456,
+        "prepare_ms": 0.023168,
+        "graph_span_ms": 11.250061
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.058976,
+        "prepare_ms": 0.023039,
+        "graph_span_ms": 11.251661
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.059454,
+        "prepare_ms": 0.022944,
+        "graph_span_ms": 11.249741
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.058816,
+        "prepare_ms": 0.022655,
+        "graph_span_ms": 11.250093
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.058976,
+        "prepare_ms": 0.023072,
+        "graph_span_ms": 11.248301
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.059423,
+        "prepare_ms": 0.02352,
+        "graph_span_ms": 11.257709
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.059071,
+        "prepare_ms": 0.023328,
+        "graph_span_ms": 11.241646
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.060159,
+        "prepare_ms": 0.02352,
+        "graph_span_ms": 11.246349
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.058975,
+        "prepare_ms": 0.0232,
+        "graph_span_ms": 11.252269
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.05968,
+        "prepare_ms": 0.023104,
+        "graph_span_ms": 11.246061
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.059551,
+        "prepare_ms": 0.023264,
+        "graph_span_ms": 11.255149
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.058944,
+        "prepare_ms": 0.023007,
+        "graph_span_ms": 11.249549
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.05904,
+        "prepare_ms": 0.023615,
+        "graph_span_ms": 11.251565
+      },
+      {
+        "graph_nodes": 825,
+        "write_nodes": 32,
+        "write_ms": 0.058623,
+        "prepare_ms": 0.022656,
+        "graph_span_ms": 11.249933
+      }
+    ]
+  },
+  "candidate": {
+    "counts": {
+      "graph_nodes": 793,
+      "write_nodes": 0
+    },
+    "write_ms_mean": 0.0,
+    "prepare_ms_mean": 0.025350875,
+    "graph_span_ms_median": 10.977889999999999,
+    "replays": [
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025216,
+        "graph_span_ms": 10.945203
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.024927,
+        "graph_span_ms": 10.946994
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025184,
+        "graph_span_ms": 10.951858
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025056,
+        "graph_span_ms": 10.94853
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.024928,
+        "graph_span_ms": 10.957202
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025184,
+        "graph_span_ms": 10.941778
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025216,
+        "graph_span_ms": 10.944275
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.0248,
+        "graph_span_ms": 10.952178
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025152,
+        "graph_span_ms": 10.953362
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.024992,
+        "graph_span_ms": 10.958323
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.0256,
+        "graph_span_ms": 10.956402
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025344,
+        "graph_span_ms": 10.966931
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.02496,
+        "graph_span_ms": 10.968722
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025248,
+        "graph_span_ms": 10.975314
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025536,
+        "graph_span_ms": 10.97669
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025376,
+        "graph_span_ms": 10.97909
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025696,
+        "graph_span_ms": 10.972498
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025824,
+        "graph_span_ms": 10.98325
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025632,
+        "graph_span_ms": 10.980882
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025312,
+        "graph_span_ms": 10.981074
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.026208,
+        "graph_span_ms": 10.98773
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025408,
+        "graph_span_ms": 10.979091
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025311,
+        "graph_span_ms": 10.985106
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025312,
+        "graph_span_ms": 10.993874
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025599,
+        "graph_span_ms": 10.987314
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025311,
+        "graph_span_ms": 10.99765
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025472,
+        "graph_span_ms": 10.993618
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025632,
+        "graph_span_ms": 10.99797
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025696,
+        "graph_span_ms": 11.002194
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.025376,
+        "graph_span_ms": 10.999218
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.02528,
+        "graph_span_ms": 11.008306
+      },
+      {
+        "graph_nodes": 793,
+        "write_nodes": 0,
+        "write_ms": 0.0,
+        "prepare_ms": 0.02544,
+        "graph_span_ms": 11.003186
+      }
+    ]
+  }
+}
