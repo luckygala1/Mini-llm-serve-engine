@@ -179,6 +179,6 @@ Tensor Core Prefill 保持显式可选，因为虽然 TTFT 有明显改善，Tea
 - [简历与面试项目要点](docs/experiments/TOKEN_RUSH_PROJECT_BRIEF.md)
 - [冻结版 RTX 5090 三引擎结果](results/shared_w4/20261130_token_rush_ordinary_inference/SUMMARY.md)
 
-## License
+## Third-party notices
 
-请以仓库中的 LICENSE 文件为准。
+集成代码的第三方许可与归属说明见 [THIRD_PARTY_NOTICES.integration.md](THIRD_PARTY_NOTICES.integration.md) 和 [licenses/](licenses/)。
