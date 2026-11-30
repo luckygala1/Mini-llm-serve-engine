@@ -49,9 +49,17 @@ def _ordered_mean(row, is_query):
 
 @triton.jit
 def _prepare(Y, WQ, WK, COS, SIN, IQ, IK, Q, K, V, G, ROTARY: tl.constexpr,
-             ORDERED: tl.constexpr, EPS: tl.constexpr):
+             ORDERED: tl.constexpr, EPS: tl.constexpr, SLOT=None, CACHE_SLOTS: tl.constexpr = 0):
     h = tl.program_id(0)
     j = tl.arange(0, 256)
+    valid_slot = tl.full((), True, tl.int1)
+    kv_offset = tl.full((), 0, tl.int64)
+    if CACHE_SLOTS:
+        if h >= 24:
+            slot = tl.load(SLOT).to(tl.int64)
+            valid_slot = (slot >= 0) & (slot < CACHE_SLOTS)
+            tl.device_assert(valid_slot, "Paged KV slot out of range")
+            kv_offset = slot * 1024
     if h < 28:
         if h < 24:
             row = h * 512
@@ -77,12 +85,12 @@ def _prepare(Y, WQ, WK, COS, SIN, IQ, IK, Q, K, V, G, ROTARY: tl.constexpr,
         if h < 24:
             tl.store(Q + h * 256 + j, result)
         else:
-            tl.store(K + (h - 24) * 256 + j, result)
+            tl.store(K + kv_offset + (h - 24) * 256 + j, result, valid_slot)
     else:
-        tl.store(V + (h - 28) * 256 + j, tl.load(Y + 13312 + (h - 28) * 256 + j))
+        tl.store(V + kv_offset + (h - 28) * 256 + j, tl.load(Y + 13312 + (h - 28) * 256 + j), valid_slot)
 
 
-def prepare(y, q_weight, k_weight, cos, sin, eps, *, ordered_stats=False):
+def prepare(y, q_weight, k_weight, cos, sin, eps, *, ordered_stats=False, paged_kv=None):
     rotary = cos.numel()
     if (not y.is_cuda or y.shape != (14336,) or y.dtype != torch.float32 or not y.is_contiguous()
             or cos.shape != sin.shape or rotary < 2 or rotary > 256 or rotary % 2
@@ -94,10 +102,21 @@ def prepare(y, q_weight, k_weight, cos, sin, eps, *, ordered_stats=False):
         raise ValueError("Ordered Q/K statistics require partial RoPE width 64 and the validated PyTorch CUDA mean")
     opts = dict(device=y.device, dtype=torch.bfloat16)
     q = torch.empty((1, 24, 256), **opts)
-    k = torch.empty((1, 4, 256), **opts)
-    v = torch.empty_like(k)
+    slot, cache_slots = None, 0
+    if paged_kv is None:
+        k = torch.empty((1, 4, 256), **opts)
+        v = torch.empty_like(k)
+    else:
+        k, v, slot = paged_kv
+        if (not ordered_stats or k.ndim != 4 or k.shape[0] == 0 or k.shape[1:] != (16, 4, 256)
+                or v.shape != k.shape or k.data_ptr() == v.data_ptr()
+                or any(t.dtype != torch.bfloat16 or t.device != y.device or not t.is_contiguous() for t in (k, v))
+                or slot.shape != (1,) or slot.dtype != torch.long or slot.device != y.device):
+            raise ValueError("Direct KV write requires separate contiguous BF16 pages and one GPU physical slot")
+        cache_slots = k.shape[0] * k.shape[1]
     gate = torch.empty_like(q)
     iq, ik = (y, y) if ordered_stats else reference_stats(y, eps)
     _prepare[(32,)](y, q_weight, k_weight, cos, sin, iq, ik, q, k, v, gate,
-                    rotary, ordered_stats, eps, num_warps=1 if ordered_stats else 4, enable_fp_fusion=False)
-    return q, k, v, gate
+                    rotary, ordered_stats, eps, slot, cache_slots,
+                    num_warps=1 if ordered_stats else 4, enable_fp_fusion=False, debug=bool(cache_slots))
+    return (q, k, v, gate) if paged_kv is None else (q, None, None, gate)

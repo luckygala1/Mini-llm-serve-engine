@@ -69,17 +69,24 @@ class FusedGatherAttention(GraphPagedAttentionBackend):
                 or not q.is_cuda or q.dtype != torch.bfloat16 or not k.dtype == v.dtype == q.dtype
                 or kv_cache.config.block_size != 16):
             return super()._decode_attention(q, k, v, layer_idx, metadata, kv_cache)
-        if (metadata.block_table.ndim != 2 or metadata.block_table.shape[0] != 1
-                or metadata.block_table.shape[1] == 0 or not metadata.block_table.is_contiguous()
-                or metadata.seq_lens.shape != (1,) or metadata.slot_mapping.shape != (1,)):
-            raise ValueError("Fused gather requires fixed single-request Decode metadata")
-        _, heads, dim = q.shape
-        kv_heads = k.shape[1]
+        self.validate_decode_metadata(metadata)
         keys, values = kv_cache.get_layer_cache(layer_idx)
         if not (keys.is_contiguous() and values.is_contiguous()):
             return super()._decode_attention(q, k, v, layer_idx, metadata, kv_cache)
         kv_cache.write(layer_idx, k, v, metadata.slot_mapping)
-        page = kv_cache.config.block_size
+        return self.attend_written_kv(q, keys, values, metadata)
+
+    @staticmethod
+    def validate_decode_metadata(metadata):
+        if (metadata.block_table.ndim != 2 or metadata.block_table.shape[0] != 1
+                or metadata.block_table.shape[1] == 0 or not metadata.block_table.is_contiguous()
+                or metadata.seq_lens.shape != (1,) or metadata.slot_mapping.shape != (1,)):
+            raise ValueError("Fused gather requires fixed single-request Decode metadata")
+
+    def attend_written_kv(self, q, keys, values, metadata):
+        """Attend after the current token's physical slot has been written."""
+        _, heads, dim = q.shape
+        page, kv_heads = keys.shape[1:3]
         tokens = page * metadata.block_table.shape[1]
         if self.varlen_kv and tokens <= VARLEN_KV_MAX_BUCKET_TOKENS:
             return self._varlen_sdpa(q, keys, values, metadata, tokens)
