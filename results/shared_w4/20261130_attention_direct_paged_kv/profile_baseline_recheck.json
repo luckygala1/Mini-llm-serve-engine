@@ -1,0 +1,267 @@
+{
+  "sha256": "7eb4a2bfa3fd47f640b12ae489678fcc94177bd26f4b94a9db68b55a096ec2b2",
+  "trace": "graph.2.sqlite",
+  "context_tokens": 128,
+  "capture_revision": "0b0cf446e0e3757bfc3c9d14fe04426b85f9c6b5",
+  "replays": [
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 62977,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 33952,
+      "span_ns": 11669003
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 62881,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 33792,
+      "span_ns": 11662474
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 62944,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 33856,
+      "span_ns": 11660266
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 62624,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 33952,
+      "span_ns": 11678730
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 62848,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 33985,
+      "span_ns": 11662858
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 62753,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 33696,
+      "span_ns": 11666666
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 63520,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 33792,
+      "span_ns": 11666603
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 62977,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 33953,
+      "span_ns": 11669291
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 62816,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 33984,
+      "span_ns": 11665131
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 63168,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 34080,
+      "span_ns": 11667243
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 62624,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 33665,
+      "span_ns": 11658699
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 62752,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 33824,
+      "span_ns": 11666315
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 62784,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 33760,
+      "span_ns": 11663051
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 63008,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 33728,
+      "span_ns": 11658091
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 63074,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 33696,
+      "span_ns": 11659179
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 62848,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 33792,
+      "span_ns": 11664298
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 63105,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 33984,
+      "span_ns": 11668651
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 62720,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 34080,
+      "span_ns": 11666507
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 62689,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 33824,
+      "span_ns": 11662411
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 63264,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 33984,
+      "span_ns": 11679499
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 62561,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 33504,
+      "span_ns": 11658635
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 62720,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 33856,
+      "span_ns": 11666667
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 63104,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 34176,
+      "span_ns": 11658986
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 63010,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 34208,
+      "span_ns": 11666218
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 62976,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 34016,
+      "span_ns": 11660235
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 63072,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 34080,
+      "span_ns": 11664651
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 63297,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 34112,
+      "span_ns": 11667147
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 62496,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 33568,
+      "span_ns": 11660619
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 63041,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 34272,
+      "span_ns": 11662475
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 62688,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 34176,
+      "span_ns": 11666443
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 63073,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 34112,
+      "span_ns": 11654507
+    },
+    {
+      "graph_nodes": 825,
+      "kv_writes": 32,
+      "kv_write_ns": 63169,
+      "output_gate_nodes": 32,
+      "output_gate_ns": 34049,
+      "span_ns": 11668906
+    }
+  ],
+  "kv_write_mean_us": 62.92446875,
+  "gate_mean_us": 33.922125,
+  "span_median_ms": 11.664891
+}
