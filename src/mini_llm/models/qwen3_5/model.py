@@ -32,6 +32,7 @@ class PagedAttention(nn.Module):
         self.fuse_qkv = False
         self.prepare_decode_qkv = None
         self.fuse_decode_kv_write = False
+        self.fuse_paged_k8_gate = False
 
     def prepare_stacked_qkv(self):
         """Give all three projections views of one read-only g128 allocation."""
@@ -105,11 +106,17 @@ class PagedAttention(nn.Module):
             v = v_raw.view(t, self.cfg.num_key_value_heads, d)
         else:
             q, k, v, gate = prepared
-        if kv_target is None:
-            y = self.backend.forward(q, k, v, self.kv_layer_slot, metadata, kv_cache)
+        fused_gate = (prepared is not None and self.fuse_paged_k8_gate
+                      and self.backend.can_fuse_paged_k8_gate(metadata))
+        if kv_target is not None:
+            y = self.backend.attend_written_kv(q, *kv_target, metadata, gate=gate if fused_gate else None)
+        elif fused_gate:
+            y = self.backend._decode_attention(q, k, v, self.kv_layer_slot, metadata, kv_cache, gate=gate)
         else:
-            y = self.backend.attend_written_kv(q, *kv_target, metadata)
-        y = y.reshape(t, -1) * torch.sigmoid(gate.reshape(t, -1))
+            y = self.backend.forward(q, k, v, self.kv_layer_slot, metadata, kv_cache)
+        y = y.reshape(t, -1)
+        if not fused_gate:
+            y = y * torch.sigmoid(gate.reshape(t, -1))
         return self.o_proj(y, raw_gemv=True) if raw_gemv else self.o_proj(y)
 
 

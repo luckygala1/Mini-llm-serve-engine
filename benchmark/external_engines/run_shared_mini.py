@@ -24,7 +24,8 @@ from workload import CONFIG_SHA, MODEL_SHA, sha256, verified_inputs
 @torch.inference_mode()
 def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=False, symmetric_vec4=False, stack_gdn_ab=False, fused_kv_gather=False, rowpair_gate_up=False, paired_down=False, paired_gate_up=False, compact_kv=False, split_attention_v=False, corpus=None, varlen_kv=False, gdn_lane_pack=False, packed_lm_head=False, stack_gdn_qkv_z=False, stack_attention_qkv=False, fuse_gdn_ab_gates=False, paged_k8=False, gdn_ab_stream=False,
         fuse_gdn_conv_pack=False, fuse_attention_decode_prepare=False, ordered_attention_stats=False,
-        fuse_decode_residual_norm=False, tensor_core_prefill="off", fuse_decode_kv_write=False):
+        fuse_decode_residual_norm=False, tensor_core_prefill="off", fuse_decode_kv_write=False,
+        fuse_paged_k8_gate=False):
     if rowpair_gate_up and not symmetric_vec4:
         raise ValueError("Row-paired gate/up requires --symmetric-vec4")
     if paired_down and (not symmetric_vec4 or gemm_backend != "ordered_prefill_gdn_ab"):
@@ -43,6 +44,8 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=
         raise ValueError("Ordered Q/K statistics require --fuse-attention-decode-prepare")
     if fuse_decode_kv_write and not (fused_kv_gather and ordered_attention_stats):
         raise ValueError("Direct KV write requires --fused-kv-gather and --ordered-attention-stats")
+    if fuse_paged_k8_gate and not (paged_k8 and ordered_attention_stats):
+        raise ValueError("Fused Paged K8 gate requires --paged-attention-k8 and --ordered-attention-stats")
     if fuse_attention_decode_prepare and not stack_attention_qkv:
         raise ValueError("Fused Attention preparation requires --stack-attention-qkv")
     if fuse_gdn_conv_pack and not stack_gdn_qkv_z:
@@ -131,6 +134,7 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=
             m.fuse_qkv = True
             if fuse_attention_decode_prepare:
                 m.prepare_fused_decode_qkv(ordered_stats=ordered_attention_stats, write_paged_kv=fuse_decode_kv_write)
+                m.fuse_paged_k8_gate = fuse_paged_k8_gate
         if isinstance(m, GatedDeltaNet):
             m.fuse_decode_conv = True
             if stack_gdn_ab:
@@ -199,6 +203,7 @@ def run(model_dir, prompt_artifact, output, gemm_backend="bn32", *, graph_reuse=
                   ordered_attention_stats=ordered_attention_stats,
                   tensor_core_prefill=tensor_core_prefill, tensor_core_prefill_linears=tensor_core_count,
                   fused_decode_kv_write=fuse_decode_kv_write,
+                  fused_paged_k8_gate=fuse_paged_k8_gate,
                   fused_decode_residual_norm=model.decode_residual_norm is not None,
                   torch=str(torch.__version__),gpu=torch.cuda.get_device_name(),loaded=loaded,gemm_backend=gemm_backend,ordered_linears=ordered_count,tiled_linears=tiled_count,down64_linears=down64_count,qkv_tiled_linears=qkv_count,out_tiled_linears=out_count,gate_up64_linears=gate_up_count,attention_qo_linears=qo_count,gdn_ab_linears=gdn_ab_count,graph_reuse=graph_reuse,symmetric_vec4_linears=symmetric_count,symmetric_vec4_stacks=symmetric_stacks,stacked_gdn_ab=stacked_ab_count,fused_kv_gather=fused_kv_gather,compact_kv=compact_kv,varlen_kv=varlen_kv,rowpair_gate_up=rowpair_gate_up,paired_down_linears=paired_down_count,paired_gate_up_linears=paired_gate_up_count,trials=[])
     for index in range(7 if graph_reuse else 6):
@@ -273,6 +278,8 @@ if __name__ == "__main__":
                         help="Opt-in one-shot INT4 unpack plus BF16 GEMM on Shared-W4 SM120")
     parser.add_argument("--fuse-decode-kv-write", action="store_true",
                         help="Write the physical BF16 KV slot in ordered Q/K preparation")
+    parser.add_argument("--fuse-paged-k8-gate", action="store_true",
+                        help="Apply the BF16 gate in the Paged K8 tile reduction")
     args=parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new result path")
@@ -282,4 +289,4 @@ if __name__ == "__main__":
         fuse_attention_decode_prepare=args.fuse_attention_decode_prepare,
         ordered_attention_stats=args.ordered_attention_stats,
         fuse_decode_residual_norm=args.fuse_decode_residual_norm, tensor_core_prefill=args.tensor_core_prefill,
-        fuse_decode_kv_write=args.fuse_decode_kv_write)
+        fuse_decode_kv_write=args.fuse_decode_kv_write, fuse_paged_k8_gate=args.fuse_paged_k8_gate)
