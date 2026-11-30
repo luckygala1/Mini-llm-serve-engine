@@ -9,6 +9,9 @@ from torch import nn
 from torch.nn import functional as F
 
 
+TENSOR_CORE_PREFILL_ROWS = (49, 128)
+
+
 GEMV_BACKENDS = {"baseline": "gemv", "warp_reduce": "gemv_warp_reduce",
                  "mlp_w4": "gemv_warp_reduce", "mlp_lm_w4": "gemv_warp_reduce",
                  "mlp_gdn_w4": "gemv_warp_reduce", "mlp_gdn_out_w4": "gemv_warp_reduce",
@@ -256,6 +259,17 @@ class Int4Linear(nn.Module):
         self.register_buffer("bias", None if bias is None else bias.detach().contiguous())
         # Python diagnostics: not valid as replay kernel counters.
         self.gemv_calls = self.gemm_calls = self.reference_calls = 0
+        self.tensor_core_prefill_enabled = False
+        self.tensor_core_prefill_calls = 0
+
+    def packed_layout(self):
+        if self.gdn_lane_layout is not None:
+            return self.gdn_lane_layout
+        if self.paired_gate_up:
+            return "paired_gate_up"
+        if self.paired_down:
+            return "paired_down"
+        return "row_major"
 
     def decode_gemv_kind(self):
         if self.gdn_lane_layout is not None:
@@ -316,6 +330,12 @@ class Int4Linear(nn.Module):
             y = F.linear(flat.float(), weight)
             if not single:
                 y = y.bfloat16()
+        elif self.tensor_core_prefill_enabled and TENSOR_CORE_PREFILL_ROWS[0] <= flat.shape[0] <= TENSOR_CORE_PREFILL_ROWS[1]:
+            from mini_llm.ops.int4_prefill import linear
+
+            y = linear(flat, self.qweight, self.scale, self.minimum, self.packed_layout())
+            self.gemm_calls += 1
+            self.tensor_core_prefill_calls += 1
         else:
             if not x.is_cuda:
                 raise ValueError("CUDA backend requires CUDA tensors; use reference explicitly for CPU tests")
