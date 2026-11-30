@@ -55,19 +55,22 @@ def profile_request(engine, context, ids):
     return row
 
 
-def run_case(model, cfg, layers, context, ids, expected, result, checkpoint, profile):
+def run_case(model, cfg, layers, context, ids, expected, result, checkpoint, profile, *, switch=None):
+    if switch is None:
+        def switch(layer, active):
+            layer.fuse_decode_kv_write = active
     engines = {arm: make_engine(model, cfg, len(ids), ab_stream=True) for arm in ("control", "candidate")}
     results = {}
     logits = []
     try:
         for arm, engine in engines.items():
             for layer in layers:
-                layer.fuse_decode_kv_write = arm == "candidate"
+                switch(layer, arm == "candidate")
             row, values = request(engine, context, ids, True, diagnostic=not profile)
             results[arm] = row
             logits.append(values)
         for layer in layers:
-            layer.fuse_decode_kv_write = False
+            switch(layer, False)
         result.update(seeds=results, tokens_match={arm: row["token_ids"] == expected for arm, row in results.items()})
         if profile:
             assert all(result["tokens_match"].values())
