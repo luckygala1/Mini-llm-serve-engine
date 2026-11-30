@@ -64,10 +64,16 @@ class FusedGatherAttention(GraphPagedAttentionBackend):
             from mini_llm.attention.paged_k8 import load_paged_k8
             self.paged_k8 = load_paged_k8()
 
-    def _decode_attention(self, q, k, v, layer_idx, metadata, kv_cache):
+    def can_fuse_paged_k8_gate(self, metadata):
+        return (self.paged_k8 is not None and metadata.is_prefill == [False]
+                and metadata.block_table.shape[1] * 16 >= COMPACT_KV_MIN_BUCKET_TOKENS)
+
+    def _decode_attention(self, q, k, v, layer_idx, metadata, kv_cache, *, gate=None):
         if (q.shape != (1, 24, 256) or k.shape != (1, 4, 256) or v.shape != k.shape
                 or not q.is_cuda or q.dtype != torch.bfloat16 or not k.dtype == v.dtype == q.dtype
                 or kv_cache.config.block_size != 16):
+            if gate is not None:
+                raise ValueError("Fused Paged K8 gate requires the validated Shared-W4 cache")
             return super()._decode_attention(q, k, v, layer_idx, metadata, kv_cache)
         if (metadata.block_table.ndim != 2 or metadata.block_table.shape[0] != 1
                 or metadata.block_table.shape[1] == 0 or not metadata.block_table.is_contiguous()
@@ -77,7 +83,11 @@ class FusedGatherAttention(GraphPagedAttentionBackend):
         kv_heads = k.shape[1]
         keys, values = kv_cache.get_layer_cache(layer_idx)
         if not (keys.is_contiguous() and values.is_contiguous()):
+            if gate is not None:
+                raise ValueError("Fused Paged K8 gate requires contiguous BF16 pages")
             return super()._decode_attention(q, k, v, layer_idx, metadata, kv_cache)
+        if gate is not None and not self.can_fuse_paged_k8_gate(metadata):
+            raise ValueError("Fused output gate requires the Paged K8 Decode route")
         kv_cache.write(layer_idx, k, v, metadata.slot_mapping)
         page = kv_cache.config.block_size
         tokens = page * metadata.block_table.shape[1]
@@ -85,7 +95,7 @@ class FusedGatherAttention(GraphPagedAttentionBackend):
             return self._varlen_sdpa(q, keys, values, metadata, tokens)
         use_compact = self.compact_kv and tokens >= COMPACT_KV_MIN_BUCKET_TOKENS
         if use_compact and self.paged_k8 is not None:
-            return self.paged_k8(q, keys, values, metadata)
+            return self.paged_k8(q, keys, values, metadata, gate=gate)
         if use_compact and self.split_attention_v:
             return self._split_value_sdpa(q, keys, values, metadata, tokens)
         groups = kv_heads if use_compact else heads

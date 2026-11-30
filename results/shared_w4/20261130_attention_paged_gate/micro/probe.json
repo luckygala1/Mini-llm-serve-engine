@@ -1,0 +1,206 @@
+{
+  "sigmoid": {
+    "finite_inputs": 65280,
+    "bitwise_mismatches": 0
+  },
+  "correctness": {
+    "128": [
+      {
+        "length": 2048,
+        "exact": true,
+        "finite": true
+      },
+      {
+        "length": 2047,
+        "exact": true,
+        "finite": true
+      },
+      {
+        "length": 2032,
+        "exact": true,
+        "finite": true
+      },
+      {
+        "length": 2017,
+        "exact": true,
+        "finite": true
+      },
+      {
+        "length": 1986,
+        "exact": true,
+        "finite": true
+      },
+      {
+        "length": 1919,
+        "exact": true,
+        "finite": true
+      }
+    ],
+    "144": [
+      {
+        "length": 2304,
+        "exact": true,
+        "finite": true
+      },
+      {
+        "length": 2303,
+        "exact": true,
+        "finite": true
+      },
+      {
+        "length": 2288,
+        "exact": true,
+        "finite": true
+      },
+      {
+        "length": 2273,
+        "exact": true,
+        "finite": true
+      },
+      {
+        "length": 2242,
+        "exact": true,
+        "finite": true
+      },
+      {
+        "length": 2175,
+        "exact": true,
+        "finite": true
+      }
+    ]
+  },
+  "benchmark": [
+    {
+      "tiles": 16,
+      "samples_us": [
+        {
+          "control": 61.70099973678589,
+          "candidate": 32.91900083422661
+        },
+        {
+          "candidate": 32.86400064826012,
+          "control": 61.53000146150589
+        },
+        {
+          "control": 61.5605004131794,
+          "candidate": 32.889001071453094
+        },
+        {
+          "candidate": 32.897498458623886,
+          "control": 61.53399869799614
+        },
+        {
+          "control": 61.5370012819767,
+          "candidate": 32.87550061941147
+        },
+        {
+          "candidate": 32.88149833679199,
+          "control": 61.51700019836426
+        }
+      ],
+      "paired_drop": 0.46575275204921407,
+      "wins": 6,
+      "resources": {
+        "control": {
+          "registers": 40,
+          "spills": 0,
+          "shared_bytes": 0
+        },
+        "candidate": {
+          "registers": 40,
+          "spills": 0,
+          "shared_bytes": 0
+        }
+      }
+    },
+    {
+      "tiles": 18,
+      "samples_us": [
+        {
+          "control": 69.92950290441513,
+          "candidate": 39.0859991312027
+        },
+        {
+          "candidate": 39.0469990670681,
+          "control": 69.7150006890297
+        },
+        {
+          "control": 69.71050053834915,
+          "candidate": 38.99399936199188
+        },
+        {
+          "candidate": 38.98850083351135,
+          "control": 69.72499936819077
+        },
+        {
+          "control": 69.69200074672699,
+          "candidate": 39.023999124765396
+        },
+        {
+          "candidate": 38.99550065398216,
+          "control": 69.68799978494644
+        }
+      ],
+      "paired_drop": 0.44052839801445104,
+      "wins": 6,
+      "resources": {
+        "control": {
+          "registers": 40,
+          "spills": 0,
+          "shared_bytes": 0
+        },
+        "candidate": {
+          "registers": 40,
+          "spills": 0,
+          "shared_bytes": 0
+        }
+      }
+    },
+    {
+      "tiles": 32,
+      "samples_us": [
+        {
+          "control": 92.43199974298477,
+          "candidate": 61.59999966621399
+        },
+        {
+          "candidate": 61.52699887752533,
+          "control": 92.24099665880203
+        },
+        {
+          "control": 92.23449975252151,
+          "candidate": 61.52300164103508
+        },
+        {
+          "candidate": 61.53250113129616,
+          "control": 92.2510027885437
+        },
+        {
+          "control": 92.26299822330475,
+          "candidate": 61.550501734018326
+        },
+        {
+          "candidate": 61.51450052857399,
+          "control": 92.26600080728531
+        }
+      ],
+      "paired_drop": 0.33298191552469775,
+      "wins": 6,
+      "resources": {
+        "control": {
+          "registers": 40,
+          "spills": 0,
+          "shared_bytes": 0
+        },
+        "candidate": {
+          "registers": 40,
+          "spills": 0,
+          "shared_bytes": 0
+        }
+      }
+    }
+  ],
+  "eligible": true,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.13.0+cu132"
+}
