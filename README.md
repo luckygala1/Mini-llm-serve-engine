@@ -1,10 +1,37 @@
 # Mini LLM Serve Engine
 
-一张 RTX 5090，运行 Qwen3.5-27B INT4。单请求贪心生成时，128 和 2048 token 输入的稳态 Decode 分别为 **90.91 和 90.85 tok/s**，约 **11 ms** 输出一个 token。每步都执行完整的 27B 模型，无投机解码。
+Mini Engine 是一个自研的单 GPU 大模型推理引擎，包含请求调度、分页 KV Cache、分块 Prefill、模型执行和采样。基础路径运行 Qwen2.5，Hybrid 路径接入 27B INT4 混合 Attention / Gated DeltaNet（GDN）模型。
 
-模型有 16 层 Attention 和 48 层 Gated DeltaNet（GDN）。Mini Engine 自己调度请求，为 Attention 分配分页 KV，为 GDN 保留跨步状态。Prefill 分块执行。在实测的贪心 Decode 路径上，64 层前向、LM head、Greedy Argmax 和下一步 token 回填都在 CUDA Graph 中执行。
+在 RTX 5090 上使用公共 Shared-W4 AWQ 权重、单请求贪心生成时，128 和 2048 token 输入的稳态 Decode 分别达到 **90.91 和 90.85 tok/s**，约 **11 ms/token**。每步执行完整的 27B 模型，无投机解码。
 
-## 同一张 5090 上，和 vLLM、SGLang 相比
+## 推理引擎
+
+| 模块 | 每轮负责什么 |
+| --- | --- |
+| [Scheduler](src/mini_llm/engine/scheduler.py) 与 [Sequence](src/mini_llm/engine/sequence.py) | 管理等待和运行队列，按 token 预算调度多个请求，把长 Prompt 拆成 Prefill chunk。Sequence 跟踪输入、输出、已计算位置与停止状态。 |
+| [BlockManager](src/mini_llm/engine/block_manager.py) 与 [KVCacheManager](src/mini_llm/engine/kv_cache_manager.py) | 预分配 KV 页，为每个请求维护逻辑块到物理页的映射。Qwen2.5 路径支持整块 Prefix Cache，以当前块 token 和父块哈希匹配共享前缀，用引用计数管理复用。 |
+| [ModelRunner](src/mini_llm/engine/model_runner.py) 与 [HybridModelRunner](src/mini_llm/engine/hybrid_model_runner.py) | 构造变长 Eager Batch 或 Graph Decode 输入。Hybrid 模型有 16 层 Attention 与 48 层 GDN，Attention 读写分页 KV，[GDN 状态管理器](src/mini_llm/engine/gdn_state_manager.py) 为每个请求分配卷积和递归状态。 |
+| [LLMEngine](src/mini_llm/engine/llm_engine.py) 与 [Sampler](src/mini_llm/sampler.py) | 分派 Prefill 和 Decode，采样或回读 token，再提交序列进度。遇到停止条件后回收请求的 KV 和状态。 |
+
+Hybrid 请求先走 Eager Prefill。满足单请求、单 token、贪心采样和容量条件时，[DecodeGraphSession](src/mini_llm/engine/cuda_graph_runner.py) 将 64 层前向、LM head、Argmax、token 回填和位置推进一起捕获。CPU 负责页分配、结果回读和停止判断。可选的 [Decode Window](src/mini_llm/engine/hybrid_factory.py) 预留窗口内所需 KV 页，连续 Replay 后统一回读。下面的性能对照使用单请求稳态 Decode。
+
+### 跑一个请求
+
+Python 3.10+。用本地 Qwen2.5 权重运行自有引擎，示例使用 CPU。
+
+```bash
+python -m pip install -e .
+python run.py \
+  --model /path/to/Qwen2.5-0.5B-Instruct \
+  --device cpu --max-new-tokens 32 \
+  --prompt "解释一下 CUDA 是什么"
+```
+
+[Hybrid INT4 入口](run_hybrid.py) 读取模型目录、量化 checkpoint 和固定输入。下文 Shared-W4 同权重对照使用单独的 [Shared-W4 运行入口](benchmark/external_engines/run_shared_mini.py) 和 [三引擎验收脚本](experiments/token_rush_ordinary_inference/run_gpu.sh)。
+
+## 推理优化
+
+### 同一张 5090 上，和 vLLM、SGLang 相比
 
 三套引擎加载同一份公共 Shared-W4 AWQ g128 权重，使用 BF16 KV、相同输入 ID，各生成 256 个 token。关闭前缀缓存，每档每引擎运行三次，表中取中位数。Decode 取 CPU 收到第 33 至第 240 个输出之间的 207 个间隔。首 token 和完整请求单独计时。
 
@@ -21,22 +48,11 @@ Mini 的稳态每 token 延迟在两档分别比 vLLM 低 **14.71% / 15.02%**，
 
 128-token 输入下，三套引擎每次都生成了相同的 256 个 token。2048-token 输入下，Mini 与 vLLM 仍全部一致。SGLang 三次分别从第 47、21、21 个输出开始分叉，长档耗时对应各自实际生成的续文。SGLang 使用了适配 96 列 GDN 投影的 Marlin 补齐逻辑。[SGLang 原始输出](results/shared_w4/20261130_token_rush_ordinary_inference/sglang.json) · [Marlin 适配](results/shared_w4/20261129_decode_same_batch/sglang_pad.py)
 
-## 瓶颈怎样转移
+### 瓶颈怎样转移
 
-```mermaid
-flowchart TD
-    graph["调度与启动开销<br/>Eager 逐算子提交，早期 Graph 每请求重新捕获<br/>→ 整步 CUDA Graph、GPU token 回填、跨请求复用<br/>复用后首次 Decode 150.61 → 16.50 ms"]
-    weights["Decode 权重读取与投影<br/>长档每步 MLP GEMV 累计 7.54 ms，BF16 LM head 1.63 ms<br/>→ 合并 Gate/Up，按形状做 Vec4 和成对读取，打包 LM head<br/>固定 Down 循环单项让长档 TPOT 降 1.23%"]
-    attention["长输入的 Attention 读路径<br/>16 层 SDPA 每步累计 2.66 ms，周围还有 KV gather 和掩码<br/>→ Paged K8 直读物理页，复现尾块的舍入顺序<br/>2048-token 档 TPOT 14.21 → 12.52 ms"]
-    fuse["中间张量与小 kernel<br/>GDN 的布局转换、Q/K 头展开及残差归一化反复读写<br/>→ GDN Conv 直接写目标布局，合并 Cast、Residual 和 RMSNorm<br/>残差归一化每步 384 → 128 个 GPU 节点"]
-    qk["Attention 准备、写入与门控<br/>短档每步 Q/K 准备有 192 个节点，KV 写入和输出门控另起 kernel<br/>→ 按原归约顺序融合 RMSNorm 与 RoPE，直写 KV，归约时完成门控<br/>Q/K 准备微基准 211.57 → 20.67 µs"]
-    state["GDN 跨步状态复制<br/>48 层每步各复制 3 MiB FP32 递归状态<br/>→ 让 FLA 读写同一预分配状态，每个线程块负责不重叠区间<br/>每步移除 48 次 D2D 复制，共 144 MiB"]
-    verify["整机验收<br/>KV 直写、K8 门控、GDN 原地更新一起开关<br/>128 / 2048-token 档 TPOT 降 2.31% / 2.66%<br/>12/12 对更快，510 步全词表 BF16 logits 逐位一致"]
-    prefill["当前完整请求的瓶颈在 Prefill<br/>2048-token 对照的首 token 仍需 11.94 s<br/>→ 实验路由临时解包 INT4，再用 Tensor Core 做 BF16 GEMM<br/>独立长档实验首 token 降至 4.31 s，因逐步 logits 偏差保留为可选"]
-    graph --> weights --> attention --> fuse --> qk --> state --> verify --> prefill
-```
+![推理优化框图。从 CUDA Graph、INT4 GEMV 和分页 Attention，到算子融合、GDN 原地更新、整机验证和 Prefill 实验。](assets/readme/inference-bottlenecks.png)
 
-## Decode 怎样从 51.31 提升到 90.85 tok/s
+### Decode 怎样从 51.31 提升到 90.85 tok/s
 
 ![同权重下六个版本的稳态 Decode 速率。128-token 输入从 61.34 提升至 90.91 tok/s，2048-token 输入从 51.31 提升至 90.85 tok/s。](assets/readme/decode-progress.png)
 
@@ -53,12 +69,12 @@ flowchart TD
 
 最后将 **KV 直写、K8 门控和 GDN 原地写回** 一起开关，短档从 **11.2505 降至 11.0114 ms/token**，长档从 **11.2967 降至 10.9941 ms/token**。按每对请求计算，中位降幅为 **2.31% / 2.66%**，两档共 12/12 对更快。510 步全词表 BF16 logits 全部有限且逐位一致。24 次计时请求各执行 255 次 Graph Replay，INT4 Reference 调用为零，请求结束后 KV、GDN 槽位和活动 Graph Session 均已释放。[六组交替配对与正确性](results/shared_w4/20261130_token_rush_ordinary_inference/mini-pairs.json)
 
-## 哪些尝试没有进入对比配置
+### 哪些尝试没有进入对比配置
 
 - **Split-K GEMV。** 三种投影布局原本每次都能发出 5120 个线程块。进一步切分 K 会写出 FP32 部分和，再读回归约。六种配置共 36 对全部变慢，各配置退化 3.36%–42.69%，保留原 GEMV。[三种布局的配对结果](results/shared_w4/20261130_split_k_residual/SUMMARY.md)
 - **Tensor Core Prefill。** 对部分投影临时展开 INT4 权重后执行 BF16 GEMM，在独立的 128-token 测试中将首 token 从 742.31 降至 265.92 ms。42 对自由生成的输出都相同，固定续文逐步检查时有 139/140 步的 Argmax 相同。该路径保留为可选项，首页三引擎对比使用原有序 GEMM。[逐步误差与首 token 计时](results/shared_w4/20261130_tensor_core_prefill_route/SUMMARY.md)
 
-## 复算三引擎对比
+### 复算三引擎对比
 
 在仓库根目录运行下面的命令，即可从已保存的逐 token 时间戳重算表中数值，只需 Python 3。
 
