@@ -21,6 +21,21 @@ Mini 的稳态每 token 延迟在两档分别比 vLLM 低 **14.71% / 15.02%**，
 
 128-token 输入下，三套引擎每次都生成了相同的 256 个 token。2048-token 输入下，Mini 与 vLLM 仍全部一致。SGLang 三次分别从第 47、21、21 个输出开始分叉，长档耗时对应各自实际生成的续文。SGLang 使用了适配 96 列 GDN 投影的 Marlin 补齐逻辑。[SGLang 原始输出](results/shared_w4/20261130_token_rush_ordinary_inference/sglang.json) · [Marlin 适配](results/shared_w4/20261129_decode_same_batch/sglang_pad.py)
 
+## 瓶颈怎样转移
+
+```mermaid
+flowchart TD
+    graph["调度与启动开销<br/>Eager 逐算子提交，早期 Graph 每请求重新捕获<br/>→ 整步 CUDA Graph、GPU token 回填、跨请求复用<br/>复用后首次 Decode 150.61 → 16.50 ms"]
+    weights["Decode 权重读取与投影<br/>长档每步 MLP GEMV 累计 7.54 ms，BF16 LM head 1.63 ms<br/>→ 合并 Gate/Up，按形状做 Vec4 和成对读取，打包 LM head<br/>固定 Down 循环单项让长档 TPOT 降 1.23%"]
+    attention["长输入的 Attention 读路径<br/>16 层 SDPA 每步累计 2.66 ms，周围还有 KV gather 和掩码<br/>→ Paged K8 直读物理页，复现尾块的舍入顺序<br/>2048-token 档 TPOT 14.21 → 12.52 ms"]
+    fuse["中间张量与小 kernel<br/>GDN 的布局转换、Q/K 头展开及残差归一化反复读写<br/>→ GDN Conv 直接写目标布局，合并 Cast、Residual 和 RMSNorm<br/>残差归一化每步 384 → 128 个 GPU 节点"]
+    qk["Attention 准备、写入与门控<br/>短档每步 Q/K 准备有 192 个节点，KV 写入和输出门控另起 kernel<br/>→ 按原归约顺序融合 RMSNorm 与 RoPE，直写 KV，归约时完成门控<br/>Q/K 准备微基准 211.57 → 20.67 µs"]
+    state["GDN 跨步状态复制<br/>48 层每步各复制 3 MiB FP32 递归状态<br/>→ 让 FLA 读写同一预分配状态，每个线程块负责不重叠区间<br/>每步移除 48 次 D2D 复制，共 144 MiB"]
+    verify["整机验收<br/>KV 直写、K8 门控、GDN 原地更新一起开关<br/>128 / 2048-token 档 TPOT 降 2.31% / 2.66%<br/>12/12 对更快，510 步全词表 BF16 logits 逐位一致"]
+    prefill["当前完整请求的瓶颈在 Prefill<br/>2048-token 对照的首 token 仍需 11.94 s<br/>→ 实验路由临时解包 INT4，再用 Tensor Core 做 BF16 GEMM<br/>独立长档实验首 token 降至 4.31 s，因逐步 logits 偏差保留为可选"]
+    graph --> weights --> attention --> fuse --> qk --> state --> verify --> prefill
+```
+
 ## Decode 怎样从 51.31 提升到 90.85 tok/s
 
 ![同权重下六个版本的稳态 Decode 速率。128-token 输入从 61.34 提升至 90.91 tok/s，2048-token 输入从 51.31 提升至 90.85 tok/s。](assets/readme/decode-progress.png)
