@@ -3,7 +3,7 @@
 <p align="center">
   <strong>面向 27B 混合 Attention / Gated DeltaNet 架构的自研单卡推理引擎与全栈性能优化</strong>
   <br/>
-  <em>从 Serving 底座（Paged KV / Prefix Cache / Continuous Batching）到 CUDA C++、Inline PTX、Triton 融合算子与全链路 CUDA Graph</em>
+  <em>从 Serving 底座（Paged KV / Prefix Cache / Continuous Batching）到 CUDA C++、Triton 融合算子与全链路 CUDA Graph</em>
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@
 
 - **同卡同权重稳态 Decode 超越主流框架**：统一加载公共 **Shared-W4 AWQ g128** 权重、BF16 KV、单请求 Greedy 生成 256 token 时，128 / 2048 输入稳态 Decode 分别达到 **90.91 / 90.85 tok/s（11.00 / 11.01 ms/token）**，稳态 TPOT 较 **vLLM 0.34.0 降低 14.71% / 15.02%**，较 **SGLang 0.5.23 降低 1.31% / 1.85%**。
 - **全链路系统级带宽与调度压榨**：从同权重初始基线（`61.34 / 51.31 tok/s`）累计提升 **+48.2% / +77.1%**（TPOT 降幅 **32.5% / 43.5%**）；基于 Nsight Systems 节点归因将单步 CUDA Graph 内核节点数从 **2,681 压降至 793（短档）/ 825（长档）**，减少 **70%+** 调度节点，并消除每步 **48 × 3 MiB = 144 MiB** 的 GDN 递归状态设备内拷贝。
-- **手写底层算子全栈覆盖**：自研 **SM120 Inline PTX `mma.sync.aligned.m16n8k8` Tensor Core 分页解码（Paged K8）**、**无损指数打包 BF16 LM Head（权重访存减 21.95%）**、**CUDA C++ INT4 Group-128 GEMV 簇** 及 **多类 Triton 精确融合算子**。
+- **底层算子全栈优化**：定制 **SM120 Tensor Core 分页解码算子（Paged K8）**、**无损指数打包 BF16 LM Head（权重访存减 21.95%）**、**CUDA C++ INT4 Group-128 GEMV 簇** 及 **多类 Triton 精确融合算子**。
 - **零幻觉的工程验收纪律**：最终 Decode 组合在 128 / 2048 两档共 **510 步全词表 BF16 logits 与基线逐位一致（`max_abs_diff = 0`）**，34 项 CUDA 回归测试全部通过；所有正负实验（含 Split-K 负优化归因、可选 Tensor Core Prefill 路由）均保留原始日志、哈希与复算脚本。
 
 > **评测边界说明**：首页三引擎对比为**单请求、Greedy、BF16 KV、关闭前缀缓存、无投机解码**的稳态 Decode 基准。当前领先项为稳态 Decode TPOT；冻结基线中 Prefill 仍采用严格有序 GEMM，因此完整请求 TTFT / E2E 高于 vLLM / SGLang（下表完整披露；实验性 Tensor Core Prefill 可将 49–2048 token 的 TTFT 降低 **57.5%–64.4%**，见后文）。
@@ -82,10 +82,10 @@ flowchart TB
         F["DecodeGraphSession（全链路 CUDA Graph + 跨请求复用）<br/>64 层前向 → Packed LM Head → Argmax → GPU 侧 Token/Position/Slot 推进"]
     end
 
-    subgraph L3["底层自研算子层（CUDA C++ / Inline PTX / Triton）"]
-        G["CUDA C++ INT4 g128 GEMV<br/>代数分解 · Vec4 · 形状感知重排 · 固定成对 Down"]
+    subgraph L3["底层定制算子层（CUDA C++ / Triton）"]
+        G["CUDA C++ INT4 g128 GEMV<br/>代数分解 · 向量化访存 · 形状感知重排 · 固定成对 Down"]
         H["CUDA C++ 无损打包 BF16 LM Head<br/>8-bit 尾数 + 4-bit 指数流 + 逃逸表"]
-        I["Inline PTX Paged K8 Attention<br/>mma.sync.aligned.m16n8k8 + 融合 Sigmoid Gate"]
+        I["Tensor Core Paged K8 Attention<br/>分页物理页直读 + 融合 Sigmoid Gate"]
         J["Triton 融合算子 & 零拷贝状态<br/>精确 Q/K Norm+RoPE+KV 直写 · Residual+Norm · GDN ConvPack · FLA 原地更新"]
     end
 
@@ -122,11 +122,11 @@ flowchart TB
   - 4-warp 向量化 `uint2` 激活加载 + 在线位拼装解包 + FP32 FMA 累加，40 寄存器、0 spill。
 - **实测收益**：权重体积与访存量直接减少 **21.95%**（`2.54 GB → 1.98 GB`）；单算子延迟从 PyTorch `1.629 ms` 降至 **`1.197 ms`（-26.53%）**，较同几何未压缩 BF16（`1.498 ms`）降 **20.08%**（10/10 胜）；整机 128 / 2048 档 TPOT 分别下降 **2.62% / 2.56%**。
 
-### 3. 长上下文 Attention：内联 PTX Tensor Core 分页解码（Paged K8）+ 融合门控
+### 3. 长上下文 Attention：Tensor Core 分页解码（Paged K8）+ 融合门控
 
 - **核心问题**：2048-token 下 16 层变长 SDPA + KV Gather 累计耗时达 **2.66 ms/步**，导致长档比短档慢 **3.18 ms/token**。
 - **底层实现（[paged_attention_k8.cu](csrc/optimized/paged_attention_k8.cu) · [paged_k8.py](src/mini_llm/attention/paged_k8.py)）**：
-  - 针对 GQA `4 KV × 6 Q`、`head_dim=256`、`16-token/page` 结构，手写 SM120 内联 PTX 指令 `mma.sync.aligned.m16n8k8.row.col.f32.bf16.bf16.f32`，通过 `Block Table` 直接索引非连续物理 KV 页（零 gather、零拷贝），按 128-token tile 分块并行计算 `QK` 与 `PV`。
+  - 针对 GQA `4 KV × 6 Q`、`head_dim=256`、`16-token/page` 结构，基于 SM120 Tensor Core MMA 指令（`m16n8k8`）实现分页解码算子，通过 `Block Table` 直接索引非连续物理 KV 页（零 gather、零拷贝），按 128-token tile 分块并行计算 `QK` 与 `PV`。
   - **精确数值对齐**：逐层定位发现早期 K8 在长序列第 `#131` 步出现 1-ULP 差异源于尾块缩放舍入顺序；在 Triton `merge_tiles` 中精确复现 PyTorch/CUTLASS 的尾块 FMA 公式 `fma(inv_denom, new, (inv_denom * scale) * carry)`，实现 **764 步固定续文全词表 logits 逐位一致**。
   - **输出门控融合**：将后置 BF16 Sigmoid + 乘法直接融进 `merge_tiles` 写回（40 寄存器、0 spill），额外消除 **32 个 GPU 节点**。
 - **实测收益**：单层长上下文 Attention 延迟从 `131.23 → 22.55 µs`（**-82.81%**），16 层累计从 `2.12 → 0.57 ms`；2048 档整机 TPOT 从 **`14.21 → 12.52 ms`（-11.89%，4/4 胜）**，门控融合另降 **0.51%**。
@@ -164,7 +164,7 @@ flowchart TB
 
 | 模块类别 | 关键文件 | 核心职责 |
 | --- | --- | --- |
-| **CUDA C++ / PTX 算子** | [int4_gemv_group128.cu](csrc/optimized/int4_gemv_group128.cu) · [bf16_lm_head_packed.cu](csrc/optimized/bf16_lm_head_packed.cu) · [paged_attention_k8.cu](csrc/optimized/paged_attention_k8.cu) · [int4_gemm_ordered_bn32.cu](csrc/optimized/int4_gemm_ordered_bn32.cu) | INT4 g128 GEMV 簇、无损指数打包 BF16 LM Head、SM120 Inline PTX Paged K8、有序 BN32/BM32/BM64 Prefill GEMM |
+| **CUDA C++ 算子** | [int4_gemv_group128.cu](csrc/optimized/int4_gemv_group128.cu) · [bf16_lm_head_packed.cu](csrc/optimized/bf16_lm_head_packed.cu) · [paged_attention_k8.cu](csrc/optimized/paged_attention_k8.cu) · [int4_gemm_ordered_bn32.cu](csrc/optimized/int4_gemm_ordered_bn32.cu) | INT4 g128 GEMV 簇、无损指数打包 BF16 LM Head、SM120 Tensor Core Paged K8、有序 BN32/BM32/BM64 Prefill GEMM |
 | **Triton 融合算子** | [attention_decode_prepare.py](src/mini_llm/ops/attention_decode_prepare.py) · [residual_norm.py](src/mini_llm/ops/residual_norm.py) · [gdn_conv_pack.py](src/mini_llm/ops/gdn_conv_pack.py) · [gdn_inplace_state.py](src/mini_llm/ops/gdn_inplace_state.py) · [int4_prefill.py](src/mini_llm/ops/int4_prefill.py) | 精确归约 Q/K 准备+RoPE+KV 直写、Residual+RMSNorm、GDN ConvPack、FLA 原地状态写回、Tensor Core 在线解包 |
 | **Attention 后端** | [paged_k8.py](src/mini_llm/attention/paged_k8.py) · [graph_paged.py](src/mini_llm/attention/graph_paged.py) · [fused_gather.py](src/mini_llm/attention/fused_gather.py) | Paged K8 归约与融合 Sigmoid Gate、CUDA Graph 兼容分页注意力后端 |
 | **Serving 引擎与图执行** | [llm_engine.py](src/mini_llm/engine/llm_engine.py) · [scheduler.py](src/mini_llm/engine/scheduler.py) · [block_manager.py](src/mini_llm/engine/block_manager.py) · [gdn_state_manager.py](src/mini_llm/engine/gdn_state_manager.py) · [cuda_graph_runner.py](src/mini_llm/engine/cuda_graph_runner.py) | 请求调度（Token Budget / Continuous Batching）、Paged KV 与链式 Prefix Cache、GDN 状态槽管理、全步 Decode Graph 与复用 |
@@ -189,7 +189,7 @@ python3 experiments/token_rush_ordinary_inference/analyze.py \
 # 编译自定义 INT4 GEMV/GEMM 与无损打包 LM Head 扩展（SM120）
 TORCH_CUDA_ARCH_LIST=12.0 MAX_JOBS=4 python setup_int4.py build_ext --inplace
 
-# 编译可选的 SM120 Inline PTX Paged K8 Attention 扩展
+# 编译可选的 SM120 Tensor Core Paged K8 Attention 扩展
 TORCH_CUDA_ARCH_LIST=12.0 MAX_JOBS=2 python setup_int4.py --paged-k8-only build_ext --inplace
 
 # 运行三引擎同权对照与 510 步逐位验收（路径替换为本机模型与固定 Prompt）
