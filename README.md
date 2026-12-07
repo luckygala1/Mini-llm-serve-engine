@@ -49,7 +49,7 @@
 
 ![同权重下六个里程碑版本的稳态 Decode 速率：128-token 输入由 61.34 提升至 90.91 tok/s，2048-token 输入由 51.31 提升至 90.85 tok/s。](assets/readme/decode-progress.png)
 
-> 除公共 Shared-W4 AWQ 阶段（496 个量化矩阵）外，前期自量化 **Qwen3.8-27B GPTQ+MSE g128**（401 个量化矩阵）阶段亦通过 W4 / 向量化 INT4 GEMV 与 Norm 融合，将 RTX 5090 单请求稳态 TPOT 从 **27.80 ms 降至 15.76 ms（1.76×，-43.20%，8/8 轮更快）**，详见 [GPTQ 累计验收报告](results/vec4_stack/20261125_878854c/SUMMARY.md)。
+> 除公共 Shared-W4 AWQ 阶段（496 个量化矩阵）外，前期从 BF16 逐层校准并以 **GPTQ+MSE g128** 自量化 401 个矩阵（与 BF16 Top-1 一致率 **94.04%**），配合 W4 / 向量化 INT4 GEMV 与 Norm 融合，将 RTX 5090 单请求稳态 TPOT 从 **27.80 ms 降至 15.76 ms（1.76×，-43.20%，8/8 轮更快）**，详见 [GPTQ 累计验收报告](results/vec4_stack/20261125_878854c/SUMMARY.md)。
 
 ---
 
